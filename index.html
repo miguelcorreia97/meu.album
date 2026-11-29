@@ -2102,6 +2102,11 @@ html.phland body.has-ddock #app,html.phland.has-ddock #app{padding-bottom:150px!
 .qmline{width:100%;height:8px;border-radius:9px;background:rgba(246,231,201,.14);position:relative}.qmline div{height:100%;width:0;border-radius:9px;background:#ffd23f}.qmline s{position:absolute;top:-3px;width:2px;height:14px;margin-left:-2px;background:rgba(246,231,201,.3)}.qmline s.on{background:#ffd23f}
 .qmhint{min-height:1.4em;text-align:center;color:var(--cream2);font-size:15px}
 .qmopts{width:100%;display:grid;gap:8px}.qmopt{font:600 16px/1.25 Fraunces,serif;color:#f6e7c9;background:linear-gradient(180deg,#3a2517,#26180f);border:1px solid rgba(246,231,201,.22);border-radius:12px;padding:min(1.6vh,14px) 12px;min-height:46px;cursor:pointer}.qmopt:disabled{cursor:default;opacity:.6}.qmopt.ok{opacity:1;background:#2f5d34;border-color:#8fd08a}.qmopt.no{opacity:1;background:#6a2a22;border-color:#e0806a}.qmopt.dim{opacity:.4}
+.qmin{width:100%;box-sizing:border-box;font:600 16px Fraunces,serif;color:#f6e7c9;background:#1d120c;border:1px solid rgba(255,210,63,.55);border-radius:12px;padding:12px 14px;text-align:center}.qmin::placeholder{color:rgba(246,231,201,.5)}
+.qmnone{margin:0;text-align:center;font-size:14px;color:var(--cream2)}.qmskip{background:none;border:0;color:var(--cream2);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;padding:6px}
+.qmdica{width:100%;box-sizing:border-box;text-align:center;font-size:14px;color:#f6e7c9;border:1px dashed rgba(255,210,63,.6);border-radius:12px;padding:6px 10px}.qmdica span{margin-left:4px}.qmdica b{display:block;margin-top:3px;font:700 17px/1.5 'Space Mono',ui-monospace,monospace;letter-spacing:.12em;white-space:pre-wrap;color:#ffd23f}
+.qmans{text-align:center;border-radius:12px;padding:12px 16px;width:100%;box-sizing:border-box;border:1px solid;color:#f6e7c9}.qmans.ok{background:#2f5d34;border-color:#8fd08a}.qmans.no{background:#6a2a22;border-color:#e0806a}.qmans b{display:block;font:700 19px Fraunces,serif}.qmans span,.qmans small{display:block}.qmans small{opacity:.75;margin-top:4px}
+@media(max-width:600px){.qm.typing .qmdisc,.qm.typing .qmtop{display:none}.qm.typing{gap:6px}.qm.typing .qmopt{min-height:36px;padding:5px 8px;font-size:15px}.qm.typing .qmskip{display:none}}
 .qmfoot{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.qmfoot small{opacity:.7;font-weight:400}
  @media(max-height:760px){.qm{gap:7px}.qmdisc{width:min(40vw,20vh,200px)}.qmopts{gap:6px}.qmopt{padding:7px 10px;min-height:40px;font-size:15px}.qmfoot .btn{padding-top:9px;padding-bottom:9px}body .view:has(.qm){padding-top:8px;padding-bottom:8px}}
 body .view:has(.qm){padding-bottom:8px;margin-bottom:0}body:has(.qm) #app{padding-bottom:0;min-height:0}
@@ -4701,46 +4706,76 @@ function specialEndBox(){if(!G)return '';
   if(G.car!=null){const c=CAR[G.car],nx=CAR[G.car+1],done=carDone();return `<div class="panel mt spbox" style="--cc:${c.cor}"><b>🎧 Carreira · Noite ${G.car+1}: ${esc(c.lugar)}</b><span>${done>G.car?(nx?`Desbloqueaste ${esc(nx.lugar)}!`:'Carreira completa!'):'Ainda não ganhaste esta noite.'}</span><button class="btn sm" onclick="clearTimeout(cpuTimer);G=null;saveLocal();L.screen='carreira';render();scrollTo(0,0)">🗺️ Ver a carreira</button></div>`}
   return ''}
 /* ---------- 🎵 QUE MÚSICA É ESTA? ---------- */
-const QM_DUR=[1,2,4,8],QM_PTS=[100,70,45,25],QM_N=10;
+const QM_DUR=[.3,.7,1.5,3],QM_PTS=[100,70,45,25],QM_N=10,QM_MAX=QM_DUR[QM_DUR.length-1];
+const QM_DICA=10;
+/* dica: a primeira letra de cada palavra, o resto em tracinhos */
+const qmMask=t=>t.split(' ').map(w=>{let k=0;return w.replace(/[\p{L}\p{N}]/gu,c=>k++?'_':c)}).join('   ');
+function qmDica(){const Q=L.qm;if(!Q||Q.pick!=null||Q.dica||Q.lv<QM_DUR.length-1)return;Q.dica=1;render()}
+const qmSec=d=>String(d).replace('.',',');
+const qmNorm=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+/* para comparar sons parecidos: ch/x, z/s, qu/k, ss/s… */
+const qmSom=t=>qmNorm(t).replace(/ch/g,'x').replace(/qu(?=[ei])/g,'k').replace(/qu/g,'ku').replace(/c(?=[ei])/g,'s').replace(/c/g,'k').replace(/z/g,'s').replace(/y/g,'i').replace(/h/g,'').replace(/(.)\1+/g,'$1');
+/* todos os títulos que podem ser sugeridos: as músicas do jogo inteiro, não só as que tocam */
+let QM_ALL=null;
+function qmAll(){if(QM_ALL)return QM_ALL;const m=new Map();[...PLAYLIST.map(p=>p.t),...SONGS.map(x=>x[0])].forEach(t=>{const n=qmNorm(t);if(n&&!m.has(n))m.set(n,t)});return QM_ALL=[...m].map(([k,t])=>{const n=qmSom(t);return {n,t,w:n.split(' ')}})}
+/* distância entre duas palavras (letras trocadas, a mais ou a menos) */
+function qmDist(a,b){let pp=null,pr=Array.from({length:b.length+1},(_,j)=>j);for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++){let v=Math.min(pr[j]+1,c[j-1]+1,pr[j-1]+(a[i-1]===b[j-1]?0:1));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])v=Math.min(v,pp[j-2]+1);c[j]=v}pp=pr;pr=c}return pr[b.length]}
+function qmSuggest(txt){const q=qmSom(txt);if(q.replace(/ /g,'').length<2)return [];const qw=q.split(' '),qj=qw.join(''),out=[];
+  for(const o of qmAll()){let sc=0;if(o.n.startsWith(q))sc+=60;else if(o.n.includes(q))sc+=40;const oj=o.w.join('');if(qj.length>=4&&oj.includes(qj))sc+=30;
+    for(const a of qw){if(a.length<2)continue;let best=0;for(const b of o.w){let v=0;if(a===b)v=a.length*4;else if(b.startsWith(a))v=a.length*3;else if(a.length>=3){const tol=a.length>=7?2:1,d=Math.min(qmDist(a,b),qmDist(a,b.slice(0,a.length)));if(d<=tol)v=(a.length-d)*2;else if(a.length>=4&&b.includes(a))v=a.length*2}best=Math.max(best,v)}sc+=best}
+    if(qj.length>=5){const d=qmDist(qj,oj.slice(0,qj.length));if(d<=Math.floor(qj.length/4))sc+=(qj.length-d)*3}
+    if(sc>=5)out.push([sc,o])}
+  return out.sort((a,b)=>b[0]-a[0]||a[1].n.length-b[1].n.length).slice(0,5).map(x=>x[1].t)}
+function qmSugHtml(){const Q=L.qm;if(!Q||!Q.txt)return '';Q.sug=qmSuggest(Q.txt);if(!Q.sug.length)return qmNorm(Q.txt).length>1?'<p class="qmnone">Nenhuma música parecida. Tenta outras letras.</p>':'';
+  return Q.sug.map((t,n)=>`<button class="qmopt" ${Q.heard?'':'disabled'} onpointerdown="event.preventDefault()" onclick="qmPick(${n})">${esc(t)}</button>`).join('')}
+function qmType(v){const Q=L.qm;if(!Q||Q.pick!=null)return;Q.txt=v;const el=document.getElementById('qmsug');if(el)el.innerHTML=qmSugHtml()}
+function qmFocus(on){const el=document.querySelector('.qm');if(L.qm)L.qm.foc=on;if(el)el.classList.toggle('typing',on);if(on)scrollTo(0,0)}
 /* segundo em que cada música começa a soar (salta o silêncio inicial) */
 const QM_INI=Object.fromEntries(Object.entries({"anjo-azul":0.35,"chove-chuva":0.55,"flor-do-medo":0.25,"amante-amado":0.7,"cigana":1.9,"me-chamando-de-paixao":0.2,"a-beleza-e-voce-menina":2,"balanca-pema":0.4,"azul":0.35,"onde-anda-voce":0.35,"que-nem-mare":1.45,"bb-garupa-de-moto-amarela":1,"eu-te-devoro":1.1,"amor":1.75,"eres-tu":2.4,"bom-dia-boa-tarde-boa-noite":5.4,"garota-de-ipanema":0.4,"preciso-me-encontrar":0.7,"essa-moca-ta-diferente":0.65,"roda-viva":2.95,"carolina-carol-bela":0.2,"o-telefone-tocou-novamente":0.25,"apesar-de-voce":5.1,"magnolia":2,"mas-que-nada":0.2,"o-que-e-o-que-e":1.9,"take-it-easy-my-brother-charles":2.55,"tenha-fe":0.9,"falador-passa-mal":0.3,"cabide":0.25,"sorri-sou-rei":1.2,"cotidiano":0.2}).map(([k,t])=>['musica/'+k+'.mp3',t]));
 const QM={el:null,raf:0,on:0};
-const qmRec=()=>{let r=0;try{r=+localStorage.getItem('qmRec:'+(myPid()||''))||0}catch(e){}try{const w=myPid();if(w)r=Math.max(r,+profGet(w).st.qmRec||0)}catch(e){}return r};
+const qmRec=()=>{let r=0;try{r=+localStorage.getItem('qmRec2:'+(myPid()||''))||0}catch(e){}try{const w=myPid();if(w)r=Math.max(r,+profGet(w).st.qmRec2||0)}catch(e){}return r};
 function qmInfo(p){const i=SONGS.findIndex(x=>x[0]===p.t);return i<0?{a:'',c:''}:{a:SONGS[i][1],c:song(i).c}}
 function qmMix(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function qmOpen(){L.qm=null;L.screen='qm';qmQuiet();render();scrollTo(0,0)}
 function qmQuiet(){try{if(MUS.el&&!MUS.el.paused)MUS.el.pause();ambSet(false)}catch(e){}QM.on=1}
-function qmStart(){qmQuiet();const rounds=qmMix(PLAYLIST).slice(0,QM_N).map(p=>({p,opts:qmMix([p,...qmMix(PLAYLIST.filter(x=>x!==p)).slice(0,3)])}));
-  L.qm={rounds,k:0,lv:0,heard:0,pick:null,pts:0,streak:0,best:0,log:[],end:0,err:0};qmLoad();render();scrollTo(0,0)}
+function qmStart(){qmQuiet();const rounds=qmMix(PLAYLIST).slice(0,QM_N).map(p=>({p}));
+  L.qm={rounds,k:0,lv:0,heard:0,pick:null,dica:0,txt:'',sug:[],pts:0,streak:0,best:0,log:[],end:0,err:0};qmLoad();render();scrollTo(0,0)}
 function qmLoad(){const Q=L.qm;if(!Q)return;qmHalt();if(!QM.el){QM.el=new Audio();QM.el.preload='auto';QM.el.setAttribute('playsinline','');QM.el.addEventListener('error',()=>{if(L.qm){L.qm.err=1;qmHalt();render()}});QM.el.addEventListener('ended',()=>qmHalt())}
   const p=Q.rounds[Q.k].p;Q.err=0;QM.ini=QM_INI[p.src]||0;QM.el.src=p.src+(QM.ini?'#t='+QM.ini:'');QM.el.load()}
 function qmHalt(){cancelAnimationFrame(QM.raf);try{QM.el&&QM.el.pause()}catch(e){}qmBar(0);const d=document.querySelector('.qm .qmdisc');if(d)d.classList.remove('spin')}
-function qmBar(t){const b=document.getElementById('qmfill');if(b)b.style.width=Math.min(100,t/8*100)+'%'}
+function qmBar(t){const b=document.getElementById('qmfill');if(b)b.style.width=Math.min(100,t/QM_MAX*100)+'%'}
 function qmPlay(){const Q=L.qm,el=QM.el;if(!Q||!el)return;qmQuiet();qmHalt();if(Q.err){qmLoad()}const full=Q.pick!=null,dur=QM_DUR[Q.lv];
   try{if(el.readyState>0)el.currentTime=QM.ini}catch(e){}
   const go=el.play();Q.heard=1;qmBtns();
   const tick=()=>{if(L.qm!==Q||el.paused)return;const t=Math.max(0,el.currentTime-QM.ini);if(!full){qmBar(t);if(t>=dur){el.pause();const d=document.querySelector('.qm .qmdisc');if(d)d.classList.remove('spin');qmBar(dur);return}}QM.raf=requestAnimationFrame(tick)};
   go&&go.then(()=>{const d=document.querySelector('.qm .qmdisc');if(d)d.classList.add('spin');QM.raf=requestAnimationFrame(tick)}).catch(e=>{if(e&&e.name!=='AbortError'&&L.qm===Q)toast('Não consegui tocar. Carrega outra vez.')})}
-function qmBtns(){document.querySelectorAll('.qm .qmopt').forEach(b=>b.disabled=!L.qm.heard||L.qm.pick!=null);const h=document.getElementById('qmhint');if(h&&L.qm.pick==null)h.textContent='Que música é esta?'}
+function qmBtns(){document.querySelectorAll('.qm .qmopt').forEach(b=>b.disabled=!L.qm.heard);const h=document.getElementById('qmhint');if(h&&L.qm.pick==null)h.textContent='Que música é esta?'}
 function qmMore(){const Q=L.qm;if(!Q||Q.pick!=null||Q.lv>=QM_DUR.length-1)return;Q.lv++;render();qmPlay()}
-function qmPick(n){const Q=L.qm;if(!Q||Q.pick!=null||!Q.heard)return;const r=Q.rounds[Q.k],ok=r.opts[n]===r.p;Q.pick=n;const g=ok?QM_PTS[Q.lv]:0;Q.pts+=g;Q.streak=ok?Q.streak+1:0;Q.best=Math.max(Q.best,Q.streak);Q.log.push({p:r.p,ok,g,s:QM_DUR[Q.lv]});render();qmPlay()}
-function qmNext(){const Q=L.qm;if(!Q||Q.pick==null)return;if(Q.k>=Q.rounds.length-1){qmHalt();Q.end=1;const old=qmRec();Q.novo=Q.pts>old;Q.rec=Math.max(old,Q.pts);if(Q.novo){try{localStorage.setItem('qmRec:'+(myPid()||''),Q.pts)}catch(e){}if(myPid())profSet('qmRec',Q.pts)}render();scrollTo(0,0);if(Q.novo)confetti(50);return}
-  Q.k++;Q.lv=0;Q.pick=null;Q.heard=0;qmLoad();render();qmPlay()}
+/* n = sugestão escolhida; -1 = «não sei» */
+function qmPick(n){const Q=L.qm;if(!Q||Q.pick!=null||(n>=0&&!Q.heard))return;const r=Q.rounds[Q.k],say=n<0?'':Q.sug[n];if(n>=0&&!say)return;const ok=!!say&&qmNorm(say)===qmNorm(r.p.t);Q.pick=say;Q.ok=ok;Q.foc=false;try{document.activeElement.blur()}catch(e){}const g=ok?(Q.dica?QM_DICA:QM_PTS[Q.lv]):0;Q.pts+=g;Q.streak=ok?Q.streak+1:0;Q.best=Math.max(Q.best,Q.streak);Q.log.push({p:r.p,ok,g,s:QM_DUR[Q.lv],d:Q.dica});render();qmPlay()}
+function qmEnter(e){if(e.key!=='Enter')return;e.preventDefault();const Q=L.qm;if(!Q)return;if(!Q.heard){toast('Ouve primeiro a música');return}if(Q.sug.length===1||(Q.sug.length&&qmNorm(Q.sug[0])===qmNorm(Q.txt)))qmPick(0)}
+function qmNext(){const Q=L.qm;if(!Q||Q.pick==null)return;if(Q.k>=Q.rounds.length-1){qmHalt();Q.end=1;const old=qmRec();Q.novo=Q.pts>old;Q.rec=Math.max(old,Q.pts);if(Q.novo){try{localStorage.setItem('qmRec2:'+(myPid()||''),Q.pts)}catch(e){}if(myPid())profSet('qmRec2',Q.pts)}render();scrollTo(0,0);if(Q.novo)confetti(50);return}
+  Q.k++;Q.lv=0;Q.dica=0;Q.pick=null;Q.txt='';Q.sug=[];Q.heard=0;qmLoad();render();qmPlay()}
 function qmLeave(){qmHalt();L.qm=null;L.screen='cpuModes';render();scrollTo(0,0)}
 function qmScreen(){const Q=L.qm;
-  if(!Q)return `<div class="tot-head"><div class="mono" style="color:var(--muted)">jogo de ouvido</div><h2>Que música é esta?</h2><div class="sub">Ouve um segundo e adivinha. Quanto menos ouvires, mais pontos ganhas.</div></div>
-    <div class="panel qmintro"><div class="qmsteps">${QM_DUR.map((d,i)=>`<span><b>${d}s</b><small>${QM_PTS[i]} pts</small></span>`).join('')}</div><p class="hint">${QM_N} músicas por partida. Se não chegar um segundo, pede mais. Só há um palpite por música. Liga o som.</p><p class="qmrec">${qmRec()?`🏅 O teu recorde: <b>${qmRec()}</b> pontos`:'Ainda não tens recorde.'}</p><button class="btn" onclick="qmStart()">▶ Começar</button></div>
+  if(!Q)return `<div class="tot-head"><div class="mono" style="color:var(--muted)">jogo de ouvido</div><h2>Que música é esta?</h2><div class="sub">Ouve um instante e escreve o nome. Quanto menos ouvires, mais pontos ganhas.</div></div>
+    <div class="panel qmintro"><div class="qmsteps">${QM_DUR.map((d,i)=>`<span><b>${qmSec(d)}s</b><small>${QM_PTS[i]} pts</small></span>`).join('')}</div><p class="hint">${QM_N} músicas por partida. Escreve o nome (mesmo com erros) e escolhe uma das sugestões. Só há um palpite por música. Depois dos ${qmSec(QM_MAX)}s ainda há uma dica, que vale ${QM_DICA} pontos. Liga o som.</p><p class="qmrec">${qmRec()?`🏅 O teu recorde: <b>${qmRec()}</b> pontos`:'Ainda não tens recorde.'}</p><button class="btn" onclick="qmStart()">▶ Começar</button></div>
     <div class="actions"><button class="btn ghost" onclick="qmLeave()">← Voltar</button></div>`;
   if(Q.end){const n=Q.log.filter(x=>x.ok).length;return `<div class="tot-head"><div class="mono" style="color:var(--muted)">fim da partida</div><h2>${Q.pts} pontos</h2><div class="sub">${n} de ${QM_N} certas · melhor série: ${Q.best}${Q.novo?' · novo recorde! 🏅':` · recorde: ${Q.rec}`}</div></div>
     <div class="actions"><button class="btn" onclick="qmStart()">🔁 Jogar outra vez</button><button class="btn ghost" onclick="qmLeave()">← Voltar</button></div>
-    <div class="panel mt qmlog">${Q.log.map(x=>`<div class="qmrow ${x.ok?'ok':'no'}"><span>${x.ok?'✓':'✕'}</span><b>${esc(x.p.t)}</b><small>${x.ok?`${x.s}s · +${x.g}`:'—'}</small></div>`).join('')}</div>`}
-  const r=Q.rounds[Q.k],done=Q.pick!=null,inf=qmInfo(r.p),ok=done&&r.opts[Q.pick]===r.p,last=Q.k>=Q.rounds.length-1;
-  return `<div class="qm"><div class="qmtop"><span>Música <b>${Q.k+1}</b>/${QM_N}</span><span>🔥 ${Q.streak}</span><span><b>${Q.pts}</b> pts</span></div>
+    <div class="panel mt qmlog">${Q.log.map(x=>`<div class="qmrow ${x.ok?'ok':'no'}"><span>${x.ok?'✓':'✕'}</span><b>${esc(x.p.t)}</b><small>${x.ok?`${x.d?'💡':qmSec(x.s)+'s'} · +${x.g}`:'—'}</small></div>`).join('')}</div>`}
+  const r=Q.rounds[Q.k],done=Q.pick!=null,inf=qmInfo(r.p),ok=done&&Q.ok,last=Q.k>=Q.rounds.length-1;
+  return `<div class="qm ${!done&&Q.foc?'typing':''}"><div class="qmtop"><span>Música <b>${Q.k+1}</b>/${QM_N}</span><span>🔥 ${Q.streak}</span><span><b>${Q.pts}</b> pts</span></div>
     <button class="qmdisc ${done?'done':''}" onclick="qmPlay()" aria-label="ouvir">${done&&inf.c?`<img src="${esc(inf.c)}" alt="">`:`<i>${done?'♪':'▶'}</i>`}</button>
-    <div class="qmline"><div id="qmfill" ${done?'style="width:0"':''}></div>${QM_DUR.map(d=>`<s style="left:${d/8*100}%" class="${!done&&d<=QM_DUR[Q.lv]?'on':''}"></s>`).join('')}</div>
-    <div class="qmhint" id="qmhint">${Q.err?'A música não carregou. Carrega no disco.':done?(ok?`Acertaste! +${QM_PTS[Q.lv]}`:'Não era essa.')+(inf.a?` · ${esc(inf.a)}`:''):Q.heard?'Que música é esta?':'Carrega no disco para ouvir'}</div>
-    <div class="qmopts">${r.opts.map((o,n)=>`<button class="qmopt ${done?(o===r.p?'ok':n===Q.pick?'no':'dim'):''}" ${done||!Q.heard?'disabled':''} onclick="qmPick(${n})">${esc(o.t)}</button>`).join('')}</div>
-    <div class="qmfoot">${done?`<button class="btn" onclick="qmNext()">${last?'Ver o resultado':'Seguinte →'}</button>`:`<button class="btn" onclick="qmPlay()">▶ Ouvir ${QM_DUR[Q.lv]}s</button>${Q.lv<QM_DUR.length-1?`<button class="btn ghost" onclick="qmMore()">+ Ouvir ${QM_DUR[Q.lv+1]}s <small>vale ${QM_PTS[Q.lv+1]}</small></button>`:''}`}</div></div>`}
+    <div class="qmline"><div id="qmfill"></div>${QM_DUR.map(d=>`<s style="left:${d/QM_MAX*100}%" class="${!done&&d<=QM_DUR[Q.lv]?'on':''}"></s>`).join('')}</div>
+    <div class="qmhint" id="qmhint">${Q.err?'A música não carregou. Carrega no disco.':done?(ok?`Acertaste! +${Q.log[Q.log.length-1].g}`:Q.pick?'Não era essa.':'Ficou por adivinhar.'):Q.heard?'Que música é esta?':'Carrega no disco para ouvir'}</div>
+    ${done?`<div class="qmans ${ok?'ok':'no'}"><b>${esc(r.p.t)}</b>${inf.a?`<span>${esc(inf.a)}</span>`:''}${!ok&&Q.pick?`<small>Respondeste: ${esc(Q.pick)}</small>`:''}</div>
+    <div class="qmfoot"><button class="btn" onclick="qmNext()">${last?'Ver o resultado':'Seguinte →'}</button></div>`
+    :`<div class="qmfoot"><button class="btn" onpointerdown="event.preventDefault()" onclick="qmPlay()">▶ Ouvir ${qmSec(QM_DUR[Q.lv])}s</button>${Q.lv<QM_DUR.length-1?`<button class="btn ghost" onpointerdown="event.preventDefault()" onclick="qmMore()">+ Ouvir ${qmSec(QM_DUR[Q.lv+1])}s <small>vale ${QM_PTS[Q.lv+1]}</small></button>`:Q.dica?'':`<button class="btn ghost" onpointerdown="event.preventDefault()" onclick="qmDica()">💡 Dica <small>vale ${QM_DICA}</small></button>`}</div>
+    ${Q.dica?`<div class="qmdica">💡 ${inf.a?`<span>${esc(inf.a)}</span>`:''}<b>${esc(qmMask(r.p.t))}</b></div>`:''}
+    <input id="qmin" class="qmin" type="text" placeholder="Escreve o nome da música…" value="${esc(Q.txt)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" oninput="qmType(this.value)" onkeydown="qmEnter(event)" onfocus="qmFocus(true)" onblur="qmFocus(false)">
+    <div class="qmopts" id="qmsug">${qmSugHtml()}</div>
+    <button class="qmskip" onclick="qmPick(-1)">Não sei</button>`}</div>`}
 setInterval(()=>{if(L.screen==='qm'){if(QM.on)try{ambSet(false);if(MUS.el&&!MUS.el.paused)MUS.el.pause()}catch(e){}}else if(QM.on){QM.on=0;qmHalt();L.qm=null;if(SND.on)try{musicStart()}catch(e){}}},400);
 /* ---------- 💰 BANCA DE VINIS ---------- */
 const BK_ART={'Jorge Ben Jor':'suingue','Seu Jorge':'suingue','Natiruts':'reggae','Grupo Revelação':'pagode','Arlindo Cruz':'pagode','Djavan':'mpb','Chico Buarque':'mpb','Gal Costa':'mpb','Elis Regina':'mpb','Toquinho':'bossa','Jorge Vercillo':'mpb','Rita Lee':'rock','Cazuza':'rock'};
@@ -5987,7 +6022,7 @@ function modeScreen(){
 }
 function spModesHtml(){return `  <div class="mono" style="color:var(--muted);margin:22px 0 10px;text-align:center">outros jogos contra o computador</div>
   <div class="modes spmodes">
-   <button class="modebtn sp1" onclick="qmOpen()"><span class="ic">👂</span><b>Que música é esta?</b><span>Ouve um segundo e adivinha. 10 músicas, quanto mais cedo melhor.</span>${qmRec()?`<em class="spprog">🏅 ${qmRec()}</em>`:'<em class="spprog new">novo</em>'}</button>
+   <button class="modebtn sp1" onclick="qmOpen()"><span class="ic">👂</span><b>Que música é esta?</b><span>Ouve um instante e escreve o nome. 10 músicas, quanto mais cedo melhor.</span>${qmRec()?`<em class="spprog">🏅 ${qmRec()}</em>`:'<em class="spprog new">novo</em>'}</button>
    <button class="modebtn sp1" onclick="L.screen='carreira';render();scrollTo(0,0)"><span class="ic">🎧</span><b>Carreira de DJ</b><span>20 noites como DJ, do quiosque na praia à Pedra do Sal.</span><em class="spprog">${carDone()}/20</em></button>
    <button class="modebtn sp2" onclick="L.screen='desafio';render();scrollTo(0,0)"><span class="ic">📅</span><b>Desafio do dia</b><span>O mesmo jogo para toda a gente, uma tentativa. Top do dia.</span>${ddPlayed(ddToday().ymd)?'<em class="spprog">✓ feito</em>':'<em class="spprog new">novo</em>'}</button>
    <button class="modebtn sp3" onclick="L.screen='bancaMenu';render();scrollTo(0,0)"><span class="ic">💰</span><b>Banca de vinis</b><span>2 minutos a vender discos na feira. Negoceia com cada cliente.</span></button>
@@ -5996,7 +6031,7 @@ function rulesDet(g){return `<details class="panel mt rgdet" open><summary>📖 
 function cpuModesScreen(){return `<div class="tot-head"><div class="mono" style="color:var(--muted)">contra o computador</div><h2>Que jogo queres?</h2><div class="sub">Escolhe o jogo. Lá dentro tens as regras de cada um.</div></div>
   <div class="modes spmodes">
    <button class="modebtn" onclick="L.screen=null;setMode('cpu')"><span class="ic">🎵</span><b>Jogo do álbum</b><span>Monta o melhor álbum contra o computador. Escolhes o nível e o número de músicas.</span></button>
-   <button class="modebtn sp1" onclick="qmOpen()"><span class="ic">👂</span><b>Que música é esta?</b><span>Ouve um segundo e adivinha. 10 músicas, quanto mais cedo melhor.</span>${qmRec()?`<em class="spprog">🏅 ${qmRec()}</em>`:'<em class="spprog new">novo</em>'}</button>
+   <button class="modebtn sp1" onclick="qmOpen()"><span class="ic">👂</span><b>Que música é esta?</b><span>Ouve um instante e escreve o nome. 10 músicas, quanto mais cedo melhor.</span>${qmRec()?`<em class="spprog">🏅 ${qmRec()}</em>`:'<em class="spprog new">novo</em>'}</button>
    <button class="modebtn sp1" onclick="L.screen='carreira';render();scrollTo(0,0)"><span class="ic">🎧</span><b>Carreira de DJ</b><span>20 noites como DJ, do quiosque na praia à Pedra do Sal.</span><em class="spprog">${carDone()}/20</em></button>
    <button class="modebtn sp2" onclick="L.screen='desafio';render();scrollTo(0,0)"><span class="ic">📅</span><b>Desafio do dia</b><span>O mesmo jogo para toda a gente, uma tentativa. Top do dia.</span>${ddPlayed(ddToday().ymd)?'<em class="spprog">✓ feito</em>':'<em class="spprog new">novo</em>'}</button>
    <button class="modebtn sp3" onclick="L.screen='bancaMenu';render();scrollTo(0,0)"><span class="ic">💰</span><b>Banca de vinis</b><span>2 minutos a vender discos na feira. Negoceia com cada cliente.</span></button>
@@ -6427,7 +6462,7 @@ if(!PETL.raf)PETL.raf=requestAnimationFrame(plTick);
 
 </script>
 <script>/* aviso de versão nova: compara com o index.html publicado e oferece atualizar */
-const BUILD='1795960156';
+const BUILD='1795960581';
 (function(){let shown=0;async function chk(){if(shown||document.hidden)return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text(),m=t.match(/const BUILD='(\d+)'/);
  if(m&&m[1]!==BUILD){shown=1;const d=document.createElement('button');d.className='newver';d.textContent='✨ Há uma versão nova do jogo · tocar para atualizar';d.onclick=()=>location.reload();document.body.appendChild(d)}}catch(e){}}
  setTimeout(chk,4000);setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
