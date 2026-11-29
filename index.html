@@ -2164,6 +2164,7 @@ body .view:has(.rs){padding-top:6px;padding-bottom:6px;margin-bottom:0}body:has(
 .rsfb{position:absolute;left:0;right:0;top:12px;text-align:center;font:400 22px Anton,Impact,sans-serif;opacity:0;pointer-events:none;z-index:4;text-shadow:0 2px 6px #000}.rsfb.on{animation:rsFb .55s}.rsfb.ok{color:#ffd23f}.rsfb.mid{color:#bfe0a8}.rsfb.no{color:#f09a82}@keyframes rsFb{0%{opacity:0;transform:scale(.7)}25%{opacity:1;transform:scale(1.08)}80%{opacity:1}100%{opacity:0}}
 #rscv{flex:1;min-height:0;width:100%;border-radius:12px;background:linear-gradient(180deg,#1a0f0a,#2e1a10)}
 .rspads{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;height:17%;min-height:92px;flex:none}.rspads button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:linear-gradient(180deg,#3a2517,#24160d);border:2px solid var(--c);border-radius:18px;color:#f6e7c9;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;padding:4px;min-height:0}.rspads button:active{transform:scale(.95);background:#4a301c}.rspads svg{height:62%;max-height:70px;aspect-ratio:1;pointer-events:none}
+.rspads button.hit{transform:scale(.95);background:var(--c);color:#1a0f0a}.rspads.keys button{cursor:default}.rspads.keys button:active:not(.hit){transform:none;background:linear-gradient(180deg,#3a2517,#24160d)}.rspads kbd{font:400 34px/1 Anton,Impact,sans-serif;color:#2b190d;background:#e9d7ae;border-radius:10px;min-width:54px;padding:8px 0 10px;text-align:center;box-shadow:0 5px 0 #8a6a3c}.rspads button.hit kbd{box-shadow:0 1px 0 #8a6a3c;translate:0 4px}
 .rsover{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;background:rgba(18,9,5,.85);border-radius:14px}.rsover b{font:400 30px Anton,Impact,sans-serif}
 </style>
 </head>
@@ -4826,7 +4827,7 @@ const RS_SONGS=[{f:'mas-que-nada',n:'Mas Que Nada',t0:640,d:'@;<;:<;;<=<;=<;=<?=
 {f:'falador-passa-mal',n:'Falador Passa Mal',t0:658,d:'FDDDGCGEECDCDBGBCDBCCECDDBECADEBDBDDBCDDBECBDCCADCDCBBBC@ECBDADBDBDCCBCCCCDBBCDBCDCACBCBBCBCB>CDCAECCEDCBEDCECDBDFDDECDCCDFCED@HDECE',m:'7312712213006767700011121666321670001004176654267100100413667306700011161767562771601306702212067172121010121065756511047000100417767306700050041766542670621036707200047170161011601556746567667526024650265016746611243216140277721016505610205430111651665420552011461'},
 {f:'cabide',n:'Cabide',t0:610,d:'DHA>:86BC<==HCCEADFAIBDCGCWFDDCBE>EEDXECCEDB?HAE?ZEC@AEEE>IGCGXEECCDECADCCBDEDBDECYCBBFBEAEAFBAA:8CDCADFBB0FCCADABCADCB86CABBHD@=GEAJ',m:'706070707777777020600200206076203060702040007160700051716170303470305070106570607160707050717070706071312071507060514074005077716160747160337070707070607024747160507750617060706060607470717170600070607060312070203131707021706170715170707072006170407065612074413021505'}];
 const RS_INS=[['Pandeiro','#e8a33c'],['Tamborim','#d96a4a'],['Surdo','#6fae6a']],RS_LEAD=1.7;
-const RS={on:0,el:null,ac:null,raf:0};
+const RS={on:0,el:null,raf:0,dk:0};
 const rsRec=k=>{let r=0;try{r=+localStorage.getItem('rsRec:'+(myPid()||'')+(k?':'+k:''))||0}catch(e){}try{const w=myPid();if(w)r=Math.max(r,+profGet(w).st['rsRec'+(k?'_'+k:'')]||0)}catch(e){}return r};
 const rsOff=()=>{try{return +localStorage.getItem('rsOff')||0}catch(e){return 0}};
 function rsSetOff(v){v=Math.max(-300,Math.min(300,Math.round(v)));try{localStorage.setItem('rsOff',v)}catch(e){}render()}
@@ -4836,21 +4837,20 @@ function rsChart(i,hard){const S=RS_SONGS[i],T=[S.t0/100];for(const c of S.d)T.p
     else{if(half){out.push({t,l:(m&2)&&(k%2||!(m&4))?1:(m&4)?0:1})}else{const a=(m&1)?2:(m&4)?0:1;out.push({t,l:a});if(m===7&&!(k%4))out.push({t,l:0})}}}
   return {notes:out,beats:T}}
 function rsOpen(){L.rs=null;L.screen='rs';RS.on=1;try{if(MUS.el&&!MUS.el.paused)MUS.el.pause();ambSet(false)}catch(e){}render();scrollTo(0,0)}
-function rsStop(){cancelAnimationFrame(RS.raf);try{RS.el&&RS.el.pause()}catch(e){}}
+function rsStop(){cancelAnimationFrame(RS.raf);rsSom();try{RS.el&&RS.el.pause()}catch(e){}}
 function rsLeave(){rsStop();L.rs=null;L.screen='cpuModes';render();scrollTo(0,0)}
 function rsMenu(){rsStop();L.rs=null;render();scrollTo(0,0)}
 function rsStart(i,hard){rsStop();try{if(MUS.el&&!MUS.el.paused)MUS.el.pause();ambSet(false)}catch(e){}
-  try{const AC=window.AudioContext||window.webkitAudioContext;if(!RS.ac)RS.ac=new AC();RS.ac.resume()}catch(e){}
   const c=rsChart(i,hard),from=Math.max(0,c.beats[0]-3);if(!RS.el){RS.el=new Audio();RS.el.preload='auto';RS.el.setAttribute('playsinline','')}
   L.rs={i,hard,notes:c.notes,beats:c.beats,from,end:c.beats[c.beats.length-1]+1.2,score:0,combo:0,best:0,en:50,ok:0,good:0,miss:0,errs:[],fim:0,pause:0,start:0,anchor:null,bi:0,fb:null};
-  RS.el.src='musica/'+RS_SONGS[i].f+'.mp3#t='+from.toFixed(2);RS.on=1;render();scrollTo(0,0);rsPlay()}
+  RS.el.src='musica/'+RS_SONGS[i].f+'.mp3#t='+from.toFixed(2);RS.on=1;rsSom();render();scrollTo(0,0);rsPlay()}
 function rsPlay(){const R=L.rs;if(!R)return;R.pause=0;R.anchor=null;const el=RS.el;if(!R.start){try{if(el.readyState>0)el.currentTime=R.from}catch(e){}R.start=1}
   const ov=document.getElementById('rsover');if(ov)ov.innerHTML='';el.play().then(()=>{if(L.rs===R){cancelAnimationFrame(RS.raf);RS.raf=requestAnimationFrame(rsFrame)}}).catch(()=>rsPause('Carrega para começar'))}
 function rsPause(msg){const R=L.rs;if(!R||R.fim)return;R.pause=1;cancelAnimationFrame(RS.raf);try{RS.el.pause()}catch(e){}const ov=document.getElementById('rsover');if(ov)ov.innerHTML=`<div class="rsover"><b>${msg||'Pausa'}</b><button class="btn" onclick="rsPlay()">▶ Continuar</button><button class="btn ghost" onclick="rsMenu()">Sair da roda</button></div>`}
 /* relógio suave: o do telemóvel, acertado devagar pelo da música */
 function rsNow(){const R=L.rs,el=RS.el,p=performance.now()/1000,c=el.currentTime;if(!R.anchor){if(el.paused||c<=R.from+.02)return c-rsOff()/1000;R.anchor=c-p}const d=c-(p+R.anchor);if(Math.abs(d)>.09)R.anchor=c-p;else R.anchor+=d*.04;return p+R.anchor-rsOff()/1000}
 function rsFrame(){const R=L.rs;if(!R||R.fim||R.pause||L.screen!=='rs')return;const t=rsNow();
-  for(const n of R.notes){if(n.t>t-.14)break;if(!n.h){n.h='x';R.miss++;R.combo=0;R.en-=R.hard?3:4;rsFb('Falhou','no');rsHud()}}
+  for(const n of R.notes){if(n.t>t-.14)break;if(!n.h){n.h='x';R.miss++;R.combo=0;R.en-=R.hard?3:4;rsFb('Falhou','no');rsFalha();rsHud()}}
   while(R.bi<R.beats.length&&t>=R.beats[R.bi]){R.bi++;const s=document.getElementById('rsroda');if(s){s.classList.toggle('b1');s.classList.toggle('b2',!s.classList.contains('b1'))}}
   rsDraw(t);if(R.en<=0||t>=R.end||RS.el.ended){rsEnd(R.en<=0);return}RS.raf=requestAnimationFrame(rsFrame)}
 function rsDraw(t){const cv=document.getElementById('rscv');if(!cv)return;const dpr=Math.min(2,devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
@@ -4860,12 +4860,14 @@ function rsDraw(t){const cv=document.getElementById('rscv');if(!cv)return;const 
   for(const b of R.beats){const y=hy-(b-t)/RS_LEAD*hy;if(y>-2&&y<h){g.fillStyle='rgba(246,231,201,.12)';g.fillRect(0,y,w,1)}}
   for(const n of R.notes){if(n.h&&n.h!=='x')continue;const y=hy-(n.t-t)/RS_LEAD*hy;if(y<-r)break;if(y>h+r)continue;const x=n.l*lw+lw/2;g.globalAlpha=n.h==='x'?.25:1;
     g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=RS_INS[n.l][1];g.fill();g.beginPath();g.arc(x,y,r*.68,0,7);g.fillStyle='#ead9b0';g.fill();g.beginPath();g.arc(x,y,r*.28,0,7);g.fillStyle=RS_INS[n.l][1];g.fill();g.globalAlpha=1}}
-function rsSound(l){const c=RS.ac;if(!c)return;try{const t=c.currentTime,out=(v,d)=>{const g=c.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);g.connect(c.destination);return g};
-  if(l===2){const o=c.createOscillator();o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(52,t+.25);o.connect(out(.5,.32));o.start(t);o.stop(t+.34)}
-  else{if(!RS.nb){RS.nb=c.createBuffer(1,c.sampleRate*.3,c.sampleRate);const d=RS.nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}const s=c.createBufferSource(),f=c.createBiquadFilter();s.buffer=RS.nb;f.type=l?'bandpass':'highpass';f.frequency.value=l?1900:6500;f.Q.value=l?5:.7;s.connect(f);f.connect(out(l?.55:.22,l?.07:.16));s.start(t);s.stop(t+.2)}}catch(e){}}
+/* só se ouve a música: quando falhas, ela foge por um instante (no iPhone, que não deixa baixar o volume, cala-se) */
+function rsFalha(){const el=RS.el;if(!el)return;clearTimeout(RS.dk);try{if(IS_IOS)el.muted=true;else el.volume=.18}catch(e){}RS.dk=setTimeout(rsSom,IS_IOS?140:380)}
+function rsSom(){clearTimeout(RS.dk);try{RS.el.muted=false;if(!IS_IOS)RS.el.volume=1}catch(e){}}
+/* no computador joga-se com as teclas; no telemóvel e no tablet toca-se no ecrã */
+const rsTeclas=()=>!(window.matchMedia&&matchMedia('(pointer:coarse)').matches),RS_KEY=['J','K','L'];
 function rsFb(txt,k){const e=document.getElementById('rsfb');if(!e)return;e.textContent=txt;e.className='rsfb';void e.offsetWidth;e.className='rsfb on '+k}
-function rsHit(l,ev){if(ev)ev.preventDefault();const R=L.rs;if(!R||R.fim||R.pause)return;rsSound(l);(R.fl=R.fl||[])[l]=performance.now()+110;const t=rsNow();let best=null,bd=.14;for(const n of R.notes){if(n.t>t+.14)break;if(n.l!==l||n.h)continue;const d=Math.abs(n.t-t);if(d<=bd){bd=d;best=n}}
-  if(!best){R.en-=1;R.combo=0;rsHud();return}best.h=1;R.errs.push(t-best.t);const per=bd<=.065;R.combo++;R.best=Math.max(R.best,R.combo);const mult=Math.min(4,1+(R.combo/10|0));R.score+=(per?100:60)*mult;per?R.ok++:R.good++;R.en=Math.min(100,R.en+(per?2.2:1.3));rsFb(per?'Perfeito!':t<best.t?'Bom · cedo':'Bom · tarde',per?'ok':'mid');rsHud()}
+function rsHit(l,ev){if(ev)ev.preventDefault();const R=L.rs;if(!R||R.fim||R.pause)return;(R.fl=R.fl||[])[l]=performance.now()+110;const pad=document.querySelectorAll('.rspads button')[l];if(pad){pad.classList.add('hit');setTimeout(()=>pad.classList.remove('hit'),110)}const t=rsNow();let best=null,bd=.14;for(const n of R.notes){if(n.t>t+.14)break;if(n.l!==l||n.h)continue;const d=Math.abs(n.t-t);if(d<=bd){bd=d;best=n}}
+  if(!best){R.en-=1;R.combo=0;rsFalha();rsHud();return}best.h=1;rsSom();R.errs.push(t-best.t);const per=bd<=.065;R.combo++;R.best=Math.max(R.best,R.combo);const mult=Math.min(4,1+(R.combo/10|0));R.score+=(per?100:60)*mult;per?R.ok++:R.good++;R.en=Math.min(100,R.en+(per?2.2:1.3));rsFb(per?'Perfeito!':t<best.t?'Bom · cedo':'Bom · tarde',per?'ok':'mid');rsHud()}
 const rsGente=en=>Math.max(0,Math.min(12,Math.round(en/100*12)));
 function rsHud(){const R=L.rs;if(!R)return;const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v};set('rspts',R.score);set('rscombo',R.combo>1?`🔥 ${R.combo} · ×${Math.min(4,1+(R.combo/10|0))}`:'');const b=document.getElementById('rsen');if(b){b.style.width=Math.max(0,R.en)+'%';b.parentNode.classList.toggle('low',R.en<25)}
   const n=rsGente(R.en);document.querySelectorAll('#rsroda .rsp').forEach(p=>p.classList.toggle('on',+p.dataset.o<n))}
@@ -4883,7 +4885,7 @@ function rsRodaHtml(){const pos=[[3,0],[86,0],[13,1],[76,1],[0,2],[90,2],[22,0],
   ${[0,1,2].map(l=>`<div class="rsm m${l}">${personSvg(rndPerson('musico'+l),3)}${rsIco(l)}</div>`).join('')}<div class="rsmesa"><span>🍺</span><span>🥃</span></div><div class="rsfb" id="rsfb"></div></div>`}
 function rsScreen(){const R=L.rs;
   if(!R){const o=rsOff();return `<div class="tot-head"><div class="mono" style="color:var(--muted)">jogo de ritmo</div><h2>Roda de samba</h2><div class="sub">Toca pandeiro, tamborim e surdo no tempo certo. Se falhares muito, a roda esvazia.</div></div>
-    <div class="panel rsmenu"><p class="hint">Carrega no instrumento quando o círculo chegar à linha. No telemóvel usa os polegares; no computador as teclas <b>J K L</b>.</p>${RS_SONGS.map((S,i)=>`<div class="rssong"><span><b>${S.n}</b><small>${[['f','Fácil'],['d','Difícil']].map(([k,n])=>rsRec(i+k)?`${n}: ${rsRec(i+k)}`:'').filter(Boolean).join(' · ')||'sem recorde'}</small></span><button class="btn sm ghost" onclick="rsStart(${i},0)">Fácil</button><button class="btn sm" onclick="rsStart(${i},1)">Difícil</button></div>`).join('')}
+    <div class="panel rsmenu"><p class="hint">${rsTeclas()?'Carrega na tecla quando o círculo chegar à linha: <b>J</b> pandeiro, <b>K</b> tamborim, <b>L</b> surdo. <b>Esc</b> faz pausa.':'Toca no instrumento com os polegares quando o círculo chegar à linha.'} Quando falhas, a música foge.</p>${RS_SONGS.map((S,i)=>`<div class="rssong"><span><b>${S.n}</b><small>${[['f','Fácil'],['d','Difícil']].map(([k,n])=>rsRec(i+k)?`${n}: ${rsRec(i+k)}`:'').filter(Boolean).join(' · ')||'sem recorde'}</small></span><button class="btn sm ghost" onclick="rsStart(${i},0)">Fácil</button><button class="btn sm" onclick="rsStart(${i},1)">Difícil</button></div>`).join('')}
     <div class="rsoff"><span>🎚️ Acerto do som: <b>${o>0?'+':''}${o} ms</b><small>Se tocas certo e diz «tarde», carrega em +. Com auscultadores sem fios costuma ser preciso.</small></span><button class="btn sm ghost" onclick="rsSetOff(rsOff()-20)">−</button><button class="btn sm ghost" onclick="rsSetOff(rsOff()+20)">+</button></div></div>
     <div class="actions"><button class="btn ghost" onclick="rsLeave()">← Voltar</button></div>`}
   if(R.fim)return `<div class="tot-head"><div class="mono" style="color:var(--muted)">${RS_SONGS[R.i].n} · ${R.hard?'difícil':'fácil'}</div><h2>${R.vazia?'A roda esvaziou':R.score+' pontos'}</h2><div class="sub">${R.vazia?'Houve falhas a mais. Tenta outra vez, ou começa no Fácil.':R.pct>=90?'A roda está ao rubro! 👑':R.pct>=70?'Que samba bom! A roda ficou cheia.':'A roda aguentou-se. Dá para melhorar.'}${R.novo?' Novo recorde! 🏅':''}</div></div>
@@ -4891,8 +4893,8 @@ function rsScreen(){const R=L.rs;
     ${R.desvio?`<div class="actions"><button class="btn ghost" onclick="rsAcertar()">🎚️ Tocaste em média ${Math.abs(R.desvio)} ms ${R.desvio>0?'tarde':'cedo'}: acertar o som</button></div>`:''}
     <div class="actions"><button class="btn" onclick="rsStart(${R.i},${R.hard?1:0})">🔁 Outra vez</button><button class="btn ghost" onclick="rsMenu()">Escolher música</button></div>`;
   return `<div class="rs"><div class="rstop"><b><span id="rspts">${R.score}</span> pts</b><div class="rsen"><div id="rsen" style="width:${R.en}%"></div></div><span id="rscombo"></span><button class="rsx" onclick="rsPause()" aria-label="pausa">⏸</button></div>
-    ${rsRodaHtml()}<canvas id="rscv"></canvas><div class="rspads">${RS_INS.map((x,l)=>`<button style="--c:${x[1]}" onpointerdown="rsHit(${l},event)" oncontextmenu="return false">${rsIco(l)}<span>${x[0]}</span></button>`).join('')}</div><div id="rsover"></div></div>`}
-addEventListener('keydown',e=>{if(L.screen!=='rs'||!L.rs||e.repeat)return;const l={j:0,k:1,l:2,a:0,s:1,d:2}[e.key.toLowerCase()];if(l!=null){e.preventDefault();rsHit(l)}else if(e.key==='Escape')rsPause()});
+    ${rsRodaHtml()}<canvas id="rscv"></canvas><div class="rspads ${rsTeclas()?'keys':''}">${RS_INS.map((x,l)=>`<button style="--c:${x[1]}" ${rsTeclas()?'tabindex="-1"':`onpointerdown="rsHit(${l},event)"`} oncontextmenu="return false">${rsTeclas()?`<kbd>${RS_KEY[l]}</kbd>`:rsIco(l)}<span>${x[0]}</span></button>`).join('')}</div><div id="rsover"></div></div>`}
+addEventListener('keydown',e=>{if(L.screen!=='rs'||!L.rs||e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;const l={j:0,k:1,l:2,a:0,s:1,d:2}[e.key.toLowerCase()];if(l!=null){e.preventDefault();rsHit(l)}else if(e.key==='Escape')rsPause()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&L.screen==='rs'&&L.rs)rsPause()});
 setInterval(()=>{if(L.screen==='rs'){if(RS.on)try{ambSet(false);if(MUS.el&&!MUS.el.paused)MUS.el.pause()}catch(e){}}else if(RS.on){RS.on=0;rsStop();L.rs=null;if(SND.on)try{musicStart()}catch(e){}}},400);
 /* ---------- 🎵 QUE MÚSICA É ESTA? ---------- */
@@ -6759,7 +6761,7 @@ if(!PETL.raf)PETL.raf=requestAnimationFrame(plTick);
 
 </script>
 <script>/* aviso de versão nova: compara com o index.html publicado e oferece atualizar */
-const BUILD='1795964572';
+const BUILD='1795964792';
 (function(){let shown=0;async function chk(){if(shown||document.hidden)return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text(),m=t.match(/const BUILD='(\d+)'/);
  if(m&&m[1]!==BUILD){shown=1;const d=document.createElement('button');d.className='newver';d.textContent='✨ Há uma versão nova do jogo · tocar para atualizar';d.onclick=()=>location.reload();document.body.appendChild(d)}}catch(e){}}
  setTimeout(chk,4000);setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
