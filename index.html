@@ -2118,23 +2118,34 @@ body .view:has(.cv){padding-top:8px;padding-bottom:8px;margin-bottom:0}body:has(
 .cvtop{display:flex;align-items:center;gap:10px;font-size:15px}.cvtop>b{width:34px}.cvtime{flex:1;height:9px;border-radius:9px;background:rgba(246,231,201,.14);overflow:hidden}.cvtime div{height:100%;background:#ffd23f}.cvtime.low div{background:#e0604a}
 .cvwant{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.cvw{position:relative;text-align:center;background:#e9d7ae;color:#2b190d;border-radius:8px;padding:5px 4px;line-height:1.15;box-shadow:0 4px 10px rgba(0,0,0,.35);min-width:0}.cvw img{width:min(100%,8vh,64px);aspect-ratio:1;object-fit:cover;border-radius:4px}.cvw b,.cvw span{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:11px}.cvw span{opacity:.75}.cvw b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
 .cvw i{position:absolute;top:2px;right:4px;font-style:normal;font-weight:900;color:#f6e7c9;background:#3d7a43;border-radius:50%;width:20px;height:20px;line-height:20px;font-size:13px}.cvw.riscado i{background:#b0702a}.cvw.bom{background:#bcd39c}
-.cvstall{position:relative;border-radius:16px;overflow:hidden;padding:30px 0 0;background:linear-gradient(180deg,#7a3a34 0,#b4603a 38%,#5a2f22 39%,#2c180f 100%);border:1px solid rgba(255,190,120,.25)}
+.cvstall{position:relative;border-radius:16px;overflow:hidden;padding:30px 0 0;background:linear-gradient(180deg,#6a2f3a 0,#c0683c 30%,#5a2f22 31%,#26140c 100%);border:1px solid rgba(255,190,120,.25)}
 .cvroof{position:absolute;top:0;left:0;right:0;height:22px;background:repeating-linear-gradient(90deg,#8e2f24 0 28px,#d9bd8c 28px 56px);box-shadow:0 5px 12px rgba(0,0,0,.4)}
 .cvlights{position:absolute;top:24px;left:6px;right:6px;display:flex;justify-content:space-between}.cvlights i{width:6px;height:8px;border-radius:50%;background:#ffd98a;box-shadow:0 0 9px 3px rgba(255,190,80,.55)}
-.cvbox{--bh:clamp(170px,calc(100vh - 470px),330px);--bh:clamp(170px,calc(100dvh - 470px),330px);position:relative;height:var(--bh);display:flex;justify-content:center;align-items:flex-end;touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none}
-.cvsl{position:relative;z-index:1;width:min(calc(var(--bh) - 62px),60vw,236px);transform:rotate(var(--r));margin-bottom:-6px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.55))}.cvsl.inr{animation:cvInR .18s ease-out}.cvsl.inl{animation:cvInL .18s ease-out}@keyframes cvInR{from{translate:34px 14px;opacity:.3}}@keyframes cvInL{from{translate:-34px 14px;opacity:.3}}
+.cvstall{--bh:clamp(240px,calc(100vh - 395px),440px);--bh:clamp(240px,calc(100dvh - 395px),440px)}.cvbox{position:relative;height:var(--bh);user-select:none;-webkit-user-select:none}
+.cvbox{--w:min(calc(var(--bh) - 160px),62vw,250px)}
+.cvfeira{position:absolute;inset:8px 10px 10px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px}
+.cvcrate{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:0;padding:0;border:0;background:none;cursor:pointer;color:#f6e7c9;font:inherit;transition:transform .12s}.cvcrate:active{transform:scale(.96)}
+.cvtops{position:relative;flex:1;min-height:0;margin:0 7%}.cvtops i{position:absolute;left:calc(var(--j)*.6%);right:calc((9 - var(--j))*.6%);top:calc(var(--j)*7%);bottom:-8px;background:var(--c);border-radius:3px 3px 0 0;transform:rotate(var(--t));box-shadow:0 -3px 7px rgba(0,0,0,.45);overflow:hidden}.cvtops img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;pointer-events:none}
+.cvfront{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:42%;max-height:66px;flex:none;border-radius:4px 4px 9px 9px;background:linear-gradient(90deg,#4a2a14 0 9px,transparent 9px calc(100% - 9px),#4a2a14 calc(100% - 9px)),repeating-linear-gradient(180deg,#95603a 0 17px,#5d371c 17px 20px);box-shadow:0 9px 16px rgba(0,0,0,.5),inset 0 3px 0 rgba(255,220,170,.25)}.cvfront b{font:700 13px Fraunces,serif;background:#e9d7ae;color:#2b190d;border-radius:4px;padding:2px 8px}.cvfront small{font-size:11px;color:#f6e7c9;text-shadow:0 1px 3px #000}
+.cvdig{position:absolute;inset:0;perspective:850px;perspective-origin:50% 20%;touch-action:none;cursor:grab}
+.cvback{position:absolute;left:50%;bottom:50px;width:calc(var(--w) + 46px);height:calc(var(--w)*.8);translate:-50% 0;background:linear-gradient(180deg,#5d371c,#2a170c);border-radius:8px 8px 0 0;box-shadow:inset 0 5px 14px rgba(0,0,0,.6)}
+.cvsl{position:absolute;left:calc(50% - var(--w)/2);bottom:44px;width:var(--w);transform-origin:50% 100%;transition:transform .22s ease-out,opacity .22s,filter .22s;box-shadow:0 -4px 12px rgba(0,0,0,.45)}.cvsl.drag{transition:none}.cvsl .cvrec{display:none}
+.cvdig>.cvfront{position:absolute;left:50%;bottom:4px;translate:-50% 0;width:calc(var(--w) + 56px);height:58px;z-index:200;pointer-events:none}
 .cvcover{position:relative;aspect-ratio:1;background:#1d120c}.cvcover img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}.cvcover em{position:absolute;left:6px;top:6px;font-style:normal;font-size:12px;font-weight:800;background:#2b190d;color:#ffd23f;border-radius:99px;padding:3px 9px}
 .cvwear{position:absolute;inset:0;background:linear-gradient(112deg,transparent 41%,rgba(246,231,201,.75) 41.3%,transparent 41.8%),linear-gradient(64deg,transparent 66%,rgba(246,231,201,.55) 66.2%,transparent 66.6%),radial-gradient(circle at 92% 90%,rgba(80,45,20,.9),transparent 26%),radial-gradient(circle at 6% 8%,rgba(214,190,150,.85),transparent 16%)}
-.cvrec{position:absolute;top:6%;right:-11%;width:74%;aspect-ratio:1;border-radius:50%;z-index:-1;background:repeating-radial-gradient(circle,#140d09 0 2px,#2a1e16 3px 4px)}.cvrec.risc{background:linear-gradient(100deg,transparent 78%,rgba(246,231,201,.85) 78.6%,transparent 79.4%),linear-gradient(62deg,transparent 70%,rgba(246,231,201,.7) 70.5%,transparent 71.2%),linear-gradient(130deg,transparent 31%,rgba(246,231,201,.6) 31.5%,transparent 32.2%),repeating-radial-gradient(circle,#140d09 0 2px,#2a1e16 3px 4px)}
-.cvlabel{background:#e9d7ae;color:#2b190d;text-align:center;padding:5px 6px 10px;line-height:1.2}.cvlabel b{display:block;font:700 14px/1.2 Fraunces,serif}.cvlabel span{display:block;font-size:12px}
-.cvpeek{position:absolute;bottom:20px;left:50%;width:min(calc(var(--bh) - 82px),54vw,215px);aspect-ratio:1;object-fit:cover;translate:-42% -34px;rotate:5deg;filter:brightness(.45)}
-.cvcount{position:absolute;right:8px;bottom:8px;z-index:2;font-size:12px;background:rgba(20,10,6,.7);border-radius:99px;padding:2px 8px}.cvempty{align-self:center;opacity:.7}
-.cvwood{position:relative;z-index:2;height:34px;display:grid;place-items:center;background:repeating-linear-gradient(180deg,#8a5630 0 15px,#5d371c 15px 17px);box-shadow:0 -6px 10px rgba(0,0,0,.35)}.cvwood span{font:700 13px Fraunces,serif;background:#e9d7ae;color:#2b190d;border-radius:4px;padding:2px 10px}
-.cvmsg{min-height:2.5em;display:grid;place-items:center;text-align:center;font-size:13px;line-height:1.25;color:var(--cream2)}.cvmsg.ok{color:#a8dc9a;font-weight:700}.cvmsg.no{color:#f09a82;font-weight:700}
-.cvctl{display:grid;grid-template-columns:1fr 2fr 1fr;gap:8px}.cvctl .btn{padding:11px 0;justify-content:center;touch-action:manipulation}
-.cvtabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.cvtab{font:600 14px inherit;color:#f6e7c9;background:#3a2517;border:1px solid rgba(246,231,201,.22);border-radius:10px;padding:8px 0;cursor:pointer;touch-action:manipulation}.cvtab.on{background:#7a4a26;border-color:#ffd23f}
-@media(max-height:760px){.cv{gap:6px}.cvw img{width:40px}.cvmsg{min-height:2em}.cvctl .btn{padding:8px 0}.cvtab{padding:5px 0}.cvbox{--bh:clamp(180px,calc(100vh - 425px),330px);--bh:clamp(180px,calc(100dvh - 425px),330px)}}
+.cvlabel{background:#e9d7ae;color:#2b190d;text-align:center;height:38px;display:flex;flex-direction:column;justify-content:center;padding:0 6px;line-height:1.2;border-radius:3px 3px 0 0}.cvlabel b{font:700 14px/1.2 Fraunces,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cvlabel span{font-size:11px}.cvsl:not(.big) .cvlabel b{font-size:min(14px,calc(var(--w) * .09))}
+.cvout{position:absolute;inset:0;z-index:300;background:rgba(18,9,5,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;animation:cvFade .15s}@keyframes cvFade{from{opacity:0}}
+.cvsl.big{position:relative;left:-9%;bottom:auto;--w:min(60vw,calc(var(--bh) - 108px),270px);animation:cvSai .3s ease-out}@keyframes cvSai{from{transform:translateY(60px) scale(.85)}}
+.cvsl.big .cvrec{display:block;position:absolute;top:calc(38px + 6%);right:-24%;width:84%;aspect-ratio:1;border-radius:50%;z-index:-1;background:radial-gradient(circle,#c8642f 0 17%,transparent 17.5%),repeating-radial-gradient(circle,#140d09 0 2px,#2a1e16 3px 4px);animation:cvDisc .5s .1s ease-out backwards}@keyframes cvDisc{from{right:4%}}
+.cvsl.big .cvrec.risc{background:radial-gradient(circle,#c8642f 0 17%,transparent 17.5%),linear-gradient(100deg,transparent 78%,rgba(246,231,201,.9) 78.6%,transparent 79.4%),linear-gradient(62deg,transparent 80%,rgba(246,231,201,.75) 80.5%,transparent 81.2%),linear-gradient(130deg,transparent 22%,rgba(246,231,201,.65) 22.5%,transparent 23.2%),repeating-radial-gradient(circle,#140d09 0 2px,#2a1e16 3px 4px)}
+.cvoutb{display:flex;gap:8px;z-index:2}
+.cvmsg{min-height:2.4em;display:grid;place-items:center;text-align:center;font-size:13px;line-height:1.25;color:var(--cream2)}.cvmsg.ok{color:#a8dc9a;font-weight:700}.cvmsg.no{color:#f09a82;font-weight:700}
+#cvctlw{min-height:84px;display:flex;flex-direction:column;gap:4px;justify-content:center}.cvdica{text-align:center;margin:0;font-size:15px}.cvsair{background:none;border:0;color:#ffd23f;font:inherit;font-size:14px;font-weight:700;padding:6px;cursor:pointer}
+.cvctl{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:8px}.cvctl .btn{padding:9px 0;justify-content:center;touch-action:manipulation}
+@media(max-height:760px){.cv{gap:6px}.cvw img{width:40px}.cvstall{--bh:clamp(240px,calc(100vh - 383px),440px);--bh:clamp(240px,calc(100dvh - 383px),440px)}}
 .cvres{max-width:480px;margin:0 auto;display:flex;flex-direction:column;gap:14px}.cvhome{text-align:center;margin:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.cvhome p{width:100%;margin:0}.cvpick{width:104px;font:600 12px inherit;color:#f6e7c9;background:#3a2517;border:1px solid #ffd23f;border-radius:10px;padding:6px;cursor:pointer}.cvpick img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;display:block;margin-bottom:4px}
+/* série do quarto */
+.strz{text-align:center}.strpand{width:150px;height:180px;display:block;margin:0 auto}.strwho{display:grid;gap:6px;margin:10px 0}.strwho span{border:1px dashed rgba(246,231,201,.35);border-radius:10px;padding:7px}.strwho span.ok{border:1px solid #8fd08a;background:rgba(47,93,52,.5)}.strmeta{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid rgba(246,231,201,.12);text-align:left;opacity:.75}.strmeta.ok{opacity:1}.strmeta i{width:12px;height:22px;border-radius:2px;flex:none}.strmeta span{flex:1}
 </style>
 </head>
 <body>
@@ -3150,7 +3161,7 @@ function rewardTxt(m){const r=mReward(m),d=r.disc&&DISCO(r.disc),it=MITEM[m.id]&
 /* ---------- catálogo ---------- */
 const RTEMAS=[['musica','Música','🎵',['discos','excl','leitor','prat']],['quadros','Quadros e molduras','🖼️',['poster','moldura']],['luz','Luzes','💡',['plafon','luz','teto','fita']],['plantas','Plantas','🪴',['planta','planta2','suspensa']],['moveis','Móveis','🛋️',['movel','cabeceira','mesa','secretaria','assento','extra']],['dormir','Cama','🛏️',['cama','lencol']],['casa','Paredes e chão','🏠',['cor','chao','tapete','cortina','recados']],['pet','Animais','🐾',['pet']]];
 const RCATALL=()=>[['discos','Discos','💿'],['excl','Só nas missões','🔒'],...RSLOT];
-const RSLOT=[['cor','Paredes','🎨'],['chao','Chão','🪵'],['cama','Camas','🛏️'],['lencol','Lençóis','🧺'],['cortina','Cortinas','🪟'],['prat','Prateleiras','📚'],['poster','Pósteres','🖼️'],['fita','Luz nas prateleiras','✨'],['moldura','Cor das molduras','🖼️'],['recados','Recados','📝'],['secretaria','Secretária','🖥️'],['cabeceira','Mesas de cabeceira','🗄️'],['movel','Móveis','🗄️'],['leitor','Leitores','📀'],['mesa','Em cima do móvel','🕯️'],['planta2','Plantinhas','🌵'],['plafon','Luz do teto','💡'],['teto','Luzes decorativas','✨'],['luz','Candeeiros','💡'],['suspensa','Plantas suspensas','🌿'],['tapete','Tapetes','🟤'],['planta','Plantas','🪴'],['assento','Onde sentar','🛋️'],['extra','Extras','♟️'],['pet','Animais','🐾']];
+const RSLOT=[['serie','Série do quarto','🪘'],['cor','Paredes','🎨'],['chao','Chão','🪵'],['cama','Camas','🛏️'],['lencol','Lençóis','🧺'],['cortina','Cortinas','🪟'],['prat','Prateleiras','📚'],['poster','Pósteres','🖼️'],['fita','Luz nas prateleiras','✨'],['moldura','Cor das molduras','🖼️'],['recados','Recados','📝'],['secretaria','Secretária','🖥️'],['cabeceira','Mesas de cabeceira','🗄️'],['movel','Móveis','🗄️'],['leitor','Leitores','📀'],['mesa','Em cima do móvel','🕯️'],['planta2','Plantinhas','🌵'],['plafon','Luz do teto','💡'],['teto','Luzes decorativas','✨'],['luz','Candeeiros','💡'],['suspensa','Plantas suspensas','🌿'],['tapete','Tapetes','🟤'],['planta','Plantas','🪴'],['assento','Onde sentar','🛋️'],['extra','Extras','♟️'],['pet','Animais','🐾']];
 const RFIX={cor:1,chao:1,movel:1,cama:1,moldura:1,lencol:1,recados:1};
 const RITEMS=[
  ['w-creme','cor','Creme',0,{c:'#e6d6bb'}],['w-pessego','cor','Pêssego',260,{c:'#e8b49a'}],['w-terracota','cor','Terracota',240,{c:'#c56f4e'}],['w-oliva','cor','Verde-oliva',240,{c:'#8d905c'}],['w-mostarda','cor','Mostarda',240,{c:'#d6a03c'}],['w-rosa','cor','Rosa antigo',240,{c:'#d9a89c'}],['w-cimento','cor','Cimento',280,{c:'#9a958d'}],['w-noite','cor','Azul-noite',300,{c:'#2c3654'}],['w-floresta','cor','Verde floresta',300,{c:'#345c4a'}],['w-vinho','cor','Vinho',300,{c:'#6a2a33'}],
@@ -3183,8 +3194,9 @@ const RITEMS=[
  ['pet-peixe','pet','Peixinho dourado',360,{d:'Nada no aquário à janela'}],['pet-tartaruga','pet','Tartaruga',540,{d:'Passeia no tapete, devagarinho'}],['pet-papagaio','pet','Papagaio',840,{d:'Abana a cabeça ao som da música'}],['pet-gato','pet','Gato laranja',960,{d:'Dorme em cima da cama'}],['pet-caramelo','pet','Vira-lata caramelo',1050,{d:'Abana o rabo no tapete'}],
  ['l-casal','luz','Néon com os vossos nomes',0,{lock:'casal20'}],['l-lua','luz','Candeeiro de lua',0,{lock:'turno'}],['x-polaroid','extra','Polaroid dos dois',0,{lock:'onda'}],['r-coracao','tapete','Tapete de coração',0,{lock:'ninho'}],['cm-dourada','cama','Cama de dossel dourada',0,{lock:'bodas'}]
 ].map(([id,s,n,p,o])=>({id,s,n,p:Math.round(p*1.5/10)*10,...(o||{})}));
+RITEMS.push({id:'sq-pandeiro',s:'serie',n:'Pandeiro da série',p:0,d:'Conta os dias seguidos em que os dois entram no jogo'});
 const RIT=Object.fromEntries(RITEMS.map(x=>[x.id,x]));
-const RDEF={recados:'qr-giz',lencol:'le-azul',moldura:'mo-creme',cor:'w-creme',chao:'f-madeira',prat:'p-simples',movel:'m-caixote',leitor:'g-basico',cama:'cm-casal',cortina:'c-linho'};
+const RDEF={serie:'sq-pandeiro',recados:'qr-giz',lencol:'le-azul',moldura:'mo-creme',cor:'w-creme',chao:'f-madeira',prat:'p-simples',movel:'m-caixote',leitor:'g-basico',cama:'cm-casal',cortina:'c-linho'};
 const LUZES=new Set(['fx-led','cm-luz','x-espelholed','mz-bolas','mz-cogumelo','l-bambu','t-ledazul','pf-papel','pf-pendente','pf-globo','pf-lustre','l-casal','l-lua','t-heras','t-lampadas','l-candeeiro','l-sunset','l-neon','l-onair','l-led','mz-lava','mz-velas','mz-sal','mz-relogio','mz-papel','sc-madeira','sc-branca','sc-estante']);
 
 /* ---------- quarto partilhado do Miguel e da Clara (um só documento online) ---------- */
@@ -3242,7 +3254,7 @@ const canEdit=()=>!!(ME&&QID&&QID===myRoomId()&&CASAL.includes(myPid()));
 /* missões: só pagam quando ficam completas. O que já tinha sido pago aos quartos antes desta regra fica guardado em q.leg (não se perde nem se paga duas vezes) */
 const qPart=(m,v)=>Math.round(mReward(m).r*Math.floor(4*Math.min(v,m.t)/m.t)/4);
 function mPaid(m,v,key,leg){if(v>=m.t)return mReward(m).r;if(!leg)return qPart(m,v);return +leg[key]||0}
-function roomEarned(){const q=roomQ(),leg=(SQ.d&&SQ.d.leg)||(QID!==CASA_ID?{}:null);let n=(q.mus||0)+TIX*(SQ.tix!=null?SQ.tix:tixLocalN(QID))+CASAL.reduce((a,w)=>a+(+profGet(w).st.vbpm||0),0);for(const m of MISSOES){if(m.co){n+=mPaid(m,coVal(m),m.id,leg);continue}for(const w of CASAL)n+=mPaid(m,stVal(profGet(w),m.s),m.id+'|'+w,leg)}return n}
+function roomEarned(){const q=roomQ(),leg=(SQ.d&&SQ.d.leg)||(QID!==CASA_ID?{}:null);let n=(q.mus||0)+TIX*(SQ.tix!=null?SQ.tix:tixLocalN(QID))+CASAL.reduce((a,w)=>a+(+profGet(w).st.vbpm||0),0)+strInfo().bpm;for(const m of MISSOES){if(m.co){n+=mPaid(m,coVal(m),m.id,leg);continue}for(const w of CASAL)n+=mPaid(m,stVal(profGet(w),m.s),m.id+'|'+w,leg)}return n}
 async function legMigrate(){try{if(QID!==CASA_ID||!(db&&db.cloud)||!CASAL.includes(myPid()))return;await Promise.all(CASAL.map(w=>profLoad(w)));await sqPull();if(!SQ.d||SQ.d.leg)return;
   const leg={_:1};for(const m of MISSOES){if(m.co){const v=coVal(m);if(v<m.t&&qPart(m,v))leg[m.id]=qPart(m,v);continue}for(const w of CASAL){const v=stVal(profGet(w),m.s);if(v<m.t&&qPart(m,v))leg[m.id+'|'+w]=qPart(m,v)}}
   const q=roomQ();q.leg=leg;roomSave(q)}catch(e){}}
@@ -3820,7 +3832,7 @@ function mulAuto(q,id){const k=RIT[id].s,a=mulGet(q,k);if(a.includes(id))return;
 function roomPlace(id,i){if(!canEdit())return;const it=RIT[id];if(!it||!RPOS[it.s]||!ownsItem(0,id))return;const q=roomQ(),a=mulGet(q,it.s);if(a[i]===id){if(RFIX[it.s])return;a[i]=null}else{const j=a.indexOf(id);if(j>=0)a[j]=null;if(RSINGLE.has(it.s))a.fill(null);a[i]=id}mulSet(q,it.s,a);L.rPrev=null;roomSave(q);render()}
 function movelPos(i){if(!canEdit())return;const q=roomQ();q.pos={...(q.pos||{}),movel:i};let moved='';if(MOVEL_POS[i][1]<0){const a=mulGet(q,'extra');for(const j of [0,1])if(a[j]&&!a[2]){a[2]=a[j];a[j]=null;moved=(RIT[a[2]]||{}).n||''}if(moved)mulSet(q,'extra',a)}roomSave(q);render();if(moved)setTimeout(()=>toast(`🎸 ${moved} passou para cima da mesa de cabeceira, para não ficar tapado pelo móvel`),300)}
 function roomPos(k,i){if(!canEdit())return;const q=roomQ();q.pos={...(q.pos||{}),[k]:i};roomSave(q);render()}
-const RORDER=['cor','recados','janela','cortina','luz:w','prat','fita','poster','extra','teto','chao','tapete','#patch','luz','suspensa','secretaria','cabeceira','movel','leitor','mesa','planta2','cama','pet','planta','assento','plafon'];
+const RORDER=['cor','recados','janela','cortina','luz:w','prat','fita','poster','extra','serie','teto','chao','tapete','#patch','luz','suspensa','secretaria','cabeceira','movel','leitor','mesa','planta2','cama','pet','planta','assento','plafon'];
 function roomSvg(w,o){o=o||{};RUID=0;const q=roomQ(),eq={...q.eq,...(o.eq||{})};for(const k in eq)if(!eq[k])delete eq[k];const pl=discPlaces(),n=lisNow();
   const top=RIT[eq.movel]?.top||352,tod=o.tod||roomTodOf(),live=!o.tod&&!L.rTodV,c={pl,top,tod,eq,on:!!q.on&&!!pl.play,hh:n.hh,sun:live?sunPos(n):null,win:!!L.rWin,debt:roomDebt()};c.litf=id=>!c.debt&&(tod==='noite'||(!o.tod&&lonOf(q,id)));c.lit=!c.debt&&(tod==='noite'||(!o.tod&&luzList(q).some(x=>lonOf(q,x[0]))));c.music=c.on&&!FX.reduced;let b='',g='',fx='';const S=SKY[tod];
   for(const s of RORDER){const [k,part]=s.split(':');
@@ -3866,8 +3878,9 @@ function roomDefs(S){S=S||SKY.tarde;return roomDefsBase().replace('</defs>',`
  <radialGradient id="winglow"><stop offset="0" stop-color="${S.l}" stop-opacity=".6"/><stop offset="1" stop-color="${S.l}" stop-opacity="0"/></radialGradient>
  <radialGradient id="vign" cx=".5" cy=".45" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient>
  <pattern id="grain" width="140" height="140" patternUnits="userSpaceOnUse"><image href="${grainUrl()}" width="140" height="140"/></pattern></defs>`)}
-const RTHUMB={recados:'0 150 130 190',lencol:'800 230 280 270',moldura:'214 44 176 178',fita:'14 90 210 140',plafon:'730 0 140 130',cor:'0 0 1080 500',chao:'0 340 1080 160',prat:'14 56 196 168',poster:'214 44 176 178',teto:'0 0 1080 260',luz:'150 120 250 320',mesa:'100 230 70 90',movel:'96 280 208 150',leitor:'136 240 128 76',tapete:'60 420 280 96',planta:'24 270 92 160',planta2:'246 250 56 120',assento:'250 330 180 110',extra:'14 172 116 130',cortina:'330 18 260 340',cama:'790 130 290 380',secretaria:'560 100 210 270',cabeceira:'740 260 80 110',quadros:'566 40 194 176',suspensa:'300 0 100 130'};
+const RTHUMB={serie:'602 105 120 150',recados:'0 150 130 190',lencol:'800 230 280 270',moldura:'214 44 176 178',fita:'14 90 210 140',plafon:'730 0 140 130',cor:'0 0 1080 500',chao:'0 340 1080 160',prat:'14 56 196 168',poster:'214 44 176 178',teto:'0 0 1080 260',luz:'150 120 250 320',mesa:'100 230 70 90',movel:'96 280 208 150',leitor:'136 240 128 76',tapete:'60 420 280 96',planta:'24 270 92 160',planta2:'246 250 56 120',assento:'250 330 180 110',extra:'14 172 116 130',cortina:'330 18 260 340',cama:'790 130 290 380',secretaria:'560 100 210 270',cabeceira:'740 260 80 110',quadros:'566 40 194 176',suspensa:'300 0 100 130'};
 Object.assign(RDR,PLANT_RDR);
+RDR['sq-pandeiro']=()=>{const o=strInfo();return {b:strPandeiro(o,662,172,34),g:''}};
 const IBOX={'l-onair':'870 190 150 70','l-led':'0 240 260 260','pet-gato':'425 420 90 56','pet-caramelo':'400 405 135 75','pet-papagaio':'290 205 60 165','pet-peixe':'375 170 50 40','pet-tartaruga':'270 440 60 40','sc-estante':'580 100 180 270'};
 function itemThumb(it){RUID=Math.floor(Math.random()*1e6);const pl={sh:[],wl:[],px:[],play:null,box:Array(12)},c={pl,top:330,music:false,on:false,tod:'tarde',eq:{},hh:lisNow().hh};let inner;
   if(it.s==='cor')inner=`<rect width="1080" height="500" fill="${it.c}"/><rect width="1080" height="500" fill="url(#wtex)" opacity=".6"/>`;
@@ -3948,7 +3961,7 @@ function edBar(){const el=document.getElementById('redit');if(!el)return;const i
   el.innerHTML=`<div class="edhead"><b>✏️ Editar posições</b><span>${it?esc(it.n):'Toca num objeto e arrasta-o. As coisas do chão ficam no chão e as da parede ficam na parede. Se um objeto ficar em cima de outro, fica transparente e não podes confirmar. 💿 Os discos da prateleira também se arrastam: passa um por cima de outro para trocarem de lugar.'}</span></div>
   ${it?`<div class="edbtns">${FLIPOK.has(it.s)?`<button class="btn ghost sm" onclick="roomFlip('${id}');setTimeout(()=>edSel('${id}'),80)">↔ Virar</button>`:''}${(it.s==='poster'||it.s==='quadros')?`<span class="edsz">📐 ${['A2','A3','A4','A5'].map(z=>`<button class="btn ghost sm ${(((roomQ().psz||{})[id])||'A3')===z?'on':''}" onclick="posterSize('${id}','${z}');setTimeout(()=>edSel('${id}'),120)">${z}</button>`).join('')}</span>`:''}<button class="btn ghost sm" onclick="edReset()">↺ Repor</button>${RPOS[it.s]&&!RFIX[it.s]?`<button class="btn ghost sm" onclick="itemStore('${it.s}','${id}');setTimeout(edBar,60)">📦 Guardar</button>`:''}</div>`:''}
   <p id="edwarn" class="hint" style="display:none;color:#ff9a8a;margin:6px 0 0">⚠️ Há objetos uns em cima dos outros (estão transparentes). Afasta-os para poderes confirmar.</p><div class="edbtns main"><button class="btn ghost" onclick="editEnd(0)">Cancelar</button><button class="btn" id="edok" onclick="editEnd(1)">✓ Confirmar</button></div>`;setTimeout(()=>{for(const k in L.edBad)edMark(k,1);edBtnState()},0)}
-const WALLS=new Set(['prat','quadros','poster','extra','suspensa','fita','teto']),FREE=new Set(['pet','mesa','planta2']);
+const WALLS=new Set(['serie','prat','quadros','poster','extra','suspensa','fita','teto']),FREE=new Set(['pet','mesa','planta2']);
 function edLimit(id,bb,x,y,px,py){const it=RIT[id]||{},k=it.s,rb=edRelBase(id);if((k==='mesa'||k==='planta2')&&!rb)return [Math.max(WX-14-bb.x,Math.min(WX+WW+14-bb.width-bb.x,x)),0];if(rb){const bk=offKey(rb,roomQ().eq[rb]),mo=(L.edOff[bk]||{}),mv=document.querySelector(`.roomscene [data-off="${bk}"]`);let m=null;try{m=mv&&mv.getBBox()}catch(e){}y=Math.max(BACKY[rb],mo.y||0);if(m){const lo=m.x+(mo.x||0)-bb.x,hi=m.x+m.width+(mo.x||0)-bb.x-bb.width;x=Math.max(lo,Math.min(hi,x))}return [x,y]}const L0=bb.x+x,R0=bb.x+bb.width+x,T0=bb.y+y,B0=bb.y+bb.height+y;
   const win=(l,r,t,b)=>!(r<WX-8||l>WX+WW+8||b<WY-8||t>WY+WH+16);
   if(WALLS.has(k)){if(k==='suspensa')y=Math.max(-30,Math.min(30,y));const l=Math.max(134-bb.x,Math.min(1076-bb.width-bb.x,x)),t=Math.max(26-bb.y,Math.min(336-bb.height-bb.y,y));x=l;y=t;
@@ -4274,7 +4287,7 @@ function liveEl(el){if(!el||!el.getBoundingClientRect)return null;if(el.isConnec
 function roomBubble(t,el){const sc=document.querySelector('.roomscene');if(!sc)return;const a=sc.getBoundingClientRect();let x=a.width/2,y=a.height*.35;el=liveEl(el);if(el){const b=el.getBoundingClientRect();x=b.left-a.left+b.width/2;y=b.top-a.top}
   const d=document.createElement('div');d.className='rbubble';d.textContent=t;d.style.left=Math.max(Math.min(130,a.width/2),Math.min(a.width-Math.min(130,a.width/2),x))+'px';d.style.top=Math.max(44,Math.min(a.height-30,y))+'px';sc.appendChild(d);setTimeout(()=>d.remove(),2400)}
 function roomOnce(sel,cls,ms){document.querySelectorAll(sel).forEach(e=>{e.classList.remove(cls);void e.getBoundingClientRect();e.classList.add(cls);setTimeout(()=>e.classList.remove(cls),ms||1400)})}
-function roomAct(k,ev){if(L.edit){if(ev)ev.stopPropagation();return}const el=ev&&ev.currentTarget,id=(el&&el.dataset&&el.dataset.id)||roomQ().eq[k];if(canEdit()&&FLIPOK.has(k)&&!RPOS[k]&&!LUZES.has(id))setTimeout(()=>flipChip(id,el),30);
+function roomAct(k,ev){if(k==='serie'&&!L.edit){strZoom();return}if(L.edit){if(ev)ev.stopPropagation();return}const el=ev&&ev.currentTarget,id=(el&&el.dataset&&el.dataset.id)||roomQ().eq[k];if(canEdit()&&FLIPOK.has(k)&&!RPOS[k]&&!LUZES.has(id))setTimeout(()=>flipChip(id,el),30);
   if(canEdit()&&RPOS[k]&&!LUZES.has(id)&&FLIPOK.has(k)){roomAct0(k,ev);setTimeout(()=>flipChip(id,el),30);return}roomAct0(k,ev)}
 /* painel de um objeto do quarto: mudar de lugar (com pré-visualização) ou guardar */
 function itemZoom(k,id,sel){const q=roomQ(),mv=k==='movel';id=mv?q.eq.movel:id;const it=RIT[id];if(!it)return;
@@ -4729,6 +4742,42 @@ function specialEndBox(){if(!G)return '';
   if(G.daily)return `<div class="panel mt spbox"><b>📅 Desafio do dia</b><span>A tua pontuação ficou no top de hoje.</span><button class="btn sm" onclick="clearTimeout(cpuTimer);G=null;saveLocal();L.screen='desafio';render();scrollTo(0,0)">🏆 Ver o top do dia</button></div>`;
   if(G.car!=null){const c=CAR[G.car],nx=CAR[G.car+1],done=carDone();return `<div class="panel mt spbox" style="--cc:${c.cor}"><b>🎧 Carreira · Noite ${G.car+1}: ${esc(c.lugar)}</b><span>${done>G.car?(nx?`Desbloqueaste ${esc(nx.lugar)}!`:'Carreira completa!'):'Ainda não ganhaste esta noite.'}</span><button class="btn sm" onclick="clearTimeout(cpuTimer);G=null;saveLocal();L.screen='carreira';render();scrollTo(0,0)">🗺️ Ver a carreira</button></div>`}
   return ''}
+/* ---------- 🪘 SÉRIE DO QUARTO: dias seguidos em que os dois entram no jogo ---------- */
+const STR_DIA=5,STR_METAS=[[3,10,'#e8742c'],[7,25,'#ffd23f'],[14,50,'#2f7d55'],[30,120,'#2f6fb0'],[60,250,'#c2477a'],[100,500,'#8e44d6'],[365,1500,'#c8372d']];
+const strHoje=()=>dayNum(lisNow().ymd);
+/* cada pessoa guarda no perfil os dias em que entrou (vis.<dia>); a série e os BPM calculam-se daí, por isso nunca se pagam duas vezes */
+function strInfo(mem){mem=mem||CASAL;const o={dias:0,atual:0,melhor:0,bpm:0,hoje:false,quem:{}};if(!mem||mem.length!==2)return o;const h=strHoje(),A=profGet(mem[0]).st,B=profGet(mem[1]).st;
+  mem.forEach(w=>o.quem[w]=!!profGet(w).st['vis.'+h]);
+  const d=Object.keys(A).filter(k=>k.startsWith('vis.')&&B[k]).map(k=>+k.slice(4)).filter(n=>n<=h).sort((a,b)=>a-b);let run=0,prev=null;
+  for(const n of d){run=n===prev+1?run+1:1;prev=n;o.melhor=Math.max(o.melhor,run)}
+  o.dias=d.length;o.hoje=prev===h;o.atual=prev!=null&&prev>=h-1?run:0;o.bpm=STR_DIA*d.length+STR_METAS.reduce((a,m)=>a+(o.melhor>=m[0]?m[1]:0),0);return o}
+let strT=0;
+function strMark(){try{if(document.hidden||!ME)return;const w=myPid(),q=myRoomId(),mem=roomMembers(q);if(!w||!mem.includes(w))return;const h=strHoje();
+  if(!profGet(w).st['vis.'+h]){profSet('vis.'+h,1);strT=0}
+  if(Date.now()-strT>60000){strT=Date.now();mem.forEach(x=>profLoad(x).then(strAviso))}strAviso()}catch(e){}}
+function strAviso(){try{const mem=roomMembers(myRoomId());if(mem.length!==2||!mem.includes(myPid()))return;const o=strInfo(mem),k='strSeen:'+myPid(),h=String(strHoje());
+  if(!o.hoje||localStorage.getItem(k)===h||(L.screen&&['festa','banca','qm','cv'].includes(L.screen))||(typeof G!=='undefined'&&G&&G.seed&&MODE))return;localStorage.setItem(k,h);const m=STR_METAS.find(m=>m[0]===o.atual&&o.melhor===o.atual);
+  toast(`🪘 Série de ${o.atual} dia${o.atual>1?'s':''}! +${STR_DIA}${m?` e +${m[1]} da meta`:''} BPM para o quarto`);if(m)confetti(50);if(L.screen==='quarto'&&!L.edit&&!L.rPrev)render()}catch(e){}}
+setInterval(strMark,4000);setTimeout(strMark,1500);document.addEventListener('visibilitychange',()=>{if(!document.hidden){strT=0;strMark()}});
+function strResumo(){try{if(CASAL.length!==2)return '';const o=strInfo(),f=CASAL.filter(w=>!o.quem[w]);return `🪘 Série: ${o.atual} dia${o.atual===1?'':'s'}${o.hoje?' ✓':f.length===1?` · falta ${plOf(f[0]).n} hoje`:''}`}catch(e){return ''}}
+/* o pandeiro da série: o número na pele, uma fita do Bonfim por cada meta, luz quando os dois já vieram hoje */
+function strPandeiro(o,cx,cy,r){const fitas=STR_METAS.filter(m=>o.melhor>=m[0]);let h='';
+  fitas.forEach((m,i)=>{const a=Math.PI*(.22+.56*(fitas.length<2?.5:i/(fitas.length-1))),x=cx+Math.cos(a)*r*.95,y=cy+Math.sin(a)*r*.95,len=r*(.95+(i%3)*.22),sw=(i%2?1:-1)*r*.2;
+    h+=`<path d="M${x} ${y} q ${sw} ${len*.5} ${sw*.35} ${len}" stroke="${m[2]}" stroke-width="${r*.15}" fill="none"/><path d="M${x} ${y} q ${sw} ${len*.5} ${sw*.35} ${len}" stroke="rgba(246,231,201,.55)" stroke-width="${r*.025}" stroke-dasharray="${r*.06} ${r*.09}" fill="none"/>`});
+  h+=`<path d="M${cx-r*.55} ${cy-r*.82} L${cx} ${cy-r*1.5} L${cx+r*.55} ${cy-r*.82}" stroke="#c9a46a" stroke-width="${r*.06}" fill="none"/><circle cx="${cx}" cy="${cy-r*1.5}" r="${r*.09}" fill="#3a2517"/>`;
+  h+=`<circle cx="${cx+r*.06}" cy="${cy+r*.09}" r="${r*1.03}" fill="#000" opacity=".28"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="#8a5028"/><circle cx="${cx}" cy="${cy}" r="${r*.93}" fill="none" stroke="#b8743c" stroke-width="${r*.05}"/>`;
+  for(let i=0;i<8;i++){const a=i/8*360+22.5;h+=`<g transform="rotate(${a} ${cx} ${cy})"><rect x="${cx-r*.2}" y="${cy-r*.97}" width="${r*.4}" height="${r*.17}" rx="${r*.04}" fill="#2a170c"/><ellipse cx="${cx-r*.07}" cy="${cy-r*.885}" rx="${r*.1}" ry="${r*.065}" fill="#d9b45c"/><ellipse cx="${cx+r*.08}" cy="${cy-r*.885}" rx="${r*.1}" ry="${r*.065}" fill="#b8903e"/></g>`}
+  h+=`<circle cx="${cx}" cy="${cy}" r="${r*.74}" fill="${o.hoje?'#f0d9a4':'#c4ae86'}"/><circle cx="${cx}" cy="${cy}" r="${r*.74}" fill="none" stroke="#5a3418" stroke-width="${r*.05}"/><circle cx="${cx}" cy="${cy}" r="${r*.62}" fill="none" stroke="#8a5028" stroke-width="${r*.025}" opacity=".5"/>`;
+  h+=`<text x="${cx}" y="${cy+r*.12}" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="${r*(o.atual>99?.55:.68)}" fill="#3a1d0c">${o.atual}</text><text x="${cx}" y="${cy+r*.36}" text-anchor="middle" font-family="Fraunces,serif" font-weight="700" font-size="${r*.2}" fill="#6a3a1c">${o.atual===1?'dia':'dias'}</text>`;
+  CASAL.slice(0,2).forEach((w,i)=>{h+=`<circle cx="${cx+(i?1:-1)*r*.14}" cy="${cy-r*.46}" r="${r*.09}" fill="${o.quem[w]?'#c8542c':'none'}" stroke="#8a3a1c" stroke-width="${r*.03}"/>`});
+  return h}
+function strZoom(){const o=strInfo();if(CASAL.length!==2){zoomOpen(`<div class="rzlist"><h3>🪘 Série do quarto</h3><p class="hint">A série precisa de duas pessoas no quarto. Convida alguém para o partilhar contigo.</p></div>`,'sheet');return}
+  const nx=STR_METAS.find(m=>o.melhor<m[0]);
+  zoomOpen(`<div class="rzlist strz"><svg viewBox="0 0 200 240" class="strpand">${strPandeiro(o,100,100,62)}</svg><h3>${o.atual?`Série de ${o.atual} dia${o.atual>1?'s':''}`:'A série começa hoje'}</h3>
+   <p class="hint">Cada dia em que os dois entram no jogo, o quarto ganha <b>${STR_DIA} BPM</b>. Se um dia falhar alguém, a série volta ao princípio.</p>
+   <div class="strwho">${CASAL.map(w=>`<span class="${o.quem[w]?'ok':''}">${plE(w)} ${esc(plOf(w).n)} ${o.quem[w]?'✓ já veio hoje':'ainda não veio hoje'}</span>`).join('')}</div>
+   <p class="hint">Melhor série: <b>${o.melhor}</b> · BPM ganhos com a série: <b>${o.bpm}</b></p>
+   <h4>🎀 Metas (uma fita nova no pandeiro)</h4>${STR_METAS.map(m=>`<div class="strmeta ${o.melhor>=m[0]?'ok':''}"><i style="background:${m[2]}"></i><span>${m[0]} dias seguidos${m===nx?` · faltam ${m[0]-o.atual}`:''}</span><b>${o.melhor>=m[0]?'✓':''} +${m[1]}</b></div>`).join('')}</div>`,'sheet')}
 /* ---------- 🎵 QUE MÚSICA É ESTA? ---------- */
 const QM_DUR=[.3,.7,1.5,3],QM_PTS=[100,70,45,25],QM_N=10,QM_MAX=QM_DUR[QM_DUR.length-1];
 const QM_DICA=10;
@@ -4824,27 +4873,43 @@ function cvStart(){const mix=qmMix,own=new Set();try{discOwned().forEach(k=>own.
   /* as cópias de cada procurado ficam em caixotes diferentes */
   const boxes=Array.from({length:CV_BOX},()=>[]),put=(c,b)=>boxes[b%CV_BOX].push(c),off=(Math.random()*CV_BOX)|0;
   items.forEach((c,i)=>{if(i<CV_N*3)put(c,off+(i/3|0)+(i%3));else{let b=0;boxes.forEach((x,j)=>{if(x.length<boxes[b].length)b=j});put(c,b)}});
-  L.cv={want,boxes:boxes.map(mix),box:0,pos:[0,0,0,0],got:{},pts:0,t1:Date.now()+CV_DUR,end:0,msg:'Passa os discos e leva os três da lista.',kind:''};
-  render();scrollTo(0,0);clearInterval(cvT);cvT=setInterval(cvTick,200)}
+  L.cv={want,boxes:boxes.map(mix),box:0,view:-1,out:0,pos:[0,0,0,0],got:{},pts:0,t1:Date.now()+CV_DUR,end:0,msg:'Procura os três discos da lista.',kind:''};
+  render();cvPlace();scrollTo(0,0);clearInterval(cvT);cvT=setInterval(cvTick,200)}
 function cvTick(){const C=L.cv;if(!C||C.end||L.screen!=='cv'){clearInterval(cvT);return}const left=C.t1-Date.now(),b=document.getElementById('cvbar'),n=document.getElementById('cvsec');
   if(b){b.style.width=Math.max(0,left/CV_DUR*100)+'%';b.parentNode.classList.toggle('low',left<10000)}if(n)n.textContent=Math.max(0,Math.ceil(left/1000))+'s';if(left<=0)cvEnd()}
-const cvCur=()=>{const C=L.cv,b=C.boxes[C.box];return b[C.pos[C.box]%Math.max(1,b.length)]};
-function cvSleeve(c,cls){const d=DISCO(c.k);return `<div class="cvsl ${cls||''}" style="--r:${c.r}deg"><div class="cvrec ${c.st==='riscado'?'risc':''}"></div><div class="cvcover"><img src="${esc(d.f)}" alt="" draggable="false">${c.st==='riscado'?'<i class="cvwear"></i>':''}${c.st==='raro'?'<em>💎 raro</em>':''}</div><div class="cvlabel"><b>${esc(c.t)}</b><span>${esc(c.a)}</span></div></div>`}
-function cvBoxHtml(dir){const C=L.cv,b=C.boxes[C.box];if(!b.length)return '<p class="cvempty">Este caixote ficou vazio.</p>';const i=C.pos[C.box]%b.length,nx=b[(i+1)%b.length],im=new Image();im.src=DISCO(b[(i+2)%b.length].k).f;
-  return `${b.length>1?`<img class="cvpeek" src="${esc(DISCO(nx.k).f)}" alt="">`:''}${cvSleeve(b[i],dir?'in'+dir:'')}<span class="cvcount">${i+1} / ${b.length}</span>`}
+const cvCur=()=>{const C=L.cv,b=C.boxes[C.box];return b[Math.min(C.pos[C.box],b.length-1)]};
+const CV_COR=['#c8542c','#2f6f62','#d9a22c','#5a4a8a','#9a3040','#3a6a9a','#b87848','#6a7a34'];
+function cvSleeve(c){const d=DISCO(c.k);return `<div class="cvrec ${c.st==='riscado'?'risc':''}"></div><div class="cvlabel"><b>${esc(c.t)}</b><span>${esc(c.a)}</span></div><div class="cvcover"><img src="${esc(d.f)}" alt="" draggable="false">${c.st==='riscado'?'<i class="cvwear"></i>':''}${c.st==='raro'?'<em>💎 raro</em>':''}</div>`}
+/* a banca vista de frente: quatro caixotes cheios de discos */
+function cvFeira(){const C=L.cv;return `<div class="cvfeira">${C.boxes.map((b,i)=>`<button class="cvcrate" onclick="cvGo(${i})" aria-label="${CV_NOMES[i]}"><span class="cvtops">${b.slice(0,10).map((c,j)=>`<i style="--j:${j};--c:${CV_COR[(i*3+j*5+c.k.length)%CV_COR.length]};--t:${((c.k.charCodeAt(2)+j*7)%9-4)/2}deg"><img src="${esc(DISCO(c.k).f)}" alt=""></i>`).join('')}</span><span class="cvfront"><b>${CV_NOMES[i]}</b><small>${b.length} discos</small></span></button>`).join('')}</div>`}
+function cvDentro(){const C=L.cv,b=C.boxes[C.box];return `<div class="cvdig" id="cvdig" onpointerdown="cvDown(event)" onpointermove="cvMove(event)" onpointerup="cvUp(event)" onpointercancel="cvUp(event)">
+   <div class="cvback"></div>${b.map((c,i)=>`<div class="cvsl" data-i="${i}" style="--r:${c.r}deg">${cvSleeve(c)}</div>`).join('')}
+   <div class="cvfront big"><b>${CV_NOMES[C.box]}</b><small id="cvcount"></small></div></div>`}
+function cvPlace(drag){const C=L.cv,el=document.getElementById('cvdig');if(!el||!C)return;const b=C.boxes[C.box],p=C.pos[C.box];
+  el.querySelectorAll('.cvsl').forEach(s=>{const i=+s.dataset.i,n=i-p,r=s.style.getPropertyValue('--r');let t,o=1,z=100-n,f=1;
+    if(n<0){t='translateY(14px) rotateX(-86deg)';o=n===-1?.9:0;z=101-n}else{const m=Math.min(n,7);t=`translateY(${-m*13}px) scale(${1-m*.028}) rotate(${n?r:'0deg'})`;o=n>7?0:1;f=1-m*.085}
+    if(drag){if(n===0&&drag>0)t=`rotateX(${-Math.min(80,drag*.55)}deg)`;if(n===-1&&drag<0){const a=Math.max(0,86+drag*.6);t=`translateY(${14*a/86}px) rotateX(${-a}deg)`;o=1}}
+    s.classList.toggle('front',n===0);s.classList.toggle('drag',!!drag);s.style.transform=t;s.style.opacity=o;s.style.zIndex=z;s.style.filter=`brightness(${f})`});
+  const c=document.getElementById('cvcount');if(c)c.textContent=b.length?`${p+1} / ${b.length}${p>=b.length-1?' · fim do caixote':''}`:'vazio'}
+function cvStageHtml(){const C=L.cv;return C.view<0?cvFeira():cvDentro()}
+function cvCtlHtml(){const C=L.cv;if(C.view<0)return '<p class="cvdica">👆 Toca num caixote para vasculhar</p>';
+  return `<div class="cvctl"><button class="btn ghost" onclick="cvFlip(-1)">▲ Atrás</button><button class="btn" onclick="cvPull()">👀 Tirar</button><button class="btn ghost" onclick="cvFlip(1)">▼ Passar</button></div><button class="cvsair" onclick="cvGo(-1)">← Ver os outros caixotes</button>`}
+function cvOutHtml(){const C=L.cv,c=cvCur();if(!C.out||!c)return '';return `<div class="cvout" onclick="if(event.target===this)cvPut()"><div class="cvsl big">${cvSleeve(c)}</div><div class="cvoutb"><button class="btn ghost" onclick="cvPut()">↩ Pôr de volta</button><button class="btn" onclick="cvTake()">✋ Levar</button></div></div>`}
 const cvWantHtml=()=>L.cv.want.map(k=>{const d=DISCO(k),g=L.cv.got[k];return `<div class="cvw ${g||''}"><img src="${esc(d.f)}" alt=""><b>${esc(d.t)}</b><span>${esc(d.a)}</span>${g?`<i>${g==='bom'?'✓':'≈'}</i>`:''}</div>`}).join('');
-function cvDraw(dir){const C=L.cv;if(!C||C.end)return;const set=(id,h)=>{const e=document.getElementById(id);if(e)e.innerHTML=h};set('cvbox',cvBoxHtml(dir));set('cvwant',cvWantHtml());set('cvpts',C.pts);
-  const m=document.getElementById('cvmsg');if(m){m.textContent=C.msg;m.className='cvmsg '+C.kind}document.querySelectorAll('.cvtab').forEach((t,i)=>t.classList.toggle('on',i===C.box))}
-function cvFlip(n){const C=L.cv;if(!C||C.end)return;const len=C.boxes[C.box].length;if(!len)return;C.pos[C.box]=(C.pos[C.box]%len+n+len)%len;cvDraw(n>0?'r':'l')}
-function cvGo(b){const C=L.cv;if(!C||C.end)return;C.box=b;cvDraw('r')}
-function cvTake(){const C=L.cv;if(!C||C.end)return;const c=cvCur();if(!c)return;const b=C.boxes[C.box],out=()=>{const i=C.pos[C.box]%b.length;b.splice(i,1);C.pos[C.box]=b.length?i%b.length:0};
+function cvDraw(){const C=L.cv;if(!C||C.end)return;const set=(id,h)=>{const e=document.getElementById(id);if(e)e.innerHTML=h};set('cvbox',cvStageHtml());set('cvwant',cvWantHtml());set('cvctlw',cvCtlHtml());set('cvoutw',cvOutHtml());set('cvpts',C.pts);
+  const m=document.getElementById('cvmsg');if(m){m.textContent=C.msg;m.className='cvmsg '+C.kind}cvPlace()}
+function cvFlip(n){const C=L.cv;if(!C||C.end||C.view<0||C.out)return;const len=C.boxes[C.box].length;if(!len)return;C.pos[C.box]=Math.max(0,Math.min(len-1,C.pos[C.box]+n));cvPlace()}
+function cvGo(b){const C=L.cv;if(!C||C.end)return;C.view=b;C.out=0;if(b>=0)C.box=b;cvDraw()}
+function cvPull(){const C=L.cv;if(!C||C.end||C.view<0||!C.boxes[C.box].length)return;C.out=1;cvDraw()}
+function cvPut(){const C=L.cv;if(!C)return;C.out=0;cvDraw()}
+function cvTake(){const C=L.cv;if(!C||C.end)return;const c=cvCur();if(!c)return;const b=C.boxes[C.box],out=()=>{const i=Math.min(C.pos[C.box],b.length-1);b.splice(i,1);C.pos[C.box]=Math.max(0,Math.min(i,b.length-1))};C.out=0;
   const wanted=C.want.includes(c.k);
   if(c.st==='falso'){C.pts=Math.max(0,C.pts-50);C.t1-=5000;C.msg='Era uma cópia falsa! Vê bem as letras. −50 pontos e −5s';C.kind='no';out()}
   else if(c.st==='raro'){C.pts+=80;C.msg='Que achado! Disco raro: +80';C.kind='ok';C.rare=c.k;out()}
   else if(!wanted){C.t1-=3000;C.msg='Esse não está na lista. −3s';C.kind='no'}
   else if(C.got[c.k]==='bom'||C.got[c.k]===c.st){C.msg='Já tens esse.';C.kind=''}
   else{const val=x=>x==='bom'?100:x==='riscado'?40:0,was=C.got[c.k];C.pts+=val(c.st)-val(was);C.got[c.k]=c.st;C.msg=c.st==='bom'?'Em ótimo estado! +100':'Está riscado: só +40. Há um melhor noutro caixote.';C.kind=c.st==='bom'?'ok':'';out()}
-  if(C.want.every(k=>C.got[k]==='bom')){cvEnd();return}cvDraw('r')}
+  if(C.want.every(k=>C.got[k]==='bom')){cvEnd();return}cvDraw()}
 function cvEnd(){const C=L.cv;if(!C||C.end)return;clearInterval(cvT);C.end=1;const left=Math.max(0,C.t1-Date.now()),found=C.want.filter(k=>C.got[k]);C.all=found.length===CV_N;C.bonus=C.all?Math.ceil(left/1000)*2:0;C.pts+=C.bonus;
   const old=cvRec();C.novo=C.pts>old;C.rec=Math.max(old,C.pts);if(C.novo){try{localStorage.setItem('cvRec:'+(myPid()||''),C.pts)}catch(e){}if(myPid())profSet('cvRec',C.pts)}
   /* lista completa: pode escolher um disco em bom estado para a estante */
@@ -4852,13 +4917,15 @@ function cvEnd(){const C=L.cv;if(!C||C.end)return;clearInterval(cvT);C.end=1;con
   render();scrollTo(0,0);if(C.all)confetti(50)}
 async function cvKeep(k){const C=L.cv;if(!C||C.busy||C.kept||!C.give.includes(k)||!cvCanTake())return;C.busy=1;render();try{await sqPull()}catch(e){}C.busy=0;if(L.cv!==C)return;
   if(!roomReady()||!SQ.ut){toast('Não consegui abrir o quarto. Tenta outra vez.');render();return}const q=roomQ();if(!discOwned().includes(k)){q.buy=[...q.buy,k];roomSave(q);profSet('cvDay',cvToday())}C.kept=k;render();const D=DISCO(k),I=discInfo(k);buyFx({html:`<img src="${esc(D.f)}" alt="">`,title:D.t,sub:'foi para a estante do quarto!',color:RARK[I.rar][4],kind:'cover'})}
-let cvX=null;
-function cvDown(e){cvX=e.clientX}
-function cvUp(e){if(cvX==null)return;const d=e.clientX-cvX;cvX=null;if(Math.abs(d)>35)cvFlip(d<0?1:-1);else if(Math.abs(d)<8){const r=e.currentTarget.getBoundingClientRect();cvFlip(e.clientX<r.left+r.width*.3?-1:1)}}
-addEventListener('keydown',e=>{if(L.screen!=='cv'||!L.cv||L.cv.end)return;if(e.key==='ArrowRight')cvFlip(1);else if(e.key==='ArrowLeft')cvFlip(-1);else if(e.key==='Enter'){e.preventDefault();cvTake()}else if(/^[1-4]$/.test(e.key))cvGo(+e.key-1)});
+let cvY=null,cvD=0;
+function cvDown(e){cvY=e.clientY;cvD=0;try{e.currentTarget.setPointerCapture(e.pointerId)}catch(x){}}
+/* o disco da frente acompanha o dedo */
+function cvMove(e){if(cvY==null)return;cvD=e.clientY-cvY;const C=L.cv;if(C&&Math.abs(cvD)>6){if(cvD<0&&!C.pos[C.box])return;if(cvD>0&&C.pos[C.box]>=C.boxes[C.box].length-1)return;cvPlace(cvD)}}
+function cvUp(e){if(cvY==null)return;const d=cvD,tap=Math.abs(d)<8&&e.type==='pointerup'&&e.target.closest&&e.target.closest('.cvsl.front');cvY=null;cvD=0;if(d>30)cvFlip(1);else if(d<-30)cvFlip(-1);else if(tap)cvPull();else cvPlace()}
+addEventListener('keydown',e=>{const C=L.cv;if(L.screen!=='cv'||!C||C.end)return;const k=e.key;if(k==='ArrowDown'||k==='ArrowRight'){e.preventDefault();cvFlip(1)}else if(k==='ArrowUp'||k==='ArrowLeft'){e.preventDefault();cvFlip(-1)}else if(k==='Enter'){e.preventDefault();C.out?cvTake():cvPull()}else if(k==='Escape'){C.out?cvPut():cvGo(-1)}else if(/^[1-4]$/.test(k))cvGo(+k-1)});
 function cvScreen(){const C=L.cv;
   if(!C)return `<div class="tot-head"><div class="mono" style="color:var(--muted)">na feira</div><h2>Caça ao vinil</h2><div class="sub">Há quatro caixotes e 60 segundos. Encontra os três discos da lista.</div></div>
-    <div class="panel cvintro"><ul><li><b>Passa os discos</b> com o dedo e carrega em <b>Levar</b>.</li><li><b>Bom estado:</b> +100. <b>Riscado</b> (marcas no disco e na capa): +40.</li><li><b>Cópias falsas</b> têm uma letra trocada no nome: −50 e −5 segundos.</li><li><b>Raros 💎</b> dão +80. Completar a lista dá pontos pelo tempo que sobrar.</li><li>Com a lista completa, podes levar <b>um disco por dia</b> para a estante do quarto.</li></ul>
+    <div class="panel cvintro"><ul><li><b>Abre um caixote</b>, passa os discos com o dedo para baixo e toca num para o <b>tirar</b> e ver.</li><li><b>Bom estado:</b> +100. <b>Riscado</b> (marcas no disco e na capa): +40.</li><li><b>Cópias falsas</b> têm uma letra trocada no nome: −50 e −5 segundos.</li><li><b>Raros 💎</b> dão +80. Completar a lista dá pontos pelo tempo que sobrar.</li><li>Com a lista completa, podes levar <b>um disco por dia</b> para a estante do quarto.</li></ul>
     <p class="qmrec">${cvRec()?`🏅 O teu recorde: <b>${cvRec()}</b> pontos`:'Ainda não tens recorde.'}</p><button class="btn" onclick="cvStart()">▶ Entrar na feira</button></div>
     <div class="actions"><button class="btn ghost" onclick="cvLeave()">← Voltar</button></div>`;
   if(C.end){const n=C.want.filter(k=>C.got[k]).length,k=C.give;return `<div class="tot-head"><div class="mono" style="color:var(--muted)">fecho da feira</div><h2>${C.pts} pontos</h2><div class="sub">${C.all?`Lista completa! ${C.bonus?`+${C.bonus} pelo tempo. `:''}`:`Encontraste ${n} de ${CV_N}. `}${C.novo?'Novo recorde! 🏅':`Recorde: ${C.rec}`}</div></div>
@@ -4868,11 +4935,8 @@ function cvScreen(){const C=L.cv;
   const left=Math.max(0,C.t1-Date.now());
   return `<div class="cv"><div class="cvtop"><b id="cvsec">${Math.ceil(left/1000)}s</b><div class="cvtime"><div id="cvbar" style="width:${left/CV_DUR*100}%"></div></div><span><b id="cvpts">${C.pts}</b> pts</span></div>
     <div class="cvwant" id="cvwant">${cvWantHtml()}</div>
-    <div class="cvstall"><div class="cvroof"></div><div class="cvlights">${'<i></i>'.repeat(9)}</div>
-      <div class="cvbox" id="cvbox" onpointerdown="cvDown(event)" onpointerup="cvUp(event)">${cvBoxHtml('')}</div><div class="cvwood"><span>${CV_NOMES[C.box]}</span></div></div>
-    <div class="cvmsg ${C.kind}" id="cvmsg">${esc(C.msg)}</div>
-    <div class="cvctl"><button class="btn ghost" onclick="cvFlip(-1)" aria-label="anterior">◀</button><button class="btn" onclick="cvTake()">✋ Levar</button><button class="btn ghost" onclick="cvFlip(1)" aria-label="seguinte">▶</button></div>
-    <div class="cvtabs">${CV_NOMES.map((n,i)=>`<button class="cvtab ${i===C.box?'on':''}" onclick="cvGo(${i})">📦 ${i+1}</button>`).join('')}</div></div>`}
+    <div class="cvstall"><div class="cvroof"></div><div class="cvlights">${'<i></i>'.repeat(9)}</div><div class="cvbox" id="cvbox">${cvStageHtml()}</div><div id="cvoutw">${cvOutHtml()}</div></div>
+    <div class="cvmsg ${C.kind}" id="cvmsg">${esc(C.msg)}</div><div id="cvctlw">${cvCtlHtml()}</div></div>`}
 /* ---------- 💰 BANCA DE VINIS ---------- */
 const BK_ART={'Jorge Ben Jor':'suingue','Seu Jorge':'suingue','Natiruts':'reggae','Grupo Revelação':'pagode','Arlindo Cruz':'pagode','Djavan':'mpb','Chico Buarque':'mpb','Gal Costa':'mpb','Elis Regina':'mpb','Toquinho':'bossa','Jorge Vercillo':'mpb','Rita Lee':'rock','Cazuza':'rock'};
 const BK_T=[
@@ -6109,7 +6173,7 @@ function modeScreen(){
   const nv=ME?MISSOES.filter(m=>profGet(myPid()).u[m.id]).length:0;
   return `<div class="hero"><div class="kick">um jogo de música brasileira</div><h1 class="herot">Meu <em>Álbum</em></h1><div class="turntable"><div class="record"></div></div>${heroVs()}<p>Olá, ${esc(ME?ME.e+' '+ME.n:'')}! O que vamos fazer?</p><div id="bnotice">${bdNotice()}</div></div>
   <div class="modes one mt"><button class="modebtn play" onclick="L.screen='jogar';render();scrollTo(0,0)"><span class="ic">▶️</span><b>Jogar</b><span>Contra o computador ou com um amigo, cada um no seu telemóvel. Com um amigo também podem jogar em equipa.</span></button></div>
-  <div class="modes one mt"><button class="modebtn room" onclick="openRoom()"><span class="ic">🛋️</span><b>Quarto</b><span>${myInvite()?`💌 ${esc(plOf(myInvite().de).n)} convidou-te para partilhar o quarto!`:QID?`♩ <span id="mbpm">${roomReady()?roomCoins():'…'}</span> BPM para decorar ${esc(roomTitle().replace(/^O /,'o '))}. Música de hoje: ${musWho()}. O quadro de recados está lá dentro${bdFresh()?' — e há um recado novo! 💌':'.'}`:'Cria o teu quarto e decora-o com os BPM das missões.'}</span></button></div>
+  <div class="modes one mt"><button class="modebtn room" onclick="openRoom()"><span class="ic">🛋️</span><b>Quarto</b><span>${myInvite()?`💌 ${esc(plOf(myInvite().de).n)} convidou-te para partilhar o quarto!`:QID?`♩ <span id="mbpm">${roomReady()?roomCoins():'…'}</span> BPM para decorar ${esc(roomTitle().replace(/^O /,'o '))}. ${strResumo()?strResumo()+'. ':''}Música de hoje: ${musWho()}. O quadro de recados está lá dentro${bdFresh()?' — e há um recado novo! 💌':'.'}`:'Cria o teu quarto e decora-o com os BPM das missões.'}</span></button></div>
   <div class="modes mt">
    <button class="modebtn" onclick="openMissions()"><span class="ic">💿</span><b>Missões e vinis</b><span>${ME?`${nv} de ${MISSOES.length} vinis conquistados. Completa missões e ganha mais.`:'Completa missões e ganha vinis personalizados.'}</span></button>
    <button class="modebtn" onclick="openRanking()"><span class="ic">🏆</span><b>Top 10 álbuns</b><span>Os melhores álbuns de sempre de quem joga.</span></button>
@@ -6362,7 +6426,7 @@ function body(){
   if(L.screen==='festa')return L.fe?festaHtml():careerScreen();
   if(L.screen==='desafio')return ddScreen();
   if(L.screen==='qm')return qmScreen();
-  if(L.screen==='cv')return cvScreen();
+  if(L.screen==='cv'){setTimeout(()=>cvPlace(),0);return cvScreen()}
   if(L.screen==='bancaMenu')return bancaMenu();
   if(L.screen==='bkm')return L.bkm?bkmHtml():bancaMenu();
   if(L.screen==='djm')return L.djm?djmHtml():careerScreen();
@@ -6561,7 +6625,7 @@ if(!PETL.raf)PETL.raf=requestAnimationFrame(plTick);
 
 </script>
 <script>/* aviso de versão nova: compara com o index.html publicado e oferece atualizar */
-const BUILD='1795961080';
+const BUILD='1795963148';
 (function(){let shown=0;async function chk(){if(shown||document.hidden)return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text(),m=t.match(/const BUILD='(\d+)'/);
  if(m&&m[1]!==BUILD){shown=1;const d=document.createElement('button');d.className='newver';d.textContent='✨ Há uma versão nova do jogo · tocar para atualizar';d.onclick=()=>location.reload();document.body.appendChild(d)}}catch(e){}}
  setTimeout(chk,4000);setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
