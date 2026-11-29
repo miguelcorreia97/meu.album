@@ -2154,7 +2154,7 @@ body .view:has(.cv){padding-top:8px;padding-bottom:8px;margin-bottom:0}body:has(
 .rsres{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:480px;margin:0 auto;text-align:center;font-size:12px;color:var(--cream2)}.rsres b{display:block;font:400 30px Anton,Impact,sans-serif;color:#ffd23f}
 body .view:has(.rs){padding-top:6px;padding-bottom:6px;margin-bottom:0}body:has(.rs) #app{padding-bottom:0;min-height:0}
 .rs{--rh:calc(100vh - 108px);--rh:calc(100dvh - 108px);position:relative;max-width:480px;margin:0 auto;height:var(--rh);min-height:440px;max-height:760px;display:flex;flex-direction:column;gap:6px;color:#f6e7c9;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.rstop{display:flex;align-items:center;gap:8px;font-size:14px}.rsen{flex:1;height:10px;border-radius:9px;background:rgba(246,231,201,.14);overflow:hidden}.rsen div{height:100%;background:linear-gradient(90deg,#d9603b,#ffd23f);transition:width .2s}.rsen.low div{background:#e0503a}.rsx{background:none;border:0;color:#f6e7c9;font-size:18px;cursor:pointer;padding:2px 4px}#rscombo{min-width:56px;font-size:13px}
+.rstop{display:flex;align-items:center;gap:8px;font-size:14px}.rsen{flex:1;height:10px;border-radius:9px;background:rgba(246,231,201,.14);overflow:hidden}.rsen div{height:100%;background:linear-gradient(90deg,#d9603b,#ffd23f);transition:width .2s}.rsen.low div{background:#e0503a}.rsx{background:none;border:0;color:#f6e7c9;font-size:18px;cursor:pointer;padding:2px 4px}#rscombo{min-width:56px;font-size:13px}#rsvidas{font-size:14px;white-space:nowrap}
 .rsroda{position:relative;height:18%;min-height:96px;flex:none;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#241532 0,#6a2f38 62%,#3a2014 63%,#24120a 100%)}
 .rslz{position:absolute;top:4px;left:4px;right:4px;display:flex;justify-content:space-between}.rslz i{width:5px;height:7px;border-radius:50%;background:#ffd98a;box-shadow:0 0 8px 3px rgba(255,190,80,.5)}
 .rsp{position:absolute;width:11%;height:56%;opacity:0;transform:translateY(40%);transition:opacity .35s,transform .35s}.rsp.on{opacity:1;transform:none}.rsp.r0{bottom:34%;filter:brightness(.6);scale:.8}.rsp.r1{bottom:22%;filter:brightness(.75);scale:.9}.rsp.r2{bottom:2%}.rsp svg,.rsm>svg:first-child{width:100%;height:100%}
@@ -4818,11 +4818,11 @@ function strZoom(){const o=strInfo();if(CASAL.length!==2){zoomOpen(`<div class="
    <p class="hint">Melhor série: <b>${o.melhor}</b> · BPM ganhos com a série: <b>${o.bpm}</b></p>
    <p class="hint">A fita ganha um <b>nó</b> por cada dia seguido (mostra até 20) e uma <b>conta</b> colorida por cada meta.</p><h4>🎯 Metas</h4>${STR_METAS.map(m=>`<div class="strmeta ${o.melhor>=m[0]?'ok':''}"><i style="background:${m[2]}"></i><span>${m[0]} dias seguidos${m===nx?` · faltam ${m[0]-o.atual}`:''}</span><b>${o.melhor>=m[0]?'✓':''} +${m[1]}</b></div>`).join('')}</div>`,'sheet')}
 /* ---------- 🥁 RODA DE SAMBA (ao estilo piano tiles) ---------- */
-const RS_SONGS=[['o-que-e-o-que-e','O Que É, O Que É?','Gonzaguinha'],['falador-passa-mal','Falador Passa Mal','Os Originais do Samba'],['cabide','Cabide',"Mart'nália"],['apesar-de-voce','Apesar de Você','Chico Buarque'],['cotidiano','Cotidiano',''],['preciso-me-encontrar','Preciso Me Encontrar','Cartola'],['mas-que-nada','Mas Que Nada','']].map(([f,n,a])=>({f,n,a}));
+const RS_SONGS=[['mas-que-nada','Mas Que Nada',''],['o-que-e-o-que-e','O Que É, O Que É?','Gonzaguinha'],['falador-passa-mal','Falador Passa Mal','Os Originais do Samba'],['bebete-vaobora','Bebete Vãobora','Jorge Ben Jor'],['balanca-pema','Balança Pema','Jorge Ben Jor'],['take-it-easy-my-brother-charles','Take It Easy My Brother Charles','Jorge Ben Jor'],['cabide','Cabide',"Mart'nália"],['apesar-de-voce','Apesar de Você','Chico Buarque']].map(([f,n,a])=>({f,n,a}));
 const RS_N=4,RS_KEY=['A','S','D','F'],RS_LEAD=1.5,RS_PERF=.09,RS_BOM=.2;
-const RS={on:0,el:null,raf:0,dk:0,mapa:{}};
-const rsRec=k=>{const key='rsR3'+(k?'_'+k:'');let r=0;try{r=+localStorage.getItem(key+':'+(myPid()||''))||0}catch(e){}try{const w=myPid();if(w)r=Math.max(r,+profGet(w).st[key]||0)}catch(e){}return r};
-const rsGuarda=(k,v)=>{if(v<=rsRec(k))return;const key='rsR3'+(k?'_'+k:'');try{localStorage.setItem(key+':'+(myPid()||''),v)}catch(e){}if(myPid())profSet(key,v)};
+const RS={on:0,el:null,raf:0,mapa:{}};
+const rsRec=k=>{const key='rsR4'+(k?'_'+k:'');let r=0;try{r=+localStorage.getItem(key+':'+(myPid()||''))||0}catch(e){}try{const w=myPid();if(w)r=Math.max(r,+profGet(w).st[key]||0)}catch(e){}return r};
+const rsGuarda=(k,v)=>{if(v<=rsRec(k))return;const key='rsR4'+(k?'_'+k:'');try{localStorage.setItem(key+':'+(myPid()||''),v)}catch(e){}if(myPid())profSet(key,v)};
 const rsOff=()=>{try{return +localStorage.getItem('rsOff3')||0}catch(e){return 0}};
 const rsPoeOff=v=>{try{localStorage.setItem('rsOff3',Math.max(-350,Math.min(350,Math.round(v))))}catch(e){}};
 /* no computador joga-se com as teclas; no telemóvel e no tablet toca-se nas peças */
@@ -4847,7 +4847,7 @@ function rsStop(){cancelAnimationFrame(RS.raf);rsSom();try{RS.el&&RS.el.pause()}
 function rsLeave(){rsStop();L.rs=null;L.screen='cpuModes';render();scrollTo(0,0)}
 function rsMenu(){rsStop();L.rs=null;render();scrollTo(0,0)}
 function rsStart(i,hard){rsStop();try{if(MUS.el&&!MUS.el.paused)MUS.el.pause();ambSet(false)}catch(e){}
-  const R=L.rs={i,hard,notes:[],score:0,combo:0,best:0,en:50,ok:0,good:0,miss:0,errs:[],fim:0,pause:1,pronto:0,anchor:null,fb:null,segura:[],dur:1};
+  const R=L.rs={i,hard,notes:[],score:0,combo:0,best:0,en:50,vidas:3,ok:0,good:0,miss:0,errs:[],fim:0,pause:1,pronto:0,anchor:null,fb:null,segura:[],dur:1};
   if(!RS.el){RS.el=new Audio();RS.el.preload='auto';RS.el.setAttribute('playsinline','')}RS.el.src='musica/'+RS_SONGS[i].f+'.mp3';RS.el.load();RS.on=1;render();scrollTo(0,0);
   rsMapa(i).then(M=>{if(L.rs!==R)return;R.notes=rsPecas(i,hard,M);R.dur=M.dur;R.pronto=1;rsCapa(RS_SONGS[i].n,'▶ Começar')}).catch(()=>{if(L.rs===R){toast('Não consegui preparar a música');rsMenu()}})}
 function rsCapa(t,btn){const ov=document.getElementById('rsover');if(ov)ov.innerHTML=`<div class="rsover"><b>${esc(t)}</b>${btn?`<small>${rsTeclas()?'Teclas A S D F':'Toca nas peças'} · segura nas compridas</small><button class="btn" onclick="rsPlay()">${btn}</button><button class="btn ghost" onclick="rsMenu()">Sair da roda</button>`:'<div class="minirecord"></div><small>A ouvir a música para marcar o ritmo…</small>'}</div>`}
@@ -4857,7 +4857,7 @@ function rsPause(msg){const R=L.rs;if(!R||R.fim||!R.pronto)return;R.pause=1;R.se
 /* relógio suave: o do telemóvel, acertado devagar pelo da música */
 function rsNow(){const R=L.rs,el=RS.el,p=performance.now()/1000,c=el.currentTime;if(!R.anchor){if(el.paused||c<=.02)return c-rsOff()/1000;R.anchor=c-p}const d=c-(p+R.anchor);if(Math.abs(d)>.09)R.anchor=c-p;else R.anchor+=d*.04;return p+R.anchor-rsOff()/1000}
 function rsFrame(){const R=L.rs;if(!R||R.fim||R.pause||L.screen!=='rs')return;const t=rsNow();
-  for(const n of R.notes){if(n.t>t-RS_BOM)break;if(!n.h){n.h='x';R.miss++;R.combo=0;R.en=Math.max(0,R.en-4);rsFb('Falhou','no');rsFalha();rsHud()}}
+  for(const n of R.notes){if(n.t>t-RS_BOM)break;if(!n.h){n.h='x';R.miss++;R.combo=0;R.en=Math.max(0,R.en-4);R.vidas--;rsFb(R.vidas>0?'Falhou! 💔':'Acabou!','no');rsHud();if(R.vidas<=0){rsEnd(1);return}}}
   /* peças compridas: pontos enquanto se segura */
   R.segura.forEach((n,l)=>{if(!n)return;const ate=n.t+n.d,x=Math.min(t,ate);if(x>n.u){n.pts=(n.pts||0)+(x-n.u)*80;n.u=x;const v=n.pts|0;if(v){R.score+=v;n.pts-=v;rsHud()}}if(t>=ate){R.segura[l]=null;n.fimh=1;R.en=Math.min(100,R.en+1.5);rsFb('Segurado!','ok')}});
   const s=document.getElementById('rsroda'),bt=Math.floor(t*2);if(s&&bt!==R.bt){R.bt=bt;s.classList.toggle('b1',bt%2===0);s.classList.toggle('b2',bt%2!==0)}
@@ -4875,9 +4875,7 @@ function rsDraw(t){const cv=document.getElementById('rscv');if(!cv)return;const 
     const y=seg?hy-alt/2:base-alt,gr=g.createLinearGradient(0,y,0,y+alt);gr.addColorStop(0,n.h==='x'?'#8a2f24':'#f3e2bb');gr.addColorStop(1,n.h==='x'?'#5a1a12':'#d3b071');cx(x,y,wd,alt,10);g.fillStyle=gr;g.fill();g.lineWidth=2;g.strokeStyle='#6a4018';g.stroke();
     g.fillStyle='#6a4018';g.beginPath();g.arc(x+wd/2,y+alt/2,Math.min(9,alt*.2),0,7);g.fill();g.globalAlpha=1}
   if(rsTeclas()){g.font='700 22px Anton,Impact,sans-serif';g.textAlign='center';g.fillStyle='rgba(246,231,201,.7)';RS_KEY.forEach((k,l)=>g.fillText(k,l*lw+lw/2,h-14))}}
-/* só se ouve a música: quando falhas, ela baixa por um instante (no iPhone, que não deixa baixar o volume, não muda) */
-function rsFalha(){const el=RS.el;if(!el||IS_IOS)return;clearTimeout(RS.dk);try{el.volume=.3}catch(e){}RS.dk=setTimeout(rsSom,260)}
-function rsSom(){clearTimeout(RS.dk);try{if(RS.el){RS.el.muted=false;if(!IS_IOS)RS.el.volume=1}}catch(e){}}
+function rsSom(){try{if(RS.el){RS.el.muted=false;if(!IS_IOS)RS.el.volume=1}}catch(e){}}
 function rsFb(txt,k){const e=document.getElementById('rsfb');if(!e)return;e.textContent=txt;e.className='rsfb';void e.offsetWidth;e.className='rsfb on '+k}
 /* acerta o som sozinho: se os toques calham sempre adiantados ou atrasados, o jogo compensa */
 function rsAfina(d){const R=L.rs;R.errs.push(d);if(R.errs.length<6)return;const m=R.errs.slice().sort((a,b)=>a-b)[R.errs.length>>1];if(Math.abs(m)>.025){rsPoeOff(rsOff()+m*600);R.anchor=null}R.errs=[]}
@@ -4888,9 +4886,10 @@ function rsHit(l){const R=L.rs;if(!R||R.fim||R.pause)return;(R.fl=R.fl||[])[l]=p
 function rsSolta(l){const R=L.rs;if(R&&R.segura[l]){R.segura[l].fimh=0;R.segura[l]=null}}
 function rsToque(e){e.preventDefault();if(rsTeclas())return;const cv=e.currentTarget,r=cv.getBoundingClientRect(),l=Math.max(0,Math.min(RS_N-1,Math.floor((e.clientX-r.left)/r.width*RS_N)));(RS.dedo=RS.dedo||{})[e.pointerId]=l;try{cv.setPointerCapture(e.pointerId)}catch(x){}rsHit(l)}
 function rsLarga(e){const l=RS.dedo&&RS.dedo[e.pointerId];if(l!=null){delete RS.dedo[e.pointerId];rsSolta(l)}}
+const rsCor=n=>'❤️'.repeat(Math.max(0,n))+'🖤'.repeat(Math.min(3,3-n));
 const rsGente=en=>Math.max(0,Math.min(12,Math.round(en/100*12)));
-function rsHud(){const R=L.rs;if(!R)return;const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v};set('rspts',R.score);set('rscombo',R.combo>1?`🔥 ${R.combo} · ×${Math.min(4,1+(R.combo/15|0))}`:'');const n=rsGente(R.en);document.querySelectorAll('#rsroda .rsp').forEach(p=>p.classList.toggle('on',+p.dataset.o<n))}
-function rsEnd(){const R=L.rs;if(!R||R.fim)return;R.fim=1;rsStop();const tot=R.notes.length;R.pct=tot?Math.round(100*(R.ok+R.good*.7)/tot):0;const k=R.i+(R.hard?'d':'f'),old=rsRec(k);R.novo=R.score>old;topAdd('rs3',R.score,R.i);rsGuarda(k,R.score);rsGuarda('',R.score);render();scrollTo(0,0);if(R.pct>=80)confetti(60)}
+function rsHud(){const R=L.rs;if(!R)return;const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v};set('rspts',R.score);set('rsvidas',rsCor(R.vidas));set('rscombo',R.combo>1?`🔥 ${R.combo} · ×${Math.min(4,1+(R.combo/15|0))}`:'');const n=rsGente(R.en);document.querySelectorAll('#rsroda .rsp').forEach(p=>p.classList.toggle('on',+p.dataset.o<n))}
+function rsEnd(perdeu){const R=L.rs;if(!R||R.fim)return;R.fim=1;R.perdeu=perdeu;R.ate=Math.min(100,Math.round(100*(RS.el.currentTime||0)/(R.dur||1)));rsStop();const tot=R.notes.length;R.pct=tot?Math.round(100*(R.ok+R.good*.7)/tot):0;const k=RS_SONGS[R.i].f+(R.hard?'d':'f'),old=rsRec(k);R.novo=R.score>old;topAdd('rs4',R.score,RS_SONGS[R.i].f);rsGuarda(k,R.score);rsGuarda('',R.score);render();scrollTo(0,0);if(!perdeu&&R.pct>=70)confetti(60)}
 /* os três instrumentos desenhados */
 function rsIco(l){if(l===0)return `<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="#8a5028"/><circle cx="30" cy="30" r="20" fill="#ead9b0" stroke="#cfc8b8" stroke-width="2"/>${[0,60,120,180,240,300].map(a=>`<g transform="rotate(${a} 30 30)"><ellipse cx="30" cy="6.5" rx="6" ry="3" fill="#d9b45c" stroke="#2a170c"/></g>`).join('')}</svg>`;
   if(l===1)return `<svg viewBox="0 0 60 60"><circle cx="26" cy="32" r="19" fill="#9a2f24"/><circle cx="26" cy="32" r="14" fill="#ead9b0" stroke="#cfc8b8" stroke-width="2"/><path d="M32 40 L55 8" stroke="#c9a46a" stroke-width="4" stroke-linecap="round"/></svg>`;
@@ -4900,14 +4899,14 @@ function rsRodaHtml(){const pos=[[3,0],[86,0],[13,1],[76,1],[0,2],[90,2],[22,0],
   return `<div class="rsroda b1" id="rsroda"><div class="rslz">${'<i></i>'.repeat(11)}</div>${pos.map(([x,row],i)=>`<div class="rsp r${row} ${i<rsGente(L.rs.en)?'on':''}" data-o="${i}" style="left:${x}%">${personSvg(rndPerson('rs'+i+L.rs.i),3)}</div>`).join('')}
   ${[0,1,2].map(l=>`<div class="rsm m${l}">${personSvg(rndPerson('musico'+l),3)}${rsIco(l)}</div>`).join('')}<div class="rsmesa"><span>🍺</span><span>🥃</span></div><div class="rsfb" id="rsfb"></div></div>`}
 function rsScreen(){const R=L.rs;
-  if(!R)return `<div class="tot-head"><div class="mono" style="color:var(--muted)">jogo de ritmo</div><h2>Roda de samba</h2><div class="sub">Toca as peças quando chegam à linha amarela, a música toda.</div></div>
-    <div class="panel rsmenu"><p class="hint">${rsTeclas()?'Teclas <b>A S D F</b>, uma por coluna. <b>Esc</b> faz pausa.':'Toca na peça, na coluna dela.'} Nas peças compridas, mantém premido. Quantas mais acertas, mais gente chega à roda.</p>${RS_SONGS.map((S,i)=>`<div class="rssong"><span><b>${esc(S.n)}</b><small>${[S.a,...[['f','Fácil'],['d','Difícil']].map(([k,n])=>rsRec(i+k)?`${n}: ${rsRec(i+k)}`:'')].filter(Boolean).map(esc).join(' · ')}</small></span><button class="btn sm ghost" onclick="rsStart(${i},0)">Fácil</button><button class="btn sm" onclick="rsStart(${i},1)">Difícil</button></div>`).join('')}</div>
+  if(!R)return `<div class="tot-head"><div class="mono" style="color:var(--muted)">jogo de ritmo</div><h2>Roda de samba</h2><div class="sub">Sambas para dançar. Toca as peças quando chegam à linha amarela.</div></div>
+    <div class="panel rsmenu"><p class="hint">${rsTeclas()?'Teclas <b>A S D F</b>, uma por coluna. <b>Esc</b> faz pausa.':'Toca na peça, na coluna dela.'} Nas peças compridas, mantém premido. Tens <b>3 vidas</b>: cada peça que deixas passar gasta uma.</p>${RS_SONGS.map((S,i)=>`<div class="rssong"><span><b>${esc(S.n)}</b><small>${[S.a,...[['f','Fácil'],['d','Difícil']].map(([k,n])=>rsRec(S.f+k)?`${n}: ${rsRec(S.f+k)}`:'')].filter(Boolean).map(esc).join(' · ')}</small></span><button class="btn sm ghost" onclick="rsStart(${i},0)">Fácil</button><button class="btn sm" onclick="rsStart(${i},1)">Difícil</button></div>`).join('')}</div>
     <div class="actions"><button class="btn ghost" onclick="rsLeave()">← Voltar</button></div>`;
-  if(R.fim)return `<div class="tot-head"><div class="mono" style="color:var(--muted)">${esc(RS_SONGS[R.i].n)} · ${R.hard?'difícil':'fácil'}</div><h2>${R.score} pontos</h2><div class="sub">${R.pct>=90?'A roda está ao rubro! 👑':R.pct>=70?'Que samba bom! A roda ficou cheia.':R.pct>=40?'A roda aguentou-se. Dá para melhorar.':'A roda ficou vazia… tenta no Fácil.'}${R.novo?' Novo recorde! 🏅':''}</div></div>
+  if(R.fim)return `<div class="tot-head"><div class="mono" style="color:var(--muted)">${esc(RS_SONGS[R.i].n)} · ${R.hard?'difícil':'fácil'}</div><h2>${R.score} pontos</h2><div class="sub">${R.perdeu?`Ficaste sem vidas aos ${R.ate}% da música.`:R.pct>=90?'A roda está ao rubro! 👑':R.pct>=70?'Que samba bom! A roda ficou cheia.':R.pct>=40?'A roda aguentou-se. Dá para melhorar.':'A roda ficou vazia… tenta no Fácil.'}${R.novo?' Novo recorde! 🏅':''}</div></div>
     <div class="panel rsres"><span><b>${R.ok}</b>perfeitos</span><span><b>${R.good}</b>bons</span><span><b>${R.miss}</b>falhas</span><span><b>${R.best}</b>melhor série</span></div>
     <div class="actions"><button class="btn" onclick="rsStart(${R.i},${R.hard?1:0})">🔁 Outra vez</button><button class="btn ghost" onclick="rsMenu()">Escolher música</button></div>`;
   setTimeout(()=>{if(L.rs===R&&R.pause){rsDraw(RS.el?RS.el.currentTime:0);if(!R.pronto)rsCapa(RS_SONGS[R.i].n);else rsCapa(R.score?'Pausa':RS_SONGS[R.i].n,R.score?'▶ Continuar':'▶ Começar')}},0);
-  return `<div class="rs"><div class="rstop"><b><span id="rspts">${R.score}</span> pts</b><div class="rsen"><div id="rsprog" style="width:0"></div></div><span id="rscombo"></span><button class="rsx" onclick="rsPause()" aria-label="pausa">⏸</button></div>
+  return `<div class="rs"><div class="rstop"><b><span id="rspts">${R.score}</span> pts</b><div class="rsen"><div id="rsprog" style="width:0"></div></div><span id="rscombo"></span><span id="rsvidas">${rsCor(R.vidas)}</span><button class="rsx" onclick="rsPause()" aria-label="pausa">⏸</button></div>
     ${rsRodaHtml()}<canvas id="rscv" onpointerdown="rsToque(event)" onpointerup="rsLarga(event)" onpointercancel="rsLarga(event)" oncontextmenu="return false"></canvas><div id="rsover"></div></div>`}
 const rsTecla=e=>({a:0,s:1,d:2,f:3})[String(e.key).toLowerCase()];
 addEventListener('keydown',e=>{if(L.screen!=='rs'||!L.rs||e.metaKey||e.ctrlKey||e.altKey)return;const l=rsTecla(e);if(l!=null){e.preventDefault();if(!e.repeat)rsHit(l)}else if(e.key==='Escape')rsPause()});
@@ -6289,14 +6288,14 @@ async function saveRanking(){
 }
 function winnerIdx(){const sc=score();if(sc[0]!==sc[1])return sc[0]>sc[1]?0:1;return coinWinner()}
 /* top 10 dos outros jogos: cada pessoa guarda no perfil as suas melhores pontuações (tp.<jogo>.<hora>.<extra>) */
-const TOP_TABS=[['album','🎵','Álbuns'],['qm','👂','Que música?'],['cv','🔎','Caça ao vinil'],['dj','🎧','DJ'],['bk','💰','Banca'],['dd','📅','Desafio'],['rs3','🥁','Roda de samba']];
+const TOP_TABS=[['album','🎵','Álbuns'],['qm','👂','Que música?'],['cv','🔎','Caça ao vinil'],['dj','🎧','DJ'],['bk','💰','Banca'],['dd','📅','Desafio'],['rs4','🥁','Roda de samba']];
 const TOP_OLD={qm:'qmRec2',cv:'cvRec',bk:'bancaBest'};
 function topMine(st,g){return Object.keys(st).filter(k=>k.startsWith('tp.'+g+'.')).map(k=>{const [,,at,x]=k.split('.');return {s:+st[k],at:+at,x}})}
 function topAdd(g,score,x){try{const w=myPid();if(!w||!(score>0))return;const l=topMine(profGet(w).st,g).sort((a,b)=>b.s-a.s);if(l.length<10||score>l[9].s)profSet(`tp.${g}.${Date.now()}${x!=null?'.'+x:''}`,score)}catch(e){}}
 function topRows(g){const out=[];plList().forEach(pl=>{const w=pidOf(pl),st=profGet(w).st||{},l=topMine(st,g),old=+st[TOP_OLD[g]]||0;if(old&&!l.some(r=>r.s>=old))l.push({s:old});l.forEach(r=>out.push({...r,w,pl}))});return out.sort((a,b)=>b.s-a.s||(a.at||0)-(b.at||0)).slice(0,10)}
 function topList(g){const rows=topRows(g),val=r=>g==='dj'?`${nPt(r.s,1)}<small>/20</small>`:g==='bk'?`${r.s}€`:g==='dd'?fmt(r.s):`${r.s}<small> pts</small>`;
   if(!rows.length)return `<p class="hint center">${L.rankLoad?'A carregar…':'Ainda não há pontuações neste jogo. Joguem uma partida!'}</p>`;
-  return rows.map((r,k)=>`<div class="toprow ${r.w===myPid()?'me':''}"><span class="ddpos">${['🥇','🥈','🥉'][k]||(k+1)+'.º'}</span><span class="topn"><b>${esc((r.pl.e||'')+' '+r.pl.n)}</b><small>${[g==='dj'&&CAR[+r.x]?esc(CAR[+r.x].lugar):g==='rs3'&&RS_SONGS[+r.x]?esc(RS_SONGS[+r.x].n):'',r.at?new Date(r.at).toLocaleDateString('pt-PT'):'recorde'].filter(Boolean).join(' · ')}</small></span><span class="tops">${val(r)}</span></div>`).join('')}
+  return rows.map((r,k)=>`<div class="toprow ${r.w===myPid()?'me':''}"><span class="ddpos">${['🥇','🥈','🥉'][k]||(k+1)+'.º'}</span><span class="topn"><b>${esc((r.pl.e||'')+' '+r.pl.n)}</b><small>${[g==='dj'&&CAR[+r.x]?esc(CAR[+r.x].lugar):g==='rs4'&&RS_SONGS.find(S=>S.f===r.x)?esc(RS_SONGS.find(S=>S.f===r.x).n):'',r.at?new Date(r.at).toLocaleDateString('pt-PT'):'recorde'].filter(Boolean).join(' · ')}</small></span><span class="tops">${val(r)}</span></div>`).join('')}
 function openRanking(){L.screen='ranking';L.rank=null;L.rankErr='';L.rankLoad=1;render();
   Promise.resolve(plLoad()).then(()=>Promise.all(plList().map(p=>profLoad(pidOf(p))))).finally(()=>{L.rankLoad=0;if(L.screen==='ranking')render()});
   if(!db){L.rankErr='O ranking precisa de sessão iniciada no Claude.';render();return}
@@ -6306,7 +6305,7 @@ function closeRanking(){rankUnsub?.();rankUnsub=null;L.screen=null;render()}
 function rankingScreen(){
   const tab=L.rankTab||'album',list=L.rank&&L.rank.slice(0,10),T=TOP_TABS.find(t=>t[0]===tab);
   const tabs=`<div class="rktabs rkg">${TOP_TABS.map(([k,e,n])=>`<button class="${tab===k?'on':''}" onclick="L.rankTab='${k}';render()"><b>${e}</b><span>${n}</span></button>`).join('')}</div>`;
-  const head=`<div class="tot-head"><div class="mono" style="color:var(--muted)">hall da fama</div><h2>Top 10</h2><div class="sub">${tab==='album'?'Os melhores álbuns de sempre (os do computador não contam).':'As melhores pontuações de sempre em '+({qm:'Que música é esta?',cv:'Caça ao vinil',dj:'Carreira de DJ',bk:'Banca de vinis',dd:'Desafio do dia',rs3:'Roda de samba'})[tab]+'.'}</div></div>`;
+  const head=`<div class="tot-head"><div class="mono" style="color:var(--muted)">hall da fama</div><h2>Top 10</h2><div class="sub">${tab==='album'?'Os melhores álbuns de sempre (os do computador não contam).':'As melhores pontuações de sempre em '+({qm:'Que música é esta?',cv:'Caça ao vinil',dj:'Carreira de DJ',bk:'Banca de vinis',dd:'Desafio do dia',rs4:'Roda de samba'})[tab]+'.'}</div></div>`;
   const back=`<div class="actions"><button class="btn" onclick="closeRanking()">← Voltar</button></div>`;
   if(tab!=='album')return `${head}${tabs}<div class="panel rlist">${topList(tab)}</div>${back}`;
   const row=(r,k)=>{const tr=(r.tracks||[]).filter(i=>SONGS[i]).map(song);const medal=['🥇','🥈','🥉'][k]||(k+1)+'.º';
@@ -6332,7 +6331,7 @@ function modeScreen(){
 }
 function spModesHtml(){return `  <div class="mono" style="color:var(--muted);margin:22px 0 10px;text-align:center">outros jogos contra o computador</div>
   <div class="modes spmodes">
-   <button class="modebtn sp3" onclick="rsOpen()"><span class="ic">🥁</span><b>Roda de samba</b><span>Toca as peças ao ritmo do samba, a música toda, e enche a roda.</span>${rsRec()?`<em class="spprog">🏅 ${rsRec()}</em>`:'<em class="spprog new">novo</em>'}</button>
+   <button class="modebtn sp3" onclick="rsOpen()"><span class="ic">🥁</span><b>Roda de samba</b><span>Toca as peças ao ritmo de sambas para dançar. Tens 3 vidas.</span>${rsRec()?`<em class="spprog">🏅 ${rsRec()}</em>`:'<em class="spprog new">novo</em>'}</button>
    <button class="modebtn sp1" onclick="qmOpen()"><span class="ic">👂</span><b>Que música é esta?</b><span>Ouve um instante e escreve o nome. 10 músicas, quanto mais cedo melhor.</span>${qmRec()?`<em class="spprog">🏅 ${qmRec()}</em>`:'<em class="spprog new">novo</em>'}</button>
    <button class="modebtn sp2" onclick="cvOpen()"><span class="ic">🔎</span><b>Caça ao vinil</b><span>60 segundos a vasculhar caixotes na feira. Cuidado com as cópias falsas.</span>${cvRec()?`<em class="spprog">🏅 ${cvRec()}</em>`:'<em class="spprog new">novo</em>'}</button>
    <button class="modebtn sp1" onclick="L.screen='carreira';render();scrollTo(0,0)"><span class="ic">🎧</span><b>Carreira de DJ</b><span>20 noites como DJ, do quiosque na praia à Pedra do Sal.</span><em class="spprog">${carDone()}/20</em></button>
@@ -6343,7 +6342,7 @@ function rulesDet(g){return `<details class="panel mt rgdet" open><summary>📖 
 function cpuModesScreen(){return `<div class="tot-head"><div class="mono" style="color:var(--muted)">contra o computador</div><h2>Que jogo queres?</h2><div class="sub">Escolhe o jogo. Lá dentro tens as regras de cada um.</div></div>
   <div class="modes spmodes">
    <button class="modebtn" onclick="L.screen=null;setMode('cpu')"><span class="ic">🎵</span><b>Jogo do álbum</b><span>Monta o melhor álbum contra o computador. Escolhes o nível e o número de músicas.</span></button>
-   <button class="modebtn sp3" onclick="rsOpen()"><span class="ic">🥁</span><b>Roda de samba</b><span>Toca as peças ao ritmo do samba, a música toda, e enche a roda.</span>${rsRec()?`<em class="spprog">🏅 ${rsRec()}</em>`:'<em class="spprog new">novo</em>'}</button>
+   <button class="modebtn sp3" onclick="rsOpen()"><span class="ic">🥁</span><b>Roda de samba</b><span>Toca as peças ao ritmo de sambas para dançar. Tens 3 vidas.</span>${rsRec()?`<em class="spprog">🏅 ${rsRec()}</em>`:'<em class="spprog new">novo</em>'}</button>
    <button class="modebtn sp1" onclick="qmOpen()"><span class="ic">👂</span><b>Que música é esta?</b><span>Ouve um instante e escreve o nome. 10 músicas, quanto mais cedo melhor.</span>${qmRec()?`<em class="spprog">🏅 ${qmRec()}</em>`:'<em class="spprog new">novo</em>'}</button>
    <button class="modebtn sp2" onclick="cvOpen()"><span class="ic">🔎</span><b>Caça ao vinil</b><span>60 segundos a vasculhar caixotes na feira. Cuidado com as cópias falsas.</span>${cvRec()?`<em class="spprog">🏅 ${cvRec()}</em>`:'<em class="spprog new">novo</em>'}</button>
    <button class="modebtn sp1" onclick="L.screen='carreira';render();scrollTo(0,0)"><span class="ic">🎧</span><b>Carreira de DJ</b><span>20 noites como DJ, do quiosque na praia à Pedra do Sal.</span><em class="spprog">${carDone()}/20</em></button>
@@ -6778,7 +6777,7 @@ if(!PETL.raf)PETL.raf=requestAnimationFrame(plTick);
 
 </script>
 <script>/* aviso de versão nova: compara com o index.html publicado e oferece atualizar */
-const BUILD='1795965607';
+const BUILD='1795966033';
 (function(){let shown=0;async function chk(){if(shown||document.hidden)return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text(),m=t.match(/const BUILD='(\d+)'/);
  if(m&&m[1]!==BUILD){shown=1;const d=document.createElement('button');d.className='newver';d.textContent='✨ Há uma versão nova do jogo · tocar para atualizar';d.onclick=()=>location.reload();document.body.appendChild(d)}}catch(e){}}
  setTimeout(chk,4000);setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
