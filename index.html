@@ -2149,6 +2149,22 @@ body .view:has(.cv){padding-top:8px;padding-bottom:8px;margin-bottom:0}body:has(
 .cvres{max-width:480px;margin:0 auto;display:flex;flex-direction:column;gap:14px}.cvhome{text-align:center;margin:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.cvhome p{width:100%;margin:0}.cvpick{width:104px;font:600 12px inherit;color:#f6e7c9;background:#3a2517;border:1px solid #ffd23f;border-radius:10px;padding:6px;cursor:pointer}.cvpick img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;display:block;margin-bottom:4px}
 /* série do quarto */
 .strz{text-align:center}.strpand{width:150px;height:180px;display:block;margin:0 auto}.strwho{display:grid;gap:6px;margin:10px 0}.strwho span{border:1px dashed rgba(246,231,201,.35);border-radius:10px;padding:7px}.strwho span.ok{border:1px solid #8fd08a;background:rgba(47,93,52,.5)}.strmeta{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid rgba(246,231,201,.12);text-align:left;opacity:.75}.strmeta.ok{opacity:1}.strmeta i{width:12px;height:22px;border-radius:2px;flex:none}.strmeta span{flex:1}
+/* roda de samba */
+.rsmenu{max-width:520px;margin:0 auto}.rssong{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid rgba(246,231,201,.12);color:#f6e7c9}.rssong>span{flex:1;min-width:0}.rssong b{display:block}.rssong small{color:var(--cream2);font-size:12px}.rsoff{display:flex;align-items:center;gap:8px;margin-top:12px;color:#f6e7c9;font-size:14px}.rsoff span{flex:1}.rsoff small{display:block;color:var(--cream2);font-size:12px}
+.rsres{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:480px;margin:0 auto;text-align:center;font-size:12px;color:var(--cream2)}.rsres b{display:block;font:400 30px Anton,Impact,sans-serif;color:#ffd23f}
+body .view:has(.rs){padding-top:6px;padding-bottom:6px;margin-bottom:0}body:has(.rs) #app{padding-bottom:0;min-height:0}
+.rs{--rh:calc(100vh - 108px);--rh:calc(100dvh - 108px);position:relative;max-width:480px;margin:0 auto;height:var(--rh);min-height:440px;max-height:760px;display:flex;flex-direction:column;gap:6px;color:#f6e7c9;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.rstop{display:flex;align-items:center;gap:8px;font-size:14px}.rsen{flex:1;height:10px;border-radius:9px;background:rgba(246,231,201,.14);overflow:hidden}.rsen div{height:100%;background:linear-gradient(90deg,#d9603b,#ffd23f);transition:width .2s}.rsen.low div{background:#e0503a}.rsx{background:none;border:0;color:#f6e7c9;font-size:18px;cursor:pointer;padding:2px 4px}#rscombo{min-width:56px;font-size:13px}
+.rsroda{position:relative;height:24%;min-height:112px;flex:none;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#241532 0,#6a2f38 62%,#3a2014 63%,#24120a 100%)}
+.rslz{position:absolute;top:4px;left:4px;right:4px;display:flex;justify-content:space-between}.rslz i{width:5px;height:7px;border-radius:50%;background:#ffd98a;box-shadow:0 0 8px 3px rgba(255,190,80,.5)}
+.rsp{position:absolute;width:11%;height:56%;opacity:0;transform:translateY(40%);transition:opacity .35s,transform .35s}.rsp.on{opacity:1;transform:none}.rsp.r0{bottom:34%;filter:brightness(.6);scale:.8}.rsp.r1{bottom:22%;filter:brightness(.75);scale:.9}.rsp.r2{bottom:2%}.rsp svg,.rsm>svg:first-child{width:100%;height:100%}
+.rsm{position:absolute;bottom:15%;width:14%;height:66%;translate:-50% 0}.rsm.m0{left:36%}.rsm.m1{left:50%;bottom:21%}.rsm.m2{left:64%}.rsm>svg:last-child{position:absolute;width:62%;left:19%;bottom:2%;height:auto;z-index:2}
+.rsmesa{position:absolute;left:31%;right:31%;bottom:0;height:17%;background:linear-gradient(180deg,#a8703c,#5d371c);border-radius:50% 50% 8px 8px/60% 60% 8px 8px;display:flex;justify-content:space-around;align-items:center;font-size:12px;z-index:3}
+.rsroda.b1 .rsp.on,.rsroda.b2 .rsm{animation:rsBob .3s}.rsroda.b2 .rsp.on,.rsroda.b1 .rsm{animation:rsBob2 .3s}@keyframes rsBob{40%{translate:var(--tx,0) -5px}}.rsm{--tx:-50%}@keyframes rsBob2{40%{translate:var(--tx,0) -4px}}
+.rsfb{position:absolute;left:0;right:0;top:12px;text-align:center;font:400 22px Anton,Impact,sans-serif;opacity:0;pointer-events:none;z-index:4;text-shadow:0 2px 6px #000}.rsfb.on{animation:rsFb .55s}.rsfb.ok{color:#ffd23f}.rsfb.mid{color:#bfe0a8}.rsfb.no{color:#f09a82}@keyframes rsFb{0%{opacity:0;transform:scale(.7)}25%{opacity:1;transform:scale(1.08)}80%{opacity:1}100%{opacity:0}}
+#rscv{flex:1;min-height:0;width:100%;border-radius:12px;background:linear-gradient(180deg,#1a0f0a,#2e1a10)}
+.rspads{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;height:17%;min-height:92px;flex:none}.rspads button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:linear-gradient(180deg,#3a2517,#24160d);border:2px solid var(--c);border-radius:18px;color:#f6e7c9;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;padding:4px;min-height:0}.rspads button:active{transform:scale(.95);background:#4a301c}.rspads svg{height:62%;max-height:70px;aspect-ratio:1;pointer-events:none}
+.rsover{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;background:rgba(18,9,5,.85);border-radius:14px}.rsover b{font:400 30px Anton,Impact,sans-serif}
 </style>
 </head>
 <body>
@@ -4803,6 +4819,82 @@ function strZoom(){const o=strInfo();if(CASAL.length!==2){zoomOpen(`<div class="
    <div class="strwho">${CASAL.map(w=>`<span class="${o.quem[w]?'ok':''}">${plE(w)} ${esc(plOf(w).n)} ${o.quem[w]?'✓ já veio hoje':'ainda não veio hoje'}</span>`).join('')}</div>
    <p class="hint">Melhor série: <b>${o.melhor}</b> · BPM ganhos com a série: <b>${o.bpm}</b></p>
    <p class="hint">O vosso disco é de <b>${strMetal(o)[1]}</b>. Sobe com a melhor série: prata aos 7 dias, ouro aos 14, platina aos 30 e diamante aos 100.</p><h4>🎯 Metas</h4>${STR_METAS.map(m=>`<div class="strmeta ${o.melhor>=m[0]?'ok':''}"><i style="background:${strMetal({melhor:m[0]})[3]}"></i><span>${m[0]} dias seguidos${m===nx?` · faltam ${m[0]-o.atual}`:''}</span><b>${o.melhor>=m[0]?'✓':''} +${m[1]}</b></div>`).join('')}</div>`,'sheet')}
+/* ---------- 🥁 RODA DE SAMBA ---------- */
+/* batidas de cada música (centésimos de segundo: início e depois a distância entre batidas) e, por meio tempo, que instrumentos soam (1 surdo, 2 tamborim, 4 pandeiro) */
+const RS_SONGS=[{f:'mas-que-nada',n:'Mas Que Nada',t0:640,d:'@;<;:<;;<=<;=<;=<?=8<==:<=;<<<9?<?=8=<?7=<@8<<@8<.=I<=>:;<;=<=>9/;<J<<>:<><:<==:=<9=@:>9<=>8==:<==>9<=>8==;<;/=H=>>8<<@8<.=;=;>H<?=8<=>9;93H=<9?<1BA<',m:'00200000000000007636764376307643727660615276766552141201541210215276706170545265701010215412100152707050701673441630326310707621706030403030361234147647745070073010522734323600321056655234724772347003705472257410140110101051527670417074406174101050604010701274704170546744767066707630340170703221703'},
+{f:'o-que-e-o-que-e',n:'O Que É, O Que É?',t0:613,d:'76=08:9:525673874698:056:86;/4557:64:40796874411)29659D557777675838666:366845775756775756:367575766687755778376769577:2848466666573:5788166856645838576657853938678439',m:'600220606000162222220051222313600000662222202662200022106222312000002070602366000000602662022002620072626602205070507070105050317131147370767010517374107074705567416361727471705160127170577001715070317170101051723433776533607574765074301000765476711457145735567140155630115455205113567650144654405466745055775010577470701015505074765'},
+{f:'falador-passa-mal',n:'Falador Passa Mal',t0:658,d:'FDDDGCGEECDCDBGBCDBCCECDDBECADEBDBDDBCDDBECBDCCADCDCBBBC@ECBDADBDBDCCBCCCCDBBCDBCDCACBCBBCBCB>CDCAECCEDCBEDCECDBDFDDECDCCDFCED@HDECE',m:'7312712213006767700011121666321670001004176654267100100413667306700011161767562771601306702212067172121010121065756511047000100417767306700050041766542670621036707200047170161011601556746567667526024650265016746611243216140277721016505610205430111651665420552011461'},
+{f:'cabide',n:'Cabide',t0:610,d:'DHA>:86BC<==HCCEADFAIBDCGCWFDDCBE>EEDXECCEDB?HAE?ZEC@AEEE>IGCGXEECCDECADCCBDEDBDECYCBBFBEAEAFBAA:8CDCADFBB0FCCADABCADCB86CABBHD@=GEAJ',m:'706070707777777020600200206076203060702040007160700051716170303470305070106570607160707050717070706071312071507060514074005077716160747160337070707070607024747160507750617060706060607470717170600070607060312070203131707021706170715170707072006170407065612074413021505'}];
+const RS_INS=[['Pandeiro','#e8a33c'],['Tamborim','#d96a4a'],['Surdo','#6fae6a']],RS_LEAD=1.7;
+const RS={on:0,el:null,ac:null,raf:0};
+const rsRec=k=>{let r=0;try{r=+localStorage.getItem('rsRec:'+(myPid()||'')+(k?':'+k:''))||0}catch(e){}try{const w=myPid();if(w)r=Math.max(r,+profGet(w).st['rsRec'+(k?'_'+k:'')]||0)}catch(e){}return r};
+const rsOff=()=>{try{return +localStorage.getItem('rsOff')||0}catch(e){return 0}};
+function rsSetOff(v){v=Math.max(-300,Math.min(300,Math.round(v)));try{localStorage.setItem('rsOff',v)}catch(e){}render()}
+function rsChart(i,hard){const S=RS_SONGS[i],T=[S.t0/100];for(const c of S.d)T.push(Math.round(T[T.length-1]*100+c.charCodeAt(0))/100);const out=[];let last=-9;
+  for(let j=0;j<S.m.length;j++){const k=j>>1,half=j&1,m=+S.m[j],t=half?(T[k]+T[k+1])/2:T[k];if(!m)continue;
+    if(!hard){if(half||t-last<.5)continue;const l=(m&1)&&!(k%2)?2:(m&4)?0:(m&2)?1:2;out.push({t,l});last=t}
+    else{if(half){out.push({t,l:(m&2)&&(k%2||!(m&4))?1:(m&4)?0:1})}else{const a=(m&1)?2:(m&4)?0:1;out.push({t,l:a});if(m===7&&!(k%4))out.push({t,l:0})}}}
+  return {notes:out,beats:T}}
+function rsOpen(){L.rs=null;L.screen='rs';RS.on=1;try{if(MUS.el&&!MUS.el.paused)MUS.el.pause();ambSet(false)}catch(e){}render();scrollTo(0,0)}
+function rsStop(){cancelAnimationFrame(RS.raf);try{RS.el&&RS.el.pause()}catch(e){}}
+function rsLeave(){rsStop();L.rs=null;L.screen='cpuModes';render();scrollTo(0,0)}
+function rsMenu(){rsStop();L.rs=null;render();scrollTo(0,0)}
+function rsStart(i,hard){rsStop();try{if(MUS.el&&!MUS.el.paused)MUS.el.pause();ambSet(false)}catch(e){}
+  try{const AC=window.AudioContext||window.webkitAudioContext;if(!RS.ac)RS.ac=new AC();RS.ac.resume()}catch(e){}
+  const c=rsChart(i,hard),from=Math.max(0,c.beats[0]-3);if(!RS.el){RS.el=new Audio();RS.el.preload='auto';RS.el.setAttribute('playsinline','')}
+  L.rs={i,hard,notes:c.notes,beats:c.beats,from,end:c.beats[c.beats.length-1]+1.2,score:0,combo:0,best:0,en:50,ok:0,good:0,miss:0,errs:[],fim:0,pause:0,start:0,anchor:null,bi:0,fb:null};
+  RS.el.src='musica/'+RS_SONGS[i].f+'.mp3#t='+from.toFixed(2);RS.on=1;render();scrollTo(0,0);rsPlay()}
+function rsPlay(){const R=L.rs;if(!R)return;R.pause=0;R.anchor=null;const el=RS.el;if(!R.start){try{if(el.readyState>0)el.currentTime=R.from}catch(e){}R.start=1}
+  const ov=document.getElementById('rsover');if(ov)ov.innerHTML='';el.play().then(()=>{if(L.rs===R){cancelAnimationFrame(RS.raf);RS.raf=requestAnimationFrame(rsFrame)}}).catch(()=>rsPause('Carrega para começar'))}
+function rsPause(msg){const R=L.rs;if(!R||R.fim)return;R.pause=1;cancelAnimationFrame(RS.raf);try{RS.el.pause()}catch(e){}const ov=document.getElementById('rsover');if(ov)ov.innerHTML=`<div class="rsover"><b>${msg||'Pausa'}</b><button class="btn" onclick="rsPlay()">▶ Continuar</button><button class="btn ghost" onclick="rsMenu()">Sair da roda</button></div>`}
+/* relógio suave: o do telemóvel, acertado devagar pelo da música */
+function rsNow(){const R=L.rs,el=RS.el,p=performance.now()/1000,c=el.currentTime;if(!R.anchor){if(el.paused||c<=R.from+.02)return c-rsOff()/1000;R.anchor=c-p}const d=c-(p+R.anchor);if(Math.abs(d)>.09)R.anchor=c-p;else R.anchor+=d*.04;return p+R.anchor-rsOff()/1000}
+function rsFrame(){const R=L.rs;if(!R||R.fim||R.pause||L.screen!=='rs')return;const t=rsNow();
+  for(const n of R.notes){if(n.t>t-.14)break;if(!n.h){n.h='x';R.miss++;R.combo=0;R.en-=R.hard?3:4;rsFb('Falhou','no');rsHud()}}
+  while(R.bi<R.beats.length&&t>=R.beats[R.bi]){R.bi++;const s=document.getElementById('rsroda');if(s){s.classList.toggle('b1');s.classList.toggle('b2',!s.classList.contains('b1'))}}
+  rsDraw(t);if(R.en<=0||t>=R.end||RS.el.ended){rsEnd(R.en<=0);return}RS.raf=requestAnimationFrame(rsFrame)}
+function rsDraw(t){const cv=document.getElementById('rscv');if(!cv)return;const dpr=Math.min(2,devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+  const g=cv.getContext('2d'),R=L.rs,lw=w/3,hy=h-34,r=Math.min(24,lw*.26);g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
+  for(let l=0;l<3;l++){g.fillStyle=l%2?'rgba(246,231,201,.05)':'rgba(246,231,201,.09)';g.fillRect(l*lw+2,0,lw-4,h);g.beginPath();g.arc(l*lw+lw/2,hy,r+5,0,7);g.lineWidth=3;g.strokeStyle=RS_INS[l][1];g.globalAlpha=R.fl&&R.fl[l]>performance.now()?1:.55;g.stroke();if(R.fl&&R.fl[l]>performance.now()){g.fillStyle=RS_INS[l][1];g.globalAlpha=.35;g.fill()}g.globalAlpha=1}
+  g.fillStyle='rgba(246,231,201,.35)';g.fillRect(0,hy-1,w,2);
+  for(const b of R.beats){const y=hy-(b-t)/RS_LEAD*hy;if(y>-2&&y<h){g.fillStyle='rgba(246,231,201,.12)';g.fillRect(0,y,w,1)}}
+  for(const n of R.notes){if(n.h&&n.h!=='x')continue;const y=hy-(n.t-t)/RS_LEAD*hy;if(y<-r)break;if(y>h+r)continue;const x=n.l*lw+lw/2;g.globalAlpha=n.h==='x'?.25:1;
+    g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=RS_INS[n.l][1];g.fill();g.beginPath();g.arc(x,y,r*.68,0,7);g.fillStyle='#ead9b0';g.fill();g.beginPath();g.arc(x,y,r*.28,0,7);g.fillStyle=RS_INS[n.l][1];g.fill();g.globalAlpha=1}}
+function rsSound(l){const c=RS.ac;if(!c)return;try{const t=c.currentTime,out=(v,d)=>{const g=c.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);g.connect(c.destination);return g};
+  if(l===2){const o=c.createOscillator();o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(52,t+.25);o.connect(out(.5,.32));o.start(t);o.stop(t+.34)}
+  else{if(!RS.nb){RS.nb=c.createBuffer(1,c.sampleRate*.3,c.sampleRate);const d=RS.nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}const s=c.createBufferSource(),f=c.createBiquadFilter();s.buffer=RS.nb;f.type=l?'bandpass':'highpass';f.frequency.value=l?1900:6500;f.Q.value=l?5:.7;s.connect(f);f.connect(out(l?.55:.22,l?.07:.16));s.start(t);s.stop(t+.2)}}catch(e){}}
+function rsFb(txt,k){const e=document.getElementById('rsfb');if(!e)return;e.textContent=txt;e.className='rsfb';void e.offsetWidth;e.className='rsfb on '+k}
+function rsHit(l,ev){if(ev)ev.preventDefault();const R=L.rs;if(!R||R.fim||R.pause)return;rsSound(l);(R.fl=R.fl||[])[l]=performance.now()+110;const t=rsNow();let best=null,bd=.14;for(const n of R.notes){if(n.t>t+.14)break;if(n.l!==l||n.h)continue;const d=Math.abs(n.t-t);if(d<=bd){bd=d;best=n}}
+  if(!best){R.en-=1;R.combo=0;rsHud();return}best.h=1;R.errs.push(t-best.t);const per=bd<=.065;R.combo++;R.best=Math.max(R.best,R.combo);const mult=Math.min(4,1+(R.combo/10|0));R.score+=(per?100:60)*mult;per?R.ok++:R.good++;R.en=Math.min(100,R.en+(per?2.2:1.3));rsFb(per?'Perfeito!':t<best.t?'Bom · cedo':'Bom · tarde',per?'ok':'mid');rsHud()}
+const rsGente=en=>Math.max(0,Math.min(12,Math.round(en/100*12)));
+function rsHud(){const R=L.rs;if(!R)return;const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v};set('rspts',R.score);set('rscombo',R.combo>1?`🔥 ${R.combo} · ×${Math.min(4,1+(R.combo/10|0))}`:'');const b=document.getElementById('rsen');if(b){b.style.width=Math.max(0,R.en)+'%';b.parentNode.classList.toggle('low',R.en<25)}
+  const n=rsGente(R.en);document.querySelectorAll('#rsroda .rsp').forEach(p=>p.classList.toggle('on',+p.dataset.o<n))}
+function rsEnd(vazia){const R=L.rs;if(!R||R.fim)return;R.fim=1;R.vazia=vazia;rsStop();const tot=R.notes.length,hit=R.ok+R.good;R.pct=tot?Math.round(100*(R.ok+R.good*.6)/tot):0;R.hit=hit;
+  if(!vazia){const k=R.i+(R.hard?'d':'f'),old=rsRec(k);R.novo=R.score>old;R.rec=Math.max(old,R.score);topAdd('rs',R.score,R.i);for(const kk of [k,'']){if(R.score>rsRec(kk)){try{localStorage.setItem('rsRec:'+(myPid()||'')+(kk?':'+kk:''),R.score)}catch(e){}if(myPid())profSet('rsRec'+(kk?'_'+kk:''),R.score)}}}
+  const m=R.errs.length>12?R.errs.slice().sort((a,b)=>a-b)[R.errs.length>>1]:0;R.desvio=Math.abs(m)>.03?Math.round(m*1000):0;render();scrollTo(0,0);if(!vazia&&R.pct>=80)confetti(60)}
+function rsAcertar(){const R=L.rs;if(!R||!R.desvio)return;const d=R.desvio;R.desvio=0;rsSetOff(rsOff()+d);toast('✓ Som acertado. Experimenta outra vez.')}
+/* os três instrumentos desenhados */
+function rsIco(l){if(l===0)return `<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="#8a5028"/><circle cx="30" cy="30" r="20" fill="#ead9b0" stroke="#cfc8b8" stroke-width="2"/>${[0,60,120,180,240,300].map(a=>`<g transform="rotate(${a} 30 30)"><ellipse cx="30" cy="6.5" rx="6" ry="3" fill="#d9b45c" stroke="#2a170c"/></g>`).join('')}</svg>`;
+  if(l===1)return `<svg viewBox="0 0 60 60"><circle cx="26" cy="32" r="19" fill="#9a2f24"/><circle cx="26" cy="32" r="14" fill="#ead9b0" stroke="#cfc8b8" stroke-width="2"/><path d="M32 40 L55 8" stroke="#c9a46a" stroke-width="4" stroke-linecap="round"/></svg>`;
+  return `<svg viewBox="0 0 60 60"><path d="M11 17 V46 A19 7 0 0 0 49 46 V17 Z" fill="#2f5d46"/><path d="M15 19 L22 50 L30 22 L38 50 L45 19" stroke="#cfc8b8" stroke-width="1.5" fill="none"/><ellipse cx="30" cy="17" rx="19" ry="7" fill="#ead9b0" stroke="#cfc8b8" stroke-width="2.5"/></svg>`}
+/* a roda: três músicos à mesa e a gente que vai chegando */
+function rsRodaHtml(){const pos=[[3,0],[86,0],[13,1],[76,1],[0,2],[90,2],[22,0],[67,0],[8,2],[81,2],[30,1],[59,1]];
+  return `<div class="rsroda b1" id="rsroda"><div class="rslz">${'<i></i>'.repeat(11)}</div>${pos.map(([x,row],i)=>`<div class="rsp r${row} ${i<rsGente(L.rs.en)?'on':''}" data-o="${i}" style="left:${x}%">${personSvg(rndPerson('rs'+i+L.rs.i),3)}</div>`).join('')}
+  ${[0,1,2].map(l=>`<div class="rsm m${l}">${personSvg(rndPerson('musico'+l),3)}${rsIco(l)}</div>`).join('')}<div class="rsmesa"><span>🍺</span><span>🥃</span></div><div class="rsfb" id="rsfb"></div></div>`}
+function rsScreen(){const R=L.rs;
+  if(!R){const o=rsOff();return `<div class="tot-head"><div class="mono" style="color:var(--muted)">jogo de ritmo</div><h2>Roda de samba</h2><div class="sub">Toca pandeiro, tamborim e surdo no tempo certo. Se falhares muito, a roda esvazia.</div></div>
+    <div class="panel rsmenu"><p class="hint">Carrega no instrumento quando o círculo chegar à linha. No telemóvel usa os polegares; no computador as teclas <b>J K L</b>.</p>${RS_SONGS.map((S,i)=>`<div class="rssong"><span><b>${S.n}</b><small>${[['f','Fácil'],['d','Difícil']].map(([k,n])=>rsRec(i+k)?`${n}: ${rsRec(i+k)}`:'').filter(Boolean).join(' · ')||'sem recorde'}</small></span><button class="btn sm ghost" onclick="rsStart(${i},0)">Fácil</button><button class="btn sm" onclick="rsStart(${i},1)">Difícil</button></div>`).join('')}
+    <div class="rsoff"><span>🎚️ Acerto do som: <b>${o>0?'+':''}${o} ms</b><small>Se tocas certo e diz «tarde», carrega em +. Com auscultadores sem fios costuma ser preciso.</small></span><button class="btn sm ghost" onclick="rsSetOff(rsOff()-20)">−</button><button class="btn sm ghost" onclick="rsSetOff(rsOff()+20)">+</button></div></div>
+    <div class="actions"><button class="btn ghost" onclick="rsLeave()">← Voltar</button></div>`}
+  if(R.fim)return `<div class="tot-head"><div class="mono" style="color:var(--muted)">${RS_SONGS[R.i].n} · ${R.hard?'difícil':'fácil'}</div><h2>${R.vazia?'A roda esvaziou':R.score+' pontos'}</h2><div class="sub">${R.vazia?'Houve falhas a mais. Tenta outra vez, ou começa no Fácil.':R.pct>=90?'A roda está ao rubro! 👑':R.pct>=70?'Que samba bom! A roda ficou cheia.':'A roda aguentou-se. Dá para melhorar.'}${R.novo?' Novo recorde! 🏅':''}</div></div>
+    <div class="panel rsres"><span><b>${R.ok}</b>perfeitos</span><span><b>${R.good}</b>bons</span><span><b>${R.miss}</b>falhas</span><span><b>${R.best}</b>melhor série</span></div>
+    ${R.desvio?`<div class="actions"><button class="btn ghost" onclick="rsAcertar()">🎚️ Tocaste em média ${Math.abs(R.desvio)} ms ${R.desvio>0?'tarde':'cedo'}: acertar o som</button></div>`:''}
+    <div class="actions"><button class="btn" onclick="rsStart(${R.i},${R.hard?1:0})">🔁 Outra vez</button><button class="btn ghost" onclick="rsMenu()">Escolher música</button></div>`;
+  return `<div class="rs"><div class="rstop"><b><span id="rspts">${R.score}</span> pts</b><div class="rsen"><div id="rsen" style="width:${R.en}%"></div></div><span id="rscombo"></span><button class="rsx" onclick="rsPause()" aria-label="pausa">⏸</button></div>
+    ${rsRodaHtml()}<canvas id="rscv"></canvas><div class="rspads">${RS_INS.map((x,l)=>`<button style="--c:${x[1]}" onpointerdown="rsHit(${l},event)" oncontextmenu="return false">${rsIco(l)}<span>${x[0]}</span></button>`).join('')}</div><div id="rsover"></div></div>`}
+addEventListener('keydown',e=>{if(L.screen!=='rs'||!L.rs||e.repeat)return;const l={j:0,k:1,l:2,a:0,s:1,d:2}[e.key.toLowerCase()];if(l!=null){e.preventDefault();rsHit(l)}else if(e.key==='Escape')rsPause()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&L.screen==='rs'&&L.rs)rsPause()});
+setInterval(()=>{if(L.screen==='rs'){if(RS.on)try{ambSet(false);if(MUS.el&&!MUS.el.paused)MUS.el.pause()}catch(e){}}else if(RS.on){RS.on=0;rsStop();L.rs=null;if(SND.on)try{musicStart()}catch(e){}}},400);
 /* ---------- 🎵 QUE MÚSICA É ESTA? ---------- */
 const QM_DUR=[.3,.7,1.5,3],QM_PTS=[100,70,45,25],QM_N=10,QM_MAX=QM_DUR[QM_DUR.length-1];
 const QM_DICA=10;
@@ -5888,7 +5980,7 @@ function musFade(to,sec){to=Math.max(0,to);if(MUS.vt===false)return;if(MUS.g){co
 function musLevel(v){if(MUS.vt===false)return;if(MUS.g){try{MUS.g.gain.cancelScheduledValues(SND.ctx.currentTime);MUS.g.gain.value=v}catch(e){}}else if(MUS.el)try{MUS.el.volume=v}catch(e){}}
 function musicNext(skip){if(!MUS.el)return;if(skip===true&&!MUS.el.paused&&!MUS.switching){MUS.switching=1;musFade(0,.7);setTimeout(()=>{MUS.switching=0;musicNext()},750);return}
   if(!MUS.queue.length)musicShuffle();MUS.cur=MUS.queue.shift();MUS.last=MUS.cur.src;MUS.out=0;musLevel(0);MUS.el.src=MUS.cur.src;MUS.el.play().then(()=>musFade(MUS_VOL,MUS_FIN)).catch(()=>{});musSession();const h=document.getElementById('hdr');if(h)h.outerHTML=header()}
-function musicStart(){if(L.screen==='qm')return;if(L.screen==='festa'&&L.fe&&L.fe.ph!=='end')return;ambSet(true);try{if(!MUS.el){MUS.el=new Audio();MUS.el.preload='auto';MUS.el.volume=MUS_VOL;MUS.el.setAttribute('playsinline','');musGraph();
+function musicStart(){if(L.screen==='qm'||L.screen==='rs')return;if(L.screen==='festa'&&L.fe&&L.fe.ph!=='end')return;ambSet(true);try{if(!MUS.el){MUS.el=new Audio();MUS.el.preload='auto';MUS.el.volume=MUS_VOL;MUS.el.setAttribute('playsinline','');musGraph();
     MUS.el.addEventListener('ended',()=>musicNext());MUS.el.addEventListener('error',()=>setTimeout(()=>musicNext(),500));
     MUS.el.addEventListener('timeupdate',()=>{const e=MUS.el;if(!MUS.out&&e.duration&&isFinite(e.duration)&&e.duration-e.currentTime<MUS_FOUT){MUS.out=1;musFade(0,Math.max(.3,e.duration-e.currentTime-.1))}});
     musicShuffle();musicNext()}else{musGraph();musLevel(0);MUS.el.play().then(()=>musFade(MUS_VOL,MUS_FIN)).catch(()=>{})}}catch(e){}}
@@ -6178,14 +6270,14 @@ async function saveRanking(){
 }
 function winnerIdx(){const sc=score();if(sc[0]!==sc[1])return sc[0]>sc[1]?0:1;return coinWinner()}
 /* top 10 dos outros jogos: cada pessoa guarda no perfil as suas melhores pontuações (tp.<jogo>.<hora>.<extra>) */
-const TOP_TABS=[['album','🎵','Álbuns'],['qm','👂','Que música?'],['cv','🔎','Caça ao vinil'],['dj','🎧','DJ'],['bk','💰','Banca'],['dd','📅','Desafio']];
+const TOP_TABS=[['album','🎵','Álbuns'],['qm','👂','Que música?'],['cv','🔎','Caça ao vinil'],['dj','🎧','DJ'],['bk','💰','Banca'],['dd','📅','Desafio'],['rs','🥁','Roda de samba']];
 const TOP_OLD={qm:'qmRec2',cv:'cvRec',bk:'bancaBest'};
 function topMine(st,g){return Object.keys(st).filter(k=>k.startsWith('tp.'+g+'.')).map(k=>{const [,,at,x]=k.split('.');return {s:+st[k],at:+at,x}})}
 function topAdd(g,score,x){try{const w=myPid();if(!w||!(score>0))return;const l=topMine(profGet(w).st,g).sort((a,b)=>b.s-a.s);if(l.length<10||score>l[9].s)profSet(`tp.${g}.${Date.now()}${x!=null?'.'+x:''}`,score)}catch(e){}}
 function topRows(g){const out=[];plList().forEach(pl=>{const w=pidOf(pl),st=profGet(w).st||{},l=topMine(st,g),old=+st[TOP_OLD[g]]||0;if(old&&!l.some(r=>r.s>=old))l.push({s:old});l.forEach(r=>out.push({...r,w,pl}))});return out.sort((a,b)=>b.s-a.s||(a.at||0)-(b.at||0)).slice(0,10)}
 function topList(g){const rows=topRows(g),val=r=>g==='dj'?`${nPt(r.s,1)}<small>/20</small>`:g==='bk'?`${r.s}€`:g==='dd'?fmt(r.s):`${r.s}<small> pts</small>`;
   if(!rows.length)return `<p class="hint center">${L.rankLoad?'A carregar…':'Ainda não há pontuações neste jogo. Joguem uma partida!'}</p>`;
-  return rows.map((r,k)=>`<div class="toprow ${r.w===myPid()?'me':''}"><span class="ddpos">${['🥇','🥈','🥉'][k]||(k+1)+'.º'}</span><span class="topn"><b>${esc((r.pl.e||'')+' '+r.pl.n)}</b><small>${[g==='dj'&&CAR[+r.x]?esc(CAR[+r.x].lugar):'',r.at?new Date(r.at).toLocaleDateString('pt-PT'):'recorde'].filter(Boolean).join(' · ')}</small></span><span class="tops">${val(r)}</span></div>`).join('')}
+  return rows.map((r,k)=>`<div class="toprow ${r.w===myPid()?'me':''}"><span class="ddpos">${['🥇','🥈','🥉'][k]||(k+1)+'.º'}</span><span class="topn"><b>${esc((r.pl.e||'')+' '+r.pl.n)}</b><small>${[g==='dj'&&CAR[+r.x]?esc(CAR[+r.x].lugar):g==='rs'&&RS_SONGS[+r.x]?esc(RS_SONGS[+r.x].n):'',r.at?new Date(r.at).toLocaleDateString('pt-PT'):'recorde'].filter(Boolean).join(' · ')}</small></span><span class="tops">${val(r)}</span></div>`).join('')}
 function openRanking(){L.screen='ranking';L.rank=null;L.rankErr='';L.rankLoad=1;render();
   Promise.resolve(plLoad()).then(()=>Promise.all(plList().map(p=>profLoad(pidOf(p))))).finally(()=>{L.rankLoad=0;if(L.screen==='ranking')render()});
   if(!db){L.rankErr='O ranking precisa de sessão iniciada no Claude.';render();return}
@@ -6195,7 +6287,7 @@ function closeRanking(){rankUnsub?.();rankUnsub=null;L.screen=null;render()}
 function rankingScreen(){
   const tab=L.rankTab||'album',list=L.rank&&L.rank.slice(0,10),T=TOP_TABS.find(t=>t[0]===tab);
   const tabs=`<div class="rktabs rkg">${TOP_TABS.map(([k,e,n])=>`<button class="${tab===k?'on':''}" onclick="L.rankTab='${k}';render()"><b>${e}</b><span>${n}</span></button>`).join('')}</div>`;
-  const head=`<div class="tot-head"><div class="mono" style="color:var(--muted)">hall da fama</div><h2>Top 10</h2><div class="sub">${tab==='album'?'Os melhores álbuns de sempre (os do computador não contam).':'As melhores pontuações de sempre em '+({qm:'Que música é esta?',cv:'Caça ao vinil',dj:'Carreira de DJ',bk:'Banca de vinis',dd:'Desafio do dia'})[tab]+'.'}</div></div>`;
+  const head=`<div class="tot-head"><div class="mono" style="color:var(--muted)">hall da fama</div><h2>Top 10</h2><div class="sub">${tab==='album'?'Os melhores álbuns de sempre (os do computador não contam).':'As melhores pontuações de sempre em '+({qm:'Que música é esta?',cv:'Caça ao vinil',dj:'Carreira de DJ',bk:'Banca de vinis',dd:'Desafio do dia',rs:'Roda de samba'})[tab]+'.'}</div></div>`;
   const back=`<div class="actions"><button class="btn" onclick="closeRanking()">← Voltar</button></div>`;
   if(tab!=='album')return `${head}${tabs}<div class="panel rlist">${topList(tab)}</div>${back}`;
   const row=(r,k)=>{const tr=(r.tracks||[]).filter(i=>SONGS[i]).map(song);const medal=['🥇','🥈','🥉'][k]||(k+1)+'.º';
@@ -6221,6 +6313,7 @@ function modeScreen(){
 }
 function spModesHtml(){return `  <div class="mono" style="color:var(--muted);margin:22px 0 10px;text-align:center">outros jogos contra o computador</div>
   <div class="modes spmodes">
+   <button class="modebtn sp3" onclick="rsOpen()"><span class="ic">🥁</span><b>Roda de samba</b><span>Toca pandeiro, tamborim e surdo no tempo certo e enche a roda.</span>${rsRec()?`<em class="spprog">🏅 ${rsRec()}</em>`:'<em class="spprog new">novo</em>'}</button>
    <button class="modebtn sp1" onclick="qmOpen()"><span class="ic">👂</span><b>Que música é esta?</b><span>Ouve um instante e escreve o nome. 10 músicas, quanto mais cedo melhor.</span>${qmRec()?`<em class="spprog">🏅 ${qmRec()}</em>`:'<em class="spprog new">novo</em>'}</button>
    <button class="modebtn sp2" onclick="cvOpen()"><span class="ic">🔎</span><b>Caça ao vinil</b><span>60 segundos a vasculhar caixotes na feira. Cuidado com as cópias falsas.</span>${cvRec()?`<em class="spprog">🏅 ${cvRec()}</em>`:'<em class="spprog new">novo</em>'}</button>
    <button class="modebtn sp1" onclick="L.screen='carreira';render();scrollTo(0,0)"><span class="ic">🎧</span><b>Carreira de DJ</b><span>20 noites como DJ, do quiosque na praia à Pedra do Sal.</span><em class="spprog">${carDone()}/20</em></button>
@@ -6231,6 +6324,7 @@ function rulesDet(g){return `<details class="panel mt rgdet" open><summary>📖 
 function cpuModesScreen(){return `<div class="tot-head"><div class="mono" style="color:var(--muted)">contra o computador</div><h2>Que jogo queres?</h2><div class="sub">Escolhe o jogo. Lá dentro tens as regras de cada um.</div></div>
   <div class="modes spmodes">
    <button class="modebtn" onclick="L.screen=null;setMode('cpu')"><span class="ic">🎵</span><b>Jogo do álbum</b><span>Monta o melhor álbum contra o computador. Escolhes o nível e o número de músicas.</span></button>
+   <button class="modebtn sp3" onclick="rsOpen()"><span class="ic">🥁</span><b>Roda de samba</b><span>Toca pandeiro, tamborim e surdo no tempo certo e enche a roda.</span>${rsRec()?`<em class="spprog">🏅 ${rsRec()}</em>`:'<em class="spprog new">novo</em>'}</button>
    <button class="modebtn sp1" onclick="qmOpen()"><span class="ic">👂</span><b>Que música é esta?</b><span>Ouve um instante e escreve o nome. 10 músicas, quanto mais cedo melhor.</span>${qmRec()?`<em class="spprog">🏅 ${qmRec()}</em>`:'<em class="spprog new">novo</em>'}</button>
    <button class="modebtn sp2" onclick="cvOpen()"><span class="ic">🔎</span><b>Caça ao vinil</b><span>60 segundos a vasculhar caixotes na feira. Cuidado com as cópias falsas.</span>${cvRec()?`<em class="spprog">🏅 ${cvRec()}</em>`:'<em class="spprog new">novo</em>'}</button>
    <button class="modebtn sp1" onclick="L.screen='carreira';render();scrollTo(0,0)"><span class="ic">🎧</span><b>Carreira de DJ</b><span>20 noites como DJ, do quiosque na praia à Pedra do Sal.</span><em class="spprog">${carDone()}/20</em></button>
@@ -6465,6 +6559,7 @@ function body(){
   if(L.screen==='festa')return L.fe?festaHtml():careerScreen();
   if(L.screen==='desafio')return ddScreen();
   if(L.screen==='qm')return qmScreen();
+  if(L.screen==='rs')return rsScreen();
   if(L.screen==='cv'){setTimeout(()=>cvPlace(),0);return cvScreen()}
   if(L.screen==='bancaMenu')return bancaMenu();
   if(L.screen==='bkm')return L.bkm?bkmHtml():bancaMenu();
@@ -6664,7 +6759,7 @@ if(!PETL.raf)PETL.raf=requestAnimationFrame(plTick);
 
 </script>
 <script>/* aviso de versão nova: compara com o index.html publicado e oferece atualizar */
-const BUILD='1795964260';
+const BUILD='1795964572';
 (function(){let shown=0;async function chk(){if(shown||document.hidden)return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text(),m=t.match(/const BUILD='(\d+)'/);
  if(m&&m[1]!==BUILD){shown=1;const d=document.createElement('button');d.className='newver';d.textContent='✨ Há uma versão nova do jogo · tocar para atualizar';d.onclick=()=>location.reload();document.body.appendChild(d)}}catch(e){}}
  setTimeout(chk,4000);setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
