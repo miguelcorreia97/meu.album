@@ -4817,11 +4817,13 @@ function strZoom(){const o=strInfo();if(CASAL.length!==2){zoomOpen(`<div class="
    <div class="strwho">${CASAL.map(w=>`<span class="${o.quem[w]?'ok':''}">${plE(w)} ${esc(plOf(w).n)} ${o.quem[w]?'✓ já veio hoje':'ainda não veio hoje'}</span>`).join('')}</div>
    <p class="hint">Melhor série: <b>${o.melhor}</b> · BPM ganhos com a série: <b>${o.bpm}</b></p>
    <p class="hint">A fita ganha um <b>nó</b> por cada dia seguido (mostra até 20) e uma <b>conta</b> colorida por cada meta.</p><h4>🎯 Metas</h4>${STR_METAS.map(m=>`<div class="strmeta ${o.melhor>=m[0]?'ok':''}"><i style="background:${m[2]}"></i><span>${m[0]} dias seguidos${m===nx?` · faltam ${m[0]-o.atual}`:''}</span><b>${o.melhor>=m[0]?'✓':''} +${m[1]}</b></div>`).join('')}</div>`,'sheet')}
-/* ---------- 🥁 RODA DE SAMBA (tocar um pandeiro gigante) ---------- */
-const RS_SONGS=[['mas-que-nada','Mas Que Nada',''],['o-que-e-o-que-e','O Que É, O Que É?','Gonzaguinha'],['falador-passa-mal','Falador Passa Mal','Os Originais do Samba'],['bebete-vaobora','Bebete Vãobora','Jorge Ben Jor'],['balanca-pema','Balança Pema','Jorge Ben Jor'],['take-it-easy-my-brother-charles','Take It Easy My Brother Charles','Jorge Ben Jor'],['cabide','Cabide',"Mart'nália"],['apesar-de-voce','Apesar de Você','Chico Buarque']].map(([f,n,a])=>({f,n,a}));
+/* ---------- 🥁 RODA DE SAMBA (tocar o instrumento de cada música) ---------- */
+/* [ficheiro, nome, artista, instrumento que mais se ouve] */
+const RS_SONGS=[['mas-que-nada','Mas Que Nada','','violao'],['o-que-e-o-que-e','O Que É, O Que É?','Gonzaguinha','surdo'],['falador-passa-mal','Falador Passa Mal','Os Originais do Samba','tamborim'],['bebete-vaobora','Bebete Vãobora','Jorge Ben Jor','violao'],['balanca-pema','Balança Pema','Jorge Ben Jor','violao'],['take-it-easy-my-brother-charles','Take It Easy My Brother Charles','Jorge Ben Jor','violao'],['cabide','Cabide',"Mart'nália",'pandeiro'],['apesar-de-voce','Apesar de Você','Chico Buarque','cavaquinho']].map(([f,n,a,ins])=>({f,n,a,ins}));
+const RS_INS={violao:'Violão',cavaquinho:'Cavaquinho',pandeiro:'Pandeiro',tamborim:'Tamborim',surdo:'Surdo'};
 /* segundos que cada luz fica acesa no pandeiro: [fácil, difícil] */
 const RS_VIDA=[1.25,.95];
-/* os 7 sítios da pele onde se bate, em frações do raio do pandeiro: o meio e seis à volta */
+/* os 7 sítios do instrumento onde se toca, em frações do raio do pandeiro: o meio e seis à volta */
 const RS_SITIO=[[0,0],...[0,1,2,3,4,5].map(k=>[.55*Math.cos(k*Math.PI/3-Math.PI/2),.55*Math.sin(k*Math.PI/3-Math.PI/2)])];
 const RS_CORES=['#ffd23f','#ff8a4c','#5fd39a','#ff6f91','#6fc7dd'];
 const RS={on:0,el:null,raf:0,mapa:{}};
@@ -4853,13 +4855,13 @@ function rsStart(i,hard){rsStop();try{if(MUS.el&&!MUS.el.paused)MUS.el.pause();a
   const R=L.rs={i,hard,notes:[],score:0,combo:0,best:0,en:50,vidas:3,ok:0,miss:0,fora:0,fx:[],fim:0,pause:1,pronto:0,anchor:null,dur:1};
   if(!RS.el){RS.el=new Audio();RS.el.preload='auto';RS.el.setAttribute('playsinline','')}RS.el.src='musica/'+RS_SONGS[i].f+'.mp3';RS.el.load();RS.on=1;render();scrollTo(0,0);
   rsMapa(i).then(M=>{if(L.rs!==R)return;R.notes=rsPecas(i,hard,M);R.dur=M.dur;R.pronto=1;rsCapa(RS_SONGS[i].n,'▶ Começar')}).catch(()=>{if(L.rs===R){toast('Não consegui preparar a música');rsMenu()}})}
-function rsCapa(t,btn){const ov=document.getElementById('rsover');if(ov)ov.innerHTML=`<div class="rsover"><b>${esc(t)}</b>${btn?`<small>${rsToca()} no pandeiro, nos sítios que se acendem</small><button class="btn" onclick="rsPlay()">${btn}</button><button class="btn ghost" onclick="rsMenu()">Sair da roda</button>`:'<div class="minirecord"></div><small>A ouvir a música para marcar o ritmo…</small>'}</div>`}
+function rsCapa(t,btn){const ov=document.getElementById('rsover');if(ov)ov.innerHTML=`<div class="rsover"><b>${esc(t)}</b>${btn?`<small>${rsToca()} nos sítios que se acendem · ${esc(RS_INS[RS_SONGS[L.rs.i].ins])}</small><button class="btn" onclick="rsPlay()">${btn}</button><button class="btn ghost" onclick="rsMenu()">Sair da roda</button>`:'<div class="minirecord"></div><small>A ouvir a música para marcar o ritmo…</small>'}</div>`}
 function rsPlay(){const R=L.rs;if(!R||!R.pronto)return;R.pause=0;R.anchor=null;const ov=document.getElementById('rsover');if(ov)ov.innerHTML='';
   RS.el.play().then(()=>{if(L.rs===R){cancelAnimationFrame(RS.raf);RS.raf=requestAnimationFrame(rsFrame)}}).catch(()=>rsPause('Carrega para começar'))}
 function rsPause(msg){const R=L.rs;if(!R||R.fim||!R.pronto)return;R.pause=1;cancelAnimationFrame(RS.raf);try{RS.el.pause()}catch(e){}rsCapa(msg||'Pausa','▶ Continuar')}
 /* relógio suave: o do telemóvel, acertado devagar pelo da música */
 function rsNow(){const R=L.rs,el=RS.el,p=performance.now()/1000,c=el.currentTime;if(!R.anchor){if(el.paused||c<=.02)return c;R.anchor=c-p}const d=c-(p+R.anchor);if(Math.abs(d)>.09)R.anchor=c-p;else R.anchor+=d*.04;return p+R.anchor}
-/* o pandeiro ocupa a parte de baixo do ecrã */
+/* o instrumento ocupa a parte de baixo do ecrã */
 function rsGeo(w,h){const P=Math.min(w*.49,h*.48);return {P,x:w/2,y:h-P-Math.max(5,(h-2*P)*.3)}}
 function rsSitio(n,w,h){const G=rsGeo(w,h);return {x:G.x+RS_SITIO[n.s][0]*G.P,y:G.y+RS_SITIO[n.s][1]*G.P,r:G.P*.25}}
 function rsPerde(msg){const R=L.rs;R.combo=0;R.en=Math.max(0,R.en-6);R.vidas--;rsFb(R.vidas>0?msg:'Acabou!','no');rsHud();if(R.vidas<=0){rsEnd(1);return 1}}
@@ -4872,23 +4874,10 @@ function rsDraw(t){const cv=document.getElementById('rscv');if(!cv)return;const 
   const g=cv.getContext('2d'),R=L.rs,now=performance.now(),G=rsGeo(w,h),P=G.P,vida=RS_VIDA[R.hard?1:0],TAU=Math.PI*2;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
   const circ=(x,y,r)=>{g.beginPath();g.arc(x,y,Math.max(0,r),0,TAU)};
   R.fx=R.fx.filter(f=>now-f.q<550);
-  /* a última pancada: o pandeiro afunda para o lado onde se bateu, treme e as platinelas chocalham */
-  const u=R.fx.filter(f=>!f.mal).pop(),a=u?Math.min(1,(now-u.q)/380):1,forca=(1-a)*(1-a);
+  /* a última pancada: o instrumento afunda para o lado onde se tocou e treme */
+  const u=R.fx.filter(f=>!f.mal).pop(),a=u?Math.min(1,(now-u.q)/380):1,forca=(1-a)*(1-a),ins=RS_SONGS[R.i].ins;
   g.save();g.translate(G.x+(u?(u.x-G.x)/P*7*forca:0),G.y+(u?(u.y-G.y)/P*7*forca+Math.sin(a*26)*5*forca:0));g.rotate(Math.sin(a*21)*.035*forca*(u&&u.x<G.x?-1:1));g.scale(1-.035*forca,1-.035*forca);
-  /* aro de madeira */
-  let gr=g.createLinearGradient(-P,-P,P,P);gr.addColorStop(0,'#b0713a');gr.addColorStop(.5,'#7a4520');gr.addColorStop(1,'#4a2812');g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=18;g.shadowOffsetY=8;circ(0,0,P);g.fillStyle=gr;g.fill();g.shadowColor='transparent';g.lineWidth=3;g.strokeStyle='#2a170c';g.stroke();
-  /* platinelas aos pares, metidas no aro */
-  for(let k=0;k<6;k++){g.save();g.rotate(k*TAU/6);g.translate(0,-P*.905);g.fillStyle='#24130a';g.beginPath();g.ellipse(0,0,P*.17,P*.07,0,0,TAU);g.fill();
-    for(const d of [-1,1]){const tr=d*(Math.sin(a*45+k*2)*P*.035*forca);g.save();g.translate(d*P*.04+tr,d*P*.008);g.rotate(d*.12+tr*.03);g.fillStyle=d<0?'#b8923f':'#dcb85e';g.beginPath();g.ellipse(0,0,P*.095,P*.052,0,0,TAU);g.fill();g.lineWidth=1.5;g.strokeStyle='#4a3410';g.stroke();g.fillStyle='#6a4c18';circ(0,0,P*.014);g.fill();g.restore()}g.restore()}
-  /* a pele */
-  gr=g.createRadialGradient(-P*.2,-P*.25,P*.1,0,0,P*.82);gr.addColorStop(0,'#efdfb6');gr.addColorStop(.75,'#d9c08c');gr.addColorStop(1,'#b2935f');circ(0,0,P*.82);g.fillStyle=gr;g.fill();g.lineWidth=P*.028;g.strokeStyle='#c9a46a';g.stroke();
-  for(let k=0;k<12;k++){const an=k*TAU/12+TAU/24;g.fillStyle='#d9c59a';circ(Math.cos(an)*P*.835,Math.sin(an)*P*.835,P*.013);g.fill()}
-  g.save();circ(0,0,P*.81);g.clip();
-  for(const f of R.fx){if(f.mal)continue;const b=(now-f.q)/550,x=f.tx-G.x,y=f.ty-G.y;
-    /* a cova na pele e as ondas a correr por ela */
-    const cova=g.createRadialGradient(x,y,0,x,y,P*.4);cova.addColorStop(0,`rgba(90,55,20,${.6*(1-b)})`);cova.addColorStop(1,'rgba(90,55,20,0)');g.fillStyle=cova;circ(x,y,P*.4);g.fill();
-    for(let k=0;k<3;k++){const o=b*1.4-k*.16;if(o<=0||o>=1)continue;g.lineWidth=5*(1-o)+1;g.strokeStyle=`rgba(110,70,30,${.75*(1-o)})`;circ(x,y,P*(.08+o*.9));g.stroke();g.strokeStyle=`rgba(255,240,200,${.6*(1-o)})`;circ(x,y,P*(.08+o*.9)+4);g.stroke()}}
-  g.restore();
+  if(ins==='violao'||ins==='cavaquinho')rsCordas(g,P,G,ins,a,forca,R.fx,now);else rsPele(g,P,G,ins,a,forca,R.fx,now);
   /* os sítios acesos: aparecem no som da música e o anel vai fechando */
   for(const n of R.notes){if(n.t>t)break;if(n.h||t>n.t+vida)continue;const q=(t-n.t)/vida,x=RS_SITIO[n.s][0]*P,y=RS_SITIO[n.s][1]*P,r=P*.25,cor=RS_CORES[n.c],salta=1+.25*Math.max(0,1-(t-n.t)/.14);
     const luz=g.createRadialGradient(x,y,r*.2,x,y,r*1.35*salta);luz.addColorStop(0,cor);luz.addColorStop(.7,cor+'cc');luz.addColorStop(1,cor+'00');g.fillStyle=luz;circ(x,y,r*1.35*salta);g.fill();
@@ -4896,12 +4885,50 @@ function rsDraw(t){const cv=document.getElementById('rscv');if(!cv)return;const 
     g.beginPath();g.arc(x,y,r*.62,-Math.PI/2,-Math.PI/2+TAU*(1-q));g.lineWidth=6;g.lineCap='round';g.strokeStyle=q>.7?'#8a1f14':'#3a2010';g.stroke();
     g.fillStyle='#3a2010';g.font=`700 ${r*.62|0}px serif`;g.textAlign='center';g.textBaseline='middle';g.fillText('♪',x,y+2);g.textBaseline='alphabetic'}
   g.restore();
+  /* no surdo e no tamborim a baqueta cai no sítio da pancada e volta a subir */
+  if(u&&a<1&&(ins==='surdo'||ins==='tamborim')){const sobe=a*a*70,x=u.tx+sobe*.7,y=u.ty-sobe;g.globalAlpha=1-a*a;g.lineCap='round';g.strokeStyle='#2a170c';g.lineWidth=ins==='surdo'?13:9;g.beginPath();g.moveTo(x,y);g.lineTo(x+P*.75,y-P*.55);g.stroke();g.strokeStyle='#b07a40';g.lineWidth-=4;g.stroke();circ(x,y,ins==='surdo'?P*.11:P*.035);g.fillStyle=ins==='surdo'?'#d8bd7e':'#b07a40';g.fill();g.lineWidth=2;g.strokeStyle='#2a170c';g.stroke();g.globalAlpha=1}
   /* pontos a subir, e cruz quando se falha */
   for(const f of R.fx){const b=(now-f.q)/550;g.globalAlpha=1-b;
     if(f.mal){g.strokeStyle='#d8341f';g.lineWidth=7;g.lineCap='round';const d=18+b*10;g.beginPath();g.moveTo(f.x-d,f.y-d);g.lineTo(f.x+d,f.y+d);g.moveTo(f.x+d,f.y-d);g.lineTo(f.x-d,f.y+d);g.stroke()}
     else{g.textAlign='center';g.font='400 26px Anton,Impact,sans-serif';g.lineWidth=5;g.strokeStyle='#2a170c';const ty=f.y-34-b*50;g.strokeText('+'+f.pts,f.x,ty);g.fillStyle='#ffe08a';g.fillText('+'+f.pts,f.x,ty)}g.globalAlpha=1}}
 function rsSom(){try{if(RS.el){RS.el.muted=false;if(!IS_IOS)RS.el.volume=1}}catch(e){}}
 function rsFb(txt,k){const e=document.getElementById('rsfb');if(!e)return;e.textContent=txt;e.className='rsfb';void e.offsetWidth;e.className='rsfb on '+k}
+/* pandeiro, tamborim e surdo: aro e pele */
+function rsPele(g,P,G,ins,a,forca,fx,now){const TAU=Math.PI*2,circ=(x,y,r)=>{g.beginPath();g.arc(x,y,Math.max(0,r),0,TAU)};
+  const cores={pandeiro:['#b0713a','#7a4520','#4a2812'],tamborim:['#4a8a68','#2f6b4c','#17382a'],surdo:['#d0503c','#a8352a','#5a160f']}[ins];
+  let gr=g.createLinearGradient(-P,-P,P,P);cores.forEach((c,k)=>gr.addColorStop(k/2,c));g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=18;g.shadowOffsetY=8;circ(0,0,P);g.fillStyle=gr;g.fill();g.shadowColor='transparent';g.lineWidth=3;g.strokeStyle='#2a170c';g.stroke();
+  /* platinelas aos pares, metidas no aro do pandeiro */
+  if(ins==='pandeiro')for(let k=0;k<6;k++){g.save();g.rotate(k*TAU/6);g.translate(0,-P*.905);g.fillStyle='#24130a';g.beginPath();g.ellipse(0,0,P*.17,P*.07,0,0,TAU);g.fill();
+    for(const d of [-1,1]){const tr=d*(Math.sin(a*45+k*2)*P*.035*forca);g.save();g.translate(d*P*.04+tr,d*P*.008);g.rotate(d*.12+tr*.03);g.fillStyle=d<0?'#b8923f':'#dcb85e';g.beginPath();g.ellipse(0,0,P*.095,P*.052,0,0,TAU);g.fill();g.lineWidth=1.5;g.strokeStyle='#4a3410';g.stroke();g.fillStyle='#6a4c18';circ(0,0,P*.014);g.fill();g.restore()}g.restore()}
+  /* ferragens à volta: o surdo tem esticadores grandes, o tamborim parafusos */
+  else for(let k=0;k<(ins==='surdo'?8:6);k++){g.save();g.rotate(k*TAU/(ins==='surdo'?8:6)+.2);g.fillStyle=ins==='surdo'?'#aeb2b6':'#d9b45c';g.strokeStyle='#2a170c';g.lineWidth=1.5;g.beginPath();g.rect(-P*.035,-P*(ins==='surdo'?1.01:.98),P*.07,P*(ins==='surdo'?.17:.12));g.fill();g.stroke();circ(0,-P*.94,P*.022);g.fillStyle='#4a4036';g.fill();g.restore()}
+  /* a pele */
+  const pele=ins==='surdo'?['#e6d6b4','#c9b48a','#9a845c']:['#efdfb6','#d9c08c','#b2935f'];
+  gr=g.createRadialGradient(-P*.2,-P*.25,P*.1,0,0,P*.82);gr.addColorStop(0,pele[0]);gr.addColorStop(.75,pele[1]);gr.addColorStop(1,pele[2]);circ(0,0,P*.82);g.fillStyle=gr;g.fill();g.lineWidth=P*(ins==='surdo'?.055:.028);g.strokeStyle=ins==='surdo'?'#b9bcc0':'#c9a46a';g.stroke();
+  if(ins==='pandeiro')for(let k=0;k<12;k++){const an=k*TAU/12+TAU/24;g.fillStyle='#d9c59a';circ(Math.cos(an)*P*.835,Math.sin(an)*P*.835,P*.013);g.fill()}
+  g.save();circ(0,0,P*.81);g.clip();
+  for(const f of fx){if(f.mal)continue;const b=(now-f.q)/550,x=f.tx-G.x,y=f.ty-G.y;
+    /* a cova na pele e as ondas a correr por ela */
+    const cova=g.createRadialGradient(x,y,0,x,y,P*.4);cova.addColorStop(0,`rgba(90,55,20,${.6*(1-b)})`);cova.addColorStop(1,'rgba(90,55,20,0)');g.fillStyle=cova;circ(x,y,P*.4);g.fill();
+    for(let k=0;k<3;k++){const o=b*1.4-k*.16;if(o<=0||o>=1)continue;g.lineWidth=5*(1-o)+1;g.strokeStyle=`rgba(110,70,30,${.75*(1-o)})`;circ(x,y,P*(.08+o*.9));g.stroke();g.strokeStyle=`rgba(255,240,200,${.6*(1-o)})`;circ(x,y,P*(.08+o*.9)+4);g.stroke()}}
+  g.restore()}
+/* violão e cavaquinho: caixa, braço e cordas que vibram */
+function rsCordas(g,P,G,ins,a,forca,fx,now){const TAU=Math.PI*2,vio=ins==='violao',n=vio?6:4,topo=-G.y-10;
+  const circ=(x,y,r)=>{g.beginPath();g.arc(x,y,Math.max(0,r),0,TAU)};
+  const caixa=k=>{g.beginPath();g.moveTo(0,-.93*P*k);g.bezierCurveTo(.6*P*k,-.96*P*k,.95*P*k,-.72*P*k,.9*P*k,-.4*P*k);g.bezierCurveTo(.87*P*k,-.18*P*k,.77*P*k,-.14*P*k,.78*P*k,.02*P*k);g.bezierCurveTo(.79*P*k,.18*P*k,P*k,.24*P*k,.98*P*k,.52*P*k);g.bezierCurveTo(.95*P*k,.9*P*k,.55*P*k,P*k,0,P*k);g.bezierCurveTo(-.55*P*k,P*k,-.95*P*k,.9*P*k,-.98*P*k,.52*P*k);g.bezierCurveTo(-P*k,.24*P*k,-.79*P*k,.18*P*k,-.78*P*k,.02*P*k);g.bezierCurveTo(-.77*P*k,-.14*P*k,-.87*P*k,-.18*P*k,-.9*P*k,-.4*P*k);g.bezierCurveTo(-.95*P*k,-.72*P*k,-.6*P*k,-.96*P*k,0,-.93*P*k);g.closePath()};
+  /* braço e trastes */
+  g.fillStyle='#4a2a14';g.strokeStyle='#1e1008';g.lineWidth=2;g.beginPath();g.rect(-P*.17,topo,P*.34,-P*.85-topo);g.fill();g.stroke();g.fillStyle='#c9ab70';for(let y=-P*1.02;y>topo;y-=P*.16)g.fillRect(-P*.17,y,P*.34,3);
+  g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=18;g.shadowOffsetY=8;caixa(1);g.fillStyle='#5a3012';g.fill();g.shadowColor='transparent';g.lineWidth=3;g.stroke();
+  const gr=g.createRadialGradient(-P*.2,-P*.2,P*.1,0,0,P*1.1);gr.addColorStop(0,vio?'#dc9c50':'#ecc27a');gr.addColorStop(.7,vio?'#b06a2c':'#cc9248');gr.addColorStop(1,vio?'#6a3410':'#8a5420');caixa(.95);g.fillStyle=gr;g.fill();g.lineWidth=P*.015;g.strokeStyle='#f0dcae';g.stroke();
+  /* boca com a roseta e o cavalete */
+  circ(0,-P*.05,P*.34);g.fillStyle='#1c0e06';g.fill();g.lineWidth=P*.045;g.strokeStyle=vio?'#3a2010':'#2f6b4c';g.stroke();circ(0,-P*.05,P*.4);g.lineWidth=2;g.stroke();
+  g.fillStyle='#2a160a';g.fillRect(-P*.34,P*.76,P*.68,P*.085);g.fillStyle='#e9d7ae';g.fillRect(-P*.28,P*.775,P*.56,3);
+  /* cordas: a mais perto do dedo é a que mais vibra */
+  const larg=vio?.36:.24;for(let k=0;k<n;k++){const x=(k/(n-1)-.5)*larg*P;let amp=0,fase=0;for(const f of fx){if(f.mal)continue;const b=(now-f.q)/550,perto=Math.max(.3,1-Math.abs(f.tx-G.x-x)/P),v=P*.075*(1-b)*(1-b)*perto;if(v>amp){amp=v;fase=b}}
+    g.lineWidth=vio?1+(n-k)*.28:1.4;g.strokeStyle=amp>1?'#fff0c4':'#e4d3a8';g.beginPath();g.moveTo(x,topo);for(let q=1;q<=24;q++){const y=topo+(P*.78-topo)*q/24;g.lineTo(x+Math.sin(q/24*Math.PI)*Math.sin(fase*60+k)*amp,y)}g.stroke();
+    if(amp>1){g.globalAlpha=.4;g.beginPath();g.moveTo(x,topo);for(let q=1;q<=24;q++){const y=topo+(P*.78-topo)*q/24;g.lineTo(x-Math.sin(q/24*Math.PI)*Math.sin(fase*60+k)*amp,y)}g.stroke();g.globalAlpha=1}}
+  /* ondas de som a sair do sítio tocado */
+  for(const f of fx){if(f.mal)continue;const b=(now-f.q)/550;for(let k=0;k<2;k++){const o=b*1.4-k*.2;if(o<=0||o>=1)continue;g.lineWidth=5*(1-o)+1;g.strokeStyle=`rgba(255,232,170,${.8*(1-o)})`;circ(f.tx-G.x,f.ty-G.y,P*(.1+o*.6));g.stroke()}}}
 /* um toque: bate no sítio aceso; fora dele perde-se uma vida */
 function rsHit(x,y,w,h){const R=L.rs;if(!R||R.fim||R.pause)return;const t=rsNow(),now=performance.now(),vida=RS_VIDA[R.hard?1:0];let best=null,bp=null,bd=1.15;
   for(const n of R.notes){if(n.t>t+.06)break;if(n.h||t>n.t+vida)continue;const p=rsSitio(n,w,h),d=Math.hypot(x-p.x,y-p.y)/p.r;if(d<bd){bd=d;best=n;bp=p}}
@@ -4922,8 +4949,8 @@ function rsRodaHtml(){const pos=[[3,0],[86,0],[13,1],[76,1],[0,2],[90,2],[22,0],
   return `<div class="rsroda b1" id="rsroda"><div class="rslz">${'<i></i>'.repeat(11)}</div>${pos.map(([x,row],i)=>`<div class="rsp r${row} ${i<rsGente(L.rs.en)?'on':''}" data-o="${i}" style="left:${x}%">${personSvg(rndPerson('rs'+i+L.rs.i),3)}</div>`).join('')}
   ${[0,1,2].map(l=>`<div class="rsm m${l}">${personSvg(rndPerson('musico'+l),3)}${rsIco(l)}</div>`).join('')}<div class="rsmesa"><span>🍺</span><span>🥃</span></div><div class="rsfb" id="rsfb"></div></div>`}
 function rsScreen(){const R=L.rs;
-  if(!R)return `<div class="tot-head"><div class="mono" style="color:var(--muted)">jogo de ritmo</div><h2>Roda de samba</h2><div class="sub">Sambas para dançar. Toca pandeiro com a roda.</div></div>
-    <div class="panel rsmenu"><p class="hint">Os sítios do pandeiro acendem-se ao som da música. ${rsToca()} em cada um <b>enquanto estiver aceso</b>. Tens <b>3 vidas</b>: perdes uma se deixares apagar uma luz ou se ${rsToca()==='Toca'?'tocares':'clicares'} fora dela.${rsTeclas()?' <b>Esc</b> faz pausa.':''}</p>${RS_SONGS.map((S,i)=>`<div class="rssong"><span><b>${esc(S.n)}</b><small>${[S.a,...[['f','Fácil'],['d','Difícil']].map(([k,n])=>rsRec(S.f+k)?`${n}: ${rsRec(S.f+k)}`:'')].filter(Boolean).map(esc).join(' · ')}</small></span><button class="btn sm ghost" onclick="rsStart(${i},0)">Fácil</button><button class="btn sm" onclick="rsStart(${i},1)">Difícil</button></div>`).join('')}</div>
+  if(!R)return `<div class="tot-head"><div class="mono" style="color:var(--muted)">jogo de ritmo</div><h2>Roda de samba</h2><div class="sub">Sambas para dançar. Toca com a roda o instrumento de cada música.</div></div>
+    <div class="panel rsmenu"><p class="hint">Os sítios do instrumento acendem-se ao som da música. ${rsToca()} em cada um <b>enquanto estiver aceso</b>. Tens <b>3 vidas</b>: perdes uma se deixares apagar uma luz ou se ${rsToca()==='Toca'?'tocares':'clicares'} fora dela.${rsTeclas()?' <b>Esc</b> faz pausa.':''}</p>${RS_SONGS.map((S,i)=>`<div class="rssong"><span><b>${esc(S.n)}</b><small>${[RS_INS[S.ins],S.a,...[['f','Fácil'],['d','Difícil']].map(([k,n])=>rsRec(S.f+k)?`${n}: ${rsRec(S.f+k)}`:'')].filter(Boolean).map(esc).join(' · ')}</small></span><button class="btn sm ghost" onclick="rsStart(${i},0)">Fácil</button><button class="btn sm" onclick="rsStart(${i},1)">Difícil</button></div>`).join('')}</div>
     <div class="actions"><button class="btn ghost" onclick="rsLeave()">← Voltar</button></div>`;
   if(R.fim)return `<div class="tot-head"><div class="mono" style="color:var(--muted)">${esc(RS_SONGS[R.i].n)} · ${R.hard?'difícil':'fácil'}</div><h2>${R.score} pontos</h2><div class="sub">${R.perdeu?`Ficaste sem vidas aos ${R.ate}% da música.`:R.pct>=90?'A roda está ao rubro! 👑':R.pct>=70?'Que samba bom! A roda ficou cheia.':R.pct>=40?'A roda aguentou-se. Dá para melhorar.':'A roda ficou vazia… tenta no Fácil.'}${R.novo?' Novo recorde! 🏅':''}</div></div>
     <div class="panel rsres"><span><b>${R.ok}</b>tocados</span><span><b>${R.miss}</b>passaram</span><span><b>${R.fora}</b>ao lado</span><span><b>${R.best}</b>melhor série</span></div>
@@ -6359,7 +6386,7 @@ function modeScreen(){
 }
 function spModesHtml(){return `  <div class="mono" style="color:var(--muted);margin:22px 0 10px;text-align:center">outros jogos contra o computador</div>
   <div class="modes spmodes">
-   <button class="modebtn sp3" onclick="rsOpen()"><span class="ic">🥁</span><b>Roda de samba</b><span>Toca um pandeiro gigante ao ritmo do samba. Tens 3 vidas.</span>${rsRec()?`<em class="spprog">🏅 ${rsRec()}</em>`:'<em class="spprog new">novo</em>'}</button>
+   <button class="modebtn sp3" onclick="rsOpen()"><span class="ic">🥁</span><b>Roda de samba</b><span>Toca os instrumentos ao ritmo do samba. Tens 3 vidas.</span>${rsRec()?`<em class="spprog">🏅 ${rsRec()}</em>`:'<em class="spprog new">novo</em>'}</button>
    <button class="modebtn sp1" onclick="qmOpen()"><span class="ic">👂</span><b>Que música é esta?</b><span>Ouve um instante e escreve o nome. 10 músicas, quanto mais cedo melhor.</span>${qmRec()?`<em class="spprog">🏅 ${qmRec()}</em>`:'<em class="spprog new">novo</em>'}</button>
    <button class="modebtn sp2" onclick="cvOpen()"><span class="ic">🔎</span><b>Caça ao vinil</b><span>60 segundos a vasculhar caixotes na feira. Cuidado com as cópias falsas.</span>${cvRec()?`<em class="spprog">🏅 ${cvRec()}</em>`:'<em class="spprog new">novo</em>'}</button>
    <button class="modebtn sp1" onclick="L.screen='carreira';render();scrollTo(0,0)"><span class="ic">🎧</span><b>Carreira de DJ</b><span>20 noites como DJ, do quiosque na praia à Pedra do Sal.</span><em class="spprog">${carDone()}/20</em></button>
@@ -6370,7 +6397,7 @@ function rulesDet(g){return `<details class="panel mt rgdet" open><summary>📖 
 function cpuModesScreen(){return `<div class="tot-head"><div class="mono" style="color:var(--muted)">contra o computador</div><h2>Que jogo queres?</h2><div class="sub">Escolhe o jogo. Lá dentro tens as regras de cada um.</div></div>
   <div class="modes spmodes">
    <button class="modebtn" onclick="L.screen=null;setMode('cpu')"><span class="ic">🎵</span><b>Jogo do álbum</b><span>Monta o melhor álbum contra o computador. Escolhes o nível e o número de músicas.</span></button>
-   <button class="modebtn sp3" onclick="rsOpen()"><span class="ic">🥁</span><b>Roda de samba</b><span>Toca um pandeiro gigante ao ritmo do samba. Tens 3 vidas.</span>${rsRec()?`<em class="spprog">🏅 ${rsRec()}</em>`:'<em class="spprog new">novo</em>'}</button>
+   <button class="modebtn sp3" onclick="rsOpen()"><span class="ic">🥁</span><b>Roda de samba</b><span>Toca os instrumentos ao ritmo do samba. Tens 3 vidas.</span>${rsRec()?`<em class="spprog">🏅 ${rsRec()}</em>`:'<em class="spprog new">novo</em>'}</button>
    <button class="modebtn sp1" onclick="qmOpen()"><span class="ic">👂</span><b>Que música é esta?</b><span>Ouve um instante e escreve o nome. 10 músicas, quanto mais cedo melhor.</span>${qmRec()?`<em class="spprog">🏅 ${qmRec()}</em>`:'<em class="spprog new">novo</em>'}</button>
    <button class="modebtn sp2" onclick="cvOpen()"><span class="ic">🔎</span><b>Caça ao vinil</b><span>60 segundos a vasculhar caixotes na feira. Cuidado com as cópias falsas.</span>${cvRec()?`<em class="spprog">🏅 ${cvRec()}</em>`:'<em class="spprog new">novo</em>'}</button>
    <button class="modebtn sp1" onclick="L.screen='carreira';render();scrollTo(0,0)"><span class="ic">🎧</span><b>Carreira de DJ</b><span>20 noites como DJ, do quiosque na praia à Pedra do Sal.</span><em class="spprog">${carDone()}/20</em></button>
@@ -6805,7 +6832,7 @@ if(!PETL.raf)PETL.raf=requestAnimationFrame(plTick);
 
 </script>
 <script>/* aviso de versão nova: compara com o index.html publicado e oferece atualizar */
-const BUILD='1796052105';
+const BUILD='1796052273';
 (function(){let shown=0;async function chk(){if(shown||document.hidden)return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text(),m=t.match(/const BUILD='(\d+)'/);
  if(m&&m[1]!==BUILD){shown=1;const d=document.createElement('button');d.className='newver';d.textContent='✨ Há uma versão nova do jogo · tocar para atualizar';d.onclick=()=>location.reload();document.body.appendChild(d)}}catch(e){}}
  setTimeout(chk,4000);setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
