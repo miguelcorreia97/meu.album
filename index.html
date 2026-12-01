@@ -2299,6 +2299,7 @@ body .view:has(.rs){padding-top:6px;padding-bottom:6px;margin-bottom:0}body:has(
 @media (prefers-reduced-motion:reduce){.bnpalco *,.vzeu{animation:none!important}}
 .amgtabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;max-width:520px;margin:0 auto}
 .amgtabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:62px;padding:6px 3px;border-radius:14px;border:1px solid rgba(232,181,42,.35);background:rgba(40,22,12,.85);color:#f6e3bf;font:inherit;font-size:.68rem;font-weight:700;line-height:1.15;cursor:pointer}
+.abtipos em{font-style:normal;font-size:.72rem;line-height:1}
 .amgtabs b{font-size:1.35rem}.amgtabs button.on{background:#e8b52a;color:#2a160a}
 .amgpan{text-align:center;max-width:520px;margin-left:auto;margin-right:auto;animation:amgEntra .3s ease}
 .amgpan .bkmjoin,.amgpan .chips{justify-content:center;flex-wrap:wrap}
@@ -5071,20 +5072,22 @@ function careerIntro(i){const c=CAR[i];if(!c)return;if(i>carDone()){toast('🔒 
 /* top do dia numa sala própria: código com O (as salas de jogo nunca têm O), um por dia */
 const ddCode=ymd=>{const A='ABCDEFGHIJKLMNOPQRSTUVWXYZ',n=dayNum(ymd);return 'O'+A[Math.floor(n/676)%26]+A[Math.floor(n/26)%26]+A[n%26]};
 function ddToday(){const ymd=lisNow().ymd,h=hash('dia'+ymd);return {ymd,seed:'dia-'+ymd,per:[5,8,8,10][h%4],starter:h%2,level:'dificil',alb:CPU_ALB[h%CPU_ALB.length]}}
+/* o dia vem sem zeros (2026-12-1): construir a data pelos números, senão falha do dia 1 ao 9 */
+const ddData=ymd=>new Date(dayNum(ymd)*864e5+432e5);
 const ddPlayed=ymd=>{try{return localStorage.getItem('dd:'+ymd)}catch(e){return null}};
 async function ddLoad(){const t=ddToday();L.ddRank=L.ddRank&&L.ddRank.ymd===t.ymd?L.ddRank:{ymd:t.ymd,rows:null};try{const cur=await salaGet(ddCode(t.ymd));const d=cur&&cur.exists&&cur.data&&cur.data.t==='dd'?cur.data:null;const rows=d?Object.entries(d.r||{}).map(([id,v])=>({id,...v})):[];rows.sort((a,b)=>b.s-a.s);L.ddRank.rows=rows}catch(e){L.ddRank.rows=L.ddRank.rows||[]}if(L.screen==='desafio')render()}
 async function ddSave(won){const t=ddToday();if(G.seed!==t.seed)return;const me=myPid();if(!me)return;let s=0;try{s=Math.round(rankScore(WHO))}catch(e){}topAdd('dd',s);const rec={s,w:won?1:0,n:(ME&&ME.n)||'',e:(ME&&ME.e)||'🙂'};
   try{localStorage.setItem('dd:'+t.ymd,JSON.stringify(rec))}catch(e){}if(!(db&&db.cloud))return;try{await salaMut(ddCode(t.ymd),d=>{d=d&&d.t==='dd'?d:{t:'dd',ymd:t.ymd,r:{}};d.r=d.r||{};d.r[me]=rec;return d})}catch(e){}}
 function ddScreen(){const t=ddToday(),pl=ddPlayed(t.ymd),mine=pl&&pl!=='1'?JSON.parse(pl):null;if(!L.ddRank||L.ddRank.ymd!==t.ymd||L.ddRank.rows==null)setTimeout(ddLoad,0);
   const rows=(L.ddRank&&L.ddRank.ymd===t.ymd&&L.ddRank.rows)||null,me=myPid();const now=lisNow(),left=24*60-now.min;
-  const d=new Date(t.ymd+'T12:00:00Z');
+  const d=ddData(t.ymd);
   return `<div class="tot-head"><div class="mono" style="color:var(--muted)">desafio do dia</div><h2>O mesmo jogo para toda a gente</h2><div class="sub">Hoje todos recebem as mesmas músicas, pela mesma ordem, contra o mesmo computador. Só há uma tentativa por dia. Quem fizer o melhor álbum fica no topo.</div></div>
   <div class="ddcard"><div class="ddcal"><small>${MESES[d.getUTCMonth()].slice(0,3)}</small><b>${d.getUTCDate()}</b></div><div class="ddinfo"><b>Desafio de ${DSEM[d.getUTCDay()].toLowerCase()}</b><span>${t.per} músicas · computador no Difícil · contra “${esc(t.alb)}”</span><span class="ddleft">⏳ Novo desafio daqui a ${Math.floor(left/60)}h${String(left%60).padStart(2,'0')}</span></div>
    ${pl?`<div class="dddone">${mine?`<b>${fmt(mine.s)}</b><small>pontos ${mine.w?'· ganhaste 🎉':'· perdeste'}</small>`:'<b>Já jogaste</b><small>volta amanhã</small>'}</div>`:`<button class="btn" onclick="ddStart()">▶ Jogar o desafio</button>`}</div>
   <div class="panel mt ddrank"><div class="mono" style="color:var(--muted)">🏆 top de hoje</div>${rows==null?'<p class="hint">A carregar…</p>':rows.length?rows.slice(0,20).map((r,i)=>`<div class="ddrow ${r.id===me?'me':''}" style="--i:${i}"><span class="ddpos">${['🥇','🥈','🥉'][i]||i+1}</span><span class="ddn">${esc(r.e)} ${esc(r.n)}</span><span class="dds">${fmt(r.s)}</span><span class="ddw">${r.w?'🏆':''}</span></div>`).join(''):'<p class="hint">Ainda ninguém jogou hoje. Sê o primeiro!</p>'}</div>
   ${rulesDet('dd')}<div class="actions"><button class="btn" onclick="L.screen='cpuModes';render();scrollTo(0,0)">← Jogos contra o computador</button></div>`}
 function ddStart(){const t=ddToday();if(ddPlayed(t.ymd))return;try{localStorage.setItem('dd:'+t.ymd,'1')}catch(e){}
-  bigFx(`<div class="ddflip"><small>Desafio do dia</small><b>${new Date(t.ymd+'T12:00:00Z').getUTCDate()}</b><span>${MESES[new Date(t.ymd+'T12:00:00Z').getUTCMonth()]}</span></div><p>Uma tentativa. Boa sorte!</p>`,2600,'ddintro');
+  bigFx(`<div class="ddflip"><small>Desafio do dia</small><b>${ddData(t.ymd).getUTCDate()}</b><span>${MESES[ddData(t.ymd).getUTCMonth()]}</span></div><p>Uma tentativa. Boa sorte!</p>`,2600,'ddintro');
   setTimeout(()=>startSpecial({daily:t.ymd,seed:t.seed,per:t.per,starter:t.starter,level:'dificil'},t.alb),2100)}
 /* ---------- fim de um jogo especial ---------- */
 function specialEnd(won){if(!G)return;
@@ -5336,6 +5339,9 @@ setInterval(()=>{if(L.screen==='rs'){if(RS.on)try{ambSet(false);if(MUS.el&&!MUS.
 /* ---------- 🎵 QUE MÚSICA É ESTA? ---------- */
 const QM_DUR=[.3,.7,1.5,3],QM_PTS=[100,70,45,25],QM_N=10,QM_MAX=QM_DUR[QM_DUR.length-1];
 const QM_DICA=10;
+/* rapidez: até +30 por música certa; inteiro nos primeiros 4 s, depois perde 1,5 por segundo (a zero aos 24 s) */
+const qmRapidez=seg=>Math.max(0,Math.min(30,Math.round(30-Math.max(0,seg-4)*1.5)));
+const qmTempo=seg=>seg.toFixed(1).replace('.',',')+' s';
 /* dica: a primeira letra de cada palavra, o resto em tracinhos */
 const qmMask=t=>t.split(' ').map(w=>{let k=0;return w.replace(/[\p{L}\p{N}]/gu,c=>k++?'_':c)}).join('   ');
 function qmDica(){const Q=L.qm;if(!Q||Q.pick!=null||Q.dica||Q.lv<QM_DUR.length-1)return;Q.dica=1;render()}
@@ -5381,29 +5387,29 @@ function qmHalt(){cancelAnimationFrame(QM.raf);try{QM.el&&QM.el.pause()}catch(e)
 function qmBar(t){const b=document.getElementById('qmfill');if(b)b.style.width=Math.min(100,t/QM_MAX*100)+'%'}
 function qmPlay(){const Q=L.qm,el=QM.el;if(!Q||!el)return;qmQuiet();qmHalt();if(Q.err){qmLoad()}const full=Q.pick!=null,dur=QM_DUR[Q.lv];
   try{if(el.readyState>0)el.currentTime=QM.ini}catch(e){}
-  const go=el.play();Q.heard=1;qmBtns();
+  const go=el.play();Q.heard=1;if(!full&&!Q.rounds[Q.k].t0)Q.rounds[Q.k].t0=Date.now();qmBtns();
   const tick=()=>{if(L.qm!==Q||el.paused)return;const t=Math.max(0,el.currentTime-QM.ini);if(!full){qmBar(t);if(t>=dur){el.pause();const d=document.querySelector('.qm .qmdisc');if(d)d.classList.remove('spin');qmBar(dur);return}}QM.raf=requestAnimationFrame(tick)};
   go&&go.then(()=>{const d=document.querySelector('.qm .qmdisc');if(d)d.classList.add('spin');bnQm('danca');QM.raf=requestAnimationFrame(tick)}).catch(e=>{if(e&&e.name!=='AbortError'&&L.qm===Q)toast('Não consegui tocar. Carrega outra vez.')})}
 function qmBtns(){document.querySelectorAll('.qm .qmopt').forEach(b=>b.disabled=!L.qm.heard);const h=document.getElementById('qmhint');if(h&&L.qm.pick==null)h.textContent='Que música é esta?'}
 function qmMore(){const Q=L.qm;if(!Q||Q.pick!=null||Q.lv>=QM_DUR.length-1)return;Q.lv++;render();qmPlay()}
 /* n = sugestão escolhida; -1 = «não sei» */
-function qmPick(n){const Q=L.qm;if(!Q||Q.pick!=null||(n>=0&&!Q.heard))return;const r=Q.rounds[Q.k],say=n<0?'':Q.sug[n];if(n>=0&&!say)return;const ok=!!say&&qmNorm(say)===qmNorm(r.p.t);Q.pick=say;Q.ok=ok;Q.foc=false;try{document.activeElement.blur()}catch(e){}const g=ok?(Q.dica?QM_DICA:QM_PTS[Q.lv]):0;Q.pts+=g;Q.streak=ok?Q.streak+1:0;Q.best=Math.max(Q.best,Q.streak);Q.log.push({p:r.p,ok,g,s:QM_DUR[Q.lv],d:Q.dica});render();qmPlay()}
+function qmPick(n){const Q=L.qm;if(!Q||Q.pick!=null||(n>=0&&!Q.heard))return;const r=Q.rounds[Q.k],say=n<0?'':Q.sug[n];if(n>=0&&!say)return;const ok=!!say&&qmNorm(say)===qmNorm(r.p.t);Q.pick=say;Q.ok=ok;Q.foc=false;try{document.activeElement.blur()}catch(e){}const seg=r.t0?(Date.now()-r.t0)/1000:0,rap=ok?qmRapidez(seg):0,g=ok?(Q.dica?QM_DICA:QM_PTS[Q.lv])+rap:0;Q.pts+=g;Q.streak=ok?Q.streak+1:0;Q.best=Math.max(Q.best,Q.streak);Q.log.push({p:r.p,ok,g,s:QM_DUR[Q.lv],d:Q.dica,seg,rap});render();qmPlay()}
 function qmEnter(e){if(e.key!=='Enter')return;e.preventDefault();const Q=L.qm;if(!Q)return;if(!Q.heard){toast('Ouve primeiro a música');return}if(Q.sug.length===1||(Q.sug.length&&qmNorm(Q.sug[0])===qmNorm(Q.txt)))qmPick(0)}
 function qmNext(){const Q=L.qm;if(!Q||Q.pick==null)return;if(Q.k>=Q.rounds.length-1){qmHalt();Q.end=1;const old=qmRec();topAdd('qm',Q.pts);Q.novo=Q.pts>old;Q.rec=Math.max(old,Q.pts);if(Q.novo){try{localStorage.setItem('qmRec2:'+(myPid()||''),Q.pts)}catch(e){}if(myPid())profSet('qmRec2',Q.pts)}render();scrollTo(0,0);if(Q.novo)confetti(50);return}
   Q.k++;Q.lv=0;Q.dica=0;Q.pick=null;Q.txt='';Q.sug=[];Q.heard=0;qmLoad();render();qmPlay()}
 function qmLeave(){qmHalt();L.qm=null;L.screen='cpuModes';render();scrollTo(0,0)}
 function qmScreen(){const Q=L.qm;
   if(!Q)return `<div class="tot-head"><div class="mono" style="color:var(--muted)">jogo de ouvido</div><h2>Que música é esta?</h2><div class="sub">Ouve um instante e escreve o nome. Quanto menos ouvires, mais pontos ganhas.</div></div>
-    <div class="panel qmintro"><div class="qmsteps">${QM_DUR.map((d,i)=>`<span><b>${qmSec(d)}s</b><small>${QM_PTS[i]} pts</small></span>`).join('')}</div><p class="hint">${QM_N} músicas por partida. Escreve o nome (mesmo com erros) e escolhe uma das sugestões. Só há um palpite por música. Depois dos ${qmSec(QM_MAX)}s ainda há uma dica, que vale ${QM_DICA} pontos. Liga o som.</p><p class="qmrec">${qmRec()?`🏅 O teu recorde: <b>${qmRec()}</b> pontos`:'Ainda não tens recorde.'}</p><button class="btn" onclick="qmStart()">▶ Começar</button></div>
+    <div class="panel qmintro"><div class="qmsteps">${QM_DUR.map((d,i)=>`<span><b>${qmSec(d)}s</b><small>${QM_PTS[i]} pts</small></span>`).join('')}</div><p class="hint">${QM_N} músicas por partida. Escreve o nome (mesmo com erros) e escolhe uma das sugestões. Só há um palpite por música. Depois dos ${qmSec(QM_MAX)}s ainda há uma dica, que vale ${QM_DICA} pontos. O tempo também conta: responder depressa dá até +30 pontos por música. Liga o som.</p><p class="qmrec">${qmRec()?`🏅 O teu recorde: <b>${qmRec()}</b> pontos`:'Ainda não tens recorde.'}</p><button class="btn" onclick="qmStart()">▶ Começar</button></div>
     <div class="actions"><button class="btn ghost" onclick="qmLeave()">← Voltar</button></div>`;
   if(Q.end){const n=Q.log.filter(x=>x.ok).length;return `<div class="tot-head"><div class="mono" style="color:var(--muted)">fim da partida</div><h2>${Q.pts} pontos</h2><div class="sub">${n} de ${QM_N} certas · melhor série: ${Q.best}${Q.novo?' · novo recorde! 🏅':` · recorde: ${Q.rec}`}</div></div>
     <div class="actions"><button class="btn" onclick="qmStart()">🔁 Jogar outra vez</button><button class="btn ghost" onclick="qmLeave()">← Voltar</button></div>
-    <div class="panel mt qmlog">${Q.log.map(x=>`<div class="qmrow ${x.ok?'ok':'no'}"><span>${x.ok?'✓':'✕'}</span><b>${esc(x.p.t)}</b><small>${x.ok?`${x.d?'💡':qmSec(x.s)+'s'} · +${x.g}`:'—'}</small></div>`).join('')}</div>`}
+    <div class="panel mt qmlog">${Q.log.map(x=>`<div class="qmrow ${x.ok?'ok':'no'}"><span>${x.ok?'✓':'✕'}</span><b>${esc(x.p.t)}</b><small>${x.ok?`${x.d?'💡':qmSec(x.s)+'s'} · ⏱️ ${qmTempo(x.seg||0)} · +${x.g}`:'—'}</small></div>`).join('')}</div>`}
   const r=Q.rounds[Q.k],done=Q.pick!=null,inf=qmInfo(r.p),ok=done&&Q.ok,last=Q.k>=Q.rounds.length-1;
   return `<div class="qm ${!done&&Q.foc?'typing':''}"><div class="qmtop"><span>Música <b>${Q.k+1}</b>/${QM_N}</span><span>🔥 ${Q.streak}</span><span><b>${Q.pts}</b> pts</span></div>
     <div class="qmpalco"><span class="qmeu">${bnAv(myPid(),done?(ok?3:0):2,'grande')}</span><button class="qmdisc ${done?'done':''}" onclick="qmPlay()" aria-label="ouvir">${done&&inf.c?`<img src="${esc(inf.c)}" alt="">`:`<i>${done?'♪':'▶'}</i>`}</button></div>
     <div class="qmline"><div id="qmfill"></div>${QM_DUR.map(d=>`<s style="left:${d/QM_MAX*100}%" class="${!done&&d<=QM_DUR[Q.lv]?'on':''}"></s>`).join('')}</div>
-    <div class="qmhint" id="qmhint">${Q.err?'A música não carregou. Carrega no disco.':done?(ok?`Acertaste! +${Q.log[Q.log.length-1].g}`:Q.pick?'Não era essa.':'Ficou por adivinhar.'):Q.heard?'Que música é esta?':'Carrega no disco para ouvir'}</div>
+    <div class="qmhint" id="qmhint">${Q.err?'A música não carregou. Carrega no disco.':done?(ok?`Acertaste! +${Q.log[Q.log.length-1].g} (⏱️ ${qmTempo(Q.log[Q.log.length-1].seg)}: +${Q.log[Q.log.length-1].rap} de rapidez)`:Q.pick?'Não era essa.':'Ficou por adivinhar.'):Q.heard?'Que música é esta?':'Carrega no disco para ouvir'}</div>
     ${done?`<div class="qmans ${ok?'ok':'no'}"><b>${esc(r.p.t)}</b>${inf.a?`<span>${esc(inf.a)}</span>`:''}${!ok&&Q.pick?`<small>Respondeste: ${esc(Q.pick)}</small>`:''}</div>
     <div class="qmfoot"><button class="btn" onclick="qmNext()">${last?'Ver o resultado':'Seguinte →'}</button></div>`
     :`<div class="qmfoot"><button class="btn" onpointerdown="event.preventDefault()" onclick="qmPlay()">▶ Ouvir ${qmSec(QM_DUR[Q.lv])}s</button>${Q.lv<QM_DUR.length-1?`<button class="btn ghost" onpointerdown="event.preventDefault()" onclick="qmMore()">+ Ouvir ${qmSec(QM_DUR[Q.lv+1])}s <small>vale ${QM_PTS[Q.lv+1]}</small></button>`:Q.dica?'':`<button class="btn ghost" onpointerdown="event.preventDefault()" onclick="qmDica()">💡 Dica <small>vale ${QM_DICA}</small></button>`}</div>
@@ -6969,9 +6975,21 @@ function cpuModesScreen(){return `<div class="tot-head"><div class="mono" style=
 /* uma aba por jogo */
 const AMG=[['album','🎵','Álbum'],['gar','🎨','Desenha'],['dj','🎧','DJ'],['bk','💰','Banca'],['qm','👂','Que música?'],['cv','🔎','Caça ao vinil'],['vz','📈','Visualizações'],['rs','🥁','Roda de samba']];
 function amgVai(k){L.amg=k;render()}
+function albPrep(){unsub?.();unsub=null;MODE='online';G=null;CODE=null;lsSet({mode:'online',code:null});L.screen=null;L.err='';L.status=db?'room':'nodb';render();scrollTo(0,0);return !!db}
+function albCriar(){if(albPrep())createRoom()}
+function albEntrar(){const c=String((document.getElementById('albIn')||{}).value||'').trim().toUpperCase();if(c.length!==4){toast('O código tem 4 letras');return}L.joinCode=c;if(albPrep())enterRoom()}
+/* na sala: um separador por tipo de jogo; começa o que a maioria escolher (com dois, têm de ser os dois) */
+const AB_TIPOS=[['alb','🎵','Álbum'],['ab','💿','Lado A × B'],['onda','🌊','Mesma onda'],['noite','🌙','Turno da noite']];
+function abTipoVai(k){L.abTab=k;render()}
+function abTiposBox(){const mv=coMyVote(),ov=coOtherVote(),k=L.abTab||mv||ov||'alb';
+  const votos=t=>t==='alb'?[myVote()!=null?emo(WHO):'',otherVote()!=null?emo(1-WHO):''].join(''):[mv===t?emo(WHO):'',ov===t?emo(1-WHO):''].join('');
+  const x=CO_MODES[k];
+  const corpo=k==='alb'?`<div class="mono" style="color:var(--muted)">Músicas por álbum</div><div class="chips" style="margin-top:10px">${[5,8,10].map(n=>{const vs=votersFor(n);return `<button class="chip vchip ${myVote()===n?'on':''} ${vs?'voted':''}" onclick="castVote(${n})">${n} cada · ${n*2} no total${vs?`<span class="vwho">${vs}</span>`:''}</button>`}).join('')}</div>${voteHint()}${rulesBox(1)}`
+   :`<h3 class="amgh">${x.e} ${x.n}</h3><p class="hint">${x.d}</p><button class="btn" ${L.busy?'disabled':''} onclick="coVote('${k}')">${mv===k?(ov===k?'A começar…':'À espera '+d_(1-WHO)+'…'):ov===k?'Aceitar e começar':'Escolher este jogo'}</button>${ov&&ov!==mv?`<p class="vhint">${esc(emo(1-WHO))} ${esc(nm(1-WHO))} escolheu <b>${CO_MODES[ov].n}</b>.</p>`:''}<p class="hint">Começa quando os dois escolherem o mesmo.${coCasal()?'':' As missões a dois só contam quando jogam as duas pessoas do mesmo quarto.'}</p>`;
+  return `<div class="amgtabs abtipos">${AB_TIPOS.map(([t,e,n])=>`<button class="${t===k?'on':''}" onclick="abTipoVai('${t}')"><b>${e}</b><span>${n}</span>${votos(t)?`<em>${votos(t)}</em>`:''}</button>`).join('')}</div><div class="panel mt amgpan">${corpo}</div>`}
 function amgEntrar(id,fn){return `<div class="amgou">ou entra com o código de alguém</div><div class="bkmjoin"><input id="${id}" class="inp sm" maxlength="4" placeholder="CÓDIGO" autocomplete="off" oninput="this.value=this.value.toUpperCase()" onkeydown="if(event.key==='Enter')${fn}()"><button class="btn sm" onclick="${fn}()">Entrar na sala</button></div>`}
 function amgPainel(k){const T=(t,h)=>`<h3 class="amgh">${t}</h3><p class="hint">${h}</p>`;
-  if(k==='album')return `${T('🎵 Jogo do álbum','Lado A × Lado B, Na mesma onda e os outros modos a dois.')}<div class="bkmjoin"><button class="btn" onclick="L.screen=null;setMode('online')">▶ Criar ou entrar numa sala</button></div>`;
+  if(k==='album'){const c=lsGet().code;return `${T('🎵 Jogo do álbum','Cada um no seu telemóvel. Já na sala, escolhem o tipo de jogo: Álbum, Lado A × Lado B, Na mesma onda ou Turno da noite. Para dois jogadores.')}<div class="bkmjoin"><button class="btn" onclick="albCriar()">Criar sala</button>${c?`<button class="btn ghost sm" onclick="L.screen=null;setMode('online')">↩ Voltar à sala ${esc(c)}</button>`:''}</div>${amgEntrar('albIn','albEntrar')}`}
   if(k==='gar')return `${T('🎨 Desenha e adivinha','Um desenha, os outros adivinham. Bonecos fáceis e disparatados. Dois ou mais jogadores.')}<div class="bkmjoin"><button class="btn" onclick="garCreate()">Criar sala</button></div>${amgEntrar('garIn','garJoin')}`;
   if(k==='dj')return `${T('🎧 Quem é o melhor DJ?','Todos tocam a mesma festa ao mesmo tempo. Ganha quem somar mais pontos: desempenho (0 a 20) mais 0,75 por cada 0,1 g/L bebido. Podes escolher qualquer sítio.')}<div class="bkmjoin">${djmVenSel('djmVen',Math.min(carDone(),CAR.length-1),0)}<button class="btn sm" onclick="djmCreate()">Criar sala</button></div>${amgEntrar('djmIn','djmJoin')}`;
   if(k==='bk')return `${T('💰 Quem vende mais?','Os mesmos discos e os mesmos clientes para todos. No fim vê-se quem fez mais dinheiro. Escolhe a feira para criar a sala.')}<div class="chips">${[['facil','🧺 Bairro'],['normal','🏮 Ladra'],['dificil','🎪 São Cristóvão']].map(([q,n])=>`<button class="chip" onclick="bkmCreate('${q}')">${n}</button>`).join('')}</div>${amgEntrar('bkmIn','bkmJoin')}`;
@@ -7027,6 +7045,8 @@ function whoScreen(){
   ${form||`<div class="who one"><button class="whobtn other" onclick="guestStart()"><span class="n">➕ Outra pessoa</span><span class="mono">escreve o teu nome e escolhe um emoji</span></button></div>`}`;
 }
 function newScreen(){
+  if(MODE==='online')return `<div class="tot-head"><div class="mono" style="color:var(--muted)">com amigos</div><h2>Jogo do álbum</h2><div class="sub">${esc(nm(0))} &amp; ${esc(nm(1))} · escolham o tipo de jogo nos separadores.</div></div>
+  ${abTiposBox()}${L.err?`<div class="err">${esc(L.err)}</div>`:''}<div class="actions"><button class="btn ghost" onclick="toMenu()">🏠 Menu principal</button></div>`;
   return `<div class="hero"><div class="kick">um jogo de música brasileira</div><h1 class="herot">Meu <em>Álbum</em></h1><div class="turntable"><div class="record"></div></div>${heroVs()}
   <p>Só músicas das vossas playlists. Eu dou-vos duas de cada vez e vocês ficam com uma. No fim, sou eu que julgo: as faixas duelam entre si, mas o que mais pesa é a forma como combinaste o teu álbum.</p></div>
   <div class="panel"><div class="modeline mono">a jogar ${MODE==='cpu'?'🤖 contra o computador':'👥 com mais uma pessoa'} · <button class="linkbtn" onclick="toMenu()">trocar para ${MODE==='cpu'?'👥 com mais uma pessoa':'🤖 contra o computador'}</button></div>${MODE==='cpu'?'':'<div class="mono" style="color:var(--muted)">Músicas por álbum</div>'}
@@ -7884,7 +7904,7 @@ setInterval(bnFlut,600);
 
 </script>
 <script>/* aviso de versão nova: compara com o index.html publicado e oferece atualizar */
-const BUILD='1796142300';
+const BUILD='1796151792';
 (function(){let shown=0;async function chk(){if(shown||document.hidden)return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text(),m=t.match(/const BUILD='(\d+)'/);
  if(m&&m[1]!==BUILD){shown=1;const d=document.createElement('button');d.className='newver';d.textContent='✨ Há uma versão nova do jogo · tocar para atualizar';d.onclick=()=>location.reload();document.body.appendChild(d)}}catch(e){}}
  setTimeout(chk,4000);setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
