@@ -2105,9 +2105,7 @@ html.phland body.has-ddock #app,html.phland.has-ddock #app{padding-bottom:150px!
 .qmpalco{--d:min(52vw,26vh,230px);position:relative;width:100%;display:flex;justify-content:center;flex:none}
 .qmpalco .qmeu{position:absolute;bottom:0;right:calc(50% + var(--d)/2 + 4px);width:min(calc(50% - var(--d)/2 - 6px),72px);height:min(var(--d),150px);pointer-events:none}
 .qmpalco .qmeu .bnav.grande{width:100%;height:100%;margin:0}
-.qmpalco:has(.qmdisc.spin) .psvg{transform-origin:50% 100%;animation:pDanca 1s ease-in-out infinite}
 body:has(.qm) .bnflut{display:none!important}
-.qmeu.pula{animation:bnSalta .6s ease 2}.qmeu.triste{animation:vzTreme .5s ease}
 @media(max-height:760px){.qmpalco{--d:min(40vw,20vh,200px)}}
 @media(max-width:600px){.qm.typing .qmpalco{display:none}}
 @media (prefers-reduced-motion:reduce){.qmpalco *{animation:none!important}}
@@ -2320,22 +2318,19 @@ body .view:has(.rs){padding-top:6px;padding-bottom:6px;margin-bottom:0}body:has(
 .bnduelo{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:16px;background:rgba(18,8,4,.86);animation:bdEntra .3s ease}
 @keyframes bdEntra{from{opacity:0}}
 .bdcx{width:min(100%,420px);text-align:center;color:#f6e3bf}.bdcx h2{margin:0 0 8px}.bdcx p{margin:12px 0;font-size:.95rem}
-.bdpalco{display:flex;justify-content:space-between;align-items:flex-end;padding:64px 26px 10px;border-radius:20px;border:1px solid rgba(232,181,42,.4);background:linear-gradient(#4a3a78,#a8537f 35%,#ee7f62 62%,#ffd08a 78%,#a8683c 79%,#6e3f24);overflow:hidden}
+.bdpalco{display:flex;justify-content:space-between;align-items:flex-end;padding:64px 44px 10px;border-radius:20px;border:1px solid rgba(232,181,42,.4);background:linear-gradient(#4a3a78,#a8537f 35%,#ee7f62 62%,#ffd08a 78%,#a8683c 79%,#6e3f24);overflow:hidden}
 .bdpalco figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:800;text-shadow:0 1px 3px #2a0f05}
-.bdfig{position:relative;width:96px;height:min(192px,30vh)}.bdcorpo{width:100%;height:100%;transform-origin:50% 100%}.bdcorpo .bnav.grande{width:100%;height:100%;margin:0}
-.bdg .bdcorpo{animation:pDanca 1s ease-in-out infinite}
+.bdfig{position:relative;width:96px;height:min(192px,30vh)}.bdcorpo{width:100%;height:100%}.bdcorpo .psvg{width:100%;height:100%;overflow:visible}
 .bdfig>span{position:absolute;left:50%;z-index:2;font-size:46px;line-height:1;translate:-50% 0}
 .bdcoroa{top:-30px;animation:bdCai .8s .5s cubic-bezier(.3,1.5,.5,1) both}@keyframes bdCai{from{transform:translateY(-120px) rotate(-30deg);opacity:0}}
 .bdnuvem{top:-48px;animation:bdNuvem 1.6s ease-in-out infinite alternate}@keyframes bdNuvem{from{transform:translateX(-10px)}to{transform:translateX(10px)}}
-.bnduelo.coroa .bdp .bdcorpo{animation:bdTreme .5s ease-in-out infinite;filter:saturate(.5) brightness(.85)}@keyframes bdTreme{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.bnduelo.coroa .bdp .bdcorpo{filter:saturate(.6) brightness(.9)}
 .bdtaca{top:-44px;animation:bdSobe 1.4s .3s ease-out both}@keyframes bdSobe{from{transform:translateY(110px) scale(.3);opacity:0}}
-.bnduelo.taca .bdp .bdcorpo{animation:bdEncolhe 1.2s 1.2s ease-in forwards}@keyframes bdEncolhe{to{transform:scale(.55);filter:saturate(.5)}}
 .bdgota{top:10px;margin-left:34px;font-size:28px!important;animation:bdGota 1.1s ease-in infinite}@keyframes bdGota{from{transform:translateY(-6px);opacity:1}to{transform:translateY(46px);opacity:0}}
 .bddisco{top:45%;width:42px;height:42px;border-radius:50%;background:radial-gradient(circle,#2a160a 0 8%,#e0a040 9% 30%,#140c08 31% 62%,#3a281c 64%,#140c08 68%);animation:bdVoa 1s .8s cubic-bezier(.4,0,.8,.6) both}
 @keyframes bdVoa{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:1}90%{opacity:1}to{transform:translate(min(calc(100vw - 180px),260px),-20px) rotate(900deg);opacity:0}}
-.bnduelo.disco .bdp .bdcorpo{animation:bdCaiu .7s 1.75s ease-in forwards}@keyframes bdCaiu{70%{transform:rotate(-88deg)}85%{transform:rotate(-72deg)}to{transform:rotate(-80deg)}}
 .bnduelo.disco .bdp figcaption{position:relative;z-index:2}
-.bdestrela{top:20px;opacity:0;animation:bdEstrela .9s 1.8s ease-out forwards}@keyframes bdEstrela{from{opacity:1;transform:scale(.4)}to{opacity:1;transform:translateY(-24px) scale(1.1) rotate(180deg)}}
+.bdestrela{top:62px;opacity:0;animation:bdEstrela .9s 1.8s ease-out forwards}@keyframes bdEstrela{from{opacity:1;transform:scale(.4)}to{opacity:1;transform:translateY(-24px) scale(1.1) rotate(180deg)}}
 @media (prefers-reduced-motion:reduce){.bnduelo *{animation:none!important}}
 .bngen{display:flex;gap:12px;justify-content:center}
 .bngen button{flex:1;max-width:170px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px;border-radius:18px;border:2px solid rgba(232,181,42,.4);background:rgba(40,22,12,.88);color:#f6e3bf;font:inherit;font-weight:800;cursor:pointer}
@@ -5368,13 +5363,13 @@ function qmStart(lista){qmQuiet();const rounds=(Array.isArray(lista)?lista:qmEsc
   L.qm={rounds,k:0,lv:0,heard:0,pick:null,dica:0,txt:'',sug:[],pts:0,streak:0,best:0,log:[],end:0,err:0};qmLoad();render();scrollTo(0,0)}
 function qmLoad(){const Q=L.qm;if(!Q)return;qmHalt();if(!QM.el){QM.el=new Audio();QM.el.preload='auto';QM.el.setAttribute('playsinline','');QM.el.addEventListener('error',()=>{if(L.qm){L.qm.err=1;qmHalt();render()}});QM.el.addEventListener('ended',()=>qmHalt())}
   const p=Q.rounds[Q.k].p;qmViu(p.src);Q.err=0;QM.ini=QM_INI[p.src]||0;QM.el.src=p.src+(QM.ini?'#t='+QM.ini:'');QM.el.load()}
-function qmHalt(){cancelAnimationFrame(QM.raf);try{QM.el&&QM.el.pause()}catch(e){}qmBar(0);const d=document.querySelector('.qm .qmdisc');if(d)d.classList.remove('spin')}
+function qmHalt(){cancelAnimationFrame(QM.raf);try{QM.el&&QM.el.pause()}catch(e){}qmBar(0);const d=document.querySelector('.qm .qmdisc');if(d&&d.classList.contains('spin')){d.classList.remove('spin');bnQm('para')}}
 function qmBar(t){const b=document.getElementById('qmfill');if(b)b.style.width=Math.min(100,t/QM_MAX*100)+'%'}
 function qmPlay(){const Q=L.qm,el=QM.el;if(!Q||!el)return;qmQuiet();qmHalt();if(Q.err){qmLoad()}const full=Q.pick!=null,dur=QM_DUR[Q.lv];
   try{if(el.readyState>0)el.currentTime=QM.ini}catch(e){}
   const go=el.play();Q.heard=1;qmBtns();
   const tick=()=>{if(L.qm!==Q||el.paused)return;const t=Math.max(0,el.currentTime-QM.ini);if(!full){qmBar(t);if(t>=dur){el.pause();const d=document.querySelector('.qm .qmdisc');if(d)d.classList.remove('spin');qmBar(dur);return}}QM.raf=requestAnimationFrame(tick)};
-  go&&go.then(()=>{const d=document.querySelector('.qm .qmdisc');if(d)d.classList.add('spin');QM.raf=requestAnimationFrame(tick)}).catch(e=>{if(e&&e.name!=='AbortError'&&L.qm===Q)toast('Não consegui tocar. Carrega outra vez.')})}
+  go&&go.then(()=>{const d=document.querySelector('.qm .qmdisc');if(d)d.classList.add('spin');bnQm('danca');QM.raf=requestAnimationFrame(tick)}).catch(e=>{if(e&&e.name!=='AbortError'&&L.qm===Q)toast('Não consegui tocar. Carrega outra vez.')})}
 function qmBtns(){document.querySelectorAll('.qm .qmopt').forEach(b=>b.disabled=!L.qm.heard);const h=document.getElementById('qmhint');if(h&&L.qm.pick==null)h.textContent='Que música é esta?'}
 function qmMore(){const Q=L.qm;if(!Q||Q.pick!=null||Q.lv>=QM_DUR.length-1)return;Q.lv++;render();qmPlay()}
 /* n = sugestão escolhida; -1 = «não sei» */
@@ -5392,7 +5387,7 @@ function qmScreen(){const Q=L.qm;
     <div class="panel mt qmlog">${Q.log.map(x=>`<div class="qmrow ${x.ok?'ok':'no'}"><span>${x.ok?'✓':'✕'}</span><b>${esc(x.p.t)}</b><small>${x.ok?`${x.d?'💡':qmSec(x.s)+'s'} · +${x.g}`:'—'}</small></div>`).join('')}</div>`}
   const r=Q.rounds[Q.k],done=Q.pick!=null,inf=qmInfo(r.p),ok=done&&Q.ok,last=Q.k>=Q.rounds.length-1;
   return `<div class="qm ${!done&&Q.foc?'typing':''}"><div class="qmtop"><span>Música <b>${Q.k+1}</b>/${QM_N}</span><span>🔥 ${Q.streak}</span><span><b>${Q.pts}</b> pts</span></div>
-    <div class="qmpalco"><span class="qmeu ${done?(ok?'pula':'triste'):''}">${bnAv(myPid(),done?(ok?3:0):2,'grande')}</span><button class="qmdisc ${done?'done':''}" onclick="qmPlay()" aria-label="ouvir">${done&&inf.c?`<img src="${esc(inf.c)}" alt="">`:`<i>${done?'♪':'▶'}</i>`}</button></div>
+    <div class="qmpalco"><span class="qmeu">${bnAv(myPid(),done?(ok?3:0):2,'grande')}</span><button class="qmdisc ${done?'done':''}" onclick="qmPlay()" aria-label="ouvir">${done&&inf.c?`<img src="${esc(inf.c)}" alt="">`:`<i>${done?'♪':'▶'}</i>`}</button></div>
     <div class="qmline"><div id="qmfill"></div>${QM_DUR.map(d=>`<s style="left:${d/QM_MAX*100}%" class="${!done&&d<=QM_DUR[Q.lv]?'on':''}"></s>`).join('')}</div>
     <div class="qmhint" id="qmhint">${Q.err?'A música não carregou. Carrega no disco.':done?(ok?`Acertaste! +${Q.log[Q.log.length-1].g}`:Q.pick?'Não era essa.':'Ficou por adivinhar.'):Q.heard?'Que música é esta?':'Carrega no disco para ouvir'}</div>
     ${done?`<div class="qmans ${ok?'ok':'no'}"><b>${esc(r.p.t)}</b>${inf.a?`<span>${esc(inf.a)}</span>`:''}${!ok&&Q.pick?`<small>Respondeste: ${esc(Q.pick)}</small>`:''}</div>
@@ -7671,17 +7666,71 @@ function bnPede(w){if(!w||w===myPid()||w==='cpu'||Date.now()-(BN_T[w]||0)<60000)
   Promise.resolve(profLoad(w)).then(()=>document.querySelectorAll('[data-bn]').forEach(e=>{if(e.dataset.bn===w)e.innerHTML=e.dataset.c==='dentro'?bnDentro(w,+e.dataset.m):bnSvg(w,+e.dataset.m,e.dataset.c)})).catch(()=>{})}
 function bnAv(w,mood,cls){if(!w)return '';mood=mood==null?2:mood;bnPede(w);return `<span class="bnav ${cls||''}" data-bn="${esc(w)}" data-m="${mood}" data-c="${cls||''}">${bnSvg(w,mood,cls)}</span>`}
 /* ecrãs que já existiam: junta os bonecos sem mexer neles */
+/* ---- corpo articulado: parte o desenho em ancas, joelhos, ombros, cotovelos, tronco e cabeça ---- */
+const BN_ART={tudo:[30,121],tor:[30,83],cab:[30,45],bE:[19,51],cE:[14.2,62.5],bD:[41,51],cD:[45.8,62.5],pE:[26,85],jE:[25,101],pD:[34,85],jD:[35,101]};
+function bnClips(){if(document.getElementById('bnArtDefs'))return;const r=(id,x,y,w,h)=>`<clipPath id="${id}" clipPathUnits="userSpaceOnUse"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath>`,d=document.createElement('div');d.id='bnArtDefs';d.style.cssText='position:absolute;width:0;height:0;overflow:hidden';
+  d.innerHTML='<svg width="0" height="0"><defs>'+r('bnBr',-20,0,100,62.8)+r('bnAnt',-20,62.2,100,80)+r('bnCxE',-30,0,60.25,102.4)+r('bnCnE',-30,100,60.25,50)+r('bnCxD',29.75,0,60,102.4)+r('bnCnD',29.75,100,60,50)+'</defs></svg>';document.body.appendChild(d)}
+function bnRig(svg,saia,frente){if(!svg)return null;if(svg.__rig)return svg.__rig;const pleg=svg.querySelector('.pleg'),pbody=svg.querySelector('.pbody');if(!pleg||!pbody)return null;bnClips();
+  const R={},g=(k,clip)=>{const e=document.createElementNS('http://www.w3.org/2000/svg','g');if(k){const a=BN_ART[k];e.style.transformBox='view-box';e.style.transformOrigin=a[0]+'px '+a[1]+'px';(R[k]=R[k]||[]).push(e)}if(clip)e.setAttribute('clip-path',`url(#${clip})`);return e};
+  const enche=(e,nos)=>{nos.forEach(n=>e.appendChild(n));return e},copia=l=>l.map(n=>n.cloneNode(true));
+  const dobra=(pai,nos,cima,baixo,cc,cb)=>{const a=g(cima),b=g(baixo);a.appendChild(enche(g(null,cc),copia(nos)));b.appendChild(enche(g(null,cb),copia(nos)));a.appendChild(b);pai.appendChild(a)};
+  [['pl','bE','cE'],['pr','bD','cD']].forEach(([c,o,a])=>{const br=svg.querySelector('.parm.'+c);if(!br)return;const nos=[...br.childNodes];nos.forEach(n=>n.remove());dobra(br,nos,o,a,'bnBr','bnAnt')});
+  /* saias não se partem ao meio: as pernas ficam juntas */
+  if(!saia){const nos=[...pleg.childNodes];nos.forEach(n=>n.remove());dobra(pleg,nos,'pE','jE','bnCxE','bnCnE');dobra(pleg,nos,'pD','jD','bnCxD','bnCnD')}
+  const head=svg.querySelector('.phead'),tras=svg.querySelector('.presp>g');
+  [tras,head].forEach(h=>{if(h){const w=g('cab');h.parentNode.insertBefore(w,h);w.appendChild(h)}});
+  const tor=g('tor');enche(tor,[...pbody.childNodes]);pbody.appendChild(tor);
+  const tudo=g('tudo');pleg.parentNode.insertBefore(tudo,pleg);tudo.appendChild(pleg);tudo.appendChild(pbody);
+  /* quando as mãos vão à cara ou à cabeça, os braços passam para a frente */
+  if(frente)tor.querySelectorAll('.parm').forEach(b=>tor.appendChild(b));
+  return svg.__rig=R}
+/* poses: [[milissegundos,{articulação:graus ou [graus,x,y]}],…]; o que não se diz fica como estava */
+function bnMove(R,poses,o){if(!R||matchMedia('(prefers-reduced-motion: reduce)').matches)return;o=o||{};const T=poses[poses.length-1][0]||1;
+  Object.keys(BN_ART).forEach(k=>{let v=[0,0,0];const kf=poses.map(([t,p])=>{if(p[k]!==undefined)v=Array.isArray(p[k])?[p[k][0],p[k][1]||0,p[k][2]||0]:[p[k],0,0];else if(p.zero)v=[0,0,0];return {offset:t/T,transform:`translate(${v[1]}px,${v[2]}px) rotate(${v[0]}deg)`,easing:'cubic-bezier(.4,0,.35,1)'}});
+    (R[k]||[]).forEach(e=>e.animate(kf,{duration:T,delay:o.espera||0,iterations:o.vezes||1,fill:o.espera?'forwards':'both'}))})}
+function bnPara(R){if(R)Object.values(R).flat().forEach(e=>e.getAnimations().forEach(a=>a.cancel()))}
+const BN_MOV={
+  parado:[[0,{}],[1100,{tor:1,cab:-2,bE:4,bD:-3}],[2200,{tor:0,cab:0,bE:0,bD:0}]],
+  danca:[[0,{tudo:[0,0,0],tor:-5,cab:6,bE:35,cE:70,bD:-70,cD:-60,pE:6,jE:-8,pD:0,jD:0}],[260,{tudo:[0,-1.5,1.8],tor:0,cab:0,bE:55,cE:40,bD:-45,cD:-80,pE:10,jE:-16,pD:-10,jD:16}],[520,{tudo:[0,0,0],tor:5,cab:-6,bE:70,cE:60,bD:-35,cD:-70,pE:0,jE:0,pD:-6,jD:8}],[780,{tudo:[0,1.5,1.8],tor:0,cab:0,bE:45,cE:80,bD:-55,cD:-40,pE:10,jE:-16,pD:-10,jD:16}],[1040,{tudo:[0,0,0],tor:-5,cab:6,bE:35,cE:70,bD:-70,cD:-60,pE:6,jE:-8,pD:0,jD:0}]],
+  /* agacha, salta com os braços no ar, aterra nos joelhos */
+  salto:[[0,{}],[180,{tudo:[0,0,5],tor:3,cab:5,bE:-6,bD:6,pE:22,jE:-38,pD:-22,jD:38}],[420,{tudo:[0,0,-14],tor:-2,cab:-8,bE:150,cE:20,bD:-150,cD:-20,pE:8,jE:6,pD:-8,jD:-6}],[560,{tudo:[0,0,-15]}],[760,{tudo:[0,0,5],cab:4,bE:130,cE:50,bD:-130,cD:-50,pE:24,jE:-40,pD:-24,jD:40}],[1000,{tudo:[0,0,0],cab:-4,bE:155,cE:5,bD:-155,cD:-5,pE:0,jE:0,pD:0,jD:0}],[1300,{bE:140,cE:35,bD:-140,cD:-35}],[1600,{zero:1}]],
+  /* mão na testa, ombros caídos, abana a cabeça */
+  pena:[[0,{}],[250,{tor:3,cab:8,bD:5}],[650,{tudo:[0,0,2],tor:4,cab:12,bE:-4,bD:18,cD:148}],[900,{cab:6}],[1150,{cab:15}],[1400,{cab:7}],[1800,{cab:12}],[2500,{zero:1}]],
+  atira:[[0,{}],[250,{tor:-3,cab:-3,bE:25}],[560,{tudo:[0,-3,2],tor:-11,cab:6,bD:55,cD:75,bE:60,cE:20,pE:14,jE:-14,pD:-4}],[800,{tudo:[0,5,1],tor:13,cab:-4,bD:-105,cD:-5,bE:15,pE:2,jE:0,pD:-18,jD:22}],[1050,{tor:9,bD:-60,cD:30}],[1450,{tudo:[0,0,0],tor:0,cab:0,bD:0,cD:0,bE:0,cE:0,pE:0,jE:0,pD:0,jD:0}],[1900,{}],[2200,{tor:-7,cab:-10,bE:12,cE:-25,bD:-18,cD:95}]],
+  riso:[[0,{tor:-7,cab:-10,bE:12,cE:-25,bD:-18,cD:95}],[180,{tor:2,cab:5,tudo:[0,0,2],cD:105}],[360,{tor:-6,cab:-9,tudo:[0,0,0],cD:92}],[540,{tor:3,cab:6,tudo:[0,0,2],cD:105}],[720,{tor:-7,cab:-10,tudo:[0,0,0],cD:95}]],
+  /* vê o disco, tenta proteger-se, leva, cambaleia, cai sentado e coça a cabeça */
+  leva:[[0,{}],[1150,{cab:-3}],[1400,{cab:-10,tor:2}],[1700,{tudo:[0,2,2],cab:-6,tor:6,bE:55,cE:105,bD:-35,cD:-110,pE:8,jE:-12,pD:-8,jD:12}],
+    [1830,{tudo:[5,7,0],cab:26,tor:15,bE:120,cE:15,bD:-130,cD:-10,pE:0,jE:0,pD:-14,jD:6}],[2020,{tudo:[9,12,-3],cab:14,tor:12,bE:60,cE:-40,bD:-165,cD:30,pE:-6,pD:-38,jD:34}],[2220,{tudo:[3,9,1],cab:-8,tor:-6,bE:165,cE:-25,bD:-70,cD:-40,pE:30,jE:-28,pD:-4,jD:4}],[2420,{tudo:[8,9,5],cab:10,tor:9,bE:95,cE:20,bD:-120,cD:-20,pE:30,jE:-55,pD:-30,jD:55}],
+    [2680,{tudo:[0,5,26],cab:16,tor:-4,bE:80,cE:-20,bD:-80,cD:20,pE:106,jE:-96,pD:-74,jD:14}],[2810,{tudo:[0,5,20],cab:-12,tor:5,pE:94,jE:-80,pD:-66}],[2960,{tudo:[0,5,25],cab:8,tor:2,bE:45,cE:-30,bD:-45,cD:30,pE:108,jE:-98,pD:-74}],[3300,{cab:12,tor:4,bE:22,cE:-14,bD:-30,cD:10}],[3800,{cab:-9,tor:2,bD:-136,cD:-46}]],
+  coca:[[0,{tudo:[0,5,25],tor:2,cab:-9,bE:22,cE:-14,bD:-136,cD:-46,pE:108,jE:-98,pD:-74,jD:14}],[220,{cD:-60,cab:-6}],[440,{cD:-42,cab:-10}],[660,{cD:-60,cab:-5}],[900,{cD:-46,cab:-9}],[1300,{cab:8}],[1600,{cab:-9}],[2000,{cD:-46}]],
+  coroado:[[0,{}],[500,{cab:-12,bE:20,bD:-20}],[1150,{cab:-8}],[1350,{tudo:[0,0,4],cab:6,pE:16,jE:-28,pD:-16,jD:28}],[1650,{tudo:[0,0,0],cab:0,tor:-3,bE:42,cE:-82,bD:-42,cD:82,pE:0,jE:0,pD:0,jD:0}],[2500,{cab:-6}]],
+  acena:[[0,{tor:-3,cab:-6,bE:42,cE:-82,bD:-42,cD:82}],[400,{tor:2,cab:7,bD:-128,cD:-45}],[650,{cD:5}],[900,{cD:-50}],[1150,{cD:5}],[1400,{cD:-45}],[1900,{tor:-3,cab:-6,bD:-42,cD:82}],[2600,{}]],
+  chuva:[[0,{}],[600,{cab:-12}],[1100,{cab:4,tor:2}],[1550,{tudo:[0,0,4],cab:12,tor:5,bE:128,cE:92,bD:-128,cD:-92,pE:12,jE:-22,pD:-12,jD:22}]],
+  tirita:[[0,{tudo:[0,-.8,4],cab:12,tor:5,bE:128,cE:92,bD:-128,cD:-92,pE:12,jE:-22,pD:-12,jD:22}],[90,{tudo:[0,.8,4],cab:10}],[180,{tudo:[0,-.8,4],cab:12}],[270,{tudo:[0,.8,4],cab:10}],[360,{tudo:[0,-.8,4],cab:12}]],
+  tapa:[[0,{}],[900,{cab:-8}],[1500,{cab:4,bE:20,bD:-20}],[2000,{tudo:[0,0,2],cab:13,tor:5,bE:-146,cE:-55,bD:146,cD:55}],[2700,{cab:9}],[3200,{tudo:[0,0,15],cab:17,tor:9,pE:38,jE:-70,pD:-38,jD:70}]],
+  vergonha:[[0,{tudo:[0,0,15],cab:17,tor:9,bE:-146,cE:-55,bD:146,cD:55,pE:38,jE:-70,pD:-38,jD:70}],[450,{cab:8,tor:6}],[900,{cab:19,tor:10}],[1350,{cab:10,tor:7}],[1800,{cab:17,tor:9}]]};
+const bnSaia=p=>p.top==='vestido'||p.sk||['saia','minissaia','saialonga','plissada'].includes(p.leg);
+/* uma entrada (uma vez) e depois um gesto que se repete */
+function bnCena(R,entra,fica){const T=entra?BN_MOV[entra].at(-1)[0]:0;if(entra)bnMove(R,BN_MOV[entra]);if(fica)bnMove(R,BN_MOV[fica],{espera:T,vezes:Infinity})}
+function bnQm(que){const e=document.querySelector('.qm .qmeu .psvg');if(!e)return;const R=bnRig(e,bnSaia(meLook())),Q=L.qm,fim=Q&&Q.pick!=null;if(!R)return;
+  if(que==='danca'){if(fim)bnMove(R,BN_MOV.danca,{espera:Q.ok?1600:2500,vezes:Q.ok?Infinity:1});else{bnPara(R);bnCena(R,null,'danca')}return}
+  if(fim){if(!e.__fim){e.__fim=1;bnPara(R);bnCena(R,Q.ok?'salto':'pena','parado')}return}bnPara(R);bnCena(R,null,'parado')}
 /* vitória num jogo a dois ou mais: o vencedor e quem perdeu, com uma de três cenas */
 const BN_DUELOS=new Set(),BN_CENAS=['coroa','disco','taca'];
-function bnDuelo(chave,g,p,cena){if(!g||!p||!g.id||!p.id||g.id===p.id||BN_DUELOS.has(chave))return;BN_DUELOS.add(chave);
+function bnDuelo(chave,g,p,cena){bnPede(g&&g.id);bnPede(p&&p.id);if(!g||!p||!g.id||!p.id||g.id===p.id||BN_DUELOS.has(chave))return;BN_DUELOS.add(chave);
   const c=cena||BN_CENAS[hashS(String(chave))%BN_CENAS.length],eu=myPid(),d=document.createElement('div');d.className='bnduelo '+c;
   const t=g.id===eu?'Ganhaste! 🎉':p.id===eu?`Ganhou ${esc(g.n)} 😅`:`Ganhou ${esc(g.n)} 🏆`;
-  const sub={coroa:`A coroa é de ${esc(g.n)}. Sobre ${esc(p.n)} chove…`,disco:`${esc(g.n)} atirou um disco e ${esc(p.n)} foi ao chão!`,taca:`${esc(g.n)} levanta a taça. ${esc(p.n)} encolheu de vergonha.`}[c];
-  const fig=(x,m,cl,extra)=>`<figure class="${cl}"><div class="bdfig">${extra}<div class="bdcorpo">${bnAv(x.id,m,'grande')}</div></div><figcaption>${esc(x.n)}</figcaption></figure>`;
-  d.innerHTML=`<div class="bdcx"><h2>${t}</h2><div class="bdpalco">${fig(g,3,'bdg',c==='coroa'?'<span class="bdcoroa">👑</span>':c==='taca'?'<span class="bdtaca">🏆</span>':'<span class="bddisco"></span>')}${fig(p,0,'bdp',c==='coroa'?'<span class="bdnuvem">🌧️</span>':c==='disco'?'<span class="bdestrela">💫</span>':'<span class="bdgota">💧</span>')}</div><p>${sub}</p><button class="btn">Continuar</button></div>`;
-  const fecha=()=>d.remove();d.querySelector('button').onclick=fecha;setTimeout(fecha,12000);document.body.appendChild(d);if(g.id===eu)try{confetti(70)}catch(e){}}
+  const sub={coroa:`A coroa é de ${esc(g.n)}. Sobre ${esc(p.n)} chove…`,disco:`${esc(g.n)} atirou um disco e ${esc(p.n)} foi ao chão!`,taca:`${esc(g.n)} levanta a taça. ${esc(p.n)} nem quer ver.`}[c];
+  const fig=(x,m,cl,extra)=>`<figure class="${cl}"><div class="bdfig">${extra}<div class="bdcorpo">${personSvg(lookDe(x.id),m)}</div></div><figcaption>${esc(x.n)}</figcaption></figure>`;
+  d.innerHTML=`<div class="bdcx"><h2>${t}</h2><div class="bdpalco">${fig(g,3,'bdg',c==='coroa'?'<span class="bdcoroa">👑</span>':c==='taca'?'<span class="bdtaca">🏆</span>':'<span class="bddisco"></span>')}${fig(p,2,'bdp',c==='coroa'?'<span class="bdnuvem">🌧️</span>':c==='disco'?'<span class="bdestrela">💫</span>':'<span class="bdgota">💧</span>')}</div><p>${sub}</p><button class="btn">Continuar</button></div>`;
+  const fecha=()=>d.remove();d.querySelector('button').onclick=fecha;setTimeout(fecha,12000);document.body.appendChild(d);
+  try{const [vg,vp]=d.querySelectorAll('.bdcorpo .psvg'),M={coroa:[['coroado','acena'],['chuva','tirita'],1100],disco:[['atira','riso'],['leva','coca'],1780],taca:[['salto','danca'],['tapa','vergonha'],1300]}[c],
+    A=bnRig(vg,bnSaia(lookDe(g.id))),B=bnRig(vp,bnSaia(lookDe(p.id)),1);bnCena(A,...M[0]);bnCena(B,...M[1]);
+    /* a cara só fica triste quando acontece */
+    setTimeout(()=>{const t=document.createElement('div');t.innerHTML=personSvg(lookDe(p.id),0);const n=t.querySelector('.phead'),v=vp.querySelector('.phead');if(n&&v)v.innerHTML=n.innerHTML},M[2])}catch(e){}
+  if(g.id===eu)try{confetti(70)}catch(e){}}
 function bnDueloSala(chave,rows){const a=rows[0],b=rows.find(r=>r.id===myPid()&&r!==a)||rows[1];if(a&&b)setTimeout(()=>bnDuelo(chave+'|'+Date.now(),a,b),900)}
-function bnPresenca(app){try{if(!ME)return;const eu=myPid(),poe=(el,h,onde)=>{if(el&&!el.querySelector(':scope>.bnpalco'))el.insertAdjacentHTML(onde||'afterbegin',`<div class="bnpalco">${h}</div>`)};
+function bnPresenca(app){try{if(!ME)return;if(L.screen==='qm'){const e=app.querySelector('.qm .qmeu .psvg');if(e&&!e.__rig)bnQm()}const eu=myPid(),poe=(el,h,onde)=>{if(el&&!el.querySelector(':scope>.bnpalco'))el.insertAdjacentHTML(onde||'afterbegin',`<div class="bnpalco">${h}</div>`)};
   const dupla=m=>{if(MODE!=='online'||!G||WHO==null)return null;const o=PL(1-WHO),w=o&&pidOf(o);return w&&G.joined&&G.joined['p'+(1-WHO)]?[[eu,ME.n],[w,o.n]].map(([id,n],k)=>`<figure style="--i:${k}">${bnAv(id,m(k),'grande')}<figcaption>${esc(n)}</figcaption></figure>`).join('<i>&amp;</i>'):null};
   const win=app.querySelector('.view .winner');
   if(win){const wm=MODE==='online'&&app.querySelector('.view .sumtable.final')&&(win.querySelector('h1.wtitle')||{className:''}).className.match(/\bc([01])\b/),wi=wm?+wm[1]:null;
@@ -7821,7 +7870,7 @@ setInterval(bnFlut,600);
 
 </script>
 <script>/* aviso de versão nova: compara com o index.html publicado e oferece atualizar */
-const BUILD='1796141155';
+const BUILD='1796141500';
 (function(){let shown=0;async function chk(){if(shown||document.hidden)return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text(),m=t.match(/const BUILD='(\d+)'/);
  if(m&&m[1]!==BUILD){shown=1;const d=document.createElement('button');d.className='newver';d.textContent='✨ Há uma versão nova do jogo · tocar para atualizar';d.onclick=()=>location.reload();document.body.appendChild(d)}}catch(e){}}
  setTimeout(chk,4000);setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
