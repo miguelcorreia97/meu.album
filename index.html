@@ -2299,9 +2299,11 @@ body .view:has(.rs){padding-top:6px;padding-bottom:6px;margin-bottom:0}body:has(
 @media (prefers-reduced-motion:reduce){.bnpalco *,.vzeu{animation:none!important}}
 .amgtabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;max-width:520px;margin:0 auto}
 .amgtabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:62px;padding:6px 3px;border-radius:14px;border:1px solid rgba(232,181,42,.35);background:rgba(40,22,12,.85);color:#f6e3bf;font:inherit;font-size:.68rem;font-weight:700;line-height:1.15;cursor:pointer}
+#faw .panel{animation:none!important;opacity:1!important}
 .fapedido .pedido{position:static!important;transform:none!important;margin:0 0 12px}
 .faduas{grid-template-columns:1fr 1fr;margin:12px auto}.faduas em{font-style:normal;min-height:1em}
-.faquem{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.faquem span{display:flex;align-items:center;gap:4px;padding:3px 10px 3px 4px;border-radius:99px;background:rgba(40,22,12,.85);font-size:.82rem}
+.faquem{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.faquem .bnav.cara{width:44px;height:44px}
+.faquem>span{display:flex;align-items:center;gap:4px;padding:3px 10px 3px 4px;border-radius:99px;background:rgba(40,22,12,.85);font-size:.82rem}
 .faeqs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.faeqs button{display:flex;flex-direction:column;gap:3px;padding:10px;border-radius:14px;border:1px solid rgba(232,181,42,.35);background:rgba(40,22,12,.85);color:#f6e3bf;font:inherit;cursor:pointer}.faeqs button.on{border-color:#ffd23f;box-shadow:0 0 0 2px #ffd23f}
 .faestado div,.falinha{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0}.faestado .me,.farank.me{color:#ffd23f}.faestado small,.farank small{opacity:.75}
 .falinha div{flex:1;min-width:0}.falinha b,.falinha small{display:block}.falinha em{font-style:normal;font-weight:800;font-size:1.4rem}.farank ol{margin:6px 0 0;padding-left:20px;color:#f6e3bf}.farank li span{opacity:.7}
@@ -6950,20 +6952,12 @@ function header(){
   ${(MODE||L.screen)?`<button class="linkbtn home ${L.confirmHome?'warn':''}" onclick="goHome()" aria-label="menu principal">${L.confirmHome?'Sair?':'🏠<span class="lt"> menu</span>'}</button>`:''}
   ${WHO!=null&&!MODE?`<button class="linkbtn" onclick="WHO=null;lsSet({who:null});render()">⇄<span class="lt"> trocar</span></button>`:''}</div></div>`;
 }
-function roomScreen(){
-  return `<div class="hero"><div class="kick">um jogo de música brasileira</div><h1 class="herot">Meu <em>Álbum</em></h1><div class="turntable"><div class="record"></div></div>${heroVs()}
-  <p>Um cria a sala, o outro entra com o código. Cada um joga no seu telemóvel.</p></div>
-  ${L.err?`<div class="err" style="margin-bottom:16px">${esc(L.err)}</div>`:''}
-  <div class="shelves" style="margin-top:0">
-   <div class="panel"><h3>Criar sala</h3><p class="hint">Recebes um código de 4 letras para enviares ${a_(1-WHO)}.</p><button class="btn full mt" ${L.busy?'disabled':''} onclick="createRoom()">Criar sala</button></div>
-   <div class="panel"><h3>Entrar numa sala</h3><label class="mono" style="color:var(--muted)">código</label>
-   <input type="text" id="joinCode" class="codein" maxlength="4" placeholder="ABCD" autocomplete="off" value="${esc(L.joinCode||'')}" oninput="L.joinCode=this.value">
-   <button class="btn full mt" ${L.busy?'disabled':''} onclick="enterRoom()">Entrar</button></div>
-  </div>`;
-}
+/* criar e entrar fazem-se em Jogar com amigos → Álbum: sem sala, volta-se para lá */
+function roomScreen(){setTimeout(()=>{if(MODE!=='online'||CODE||L.busy||L.screen)return;const e=L.err;MODE=null;lsSet({mode:null});L.err='';L.screen='amigoModes';L.amg='album';render();if(e)toast(e)},0);
+  return `<div class="panel wait"><div class="minirecord"></div><div class="big">A preparar a sala…</div></div>`}
 function lobby(){
   return `<div class="panel wait"><div class="minirecord"></div><div class="big">Sala criada</div>
-  <p>Envia este código à pessoa com quem vais jogar. Ela abre esta página, escolhe quem é, carrega em <b>Entrar numa sala</b> e escreve-o.</p>
+  <p>Envia este código à pessoa com quem vais jogar. Ela abre o jogo, vai a <b>Jogar → Com um amigo → Álbum</b> e escreve-o.</p>
   <div class="bigcode">${esc(CODE)}</div><button class="btn ghost" onclick="copyCode()">📋 Copiar código</button>
   <p class="hint mt">À espera ${d_(1-WHO)}… a página atualiza sozinha.</p>${db&&db.p2p?'<p class="hint">Deixa o jogo aberto: neste modo a sala vive no teu dispositivo.</p>':''}</div>`;
 }
@@ -7776,7 +7770,7 @@ function bnDraw(pula){const f=document.getElementById('bnfig'),o=document.getEle
 
 /* o boneco em pequeno (corpo inteiro) ou só a cara; o de outra pessoa é pedido à nuvem e atualiza-se sozinho */
 const BN_T={};
-function bnSvg(w,mood,cls){const svg=personSvg(lookDe(w),mood);return cls==='cara'?svg.replace('viewBox="0 0 60 124"','viewBox="8 6 44 44"'):svg}
+function bnSvg(w,mood,cls){const svg=personSvg(lookDe(w),mood);return cls==='cara'?svg.replace('viewBox="0 0 60 124"','viewBox="11 10 38 38"'):svg}
 function bnPede(w){if(!w||w===myPid()||w==='cpu'||Date.now()-(BN_T[w]||0)<60000)return;BN_T[w]=Date.now();
   Promise.resolve(profLoad(w)).then(()=>document.querySelectorAll('[data-bn]').forEach(e=>{if(e.dataset.bn===w)e.innerHTML=e.dataset.c==='dentro'?bnDentro(w,+e.dataset.m):bnSvg(w,+e.dataset.m,e.dataset.c)})).catch(()=>{})}
 function bnAv(w,mood,cls){if(!w)return '';mood=mood==null?2:mood;bnPede(w);return `<span class="bnav ${cls||''}" data-bn="${esc(w)}" data-m="${mood}" data-c="${cls||''}">${bnSvg(w,mood,cls)}</span>`}
@@ -7985,7 +7979,7 @@ setInterval(bnFlut,600);
 
 </script>
 <script>/* aviso de versão nova: compara com o index.html publicado e oferece atualizar */
-const BUILD='1796152500';
+const BUILD='1796153000';
 (function(){let shown=0;async function chk(){if(shown||document.hidden)return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text(),m=t.match(/const BUILD='(\d+)'/);
  if(m&&m[1]!==BUILD){shown=1;const d=document.createElement('button');d.className='newver';d.textContent='✨ Há uma versão nova do jogo · tocar para atualizar';d.onclick=()=>location.reload();document.body.appendChild(d)}}catch(e){}}
  setTimeout(chk,4000);setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
