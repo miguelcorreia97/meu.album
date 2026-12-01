@@ -2166,6 +2166,55 @@ body .view:has(.rs){padding-top:6px;padding-bottom:6px;margin-bottom:0}body:has(
 .rspads{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;height:17%;min-height:92px;flex:none}.rspads button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:linear-gradient(180deg,#3a2517,#24160d);border:2px solid var(--c);border-radius:18px;color:#f6e7c9;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;padding:4px;min-height:0}.rspads button:active{transform:scale(.95);background:#4a301c}.rspads svg{height:62%;max-height:70px;aspect-ratio:1;pointer-events:none}
 .rspads button.hit{transform:scale(.95);background:var(--c);color:#1a0f0a}.rspads.keys button{cursor:default}.rspads.keys button:active:not(.hit){transform:none;background:linear-gradient(180deg,#3a2517,#24160d)}.rspads kbd{font:400 34px/1 Anton,Impact,sans-serif;color:#2b190d;background:#e9d7ae;border-radius:10px;min-width:54px;padding:8px 0 10px;text-align:center;box-shadow:0 5px 0 #8a6a3c}.rspads button.hit kbd{box-shadow:0 1px 0 #8a6a3c;translate:0 4px}
 .rsover{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;background:rgba(18,9,5,.85);border-radius:14px}.rsover b{font:400 30px Anton,Impact,sans-serif;text-align:center;padding:0 12px}.rsover small{color:#e9d7ae;font-size:14px}
+.pinbox{max-width:340px;margin:18px auto;text-align:center}
+.pinwho{font-weight:700;font-size:1.15rem}
+.pinbox h2{margin:6px 0 4px;font-size:1.3rem}
+.pindots{display:flex;gap:16px;justify-content:center;margin:12px 0 4px}
+.pindots i{width:16px;height:16px;border-radius:50%;border:2px solid #e8b52a}
+.pindots i.on{background:#e8b52a}
+.pinmsg{min-height:1.4em;color:#ff9a7a;font-size:.9rem}
+.pinpad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:250px;margin:6px auto 14px}
+.pinpad button{height:56px;border-radius:14px;border:1px solid rgba(232,181,42,.45);background:rgba(40,22,12,.85);color:#f6e3bf;font:700 1.4rem inherit;font-family:inherit;touch-action:manipulation;cursor:pointer}
+.pinpad button:active{background:#e8b52a;color:#2a160a}
+.rfestachip{white-space:nowrap}
+.festz{text-align:center}
+.festarea{position:relative;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;height:min(250px,32vh);border-radius:18px;background:radial-gradient(circle at 50% 60%,#6b4428,#2a180e 75%);overflow:hidden}
+.festpet{position:absolute;inset:6%;display:flex;align-items:center;justify-content:center;pointer-events:none;transition:transform .2s}
+.festpet svg{width:100%!important;height:100%!important}
+.festpet.on{animation:festw .5s ease-in-out infinite}
+@keyframes festw{50%{transform:scale(1.05,.96)}}
+.festh{position:absolute;pointer-events:none;font-size:1.5rem;animation:festup 1.1s ease-out forwards}
+@keyframes festup{from{transform:translate(-50%,-50%)}to{transform:translate(-50%,-260%);opacity:0}}
+.festdiz{font-weight:700;font-size:1.1rem;margin:10px 0 6px;min-height:1.5em}
+.festbar{height:10px;border-radius:9px;background:rgba(0,0,0,.35);overflow:hidden}
+.festbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e8742c,#e8b52a)}
+.gar{display:flex;flex-direction:column;align-items:center;gap:8px;--gw:min(94vw,520px,calc(100dvh - 370px))}
+.garhd{display:flex;justify-content:space-between;gap:10px;width:100%;max-width:520px;font-size:.85rem;align-items:center}
+.garalvo{display:flex;gap:10px;align-items:center;max-width:520px;text-align:left}
+.garalvo small{display:block;opacity:.7;font-weight:400}
+.garcv{width:max(220px,var(--gw));height:max(220px,var(--gw));border-radius:14px;touch-action:none;box-shadow:0 8px 24px rgba(0,0,0,.45);background:#efe2c8}
+.gar.rev .garcv{width:min(60vw,260px);height:min(60vw,260px)}
+.gartools{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;max-width:520px}
+.garc,.gare{width:28px;height:28px;border-radius:50%;border:2px solid rgba(246,227,191,.3);cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;font-size:.8rem}
+.gare{background:rgba(40,22,12,.85)}.gare i{display:block;border-radius:50%;background:#f6e3bf}
+.garc.on,.gare.on{border-color:#ffd23f;transform:scale(1.18)}
+.garbr{flex-basis:100%;height:0}
+.garops{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:520px}
+.garops button{display:flex;align-items:center;gap:8px;justify-content:center;min-height:56px;padding:6px 8px;border-radius:14px;border:1px solid rgba(232,181,42,.45);background:rgba(40,22,12,.88);color:#f6e3bf;font:inherit;font-weight:700;font-size:.85rem;cursor:pointer}
+.garops button:disabled{opacity:.5}.garops button.on{opacity:1;background:#e8b52a;color:#2a160a}
+.garres{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;max-width:520px}
+.garres .panel{width:100%}
+.garcerta{font-weight:700;font-size:1.15rem}
+.garsair{font-size:.75rem;opacity:.7}
+.vz{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.vzhd{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;max-width:520px}
+.vzc{display:flex;align-items:center;gap:12px;width:100%;max-width:520px;padding:10px;border-radius:18px;border:2px solid rgba(232,181,42,.4);background:rgba(40,22,12,.88);color:#f6e3bf;font:inherit;text-align:left;cursor:pointer}
+.vzc img{width:min(30vw,15vh,130px);height:min(30vw,15vh,130px);border-radius:12px;flex:none;object-fit:cover}
+.vzn{flex:1;min-width:0}.vzn b{display:block}.vzn small{opacity:.75}
+.vzv{flex:none;width:56px;text-align:center;font-size:1.7rem;font-weight:800;color:#e8b52a}.vzv b{display:block}.vzv small{display:block;font-size:.65rem;opacity:.75}
+.vzc.top{border-color:#5fbf6a;background:rgba(30,70,36,.9)}.vzc.low{opacity:.65}.vzc.low.sel{opacity:1;border-color:#e0604a;background:rgba(90,30,20,.9)}
+.vzou{font-weight:800;min-height:1.5em}
+.vzfonte{margin:0;font-size:.72rem;opacity:.65}
 </style>
 </head>
 <body>
@@ -4355,7 +4404,7 @@ function roomAct0(k,ev){if(ev)ev.stopPropagation();const q=roomQ(),el=ev&&ev.cur
   if(k==='leitor'){if(agBroken(q)){agZoom();return}if(!canEdit()){roomBubble('🎵 Só quem vive aqui põe música',el);return}if(q.on)roomStop();else roomPlay();return}
   if(k==='plafon'){if(q.imp&&q.imp.t==='lampada'){impZoom();return}if(roomDebt()){roomBubble('🔌 A luz foi cortada: paguem as contas!');return}plafonZoom();return}
   if(LUZES.has(id)&&!['cama','prat'].includes(k)){luzZoom(id);return}
-  if(k==='pet'){const nm=petNome(id);roomBubble((nm?nm+': ':'')+(roomDebt()?pick1(['😿 Tenho fome…','🥺 Não há comida?','*barriga a roncar*']):pick1(PET_FALA[id]||['🐾'])),el);if(canEdit())setTimeout(()=>petChip(id,el),60);roomOnce('.ract-pet','rm-hop',700);return}
+  if(k==='pet'){const nm=petNome(id);roomBubble((nm?nm+': ':'')+(roomDebt()?pick1(['😿 Tenho fome…','🥺 Não há comida?','*barriga a roncar*']):pick1(PET_FALA[id]||['🐾'])),el);setTimeout(()=>{if(canEdit())petChip(id,el);festaChip(id,el)},60);roomOnce('.ract-pet','rm-hop',700);return}
   if(k==='cama'){roomBubble(pick1(['💤 Só mais 5 minutos…','🛏️ Que fofinha!','💤 zzz']),el);roomOnce('.ract-cama','rm-squish',700);return}
   if(k==='planta'||k==='planta2'||k==='suspensa'){plantWater(k,el);return}
   if(k==='poster'){if(id==='po-vinis'){roomOnce('.ract-poster .vinyl-g','rm-spin',2200);return}roomBubble('🎨 '+(it?it.n:''),el);if(canEdit())setTimeout(()=>posterAt(id,el),30);return}
@@ -6015,6 +6064,7 @@ function guestSave(){const n=(document.getElementById('newName')?.value||'').tri
   if(/^computador$/i.test(n)){L.err='Esse nome já é do computador 🤖';render();return}
   const e=own?[...own].slice(0,2).join(''):L.newP.e;const ex=Object.values(PLAYERS).find(p=>!BASE_PL[p.id]&&p.n.toLowerCase()===n.toLowerCase());
   const id=ex?ex.id:'u-'+(n.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,18)||'jogador')+'-'+Math.random().toString(36).slice(2,6);
+  if(ex){L.newP=null;setMe(ex.id);return}
   const p={id,n,e,g:''};plSave(p);setMe(id)}
 
 /* ======== animações Two.js ======== */
@@ -6292,7 +6342,43 @@ function rulesBox(md){
 }
 
 /* ======== ações ======== */
-function setMe(id){const p=PLAYERS[id];if(!p)return;ME={...p};WHO=p.seat!=null?p.seat:0;lsSet({who:WHO,me:ME});setPresence();L.err='';L.newP=null;L.visit=null;useRoom(myRoomId());render();try{profLoad(myPid())}catch(e){}}
+/* ======== 🔒 código de 4 algarismos por perfil ========
+   Guardado (baralhado) em perfis/pin-<id>. Cada aparelho lembra-se só da última pessoa que lá escreveu o código.
+   Esqueceu-se do código: apagar o documento pin-<id> na consola do Firebase. */
+const PIN_KEY='pinAqui';
+function pinHash(id,c){let h=2166136261;const t='meu-album|'+id+'|'+c;for(let n=0;n<500;n++)for(let k=0;k<t.length;k++){h^=t.charCodeAt(k)+n;h=Math.imul(h,16777619)>>>0}return h.toString(36)}
+const pinMem=()=>{try{return JSON.parse(localStorage.getItem(PIN_KEY)||'null')}catch(e){return null}};
+const pinKeep=(id,h)=>{try{localStorage.setItem(PIN_KEY,JSON.stringify({id,h}))}catch(e){}};
+async function pinFetch(id){try{const r=await fetch(PROF_URL('pin-'+id),{cache:'no-store'});if(r.status===404)return {h:null};if(!r.ok)return null;const j=await r.json();return {h:j.fields.d.stringValue}}catch(e){return null}}
+async function pinCreate(id,h){try{const r=await fetch(PROF_URL('pin-'+id)+'&currentDocument.exists=false',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{d:{stringValue:h},at:{stringValue:new Date().toISOString()}}})});return r.ok}catch(e){return false}}
+function setMe(id){if(!PLAYERS[id])return;if(!(db&&db.cloud))return pinEnter(id);pinOpen(id)}
+async function pinOpen(id){const P0=L.pin={id,mode:'wait',buf:'',msg:''};L.newP=null;L.err='';render();scrollTo(0,0);
+  const r=await pinFetch(id),m=pinMem();if(L.pin!==P0)return;
+  if(m&&m.id===id&&(!r||r.h===m.h))return pinEnter(id);
+  if(!r)P0.mode='off';else if(r.h){P0.mode='ask';P0.h=r.h}else P0.mode='new';render()}
+function pinKey(k){const P0=L.pin;if(!P0||P0.busy||!['ask','new','again'].includes(P0.mode))return;
+  if(k==='del'){P0.buf=P0.buf.slice(0,-1);render();return}
+  if(Date.now()<(P0.lock||0)){P0.msg='Muitas tentativas. Espera meio minuto.';render();return}
+  if(P0.buf.length>=4)return;P0.buf+=k;P0.msg='';render();if(P0.buf.length===4){P0.busy=1;setTimeout(()=>pinDone(P0),180)}}
+async function pinDone(P0){if(L.pin!==P0)return;const c=P0.buf,id=P0.id;P0.buf='';
+  if(P0.mode==='new'){P0.first=c;P0.mode='again'}
+  else if(P0.mode==='again'){
+    if(c!==P0.first){P0.mode='new';P0.msg='Não eram iguais. Escolhe outra vez.'}
+    else{const h=pinHash(id,c);if(await pinCreate(id,h)){if(L.pin!==P0)return;pinKeep(id,h);return pinEnter(id)}
+      if(L.pin!==P0)return;return pinOpen(id)}}
+  else{const h=pinHash(id,c);if(h===P0.h){pinKeep(id,h);return pinEnter(id)}
+    P0.bad=(P0.bad||0)+1;P0.msg='Código errado.';if(P0.bad%5===0){P0.lock=Date.now()+30000;P0.msg='Muitas tentativas. Espera meio minuto.'}}
+  P0.busy=0;render()}
+function pinBack(){L.pin=null;render()}
+addEventListener('keydown',e=>{if(!L.pin||WHO!=null)return;if(/^[0-9]$/.test(e.key))pinKey(e.key);else if(e.key==='Backspace'){e.preventDefault();pinKey('del')}else if(e.key==='Escape')pinBack()});
+function pinScreen(){const P0=L.pin,p=PLAYERS[P0.id]||{n:'',e:''},keys=['ask','new','again'].includes(P0.mode);
+  const tit={wait:'Um momento…',off:'Sem ligação',ask:'Escreve o teu código',new:'Cria o teu código',again:'Repete o código'}[P0.mode];
+  const sub={wait:'',off:'Não consegui confirmar o código. Vê a internet e tenta outra vez.',ask:'Os 4 algarismos que escolheste.',new:'4 algarismos só teus. Vão ser pedidos a quem tentar entrar como tu noutro aparelho.',again:'Só para confirmar.'}[P0.mode];
+  return `<div class="panel pinbox"><div class="pinwho">${esc(p.e)} ${esc(p.n)}</div><h2>🔒 ${tit}</h2><p class="hint">${sub}</p>
+  ${keys?`<div class="pindots">${[0,1,2,3].map(k=>`<i class="${k<P0.buf.length?'on':''}"></i>`).join('')}</div><div class="pinmsg">${esc(P0.msg)}</div>
+  <div class="pinpad">${['1','2','3','4','5','6','7','8','9','','0','del'].map(k=>k?`<button onclick="pinKey('${k}')" ${k==='del'?'aria-label="apagar"':''}>${k==='del'?'⌫':k}</button>`:'<span></span>').join('')}</div>`:''}
+  <div class="actions">${P0.mode==='off'?`<button class="btn" onclick="pinOpen('${P0.id}')">Tentar outra vez</button>`:''}<button class="btn ghost" onclick="pinBack()">← Não sou eu</button></div></div>`}
+function pinEnter(id){L.pin=null;const p=PLAYERS[id];if(!p)return;ME={...p};WHO=p.seat!=null?p.seat:0;lsSet({who:WHO,me:ME});setPresence();L.err='';L.newP=null;L.visit=null;useRoom(myRoomId());render();try{profLoad(myPid())}catch(e){}}
 function setWho(i){setMe(i===0?'miguel':i===1?'clara':i)}
 function newSeed(){return Math.random().toString(36).slice(2,10)}
 const CPU_ALB=['Tropical Total','Sol de Madrugada','Brisa Digital','Bossa Binária','Groove de Silício','Saudade.exe','Algoritmo do Amor','Circuito Tropical'];
@@ -6392,12 +6478,12 @@ async function saveRanking(){
 }
 function winnerIdx(){const sc=score();if(sc[0]!==sc[1])return sc[0]>sc[1]?0:1;return coinWinner()}
 /* top 10 dos outros jogos: cada pessoa guarda no perfil as suas melhores pontuações (tp.<jogo>.<hora>.<extra>) */
-const TOP_TABS=[['album','🎵','Álbuns'],['qm','👂','Que música?'],['cv','🔎','Caça ao vinil'],['dj','🎧','DJ'],['bk','💰','Banca'],['dd','📅','Desafio'],['rs4','🥁','Roda de samba']];
+const TOP_TABS=[['album','🎵','Álbuns'],['qm','👂','Que música?'],['cv','🔎','Caça ao vinil'],['dj','🎧','DJ'],['bk','💰','Banca'],['dd','📅','Desafio'],['rs4','🥁','Roda de samba'],['vz','📈','Mais ouvida']];
 const TOP_OLD={qm:'qmRec2',cv:'cvRec',bk:'bancaBest'};
 function topMine(st,g){return Object.keys(st).filter(k=>k.startsWith('tp.'+g+'.')).map(k=>{const [,,at,x]=k.split('.');return {s:+st[k],at:+at,x}})}
 function topAdd(g,score,x){try{const w=myPid();if(!w||!(score>0))return;const l=topMine(profGet(w).st,g).sort((a,b)=>b.s-a.s);if(l.length<10||score>l[9].s)profSet(`tp.${g}.${Date.now()}${x!=null?'.'+x:''}`,score)}catch(e){}}
 function topRows(g){const out=[];plList().forEach(pl=>{const w=pidOf(pl),st=profGet(w).st||{},l=topMine(st,g),old=+st[TOP_OLD[g]]||0;if(old&&!l.some(r=>r.s>=old))l.push({s:old});l.forEach(r=>out.push({...r,w,pl}))});return out.sort((a,b)=>b.s-a.s||(a.at||0)-(b.at||0)).slice(0,10)}
-function topList(g){const rows=topRows(g),val=r=>g==='dj'?`${nPt(r.s,1)}<small>/20</small>`:g==='bk'?`${r.s}€`:g==='dd'?fmt(r.s):`${r.s}<small> pts</small>`;
+function topList(g){const rows=topRows(g),val=r=>g==='dj'?`${nPt(r.s,1)}<small>/20</small>`:g==='bk'?`${r.s}€`:g==='dd'?fmt(r.s):g==='vz'?`${r.s}<small> certas</small>`:`${r.s}<small> pts</small>`;
   if(!rows.length)return `<p class="hint center">${L.rankLoad?'A carregar…':'Ainda não há pontuações neste jogo. Joguem uma partida!'}</p>`;
   return rows.map((r,k)=>`<div class="toprow ${r.w===myPid()?'me':''}"><span class="ddpos">${['🥇','🥈','🥉'][k]||(k+1)+'.º'}</span><span class="topn"><b>${esc((r.pl.e||'')+' '+r.pl.n)}</b><small>${[g==='dj'&&CAR[+r.x]?esc(CAR[+r.x].lugar):g==='rs4'&&RS_SONGS.find(S=>S.f===r.x)?esc(RS_SONGS.find(S=>S.f===r.x).n):'',r.at?new Date(r.at).toLocaleDateString('pt-PT'):'recorde'].filter(Boolean).join(' · ')}</small></span><span class="tops">${val(r)}</span></div>`).join('')}
 function openRanking(){L.screen='ranking';L.rank=null;L.rankErr='';L.rankLoad=1;render();
@@ -6409,7 +6495,7 @@ function closeRanking(){rankUnsub?.();rankUnsub=null;L.screen=null;render()}
 function rankingScreen(){
   const tab=L.rankTab||'album',list=L.rank&&L.rank.slice(0,10),T=TOP_TABS.find(t=>t[0]===tab);
   const tabs=`<div class="rktabs rkg">${TOP_TABS.map(([k,e,n])=>`<button class="${tab===k?'on':''}" onclick="L.rankTab='${k}';render()"><b>${e}</b><span>${n}</span></button>`).join('')}</div>`;
-  const head=`<div class="tot-head"><div class="mono" style="color:var(--muted)">hall da fama</div><h2>Top 10</h2><div class="sub">${tab==='album'?'Os melhores álbuns de sempre (os do computador não contam).':'As melhores pontuações de sempre em '+({qm:'Que música é esta?',cv:'Caça ao vinil',dj:'Carreira de DJ',bk:'Banca de vinis',dd:'Desafio do dia',rs4:'Roda de samba'})[tab]+'.'}</div></div>`;
+  const head=`<div class="tot-head"><div class="mono" style="color:var(--muted)">hall da fama</div><h2>Top 10</h2><div class="sub">${tab==='album'?'Os melhores álbuns de sempre (os do computador não contam).':'As melhores pontuações de sempre em '+({qm:'Que música é esta?',cv:'Caça ao vinil',dj:'Carreira de DJ',bk:'Banca de vinis',dd:'Desafio do dia',rs4:'Roda de samba',vz:'Qual é mais ouvida?'})[tab]+'.'}</div></div>`;
   const back=`<div class="actions"><button class="btn" onclick="closeRanking()">← Voltar</button></div>`;
   if(tab!=='album')return `${head}${tabs}<div class="panel rlist">${topList(tab)}</div>${back}`;
   const row=(r,k)=>{const tr=(r.tracks||[]).filter(i=>SONGS[i]).map(song);const medal=['🥇','🥈','🥉'][k]||(k+1)+'.º';
@@ -6436,6 +6522,7 @@ function modeScreen(){
 function spModesHtml(){return `  <div class="mono" style="color:var(--muted);margin:22px 0 10px;text-align:center">outros jogos contra o computador</div>
   <div class="modes spmodes">
    <button class="modebtn sp3" onclick="rsOpen()"><span class="ic">🥁</span><b>Roda de samba</b><span>Toca os instrumentos ao ritmo do samba. Tens 3 vidas.</span>${rsRec()?`<em class="spprog">🏅 ${rsRec()}</em>`:'<em class="spprog new">novo</em>'}</button>
+   <button class="modebtn sp1" onclick="vzOpen()"><span class="ic">📈</span><b>Qual é mais ouvida?</b><span>Duas músicas: qual é mais popular no Deezer? Tens 3 vidas.</span>${vzRec()?`<em class="spprog">🏅 ${vzRec()}</em>`:'<em class="spprog new">novo</em>'}</button>
    <button class="modebtn sp1" onclick="qmOpen()"><span class="ic">👂</span><b>Que música é esta?</b><span>Ouve um instante e escreve o nome. 10 músicas, quanto mais cedo melhor.</span>${qmRec()?`<em class="spprog">🏅 ${qmRec()}</em>`:'<em class="spprog new">novo</em>'}</button>
    <button class="modebtn sp2" onclick="cvOpen()"><span class="ic">🔎</span><b>Caça ao vinil</b><span>60 segundos a vasculhar caixotes na feira. Cuidado com as cópias falsas.</span>${cvRec()?`<em class="spprog">🏅 ${cvRec()}</em>`:'<em class="spprog new">novo</em>'}</button>
    <button class="modebtn sp1" onclick="L.screen='carreira';render();scrollTo(0,0)"><span class="ic">🎧</span><b>Carreira de DJ</b><span>20 noites como DJ, do quiosque na praia à Pedra do Sal.</span><em class="spprog">${carDone()}/20</em></button>
@@ -6447,6 +6534,7 @@ function cpuModesScreen(){return `<div class="tot-head"><div class="mono" style=
   <div class="modes spmodes">
    <button class="modebtn" onclick="L.screen=null;setMode('cpu')"><span class="ic">🎵</span><b>Jogo do álbum</b><span>Monta o melhor álbum contra o computador. Escolhes o nível e o número de músicas.</span></button>
    <button class="modebtn sp3" onclick="rsOpen()"><span class="ic">🥁</span><b>Roda de samba</b><span>Toca os instrumentos ao ritmo do samba. Tens 3 vidas.</span>${rsRec()?`<em class="spprog">🏅 ${rsRec()}</em>`:'<em class="spprog new">novo</em>'}</button>
+   <button class="modebtn sp1" onclick="vzOpen()"><span class="ic">📈</span><b>Qual é mais ouvida?</b><span>Duas músicas: qual é mais popular no Deezer? Tens 3 vidas.</span>${vzRec()?`<em class="spprog">🏅 ${vzRec()}</em>`:'<em class="spprog new">novo</em>'}</button>
    <button class="modebtn sp1" onclick="qmOpen()"><span class="ic">👂</span><b>Que música é esta?</b><span>Ouve um instante e escreve o nome. 10 músicas, quanto mais cedo melhor.</span>${qmRec()?`<em class="spprog">🏅 ${qmRec()}</em>`:'<em class="spprog new">novo</em>'}</button>
    <button class="modebtn sp2" onclick="cvOpen()"><span class="ic">🔎</span><b>Caça ao vinil</b><span>60 segundos a vasculhar caixotes na feira. Cuidado com as cópias falsas.</span>${cvRec()?`<em class="spprog">🏅 ${cvRec()}</em>`:'<em class="spprog new">novo</em>'}</button>
    <button class="modebtn sp1" onclick="L.screen='carreira';render();scrollTo(0,0)"><span class="ic">🎧</span><b>Carreira de DJ</b><span>20 noites como DJ, do quiosque na praia à Pedra do Sal.</span><em class="spprog">${carDone()}/20</em></button>
@@ -6462,11 +6550,14 @@ function amigoModes(){
   <div class="panel mt bkmmenu" id="amg-bk"><h3 class="amgh">💰 Banca de vinis · quem vende mais?</h3><p class="hint">Todos jogam ao mesmo tempo, cada um no seu telemóvel, com os mesmos discos e os mesmos clientes. No fim vê-se quem fez mais dinheiro.</p>
    <div class="chips">${[['facil','🧺 Bairro'],['normal','🏮 Ladra'],['dificil','🎪 São Cristóvão']].map(([k,n])=>`<button class="chip" onclick="bkmCreate('${k}')">Criar sala · ${n}</button>`).join('')}</div>
    <div class="bkmjoin"><input id="bkmIn" class="inp sm" maxlength="4" placeholder="CÓDIGO" autocomplete="off" oninput="this.value=this.value.toUpperCase()" onkeydown="if(event.key==='Enter')bkmJoin()"><button class="btn sm" onclick="bkmJoin()">Entrar na sala</button></div></div>
+  <div class="panel mt bkmmenu" id="amg-gar"><h3 class="amgh">🎨 Desenha e adivinha</h3><p class="hint">Um desenha, os outros adivinham. Bonecos fáceis e disparatados. Dois ou mais jogadores, cada um no seu telemóvel.</p>
+   <div class="bkmjoin"><button class="btn sm" onclick="garCreate()">Criar sala</button></div>
+   <div class="bkmjoin"><input id="garIn" class="inp sm" maxlength="4" placeholder="CÓDIGO" autocomplete="off" oninput="this.value=this.value.toUpperCase()" onkeydown="if(event.key==='Enter')garJoin()"><button class="btn sm" onclick="garJoin()">Entrar na sala</button></div></div>
   <div class="actions"><button class="btn" onclick="L.screen='jogar';render();scrollTo(0,0)">← Voltar</button></div>`}
 function playScreen(){
   return `<div class="tot-head"><div class="mono" style="color:var(--muted)">jogar</div><h2>Como queres jogar?</h2><div class="sub">Escolhe o modo. Depois escolhes quantas músicas tem cada álbum.</div></div>
   <div class="modes">
-   <button class="modebtn" onclick="L.screen='amigoModes';render();scrollTo(0,0)"><span class="ic">👥</span><b>Com um amigo</b><span>Jogo do álbum, Carreira de DJ e Banca de vinis, cada um no seu telemóvel.</span></button>
+   <button class="modebtn" onclick="L.screen='amigoModes';render();scrollTo(0,0)"><span class="ic">👥</span><b>Com um amigo</b><span>Jogo do álbum, Desenha e adivinha, Carreira de DJ e Banca de vinis, cada um no seu telemóvel.</span></button>
    <button class="modebtn" onclick="L.screen='cpuModes';render();scrollTo(0,0)"><span class="ic">🤖</span><b>Contra o computador</b><span>O jogo do álbum e ainda a Carreira de DJ, o Desafio do dia e a Banca de vinis.</span></button>
   </div>
   <div class="actions"><button class="btn" onclick="L.screen=null;render()">← Voltar</button></div>`}
@@ -6493,6 +6584,7 @@ function rulesScreen(){const g=L.rg||'album';
   <div class="rgtabs">${RG.map(([k,e,n])=>`<button class="rgtab ${g===k?'on':''}" onclick="L.rg='${k}';${k==='bpm'?'L.rule=7;':k==='album'&&(L.rule||0)===7?'L.rule=0;':''}render()"><span>${e}</span>${n}</button>`).join('')}</div>
   <div class="panel rgbody">${g==='album'?rulesBox(1):g==='bpm'?rulesBox(2):rulesGame(g)}</div><div class="actions"><button class="btn" onclick="L.screen=null;render()">← Voltar</button></div>`}
 function whoScreen(){
+  if(L.pin)return pinScreen();
   const guests=Object.values(PLAYERS).filter(p=>!BASE_PL[p.id]).sort((a,b)=>a.n.localeCompare(b.n));
   const form=L.newP?`<div class="panel gform"><div class="mono" style="color:var(--muted)">o teu nome</div>
     <input id="newName" class="inp" maxlength="20" placeholder="Ex.: Rita" autocomplete="off" onkeydown="if(event.key==='Enter')guestSave()">
@@ -6677,6 +6769,8 @@ function body(){
   if(L.screen==='regras')return rulesScreen();
   if(L.screen==='cpuModes')return cpuModesScreen();
   if(L.screen==='amigoModes')return amigoModes();
+  if(L.screen==='vz')return vzScreen();
+  if(L.screen==='gar'){setTimeout(()=>garDraw(1),0);return '<div id="gar"></div>'}
   if(L.screen==='carreira')return careerScreen();
   if(L.screen==='festa')return L.fe?festaHtml():careerScreen();
   if(L.screen==='desafio')return ddScreen();
@@ -6879,9 +6973,139 @@ function plStep(pet,svg,lay,now,dt){
   if(S.mode==='walk'||S.mode==='back'){const d=S.tx-S.x;if(Math.abs(d)<1.5){if(S.mode==='back'){S.mode='up';S.t0=now;S.dir=H.x<S.x-2?-1:H.x>S.x+2?1:S.dir}else{S.mode='idle';S.until=now+plRand(1800,4200)}}else S.x+=Math.sign(d)*Math.min(Math.abs(d),sp*dt);plPlace(s,S.x,S.y,S.dir,true,'');return}}
 if(!PETL.raf)PETL.raf=requestAnimationFrame(plTick);
 
+
+/* ======================= 🤚 FESTINHAS AOS ANIMAIS ======================= */
+function festaChip(id,el){const sc=document.querySelector('.roomscene');if(!sc)return;sc.querySelectorAll('.rfestachip').forEach(x=>x.remove());const a=sc.getBoundingClientRect();let x=a.width/2,y=a.height*.6;el=liveEl(el);if(el){const b=el.getBoundingClientRect();x=b.left-a.left+b.width/2;y=b.bottom-a.top+4}
+  const d=document.createElement('button');d.className='rnamechip rfestachip';d.textContent='🤚 Fazer festinhas';d.style.left=Math.max(80,Math.min(a.width-80,x))+'px';d.style.top=Math.max(30,Math.min(a.height-40,y))+'px';d.onclick=e=>{e.stopPropagation();sc.querySelectorAll('.rnamechip').forEach(z=>z.remove());festaOpen(id)};sc.appendChild(d);setTimeout(()=>d.remove(),5000)}
+const FESTA_DIZ={'pet-gato':['Prrr…','Prrrrr… 😽','Aí, atrás da orelha!','PRRRRRRR 💛'],'pet-caramelo':['*abana o rabo*','Au! Mais! 🐶','*barriga para cima*','Melhor amigo para sempre 💛'],'pet-papagaio':['Currupaco!','Cafuné! 🦜','*arrepia as penas*','Te amo! Currupaco! 💛'],'pet-tartaruga':['…','*estica o pescoço*','*fecha os olhinhos*','*sorriso de tartaruga* 💛']};
+function festaOpen(id){const it=RIT[id];if(!it)return;const nm=petNome(id)||it.n;
+  zoomOpen(`<div class="rzlist festz"><h3>🤚 ${esc(nm)}</h3><p class="hint">${roomDebt()?'Tem fome, mas aceita mimos. Não te esqueças das contas!':'Passa o dedo devagarinho por cima.'}</p><div class="festarea"><div class="festpet">${itemThumb(it)}</div></div><div class="festdiz">&nbsp;</div><div class="festbar"><i></i></div></div>`,'sheet');
+  const ar=document.querySelector('.festarea');if(!ar)return;const diz=document.querySelector('.festdiz'),bar=document.querySelector('.festbar i'),pet=ar.querySelector('.festpet'),F=FESTA_DIZ[id]||['🐾','Que bom!','Mais!','💛'];
+  let down=0,lx=0,ly=0,v=0,acc=0,step=-1,off=0;
+  ar.onpointerdown=e=>{down=1;lx=e.clientX;ly=e.clientY;try{ar.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault()};
+  ar.onpointerup=ar.onpointercancel=()=>{down=0;pet.classList.remove('on')};
+  ar.onpointermove=e=>{if(!down&&e.pointerType!=='mouse')return;if(!down){lx=e.clientX;ly=e.clientY;return}const d=Math.min(60,Math.hypot(e.clientX-lx,e.clientY-ly));lx=e.clientX;ly=e.clientY;if(!d)return;
+    v=Math.min(100,v+d/28);acc+=d;pet.classList.add('on');clearTimeout(off);off=setTimeout(()=>pet.classList.remove('on'),250);bar.style.width=v+'%';
+    if(acc>70){acc=0;const r=ar.getBoundingClientRect(),h=document.createElement('span');h.className='festh';h.textContent=['💛','🧡','❤️','✨'][Math.random()*4|0];h.style.left=(e.clientX-r.left)+'px';h.style.top=(e.clientY-r.top)+'px';ar.appendChild(h);setTimeout(()=>h.remove(),1100);if(navigator.vibrate)try{navigator.vibrate(8)}catch(x){}}
+    const k=v>=100?3:v>=65?2:v>=35?1:v>=8?0:-1;if(k>step){step=k;diz.textContent=F[k];if(k===3){confetti(24);v=100}}}}
+
+/* ======================= 🎨 DESENHA E ADIVINHA ======================= */
+const garGet=salaRead('gar'),garPatch=salaWrite('gar');
+const GAR_DUR=75,GAR_PAPEL='#efe2c8',GAR_CORES=['#2a1a12','#8a4b26','#c8352a','#e8742c','#e8b52a','#2f7d55','#1f5c8a','#8e44d6','#e58a8a',GAR_PAPEL];
+const garShuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+/* fáceis de rabiscar e com piada; cada grupo tem o mesmo boneco, as 4 respostas saem do mesmo grupo */
+const GAR_IDEIAS=[
+ ['Gato de óculos de sol','Gato com bigode gigante','Gato preso numa caixa','Gato a pescar','Gato com um chapéu de festa','Gato a ressonar'],
+ ['Cão de chinelos','Cão a andar de skate','Cão com um balão','Cão a comer uma pizza','Cão com uma coroa','Cão a fazer xixi num poste'],
+ ['Peixe de chapéu','Peixe fumador de cachimbo','Peixe apaixonado','Peixe com pernas','Peixe dentro de um copo','Peixe com óculos'],
+ ['Sol a suar','Sol de óculos escuros','Sol a chorar','Sol a dormir com uma touca','Sol com a língua de fora','Sol com auscultadores'],
+ ['Banana a dançar','Banana de gravata','Banana a escorregar','Banana apaixonada','Banana a dormir','Banana de biquíni'],
+ ['Boneco a levar com um coco','Boneco a escorregar numa casca','Boneco agarrado a um balão','Boneco com o cabelo em pé','Boneco a dormir na rede','Boneco com um pé gigante'],
+ ['Caracol com um foguetão','Caracol de capacete','Caracol com casa de dois andares','Caracol numa corrida','Caracol com uma mala','Caracol de laço'],
+ ['Fantasma com frio','Fantasma de chapéu','Fantasma a comer gelado','Fantasma assustado','Fantasma de férias','Fantasma a cantar'],
+ ['Porco com asas','Porco de tutu','Porco na banheira','Porco com um mealheiro','Porco de gravata','Porco a soprar uma vela'],
+ ['Galinha de patins','Galinha a pôr um ovo quadrado','Galinha de óculos','Galinha com um guarda-chuva','Galinha rockeira','Galinha em cima de uma vaca'],
+ ['Lua a ressonar','Lua com aparelho nos dentes','Lua a comer queijo','Lua de bigode','Lua a piscar o olho','Lua com um penso'],
+ ['Boneco com um balde na cabeça','Boneco a fugir de uma abelha','Boneco careca com um só cabelo','Boneco preso numa melancia','Boneco com sapatos de palhaço','Boneco a espirrar'],
+ ['Polvo a lavar a loiça','Polvo com oito meias','Polvo a fazer malabarismo','Polvo de chapéu de cozinheiro','Polvo a chorar','Polvo com um bebé polvo'],
+ ['Coco de óculos','Coco a rir','Coco de capacete','Coco com uma palhinha na cabeça','Coco apaixonado','Coco zangado']];
+const garTxt=(c,i)=>(GAR_IDEIAS[c.g]||[])[i]||'';
+/* o que já saiu a esta pessoa neste aparelho, do mais antigo para o mais recente */
+const vistoLer=k=>{try{return JSON.parse(localStorage.getItem(k+':'+myPid())||'[]')}catch(e){return []}};
+const vistoPor=(k,xs)=>{try{localStorage.setItem(k+':'+myPid(),JSON.stringify([...vistoLer(k).filter(x=>!xs.includes(x)),...xs]))}catch(e){}};
+/* por ordem: primeiro o que nunca saiu (baralhado), depois o que saiu há mais tempo */
+const porFrescura=(k,l,id)=>{const v=vistoLer(k);return garShuf(l).sort((a,b)=>v.indexOf(id(a))-v.indexOf(id(b)))};
+function garCards(n){const tudo=[];GAR_IDEIAS.forEach((G_,g)=>G_.forEach((_,a)=>tudo.push({g,a})));
+  const fila=porFrescura('garVistos',tudo,c=>garTxt(c,c.a)),out=[];
+  while(out.length<n&&fila.length){const ant=out.slice(-2).map(c=>c.g);let k=fila.findIndex(c=>!ant.includes(c.g));if(k<0)k=0;const [c]=fila.splice(k,1);
+    out.push({...c,o:garShuf([c.a,...garShuf(GAR_IDEIAS[c.g].map((_,i)=>i).filter(i=>i!==c.a)).slice(0,3)])})}
+  return out}
+const garMe=()=>({n:(ME&&ME.n)||'?',e:(ME&&ME.e)||'🙂',r:-1,s:[],g:null,gt:0});
+async function garCreate(){if(!(db&&db.cloud)){toast('Sem ligação: o multijogador precisa de internet');return}const code=await salaNewCode();L.gar={code,host:1,data:null};L.screen='gar';render();scrollTo(0,0);
+  try{await garPatch(code,{meta:{host:myPid(),state:'lobby'},['p_'+myPid()]:garMe()});garPoll()}catch(e){toast('Não deu para criar a sala')}}
+async function garJoin(){const code=String((document.getElementById('garIn')||{}).value||'').trim().toUpperCase();if(code.length!==4){toast('O código tem 4 letras');return}
+  try{const d=await garGet(code);if(!d||!d.meta){toast('Não encontrei essa sala');return}if(d.meta.state!=='lobby'&&!d.pl[myPid()]){toast('Esse jogo já começou');return}L.gar={code,host:d.meta.host===myPid()?1:0,data:d};if(!d.pl[myPid()])await garPatch(code,{['p_'+myPid()]:garMe()});L.screen='gar';render();scrollTo(0,0);garPoll()}catch(e){toast('Não deu para entrar')}}
+function garLeave(){const G_=L.gar;if(G_)clearTimeout(G_.to);L.gar=null;L.screen='amigoModes';render();scrollTo(0,0)}
+async function garPoll(){const M=L.gar;if(!M)return;clearTimeout(M.to);if(L.screen!=='gar'){L.gar=null;return}
+  try{const d=await garGet(M.code);if(d&&d.meta&&L.gar===M){const m=M.data&&M.data.meta;if(!m||d.meta.v>=(m.v||0)||d.meta.v==null)M.data=d;garDraw();garHost()}}catch(e){}
+  if(L.gar===M)M.to=setTimeout(garPoll,1100)}
+const garRole=()=>{const M=L.gar,m=M.data.meta;return m.order[m.r%m.order.length]};
+async function garMeta(meta){const M=L.gar;meta.v=(meta.v||0)+1;M.data.meta=meta;garDraw();try{await garPatch(M.code,{meta})}catch(e){toast('Sem ligação, tenta outra vez')}}
+function garStart(){const M=L.gar,ids=Object.keys(M.data.pl);if(!M.host||ids.length<2)return;const order=garShuf(ids),n=Math.min(12,Math.max(6,ids.length*3));
+  garMeta({...M.data.meta,state:'play',order,r:0,cards:garCards(n),t0:Date.now(),sc:{}})}
+/* o anfitrião fecha a ronda quando todos responderam ou o tempo acaba */
+function garHost(){const M=L.gar;if(!M||!M.host||!M.data)return;const m=M.data.meta;if(m.state!=='play')return;const dr=garRole(),c=m.cards[m.r],left=GAR_DUR-(Date.now()-m.t0)/1000;
+  const gs=Object.entries(M.data.pl).filter(([id])=>id!==dr);if(left>0&&!gs.every(([,p])=>p.r===m.r&&p.g!=null))return;
+  const sc={...m.sc},got={};gs.forEach(([id,p])=>{if(p.r===m.r&&p.g===c.a){const pts=50+Math.max(0,Math.round(GAR_DUR-(p.gt-m.t0)/1000));got[id]=pts;sc[id]=(sc[id]||0)+pts;sc[dr]=(sc[dr]||0)+40}});
+  garMeta({...m,state:'reveal',sc,got})}
+function garNext(){const M=L.gar,m=M.data.meta;if(!M.host)return;if(m.r+1>=m.cards.length)return garMeta({...m,state:'end'});garMeta({...m,state:'play',r:m.r+1,t0:Date.now(),got:{}})}
+function garAgain(){const M=L.gar;if(M.host)garMeta({...M.data.meta,state:'lobby',sc:{}})}
+function garOpt(c,i){return `<span>${esc(garTxt(c,i))}</span>`}
+function garRank(){const M=L.gar,m=M.data.meta,sc=m.sc||{};return Object.entries(M.data.pl).map(([id,p])=>({id,...p,pts:sc[id]||0})).sort((a,b)=>b.pts-a.pts)}
+const garRows=big=>garRank().map((p,i)=>`<div class="bkmrow ${p.id===myPid()?'me':''}"><span class="ddpos">${big?(['🥇','🥈','🥉'][i]||i+1):esc(p.e)}</span>${big?`<span class="bkmav">${esc(p.e)}</span>`:''}<b>${esc(p.n)}</b><span class="bkmm">${p.pts} pts${!big&&L.gar.data.meta.got&&L.gar.data.meta.got[p.id]?` (+${L.gar.data.meta.got[p.id]})`:''}</span></div>`).join('');
+function garDraw(force){const M=L.gar,w=document.getElementById('gar');if(!M||!w)return;const d=M.data;
+  if(!d){w.innerHTML='<div class="panel wait"><div class="minirecord"></div></div>';return}const m=d.meta,me=myPid();
+  const key=[m.state,m.r,m.t0,m.state==='lobby'?Object.keys(d.pl).join():'',m.state==='play'&&M.myG!=null&&M.myR===m.r?M.myG:''].join('|');
+  if(force||w.dataset.k!==key){w.dataset.k=key;
+    if(m.state==='lobby')w.innerHTML=`<div class="tot-head"><div class="mono" style="color:var(--muted)">desenha e adivinha</div><h2>Quem adivinha o rabisco?</h2><div class="sub">À vez, um desenha e os outros escolhem a resposta certa. Quanto mais depressa, mais pontos.</div></div>
+      <div class="bkmcode"><small>código da sala</small><b>${esc(M.code)}</b><span>Diz este código a quem vai jogar.</span></div>
+      <div class="panel mt bkmlist">${Object.entries(d.pl).map(([id,v])=>`<div class="bkmrow"><span class="bkmav">${esc(v.e)}</span><b>${esc(v.n)}</b>${id===me?'<em class="me">tu</em>':''}</div>`).join('')}</div>
+      <div class="actions">${M.host?`<button class="btn" ${Object.keys(d.pl).length<2?'disabled':''} onclick="garStart()">${Object.keys(d.pl).length<2?'À espera de mais alguém…':'▶ Começar'}</button>`:'<p class="hint">À espera que o anfitrião comece…</p>'}<button class="btn ghost" onclick="garLeave()">← Sair da sala</button></div>`;
+    else if(m.state==='end')w.innerHTML=`<div class="tot-head"><div class="mono" style="color:var(--muted)">fim do jogo</div><h2>🏆 ${esc(garRank()[0].n)}</h2></div><div class="panel bkmlist">${garRows(1)}</div><div class="actions">${M.host?'<button class="btn" onclick="garAgain()">🔁 Jogar outra vez</button>':''}<button class="btn ghost" onclick="garLeave()">← Sair da sala</button></div>`;
+    else{const c=m.cards[m.r],dr=garRole(),mine=dr===me,who=d.pl[dr]||{n:'?',e:'🙂'},rev=m.state==='reveal';
+      if(M.myR!==m.r){vistoPor('garVistos',[garTxt(c,c.a)]);M.myR=m.r;M.myG=null;M.s=[];M.dirty=0;M.cor=GAR_CORES[0];M.esp=10;const p=d.pl[me];if(p&&p.r===m.r){M.s=p.s||[];M.myG=p.g}}
+      const top=`<div class="garhd"><span>ronda ${m.r+1}/${m.cards.length}</span><b>${mine?'És tu a desenhar':esc(who.e+' '+who.n)+' está a desenhar'}</b><span class="gart"></span></div>`;
+      const alvo=mine&&!rev?`<div class="garalvo"><span>Desenha: <b>${esc(garTxt(c,c.a))}</b><small>sem letras nem números!</small></span></div>`:'';
+      const tools=mine&&!rev?`<div class="gartools">${GAR_CORES.map(k=>`<button class="garc ${k===M.cor?'on':''} ${k===GAR_PAPEL?'borr':''}" style="background:${k}" onclick="garCor('${k}',this)" aria-label="${k===GAR_PAPEL?'borracha':'cor'}">${k===GAR_PAPEL?'🧽':''}</button>`).join('')}<span class="garbr"></span>${[5,10,24].map(n=>`<button class="gare ${n===10?'on':''}" onclick="garEsp(${n},this)"><i style="width:${n*.8+3}px;height:${n*.8+3}px"></i></button>`).join('')}<button class="btn ghost sm" onclick="garUndo()">↩︎ Anular</button><button class="btn ghost sm" onclick="garClear()">🗑️ Limpar</button></div>`:'';
+      const opts=!mine&&!rev?`<div class="garops ${c.k}">${c.o.map(i=>`<button class="${M.myG===i?'on':''}" ${M.myG!=null?'disabled':''} onclick="garGuess(${i})">${garOpt(c,i)}</button>`).join('')}</div>${M.myG!=null?'<p class="hint center">Resposta enviada. À espera dos outros…</p>':''}`:'';
+      const res=rev?`<div class="garres ${c.k}"><div class="garcerta">${garOpt(c,c.a)}</div><div class="panel bkmlist">${garRows(0)}</div>${M.host?`<button class="btn" onclick="garNext()">${m.r+1>=m.cards.length?'🏆 Ver quem ganhou':'Próxima ronda →'}</button>`:'<p class="hint center">À espera do anfitrião…</p>'}</div>`:'';
+      w.innerHTML=`<div class="gar ${rev?'rev':''}">${top}${alvo}<canvas class="garcv" width="1000" height="1000"></canvas>${tools}${opts}${res}<button class="linkbtn garsair" onclick="garLeave()">sair da sala</button></div>`;
+      if(mine&&!rev)garBind(w.querySelector('canvas'));scrollTo(0,0)}}
+  if(m.state==='play'||m.state==='reveal'){const dr=garRole(),p=d.pl[dr],cv=w.querySelector('.garcv'),t=w.querySelector('.gart');
+    if(cv)garPaint(cv,dr===me?M.s:(p&&p.r===m.r?p.s:[]));if(t)t.textContent=m.state==='play'?'⏱ '+Math.max(0,Math.ceil(GAR_DUR-(Date.now()-m.t0)/1000))+' s':''}}
+function garPaint(cv,st){const g=cv.getContext('2d');g.fillStyle=GAR_PAPEL;g.fillRect(0,0,1000,1000);g.lineCap=g.lineJoin='round';
+  for(const [c,w,q] of st||[]){g.strokeStyle=c;g.lineWidth=w*(c===GAR_PAPEL?3:1.4);g.beginPath();g.moveTo(q[0],q[1]);if(q.length<4)g.lineTo(q[0]+.1,q[1]);for(let i=2;i<q.length;i+=2)g.lineTo(q[i],q[i+1]);g.stroke()}}
+function garBind(cv){let cur=null;const M=L.gar;const pt=e=>{const r=cv.getBoundingClientRect();return [Math.round((e.clientX-r.left)/r.width*1000),Math.round((e.clientY-r.top)/r.height*1000)]};
+  const total=()=>M.s.reduce((a,x)=>a+x[2].length,0);
+  cv.onpointerdown=e=>{e.preventDefault();if(total()>12000){toast('O papel está cheio!');return}try{cv.setPointerCapture(e.pointerId)}catch(x){}cur=[M.cor,M.esp,pt(e)];M.s.push(cur);garPaint(cv,M.s);garSend()};
+  cv.onpointermove=e=>{if(!cur)return;const [x,y]=pt(e),q=cur[2];if(Math.hypot(x-q[q.length-2],y-q[q.length-1])<7||total()>12000)return;q.push(x,y);garPaint(cv,M.s);garSend()};
+  cv.onpointerup=cv.onpointercancel=()=>{cur=null;garSend()}}
+function garSend(){const M=L.gar;if(!M)return;M.dirty=1;if(M.sending)return;M.sending=1;setTimeout(async()=>{if(L.gar!==M)return;M.dirty=0;const p={...garMe(),r:M.myR,s:M.s};M.data.pl[myPid()]=p;try{await garPatch(M.code,{['p_'+myPid()]:p})}catch(e){M.dirty=1}M.sending=0;if(M.dirty)garSend()},700)}
+function garCor(c,b){L.gar.cor=c;document.querySelectorAll('.garc').forEach(x=>x.classList.toggle('on',x===b))}
+function garEsp(n,b){L.gar.esp=n;document.querySelectorAll('.gare').forEach(x=>x.classList.toggle('on',x===b))}
+function garUndo(){L.gar.s.pop();garDraw();garSend()}
+function garClear(){L.gar.s=[];garDraw();garSend()}
+async function garGuess(i){const M=L.gar;if(!M||M.myG!=null)return;M.myG=i;const p={...garMe(),r:M.myR,g:i,gt:Date.now()};M.data.pl[myPid()]=p;garDraw();
+  try{await garPatch(M.code,{['p_'+myPid()]:p})}catch(e){M.myG=null;garDraw();toast('Não deu para enviar, tenta outra vez')}}
+
+
+/* ======================= 📈 QUAL É MAIS OUVIDA? =======================
+   Popularidade no Deezer (campo «rank» da pesquisa pública, 0 a 1 000 000), recolhida em 1/12/2026. Mostra-se de 0 a 100. */
+const VZ_POP={"Amor":782358,"Anjo Azul":134011,"Preciso Dizer Que Te Amo":544890,"Samurai":629581,"Me Chamando de Paixão":600633,"Oba, Lá Vem Ela":614528,"Is It a Crime":810590,"Eres Tu":275787,"Tiempos De Amar":180011,"Flor do Medo":530863,"Vive":566919,"Casinha de Sapê":413620,"Meu Talismã":585125,"BB (Garupa de Moto Amarela)":324097,"Sinais de Fogo":710262,"Deixa Tudo Como Tá (Ao Vivo)":609478,"Samba de Verão":610414,"Sol do Meu Amanhecer":440176,"Lembrei de Nós":792316,"Oceano":709709,"Eu Te Devoro":664421,"Se...":761749,"Linha do Equador":652938,"Meu Bem Querer":495674,"Amante Amado":535487,"Mania de Você":636616,"Que Nem Maré":653120,"Homem-Aranha":669032,"Nem um Dia":638082,"Devaneio":519122,"Pétala":553256,"Meu":479267,"Faz Parte do Meu Show":607618,"Monalisa":665075,"Preciso Me Encontrar":608600,"Trem das Onze":584900,"Menina Mulher da Pele Preta":551977,"Construção":640371,"Cálice":574060,"Valsinha":463502,"Homem com H":548986,"Sina":664176,"Codinome Beija-Flor":643277,"É Você":614104,"Amor I Love You":439250,"Flor de Tangerina":595591,"Tropicana (Morena Tropicana)":433352,"Bom Dia, Boa Tarde, Boa Noite":286800,"O Velho e a Flor":639656,"Malandragem":687562,"Desastre Mental":304244,"A Ilha":370538,"Você Bem Sabe":517199,"Que Maravilha":357555,"Amado":719276,"Ela Une Todas as Coisas":612402,"Domingo":359084,"Maria, Maria":598691,"A Loba":649226,"Você Me Vira a Cabeça":635286,"Lança Perfume":634201,"Outono":500451,"Um Trem para as Estrelas":433461,"Quase um Segundo":572160,"Lágrimas Negras":424673,"Última Vez":200308,"João e Maria":569684,"Luiza":238345,"Quero Esquecer Você":344481,"O Tempo Não Pára":676425,"Navio":270065,"O Que É, O Que É?":590981,"Eu Te Amo":324336,"Naquela Mesa":618558,"Chove Chuva":645812,"Pela Luz dos Olhos Teus":329498,"Garota de Ipanema":387441,"Pedaço de Mim":363422,"Alívio":366007,"Evolution":606282,"Não Sei Dançar":539329,"Olha":531567,"Alô, Alô Marciano":509597,"Apenas um Rapaz Latino-Americano":604439,"Sereia":608761,"Metamorfose Ambulante":698147,"O Nosso Amor a Gente Inventa":506280,"Cabide":570658,"Quem Não Quer Sou Eu":541341,"Eduardo e Mônica":723003,"Presente de um Beija-Flor":658483,"Nada por Mim (Ao Vivo)":273013,"O Segundo Sol":686683,"Espelhos d'Água":369943,"Eu Sei Que Vou Te Amar":372907,"Há Beleza em Tudo Isso":178098,"Apesar de Você":609983,"Magnólia":494169,"Por Causa de Você, Menina":479771,"O Telefone Tocou Novamente":567773,"Bebete Vãobora":461457,"Taj Mahal":517669,"Falador Passa Mal":595309,"Tive Razão":538003,"Essa Moça Tá Diferente":641106,"Tomara":263272,"Deixa pra Lá":410611,"Gente Humilde":278464,"Cadê Tereza":387636,"Domingas":466654,"Amiga da Minha Mulher":674275,"Mina do Condomínio":660793,"Burguesinha":679701,"Sorri, Sou Rei":713843,"Samba Rock":424496,"Felicidade":572646,"Mina Feia":423760,"Take It Easy My Brother Charles":580627,"A Doida":403377,"Deixa Acontecer":682661,"Coração Partido (Corazón Partío)":863162,"Até Que Durou (Ao Vivo)":727168,"Só Depois":545094,"Deixa Alagar (Ao Vivo)":731106,"Só Vai de Camarote (Ao Vivo)":589126,"Será Que É Amor (Ao Vivo)":589873,"Dia de Comemorar":329227,"Véia":332212,"Carolina":423985,"Ela É Bipolar":351372,"Faixa de Contorno":235622,"Que Pena (Ela Já Não Gosta Mais de Mim)":449232,"O Show Tem Que Continuar":473753,"Pé na Areia":634777,"Coração Radiante":546723,"Meu Lugar":657456,"Carolina, Carol Bela":616951,"País Tropical":630946,"Trabalhador":270834,"Auto-Reverse":771753,"Trilha do Amor (Ao Vivo)":536385,"Japonesa":331867,"Balança Pema":349978,"Enamorado":268026,"O Descobridor dos Sete Mares":655031,"Roda Viva":527047,"Cigana":504429,"Azul":575243,"A Beleza É Você Menina":537241,"Onde Anda Você":588580,"Como Tudo Deve Ser":798368};
+const vzRec=()=>+((profGet(myPid()).st||{}).vzRec)||0;
+const vzPts=i=>Math.round(VZ_POP[SONGS[i][0]]/1e4);
+function vzOpen(){L.vz=null;L.screen='vz';render();scrollTo(0,0)}
+/* o par nunca fica empatado no número que se vê (diferença mínima de 3 pontos; aperta com a série) */
+function vzPar(){const V=L.vz,min=3,max=V.ok<4?40:V.ok<9?20:12;
+  const l=porFrescura('vzVistos',SONGS.map((_,i)=>i).filter(i=>VZ_POP[SONGS[i][0]]),i=>SONGS[i][0]).filter(i=>!V.seen.has(i));
+  if(l.length<2){V.seen.clear();return vzPar()}
+  const a=l[0],d=i=>Math.abs(vzPts(i)-vzPts(a));let b=l.slice(1).find(i=>d(i)>=min&&d(i)<=max);if(b==null)b=l.slice(1).find(i=>d(i)>=min);
+  if(b==null){V.seen.add(a);return vzPar()}
+  V.seen.add(a);V.seen.add(b);vistoPor('vzVistos',[SONGS[a][0],SONGS[b][0]]);V.par=Math.random()<.5?[a,b]:[b,a];V.sel=null}
+function vzStart(){L.vz={vidas:3,ok:0,seen:new Set(),end:0};vzPar();render()}
+function vzPick(k){const V=L.vz;if(!V||V.sel!=null||V.end)return;V.sel=k;const [a,b]=V.par,certo=vzPts(V.par[k])>vzPts(V.par[1-k]);V.certo=certo;if(certo)V.ok++;else V.vidas--;
+  if(navigator.vibrate)try{navigator.vibrate(certo?12:[40,40,40])}catch(e){}render();
+  setTimeout(()=>{if(L.vz!==V||L.screen!=='vz')return;if(V.vidas<=0){V.end=1;V.best=V.ok>vzRec();topAdd('vz',V.ok);profMax('vzRec',V.ok);try{partDia()}catch(e){}render();if(V.best&&V.ok)confetti(40)}else{vzPar();render()}},1900)}
+function vzScreen(){const V=L.vz,back=`<button class="btn ghost" onclick="L.vz=null;L.screen='cpuModes';render();scrollTo(0,0)">← Voltar</button>`;
+  if(!V)return `<div class="tot-head"><div class="mono" style="color:var(--muted)">popularidade no Deezer</div><h2>Qual é mais ouvida?</h2><div class="sub">Duas músicas: toca na que é mais popular no Deezer. Tens 3 vidas e, quanto mais acertas, mais renhido fica.</div></div>
+    <div class="panel" style="text-align:center">${vzRec()?`<p>🏅 O teu recorde: <b>${vzRec()}</b> certas</p>`:'<p>Ainda não tens recorde.</p>'}<div class="actions"><button class="btn" onclick="vzStart()">▶ Começar</button>${back}</div></div>`;
+  if(V.end)return `<div class="tot-head"><div class="mono" style="color:var(--muted)">acabaram as vidas</div><h2>${V.ok} ${V.ok===1?'certa':'certas'}</h2><div class="sub">${V.best&&V.ok?'🏅 Novo recorde!':'O teu recorde: '+vzRec()}</div></div><div class="actions"><button class="btn" onclick="vzStart()">🔁 Jogar outra vez</button>${back}</div>`;
+  const card=k=>{const i=V.par[k],x=song(i),rev=V.sel!=null,top=vzPts(i)>vzPts(V.par[1-k]);return `<button class="vzc ${rev?(top?'top':'low'):''} ${V.sel===k?'sel':''}" onclick="vzPick(${k})" ${rev?'disabled':''}>${cimg(x)}<span class="vzn"><b>${esc(x.t)}</b><small>${esc(x.a)}</small></span><span class="vzv">${rev?`<b>${vzPts(i)}</b><small>de 100</small>`:'?'}</span></button>`};
+  return `<div class="vz"><div class="vzhd"><span>${'❤️'.repeat(V.vidas)}${'🖤'.repeat(3-V.vidas)}</span><b>Qual é mais ouvida?</b><span>✓ ${V.ok}</span></div>${card(0)}<div class="vzou">${V.sel==null?'ou':V.certo?'Certo! 🎉':'Era a outra 😬'}</div>${card(1)}<p class="vzfonte">popularidade no Deezer</p><button class="linkbtn" onclick="L.vz=null;render()">desistir</button></div>`}
+
 </script>
 <script>/* aviso de versão nova: compara com o index.html publicado e oferece atualizar */
-const BUILD='1796052873';
+const BUILD='1796130350';
 (function(){let shown=0;async function chk(){if(shown||document.hidden)return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text(),m=t.match(/const BUILD='(\d+)'/);
  if(m&&m[1]!==BUILD){shown=1;const d=document.createElement('button');d.className='newver';d.textContent='✨ Há uma versão nova do jogo · tocar para atualizar';d.onclick=()=>location.reload();document.body.appendChild(d)}}catch(e){}}
  setTimeout(chk,4000);setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
