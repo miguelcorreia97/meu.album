@@ -6343,14 +6343,14 @@ function rulesBox(md){
 
 /* ======== ações ======== */
 /* ======== 🔒 código de 4 algarismos por perfil ========
-   Guardado (baralhado) em perfis/pin-<id>. Cada aparelho lembra-se só da última pessoa que lá escreveu o código.
-   Esqueceu-se do código: apagar o documento pin-<id> na consola do Firebase. */
+   Guardado (baralhado) em perfis/u-pin-<id> (as regras do Firestore só aceitam p0, p1 e u-…). Cada aparelho lembra-se só da última pessoa que lá escreveu o código.
+   Esqueceu-se do código: apagar o documento u-pin-<id> na consola do Firebase. */
 const PIN_KEY='pinAqui';
 function pinHash(id,c){let h=2166136261;const t='meu-album|'+id+'|'+c;for(let n=0;n<500;n++)for(let k=0;k<t.length;k++){h^=t.charCodeAt(k)+n;h=Math.imul(h,16777619)>>>0}return h.toString(36)}
 const pinMem=()=>{try{return JSON.parse(localStorage.getItem(PIN_KEY)||'null')}catch(e){return null}};
 const pinKeep=(id,h)=>{try{localStorage.setItem(PIN_KEY,JSON.stringify({id,h}))}catch(e){}};
-async function pinFetch(id){try{const r=await fetch(PROF_URL('pin-'+id),{cache:'no-store'});if(r.status===404)return {h:null};if(!r.ok)return null;const j=await r.json();return {h:j.fields.d.stringValue}}catch(e){return null}}
-async function pinCreate(id,h){try{const r=await fetch(PROF_URL('pin-'+id)+'&currentDocument.exists=false',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{d:{stringValue:h},at:{stringValue:new Date().toISOString()}}})});return r.ok}catch(e){return false}}
+async function pinFetch(id){try{const r=await fetch(PROF_URL('u-pin-'+id),{cache:'no-store'});if(r.status===404)return {h:null};if(!r.ok)return null;const j=await r.json();return {h:j.fields.d.stringValue}}catch(e){return null}}
+async function pinCreate(id,h){try{const r=await fetch(PROF_URL('u-pin-'+id)+'&currentDocument.exists=false',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{d:{stringValue:h},at:{stringValue:new Date().toISOString()}}})});return r.ok}catch(e){return false}}
 function setMe(id){if(!PLAYERS[id])return;if(!(db&&db.cloud))return pinEnter(id);pinOpen(id)}
 async function pinOpen(id){const P0=L.pin={id,mode:'wait',buf:'',msg:''};L.newP=null;L.err='';render();scrollTo(0,0);
   const r=await pinFetch(id),m=pinMem();if(L.pin!==P0)return;
@@ -6365,7 +6365,7 @@ async function pinDone(P0){if(L.pin!==P0)return;const c=P0.buf,id=P0.id;P0.buf='
   else if(P0.mode==='again'){
     if(c!==P0.first){P0.mode='new';P0.msg='Não eram iguais. Escolhe outra vez.'}
     else{const h=pinHash(id,c);if(await pinCreate(id,h)){if(L.pin!==P0)return;pinKeep(id,h);return pinEnter(id)}
-      if(L.pin!==P0)return;return pinOpen(id)}}
+      if(L.pin!==P0)return;await pinOpen(id);if(L.pin&&L.pin.mode==='new'){L.pin.msg='Não consegui guardar o código. Tenta outra vez.';render()}return}}
   else{const h=pinHash(id,c);if(h===P0.h){pinKeep(id,h);return pinEnter(id)}
     P0.bad=(P0.bad||0)+1;P0.msg='Código errado.';if(P0.bad%5===0){P0.lock=Date.now()+30000;P0.msg='Muitas tentativas. Espera meio minuto.'}}
   P0.busy=0;render()}
@@ -7105,7 +7105,7 @@ function vzScreen(){const V=L.vz,back=`<button class="btn ghost" onclick="L.vz=n
 
 </script>
 <script>/* aviso de versão nova: compara com o index.html publicado e oferece atualizar */
-const BUILD='1796130350';
+const BUILD='1796130648';
 (function(){let shown=0;async function chk(){if(shown||document.hidden)return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text(),m=t.match(/const BUILD='(\d+)'/);
  if(m&&m[1]!==BUILD){shown=1;const d=document.createElement('button');d.className='newver';d.textContent='✨ Há uma versão nova do jogo · tocar para atualizar';d.onclick=()=>location.reload();document.body.appendChild(d)}}catch(e){}}
  setTimeout(chk,4000);setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
