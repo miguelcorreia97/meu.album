@@ -2838,6 +2838,9 @@ function notify(prev){
 
 /* ======== modo web (GitHub Pages): ligação direta entre os dois telemóveis ======== */
 /* top 5 online (Firebase Firestore, versão web) */
+/* pedidos automáticos à base de dados: abrandam com o jogo em segundo plano ou parado (poupa a quota gratuita do Firestore) */
+let _act=Date.now();['pointerdown','keydown','touchstart'].forEach(e=>addEventListener(e,()=>{_act=Date.now()},{passive:true,capture:true}));
+function pollMs(ms){return document.hidden?Math.max(ms,20000):(Date.now()-_act>600000?Math.max(ms,30000):ms)}
 const FS_URL='https://firestore.googleapis.com/v1/projects/meualbum-ace50/databases/(default)/documents/albuns',FS_KEY='AIzaSyBrqsIqD9SF4QWkLrRb94TaWvvmMTkCgd4';
 function fsVal(v){if(v===null||v===undefined)return {nullValue:null};if(typeof v==='boolean')return {booleanValue:v};if(typeof v==='number')return Number.isInteger(v)?{integerValue:String(v)}:{doubleValue:v};if(Array.isArray(v))return {arrayValue:{values:v.map(fsVal)}};return {stringValue:String(v)}}
 function fsGet(f){if(!f)return null;if('integerValue' in f)return +f.integerValue;if('doubleValue' in f)return f.doubleValue;if('booleanValue' in f)return f.booleanValue;if('stringValue' in f)return f.stringValue;if('arrayValue' in f)return (f.arrayValue.values||[]).map(fsGet);return null}
@@ -2885,7 +2888,7 @@ function makeP2PDb(){
       onSnapshot:(fn)=>{(subs[p]=subs[p]||[]).push(fn);setTimeout(()=>fn(snapOf(p)),0);return()=>{subs[p]=(subs[p]||[]).filter(f=>f!==fn)}}}),
     collection:()=>{let lim=99;const q={orderBy:()=>q,limit:n=>{lim=n;return q},
       get:async()=>({docs:Object.entries(albuns).map(([id,d])=>({id,exists:true,data:()=>d})).sort((a,b)=>b.data().score-a.data().score).slice(0,lim)}),
-      onSnapshot:fn=>{const f=()=>q.get().then(fn);albSubs.add(f);f();cloudSync();const iv=setInterval(cloudSync,20000);return()=>{albSubs.delete(f);clearInterval(iv)}}};return q}};
+      onSnapshot:fn=>{const f=()=>q.get().then(fn);albSubs.add(f);f();cloudSync();const iv=setInterval(()=>{if(!document.hidden)cloudSync()},60000);return()=>{albSubs.delete(f);clearInterval(iv)}}};return q}};
   return api;
 }
 
@@ -2908,7 +2911,7 @@ function makeCloudDb(){
     try{const r=await fetchRoom(code);const c=cache[code];if(!c||c.exists!==r.exists||c.ut!==r.ut){cache[code]=r;emit(code)}}catch(e){}
     if(P_)P_.busy=false}
   function startPoll(code){if(polls[code])return;const P_={busy:false};polls[code]=P_;
-    const tick=()=>{if(!polls[code])return;poll(code).finally(()=>{if(polls[code])P_.t=setTimeout(tick,document.hidden?4000:1200)})};tick()}
+    const tick=()=>{if(!polls[code])return;poll(code).finally(()=>{if(polls[code])P_.t=setTimeout(tick,pollMs(1500))})};tick()}
   function stopPoll(code){const P_=polls[code];if(P_){clearTimeout(P_.t);delete polls[code]}}
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)Object.keys(polls).forEach(poll)});
   function roomDoc(code){return {
@@ -2931,7 +2934,7 @@ function makeCloudDb(){
         if(!r.ok)return;const mine=Date.parse((await r.json()).updateTime);
         const o=await fetch(url(ot),{cache:'no-store'});let on=false;if(o.ok){const t=Date.parse((await o.json()).updateTime);on=mine-t<25000}
         base.onPeer&&base.onPeer(on)}catch(e){}};
-    beat();pres.iv=setInterval(beat,6000)};
+    beat();pres.iv=setInterval(()=>{if(!document.hidden)beat()},10000)};
   return base;
 }
 
@@ -3015,7 +3018,7 @@ async function bdLoad(){if(BD.editing||!QID)return;const q0=QID;
 function boardMount(){const slot=document.getElementById('boardSlot');
   if(!slot){if(BD.poll){clearInterval(BD.poll);BD.poll=null}return}
   slot.appendChild(boardEl());bdMeta();bdStat(BD.stat);
-  if(!BD.poll){bdLoad();BD.poll=setInterval(()=>{if(!document.hidden)bdLoad()},15000)}}
+  if(!BD.poll){bdLoad();BD.poll=setInterval(()=>{if(!document.hidden)bdLoad()},30000)}}
 
 /* ======== reações com emojis durante o jogo ======== */
 const REACTS=['😍','😂','😮','😭','🔥','👏','🤔','😈','🙄','❤️','🌻','🌴'];
@@ -3589,7 +3592,7 @@ function bpmZoom(){const q=roomQ(),me=myPid(),hoje=dayNum(lisNow().ymd),mem=CASA
    <h4>🎯 Jogar ${PART_META} partidas no dia (+${PART_BPM} BPM)</h4>${mem.map(w=>{const st=profGet(w).st||{},v=Math.min(PART_META,+st.pdDay===hoje?(+st.pdHoje||0):0);return row(w,v,PART_META,v>=PART_META?`+${PART_BPM} BPM ganhos hoje`:'Contam todas as partidas, ganhas ou perdidas')}).join('')}
 </div>`,'sheet')}
 function musWho(){const q=roomQ();return CASAL.map(w=>`${plE(w)} ${bpmOf(w,q)>=BPM_DIA?'✓':bpmOf(w,q)+'/'+BPM_DIA}`).join(' · ')}
-setInterval(()=>{if(L.screen!=='quarto')return;sqPull();const s=document.querySelector('.roomscene .roomsvg');if(s&&!L.rPrev&&!document.querySelector('.rplayfx')){const n=lisNow();s.outerHTML=roomSceneInner();const c=document.getElementById('rclock');if(c)c.textContent=n.hh}},30000);
+setInterval(()=>{if(L.screen!=='quarto'||document.hidden)return;sqPull();const s=document.querySelector('.roomscene .roomsvg');if(s&&!L.rPrev&&!document.querySelector('.rplayfx')){const n=lisNow();s.outerHTML=roomSceneInner();const c=document.getElementById('rclock');if(c)c.textContent=n.hh}},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&L.screen==='quarto')sqPull()});
 
 /* ---------- desenho ---------- */
@@ -4474,7 +4477,7 @@ function bdGo(){openRoom();setTimeout(noteZoom,400)}
 function bdNotice(){return bdFresh()?`<button class="bnotice" onclick="bdGo()">💌 Tens um recado novo ${esc(bdFrom(false))} no quadro do quarto — ver</button>`:''}
 setTimeout(()=>{if(db&&db.cloud)bdLoad()},1500);
 setTimeout(()=>{try{if(canEdit())sqPull().then(()=>setTimeout(roomBills,800))}catch(e){}},2500);
-setInterval(()=>{if(!document.hidden&&db&&db.cloud&&!L.rNoteEd)bdLoad()},20000);
+setInterval(()=>{if(!document.hidden&&db&&db.cloud&&!L.rNoteEd)bdLoad()},60000);
 
 
 /* ======== modos a dois (cooperativos): Lado A × Lado B, Na mesma onda, Turno da noite ======== */
@@ -5548,7 +5551,7 @@ function bkNewCust0(){const B=L.bk,crate=B.crate.map(DISCO);let T=BK_T[(bkR()*BK
 function bkMatch(c,k){const d=DISCO(k);if(!d)return false;const T=c.t;if(T.want==='any')return true;if(T.want==='rare')return bkRare(k);if(T.want==='cheap')return bkVal(k)*.85<=c.b;if(T.want==='artist')return d.a===c.a;if(T.want==='style')return (T.st||[]).includes(BK_ART[d.a]);return false}
 function bancaStart(lvl,mp){const R=mp&&mp.seed?rng(hash(mp.seed)):Math.random;const cr=bkDraw(8,null,R);L.bk={lvl:lvl||'normal',goal:BK_GOAL[lvl||'normal'],t0:Date.now(),money:0,sales:[],crate:cr,deco:bkDraw(12,cr,R),phase:'play',best:0,rnd:mp&&mp.seed?R:null,mp:mp?mp.code:null};L.screen='banca';bkNewCust();render();scrollTo(0,0);clearInterval(L.bkT);L.bkT=setInterval(bkTick,200);
   setTimeout(()=>{const s=document.querySelector('.bkstage');if(s)s.classList.add('go')},50)}
-function bkTick(){const B=L.bk;if(!B||B.phase!=='play'||L.screen!=='banca'){clearInterval(L.bkT);return}if(B.mp&&Date.now()-(B.mpT||0)>4000){B.mpT=Date.now();bkmPush(0);bkmPoll()}const left=B.t0+BK_DUR-Date.now();
+function bkTick(){const B=L.bk;if(!B||B.phase!=='play'||L.screen!=='banca'){clearInterval(L.bkT);return}if(B.mp&&Date.now()-(B.mpT||0)>(document.hidden?20000:5000)){B.mpT=Date.now();bkmPush(0);bkmPoll()}const left=B.t0+BK_DUR-Date.now();
   const tb=document.querySelector('.bktime i');if(tb)tb.style.width=Math.max(0,100*left/BK_DUR)+'%';const tl=document.querySelector('.bktime b');if(tl)tl.textContent=Math.max(0,Math.ceil(left/1000))+'s';
   const c=B.cust;if(c&&!c.leaving){const pl=c.arr+c.pat*MOODS[c.mood][3]-Date.now(),pb=document.querySelector('.bkpat i');if(pb)pb.style.width=Math.max(0,100*pl/(c.pat*MOODS[c.mood][3]))+'%';if(pl<=0)bkLeave('⌛ Demoraste muito. Vou-me embora!',false)}
   if(left<=0)bkEnd()}
@@ -5612,7 +5615,7 @@ async function faEntrar(code){if(!(db&&db.cloud))return false;const d=await faGe
   faAbre(code,d.meta.host===me?1:0,d);FAG.on.eu=eu;faPoll();return true}
 async function faPoll(){const A=FAG.on;if(!A)return;clearTimeout(A.to);if(L.screen!=='fa'){faPara();return}
   try{const d=await faGet(A.code);if(d&&d.meta&&FAG.on===A){if(A.eu)d.pl[myPid()]=A.eu;A.data=d;if(A.host&&d.meta.state==='lobby')await faArranca();faPinta()}}catch(e){}
-  if(FAG.on===A)A.to=setTimeout(faPoll,1800)}
+  if(FAG.on===A)A.to=setTimeout(faPoll,pollMs(2500))}
 /* grava a minha parte (uma gravação de cada vez, para não se atropelarem) */
 function faEu(muda){const A=FAG.on;if(!A)return;Object.assign(A.eu,muda);A.data.pl[myPid()]=A.eu;faPinta();const eu=JSON.parse(JSON.stringify(A.eu));
   A.fila=A.fila.then(()=>faPatch(A.code,{['p_'+myPid()]:eu})).catch(()=>toast('Sem ligação: tenta outra vez')).then(()=>{if(A.host&&FAG.on===A&&A.data.meta.state==='lobby')return faArranca()})}
@@ -5677,7 +5680,7 @@ async function djmPush(done){const F=L.fe;if(!F||!F.mp)return;try{await djmPatch
 async function djmVen(v){const M=L.djm;if(!M||!M.host||!M.data)return;const meta={...M.data.meta,ven:+v};M.data.meta=meta;djmDraw();try{await djmPatch(M.code,{meta})}catch(e){}}
 async function djmStart(){const M=L.djm;if(!M||!M.host||!M.data)return;fsCtx();const meta={...M.data.meta,state:'go',t0:Date.now()+6000};try{await djmPatch(M.code,{meta});M.data.meta=meta;djmTickLobby()}catch(e){}}
 async function djmPoll(){const M=L.djm;if(!M)return;clearTimeout(M.to);try{const d=await djmGet(M.code);if(d&&L.djm===M){M.data=d;if(L.screen==='djm')djmDraw();if(L.screen==='festa'&&L.fe&&L.fe.mp===M.code){const el=document.querySelector('.djmlive');if(el)el.innerHTML=djmLive();const r=document.querySelector('.djmres');if(r)r.innerHTML=djmResults()}}}catch(e){}
-  const inGame=L.screen==='festa'&&L.fe&&L.fe.mp===M.code;if(L.djm===M&&(L.screen==='djm'||inGame)){const fin=inGame&&L.fe.ph==='end'&&M.fin;if(!fin)M.to=setTimeout(djmPoll,L.screen==='djm'?1500:3000)}djmTickLobby()}
+  const inGame=L.screen==='festa'&&L.fe&&L.fe.mp===M.code;if(L.djm===M&&(L.screen==='djm'||inGame)){const fin=inGame&&L.fe.ph==='end'&&M.fin;if(!fin)M.to=setTimeout(djmPoll,pollMs(L.screen==='djm'?2000:3000))}djmTickLobby()}
 function djmTickLobby(){const M=L.djm;if(!M||!M.data||!M.data.meta||L.screen!=='djm')return;const m=M.data.meta;if(m.state==='go'){const l=m.t0-Date.now();const el=document.querySelector('.bkmcount');if(el)el.textContent=l>0?`A festa começa em ${Math.ceil(l/1000)}…`:'Música!';
   if(l<=0&&!M.started){M.started=1;fsCtx();feStart(m.ven,{seed:m.seed,code:M.code});setTimeout(()=>djmPoll(),1500)}else if(l>0){clearTimeout(M.ct);M.ct=setTimeout(djmTickLobby,300)}}}
 function djmDraw(){const w=document.querySelector('.bkmw');if(w)w.outerHTML=djmHtml();else render()}
@@ -5710,7 +5713,7 @@ async function bkmJoin(){const c=(document.getElementById('bkmIn')||{}).value;co
 async function bkmPush(done){const B=L.bk;if(!B||!B.mp)return;try{await bkmPatch(B.mp,{['p_'+myPid()]:{...bkmMe(),done:done?1:0}})}catch(e){}}
 async function bkmStart(){const M=L.bkm;if(!M||!M.host||!M.data)return;const meta={...M.data.meta,state:'go',t0:Date.now()+6000};try{await bkmPatch(M.code,{meta});M.data.meta=meta;bkmTickLobby()}catch(e){}}
 async function bkmPoll(){const M=L.bkm;if(!M)return;clearTimeout(M.to);try{const d=await bkmGet(M.code);if(d&&L.bkm===M){M.data=d;if(L.screen==='bkm')bkmDraw();if(L.screen==='banca'&&L.bk&&L.bk.mp){bkmLive();if(L.bk.phase==='end')bkDraw_()}}}catch(e){}
-  if(L.bkm===M&&(L.screen==='bkm'||(L.screen==='banca'&&L.bk&&L.bk.mp)))M.to=setTimeout(bkmPoll,L.screen==='bkm'?1500:3500);bkmTickLobby()}
+  if(L.bkm===M&&(L.screen==='bkm'||(L.screen==='banca'&&L.bk&&L.bk.mp)))M.to=setTimeout(bkmPoll,pollMs(L.screen==='bkm'?2000:3500));bkmTickLobby()}
 function bkmTickLobby(){const M=L.bkm;if(!M||!M.data||!M.data.meta||L.screen!=='bkm')return;const m=M.data.meta;if(m.state==='go'){const l=m.t0-Date.now();const el=document.querySelector('.bkmcount');if(el)el.textContent=l>0?`A banca abre em ${Math.ceil(l/1000)}…`:'Abrir!';
   if(l<=0&&!M.started){M.started=1;bancaStart(m.lvl,{seed:m.seed,code:M.code});setTimeout(()=>bkmPoll(),1500)}else if(l>0){clearTimeout(M.ct);M.ct=setTimeout(bkmTickLobby,300)}}}
 function bkmDraw(){const w=document.querySelector('.bkmw');if(w)w.outerHTML=bkmHtml();else render()}
@@ -7577,7 +7580,7 @@ async function garJoin(){const code=String((document.getElementById('garIn')||{}
 function garLeave(){const G_=L.gar;if(G_)clearTimeout(G_.to);L.gar=null;L.screen='amigoModes';render();scrollTo(0,0)}
 async function garPoll(){const M=L.gar;if(!M)return;clearTimeout(M.to);if(L.screen!=='gar'){L.gar=null;return}
   try{const d=await garGet(M.code);if(d&&d.meta&&L.gar===M){const m=M.data&&M.data.meta;if(!m||d.meta.v>=(m.v||0)||d.meta.v==null)M.data=d;garDraw();garHost()}}catch(e){}
-  if(L.gar===M)M.to=setTimeout(garPoll,1100)}
+  if(L.gar===M)M.to=setTimeout(garPoll,pollMs(1500))}
 const garRole=()=>{const M=L.gar,m=M.data.meta;return m.order[m.r%m.order.length]};
 async function garMeta(meta){const M=L.gar;meta.v=(meta.v||0)+1;M.data.meta=meta;garDraw();try{await garPatch(M.code,{meta})}catch(e){toast('Sem ligação, tenta outra vez')}}
 function garStart(){const M=L.gar,ids=Object.keys(M.data.pl);if(!M.host||ids.length<2)return;const order=garShuf(ids),n=Math.min(12,Math.max(6,ids.length*3));
@@ -7683,7 +7686,7 @@ function arStop(){const A=AR.on;if(A){clearTimeout(A.to);clearInterval(A.iv);cle
 function arLeave(){const j=AR.on&&AR.on.data&&AR.on.data.meta&&AR.on.data.meta.j;arStop();if(j==='rs'){try{rsStop()}catch(e){}L.rs=null}if(j==='qm'){try{qmHalt()}catch(e){}L.qm=null}if(j==='cv'){clearInterval(cvT);L.cv=null}if(j==='vz')L.vz=null;L.screen='amigoModes';render();scrollTo(0,0)}
 async function arPoll(){const A=AR.on;if(!A)return;clearTimeout(A.to);if(!A.run&&L.screen!=='ar'){arStop();return}
   try{const d=await arGet(A.code);if(d&&d.meta&&AR.on===A){A.data=d;if(!A.run){arDraw();if(d.meta.state==='go'&&!A.conta){A.conta=3;arConta()}}else arShow()}}catch(e){}
-  if(AR.on===A)A.to=setTimeout(arPoll,1500)}
+  if(AR.on===A)A.to=setTimeout(arPoll,pollMs(1800))}
 async function arStart(){const A=AR.on;if(!A||!A.host||!A.data)return;const meta={...A.data.meta,state:'go'};try{await arPatch(A.code,{meta});A.data.meta=meta;if(!A.conta){A.conta=3;arConta()}}catch(e){toast('Sem ligação, tenta outra vez')}}
 function arConta(){const A=AR.on;if(!A)return;arDraw();if(A.conta<=0){arRun();return}A.ct=setTimeout(()=>{if(AR.on===A){A.conta--;arConta()}},1000)}
 function arDraw(){const A=AR.on,w=document.getElementById('arl');if(!w||!A)return;const d=A.data;if(!d){w.innerHTML='<div class="panel wait"><div class="minirecord"></div></div>';return}
@@ -8000,7 +8003,8 @@ setInterval(bnFlut,600);
 
 </script>
 <script>/* aviso de versão nova: compara com o index.html publicado e oferece atualizar */
-const BUILD='1796154000';
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;try{if(L.djm)djmPoll();if(L.bkm)bkmPoll();if(L.gar)garPoll();if(AR.on)arPoll();if(FAG.on)faPoll()}catch(e){}});
+const BUILD='1796160000';
 (function(){let shown=0;async function chk(){if(shown||document.hidden)return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text(),m=t.match(/const BUILD='(\d+)'/);
  if(m&&m[1]!==BUILD){shown=1;const d=document.createElement('button');d.className='newver';d.textContent='✨ Há uma versão nova do jogo · tocar para atualizar';d.onclick=()=>location.reload();document.body.appendChild(d)}}catch(e){}}
  setTimeout(chk,4000);setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
