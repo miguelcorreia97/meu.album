@@ -2252,7 +2252,7 @@ body .view:has(.rs){padding-top:6px;padding-bottom:6px;margin-bottom:0}body:has(
 .gartools button{transition:transform .15s}
 @media (prefers-reduced-motion:reduce){.arpill,.arfim,.arbox,.arconta,.arin,.vz *,.vz .vzc,#gar *{animation:none!important}}
 .bn{display:flex;flex-direction:column;gap:8px;height:calc(100dvh - 186px);min-height:430px;max-width:520px;margin:0 auto}
-.bnpal{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;height:34%;min-height:180px;border-radius:18px;padding:8px;background:radial-gradient(ellipse at 50% 85%,#8a5a30,#2a170c 75%)}
+.bnpal{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;height:34%;min-height:180px;border-radius:18px;padding:8px;background:radial-gradient(ellipse at 50% 40%,#fcf8f0 0%,#f1e8da 45%,#cdbfa8 100%)}
 .bnpal>.btn{padding:6px 10px!important;font-size:.75rem!important;white-space:nowrap;min-height:0!important}
 .bnfig{height:100%;flex:1;display:flex;justify-content:center}.bnfig svg{height:100%;width:auto}
 .bnfig.pula{animation:bnPula .35s ease}@keyframes bnPula{45%{transform:scale(1.06)}}
@@ -2321,6 +2321,15 @@ body:has(.qm.typing) .bnflut,body:has(.rzoom) .bnflut{display:none}
 body.rfull>#bnDefs#bnDefs{visibility:visible!important}
 .roomscene .rbubble{font-size:.7rem!important;padding:5px 9px!important;line-height:1.25}
 .bnb.tranca{opacity:.55;border-style:dashed}
+.bnb.tranca.prova{opacity:1;border:2px dashed #ffd23f;background:rgba(232,181,42,.22)}
+.bnpal>.btn{background:rgba(42,23,12,.88)!important;color:#f6e3bf!important}
+.bnprova{display:flex;flex:none;align-items:center;gap:8px;padding:6px 10px;border-radius:14px;border:1px dashed #ffd23f;background:rgba(40,22,12,.9);color:#f6e3bf;font-size:.72rem;line-height:1.3}
+.bnprova:empty{display:none}
+.bnprova>div{flex:1;min-width:0;max-height:min(8em,15vh);overflow-y:auto}
+.bnprova b,.bnprova span{display:block}
+.bnprova .btn{flex:none;padding:6px 10px!important;font-size:.75rem!important;min-height:0!important}
+.bngen button{background:linear-gradient(#fcf8f0,#d6c8b0);color:#2a160a}
+.bngen button.on{background:linear-gradient(#fff6da,#ecd28c)}
 .desb{position:fixed;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(18,8,3,.9);overflow:hidden;animation:desbSurge .35s ease}
 .desb.sai{opacity:0;transition:opacity .28s}
 .desbraios{position:absolute;left:50%;top:42%;width:190vmax;height:190vmax;margin:-95vmax 0 0 -95vmax;background:repeating-conic-gradient(rgba(232,181,42,.16) 0 9deg,transparent 9deg 22deg);-webkit-mask-image:radial-gradient(circle,#000 0,transparent 45%);mask-image:radial-gradient(circle,#000 0,transparent 45%);animation:desbRoda 18s linear infinite}
@@ -3784,7 +3793,6 @@ function pecaNome(k){const [t,v]=k.split(':');if(t==='pat')return {brasil:'Camis
 /* uma peça está aberta se a missão foi feita ou se já a tinhas vestida antes de haver cadeados */
 function pecaAberta(k){const id=MTRANCA[k];if(!id)return true;const p=profGet(myPid());if(p.u[id])return true;try{return JSON.parse(p.st['bn.livres']||'[]').includes(k)}catch(e){return false}}
 function bnLivres(){const w=myPid(),p=profGet(w);if(!PROF_OK.has(w)&&db&&db.cloud)return;if(typeof p.st['bn.livres']==='string')return;const o=bonecoGuardado(),tem=[`top:${o.top}`,`pat:${o.pat}`,`leg:${o.leg}`,...String(o.acc||'').split(' ').map(a=>'acc:'+a)].filter(k=>MTRANCA[k]);profSet('bn.livres',JSON.stringify(tem))}
-function bnTrancado(k){const m=MISSOES.find(x=>x.id===MTRANCA[k]);if(!m)return;const v=Math.min(stVal(profGet(myPid()),m.s),m.t);toast(`🔒 ${pecaNome(k)}: ${m.d} (${v}/${m.t})`)}
 
 /* ---- tempo do dia ---- */
 const TOD=[['manha','🌅','Amanhecer'],['dia','☀️','Dia'],['tarde','🌇','Pôr do sol'],['noite','🌙','Noite']];
@@ -7575,12 +7583,22 @@ function bnOpen(){if(!ME)return;try{bnLivres()}catch(e){}
 function bnAdapta(p,g){const O=BN_G[g],muda=p.gen!==g,pode=new Set([...O.cara,...O.ac].map(x=>x[0]));p.gen=g;
   let acc=(p.acc||'').split(' ').filter(a=>pode.has(a));if(muda&&g==='m'&&!acc.includes('lash'))acc.push('lash');p.acc=acc.join(' ');
   if(muda||!O.hs.some(x=>x[0]===p.hs))p.hs=O.hs[0][0];if(!O.leg.some(x=>x[0]===p.leg))p.leg='calcas';if(!O.sapt.some(x=>x[0]===p.sapt))p.sapt='sapatilhas';if(g==='h')p.lip='';if(p.top&&!O.top.some(x=>x[0]===p.top))p.top='';if(muda){delete p.out;p.sk=false;p.wide=false}}
-function bnGen(g){const B=L.bn;bnAdapta(B.p,g);B.falta=false;B.aba='pele';B.mud=1;bnDraw()}
+function bnGen(g){const B=L.bn;B.prova=[];bnAdapta(B.p,g);B.falta=false;B.aba='pele';B.mud=1;bnDraw()}
 function bnAba(a){L.bn.aba=a;bnDraw()}
-function bnSet(k,v){const B=L.bn,p=B.p;if((k==='shirt'||k==='top')&&['vasco','corinthians','brasil'].includes(p.pat))p.pat='';if(k==='top')delete p.out;p[k]=k==='hs'?+v:v;if(k==='shirt'||k==='pat')delete p.out;if(k==='leg'){p.sk=false;p.wide=false}B.mud=1;bnDraw(1)}
-function bnAcc(a){const B=L.bn,l=(B.p.acc||'').split(' ').filter(Boolean),tem=l.includes(a);let n=tem?l.filter(x=>x!==a):[...l,a];
+/* pré-visualização: experimentar peças com cadeado sem as guardar (uma por tipo; nos acessórios, as que combinam) */
+function bnVer(){const B=L.bn,p={...B.p},pv=B.prova||[],clube=['vasco','corinthians','brasil'];
+  pv.forEach(k=>{const [t,v]=k.split(':');if(t==='acc'){let l=(p.acc||'').split(' ').filter(x=>x&&x!==v);BN_NAO.filter(g=>g.includes(v)).forEach(g=>{l=l.filter(x=>!g.includes(x))});p.acc=[...l,v].join(' ');if(['hat','gorro','boina','balde','bandana'].includes(v)&&p.hs===4)p.hs=BN_G[p.gen].hs[0][0]}
+    else{p[t]=v;if(t==='top'){delete p.out;if(clube.includes(p.pat)&&!pv.includes('pat:'+p.pat))p.pat=''}if(t==='pat')delete p.out;if(t==='leg'){p.sk=false;p.wide=false}}});return p}
+function bnTira(f){const B=L.bn;B.prova=(B.prova||[]).filter(k=>!f(...k.split(':')))}
+function bnProva(k){const B=L.bn,[t,v]=k.split(':'),tem=(B.prova||[]).includes(k);
+  bnTira((a,b)=>a===t&&(t!=='acc'||b===v||BN_NAO.some(g=>g.includes(v)&&g.includes(b))));if(!tem){if(t==='top')bnTira((a,b)=>a==='pat'&&['vasco','corinthians','brasil'].includes(b));B.prova.push(k)}bnDraw(1)}
+function bnProvaFim(){L.bn.prova=[];bnDraw(1)}
+function bnProvaHtml(){const pv=(L.bn&&L.bn.prova)||[];if(!pv.length)return '';
+  return `<div><b>👀 Só a experimentar</b>${pv.map(k=>{const m=MISSOES.find(x=>x.id===MTRANCA[k]);return `<span>🔒 ${pecaNome(k)}${m?`: ${m.d} (${Math.min(stVal(profGet(myPid()),m.s),m.t)}/${m.t})`:''}</span>`}).join('')}</div><button class="btn ghost sm" onclick="bnProvaFim()">Tirar</button>`}
+function bnSet(k,v){const B=L.bn,p=B.p;bnTira((a,b)=>a===k||((k==='shirt'||k==='top')&&a==='pat'&&['vasco','corinthians','brasil'].includes(b)));if((k==='shirt'||k==='top')&&['vasco','corinthians','brasil'].includes(p.pat))p.pat='';if(k==='top')delete p.out;p[k]=k==='hs'?+v:v;if(k==='shirt'||k==='pat')delete p.out;if(k==='leg'){p.sk=false;p.wide=false}B.mud=1;bnDraw(1)}
+function bnAcc(a){const B=L.bn,l=(B.p.acc||'').split(' ').filter(Boolean),tem=l.includes(a);bnTira((t,v)=>t==='acc'&&BN_NAO.some(g=>g.includes(a)&&g.includes(v)));let n=tem?l.filter(x=>x!==a):[...l,a];
   if(!tem){BN_NAO.filter(g=>g.includes(a)).forEach(g=>{n=n.filter(x=>x===a||!g.includes(x))});if(['hat','gorro','boina','balde','bandana'].includes(a)&&B.p.hs===4)B.p.hs=BN_G[B.p.gen].hs[0][0]}B.p.acc=n.join(' ');B.mud=1;bnDraw(1)}
-function bnSorte(){const B=L.bn,r=l=>l[Math.random()*l.length|0];if(B.falta)return;bnAbas(B.p.gen).forEach(([,, ,gr])=>gr.forEach(([,g])=>{if(g.tipo==='cor')B.p[g.k]=r(g.l);else if(g.tipo==='op')B.p[g.k]=r(g.l)[0]}));
+function bnSorte(){const B=L.bn,r=l=>l[Math.random()*l.length|0];if(B.falta)return;B.prova=[];bnAbas(B.p.gen).forEach(([,, ,gr])=>gr.forEach(([,g])=>{if(g.tipo==='cor')B.p[g.k]=r(g.l);else if(g.tipo==='op')B.p[g.k]=r(g.l)[0]}));
   B.p.acc=B.p.gen==='m'?'lash':'';const O=BN_G[B.p.gen];if(Math.random()<.7)bnAcc(r(O.ac)[0]);if(Math.random()<.35)bnAcc(r(O.ac)[0]);/* a surpresa só usa o que já está aberto */
   if(!pecaAberta('top:'+(B.p.top||'')))B.p.top='';if(!pecaAberta('pat:'+(B.p.pat||'')))B.p.pat='';if(!pecaAberta('leg:'+B.p.leg))B.p.leg='calcas';B.p.acc=(B.p.acc||'').split(' ').filter(a=>pecaAberta('acc:'+a)).join(' ');delete B.p.out;B.p.sk=false;B.p.wide=false;B.mud=1;bnDraw(1)}
 function bnGuardar(){const B=L.bn,o={};['gen','top',...new Set(Object.values(BN_CORAC).map(x=>x[0])),'skin','hair','hs','cap','eye','lip','shirt','pat','patc','pants','leg','sapt','shoe','acc','sk','wide','out'].forEach(k=>o[k]=B.p[k]===undefined?null:B.p[k]);o.sk=!!o.sk;o.wide=!!o.wide;
@@ -7589,17 +7607,18 @@ function bnGuardar(){const B=L.bn,o={};['gen','top',...new Set(Object.values(BN_
 async function bnNaConta(){const w=myPid();if(!(db&&db.cloud)){toast('✨ Boneco guardado neste aparelho');return}clearTimeout(profAfter.t);try{await profFlush(w)}catch(e){}
   if(pend(w).set.boneco){toast('Sem ligação: o boneco ainda não ficou na tua conta. Vou tentar outra vez.');setTimeout(()=>profFlush(w),8000)}else toast('✨ Boneco guardado na tua conta!')}
 function bnSair(){L.bn=null;L.screen=null;render();scrollTo(0,0)}
-function bnOpcoes(){const B=L.bn,p=B.p,ab=bnAbas(p.gen).find(x=>x[0]===B.aba);
+function bnOpcoes(){const B=L.bn,p=B.p,v_=bnVer(),pv=B.prova||[],ab=bnAbas(p.gen).find(x=>x[0]===B.aba);
   if(B.aba==='gen')return `<div class="bnt">És homem ou mulher?</div><div class="bngen">${[['h','Homem'],['m','Mulher']].map(([g,n])=>{const q={...p};bnAdapta(q,g);return `<button class="${!B.falta&&p.gen===g?'on':''}" onclick="bnGen('${g}')">${personSvg(q,2)}<b>${n}</b></button>`}).join('')}</div>`;
-  return ab[3].filter(([,g])=>!(g.acc&&!(p.acc||'').split(' ').includes(g.acc))&&!(B.aba==='calcas'&&p.top==='vestido'&&g.k==='leg')&&!(g.k==='cap'&&p.hs!==4)&&!(g.k==='patc'&&(!p.pat||['vasco','corinthians','brasil'].includes(p.pat)))).map(([t,g])=>`<div class="bnt">${t}</div><div class="bng ${g.tipo}">${g.tipo==='cor'?g.l.map(c=>`<button class="bnc ${(p[g.k]||'')===c?'on':''}" style="background:${c||'transparent'}" onclick="bnSet('${g.k}','${c}')" aria-label="cor">${c?'':'✕'}</button>`).join('')
-    :g.tipo==='op'?g.l.map(([v,n])=>{const k=g.k+':'+v;return pecaAberta(k)?`<button class="bnb ${(p[g.k]??'')===v?'on':''}" onclick="bnSet('${g.k}','${v}')">${n}</button>`:`<button class="bnb tranca" onclick="bnTrancado('${k}')">🔒 ${n}</button>`}).join('')
-    :g.l.map(([v,n])=>{const k='acc:'+v,on=(p.acc||'').split(' ').includes(v);return pecaAberta(k)||on?`<button class="bnb ${on?'on':''}" onclick="bnAcc('${v}')">${n}</button>`:`<button class="bnb tranca" onclick="bnTrancado('${k}')">🔒 ${n}</button>`}).join('')}</div>`).join('')}
+  return ab[3].filter(([,g])=>!(g.acc&&!(v_.acc||'').split(' ').includes(g.acc))&&!(B.aba==='calcas'&&v_.top==='vestido'&&g.k==='leg')&&!(g.k==='cap'&&v_.hs!==4)&&!(g.k==='patc'&&(!v_.pat||['vasco','corinthians','brasil'].includes(v_.pat)))).map(([t,g])=>`<div class="bnt">${t}</div><div class="bng ${g.tipo}">${g.tipo==='cor'?g.l.map(c=>`<button class="bnc ${(p[g.k]||'')===c?'on':''}" style="background:${c||'transparent'}" onclick="bnSet('${g.k}','${c}')" aria-label="cor">${c?'':'✕'}</button>`).join('')
+    :g.tipo==='op'?g.l.map(([v,n])=>{const k=g.k+':'+v;return pecaAberta(k)?`<button class="bnb ${(p[g.k]??'')===v&&!pv.some(x=>x.startsWith(g.k+':'))?'on':''}" onclick="bnSet('${g.k}','${v}')">${n}</button>`:`<button class="bnb tranca ${pv.includes(k)?'prova':''}" onclick="bnProva('${k}')">🔒 ${n}</button>`}).join('')
+    :g.l.map(([v,n])=>{const k='acc:'+v,on=(p.acc||'').split(' ').includes(v);return pecaAberta(k)||on?`<button class="bnb ${on?'on':''}" onclick="bnAcc('${v}')">${n}</button>`:`<button class="bnb tranca ${pv.includes(k)?'prova':''}" onclick="bnProva('${k}')">🔒 ${n}</button>`}).join('')}</div>`).join('')}
 function bnScreen(){const B=L.bn;if(!B)return '';
-  return `<div class="bn"><div class="bnpal"><button class="btn ghost sm" onclick="bnSair()">← Voltar</button><div class="bnfig" id="bnfig">${personSvg(B.p,3)}</div><button class="btn ghost sm" onclick="bnSorte()">🎲 Surpresa</button></div>
+  return `<div class="bn"><div class="bnpal"><button class="btn ghost sm" onclick="bnSair()">← Voltar</button><div class="bnfig" id="bnfig">${personSvg(bnVer(),3)}</div><button class="btn ghost sm" onclick="bnSorte()">🎲 Surpresa</button></div>
+   <div class="bnprova" id="bnprova">${bnProvaHtml()}</div>
    <div class="bnabas" id="bnabas">${bnAbasHtml()}</div><div class="bnops" id="bnops">${bnOpcoes()}</div><button class="btn bnok" id="bnok" ${B.falta?'hidden':''} onclick="bnGuardar()">✓ Guardar o meu boneco</button></div>`}
 const bnAbasHtml=()=>L.bn.falta?'':bnAbas(L.bn.p.gen).map(([k,e,n])=>`<button class="${L.bn.aba===k?'on':''}" onclick="bnAba('${k}')"><b>${e}</b><span>${n}</span></button>`).join('');
 /* muda só o que é preciso, para a página não saltar */
-function bnDraw(pula){const f=document.getElementById('bnfig'),o=document.getElementById('bnops'),a=document.getElementById('bnabas');if(!f||!o||!a)return render();const y=o.scrollTop;f.innerHTML=personSvg(L.bn.p,3);o.innerHTML=bnOpcoes();o.scrollTop=pula?y:0;a.innerHTML=bnAbasHtml();const ok=document.getElementById('bnok');if(ok)ok.hidden=!!L.bn.falta;
+function bnDraw(pula){const f=document.getElementById('bnfig'),o=document.getElementById('bnops'),a=document.getElementById('bnabas');if(!f||!o||!a)return render();const y=o.scrollTop;f.innerHTML=personSvg(bnVer(),3);const pr=document.getElementById('bnprova');if(pr)pr.innerHTML=bnProvaHtml();o.innerHTML=bnOpcoes();o.scrollTop=pula?y:0;a.innerHTML=bnAbasHtml();const ok=document.getElementById('bnok');if(ok)ok.hidden=!!L.bn.falta;
   if(pula){f.classList.remove('pula');void f.offsetWidth;f.classList.add('pula')}}
 
 
@@ -7747,7 +7766,7 @@ setInterval(bnFlut,600);
 
 </script>
 <script>/* aviso de versão nova: compara com o index.html publicado e oferece atualizar */
-const BUILD='1796138653';
+const BUILD='1796139265';
 (function(){let shown=0;async function chk(){if(shown||document.hidden)return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text(),m=t.match(/const BUILD='(\d+)'/);
  if(m&&m[1]!==BUILD){shown=1;const d=document.createElement('button');d.className='newver';d.textContent='✨ Há uma versão nova do jogo · tocar para atualizar';d.onclick=()=>location.reload();document.body.appendChild(d)}}catch(e){}}
  setTimeout(chk,4000);setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
