@@ -3473,7 +3473,9 @@ const CASA_ID='u-quarto-casa',BPM_DIA=30,VIT_DIA=40;
 const CASAL=[];let QID=null;
 const roomOf=pid=>!pid?null:(pid==='p0'||pid==='p1')?CASA_ID:((PLAYERS[pid]||{}).q||null);
 const myRoomId=()=>ME?roomOf(myPid()):null;
-const roomMembers=qid=>!qid?[]:qid===CASA_ID?['p0','p1']:Object.values(PLAYERS).filter(p=>p.q===qid).map(pidOf).slice(0,2);
+/* quem ainda não carregou em «Criar o meu quarto» também tem um quarto para visitar, por decorar (o mesmo que vai criar) */
+const quartoDe=p=>p.q||'u-quarto-'+pidOf(p).replace(/^u-/,'');
+const roomMembers=qid=>!qid?[]:qid===CASA_ID?['p0','p1']:Object.values(PLAYERS).filter(p=>!BASE_PL[p.id]&&quartoDe(p)===qid).map(pidOf).slice(0,2);
 const plOf=pid=>pid==='p0'?BASE_PL.miguel:pid==='p1'?BASE_PL.clara:PLAYERS[pid]||{n:'?',e:'🙂',g:''};
 const plE=pid=>plOf(pid).e||'🙂';
 const artOf=(pid,o)=>{const g=plOf(pid).g;return g==='o'?(o==='de'?'do':'o'):g==='a'?(o==='de'?'da':'a'):(o==='de'?'de':'')};
@@ -4241,8 +4243,8 @@ async function inviteSend(id){const mine=myRoomId();if(!mine||!canEdit())return;
 async function inviteAccept(){const cv=myInvite();if(!cv)return;await plLoad();if(roomMembers(cv.q).length>=2){toast('Esse quarto já tem duas pessoas');await plPatch(ME.id,{cv:''});render();return}
   await plPatch(ME.id,{q:cv.q,cv:''});L.visit=null;useRoom(cv.q);CASAL.forEach(w=>profLoad(w));toast('🏠 Bem-vindo ao quarto!');L.screen='quarto';render();scrollTo(0,0)}
 async function inviteDecline(){await plPatch(ME.id,{cv:''});toast('Convite recusado');render()}
-function roomList(){const m={};m[CASA_ID]=1;Object.values(PLAYERS).forEach(p=>{if(p.q)m[p.q]=1});return Object.keys(m).filter(q=>roomMembers(q).length)}
-function visitZoom(){plLoad();const mine=myRoomId(),L_=roomList().filter(q=>q!==mine);
+function roomList(){const m={};m[CASA_ID]=1;Object.values(PLAYERS).forEach(p=>{if(!BASE_PL[p.id])m[quartoDe(p)]=1});return Object.keys(m).filter(q=>roomMembers(q).length)}
+async function visitZoom(){await Promise.race([plLoad(),new Promise(r=>setTimeout(r,4000))]);const mine=myRoomId(),L_=roomList().filter(q=>q!==mine);
   zoomOpen(`<div class="rzlist"><h3>👀 Quartos dos outros</h3><p class="hint">Podes ver como os outros decoraram, mas só quem lá vive pode mudar as coisas.</p>
    ${L_.length?`<div class="rinvlist">${L_.map(q=>{const mm=roomMembers(q);return `<button onclick="zoomClose();visitRoom('${q}')"><span>${mm.map(plE).join('')}</span><b>${esc(roomTitle(q).replace(/^O quarto /,''))}</b><i>visitar</i></button>`}).join('')}</div>`:'<p class="hint">Ainda não há outros quartos.</p>'}</div>`,'wide')}
 function visitRoom(q){L.visit=q;useRoom(q);tixPay(q);CASAL.forEach(w=>profLoad(w).then(()=>{if(L.screen==='quarto')roomRefresh()}));L.screen='quarto';L.rTab='loja';render();scrollTo(0,0)}
@@ -7870,7 +7872,7 @@ setInterval(bnFlut,600);
 
 </script>
 <script>/* aviso de versão nova: compara com o index.html publicado e oferece atualizar */
-const BUILD='1796141500';
+const BUILD='1796142000';
 (function(){let shown=0;async function chk(){if(shown||document.hidden)return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text(),m=t.match(/const BUILD='(\d+)'/);
  if(m&&m[1]!==BUILD){shown=1;const d=document.createElement('button');d.className='newver';d.textContent='✨ Há uma versão nova do jogo · tocar para atualizar';d.onclick=()=>location.reload();document.body.appendChild(d)}}catch(e){}}
  setTimeout(chk,4000);setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
