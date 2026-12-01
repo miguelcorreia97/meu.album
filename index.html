@@ -2299,6 +2299,14 @@ body .view:has(.rs){padding-top:6px;padding-bottom:6px;margin-bottom:0}body:has(
 @media (prefers-reduced-motion:reduce){.bnpalco *,.vzeu{animation:none!important}}
 .amgtabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;max-width:520px;margin:0 auto}
 .amgtabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:62px;padding:6px 3px;border-radius:14px;border:1px solid rgba(232,181,42,.35);background:rgba(40,22,12,.85);color:#f6e3bf;font:inherit;font-size:.68rem;font-weight:700;line-height:1.15;cursor:pointer}
+.fapedido .pedido{position:static!important;transform:none!important;margin:0 0 12px}
+.faduas{grid-template-columns:1fr 1fr;margin:12px auto}.faduas em{font-style:normal;min-height:1em}
+.faquem{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.faquem span{display:flex;align-items:center;gap:4px;padding:3px 10px 3px 4px;border-radius:99px;background:rgba(40,22,12,.85);font-size:.82rem}
+.faeqs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.faeqs button{display:flex;flex-direction:column;gap:3px;padding:10px;border-radius:14px;border:1px solid rgba(232,181,42,.35);background:rgba(40,22,12,.85);color:#f6e3bf;font:inherit;cursor:pointer}.faeqs button.on{border-color:#ffd23f;box-shadow:0 0 0 2px #ffd23f}
+.faestado div,.falinha{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0}.faestado .me,.farank.me{color:#ffd23f}.faestado small,.farank small{opacity:.75}
+.falinha div{flex:1;min-width:0}.falinha b,.falinha small{display:block}.falinha em{font-style:normal;font-weight:800;font-size:1.4rem}.farank ol{margin:6px 0 0;padding-left:20px;color:#f6e3bf}.farank li span{opacity:.7}
+.fatenho{display:flex;gap:6px;overflow-x:auto;margin-top:12px}.fatenho .mini{flex:none;width:64px}
+.faord{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid rgba(246,231,201,.12)}.faord i{width:20px;font-style:normal;opacity:.6}.faord span{flex:1;min-width:0}.faord b,.faord small{display:block}.faord small{opacity:.7}.faord .btn{padding:6px 10px!important;min-height:0!important}
 .abtipos em{font-style:normal;font-size:.72rem;line-height:1}
 .amgtabs b{font-size:1.35rem}.amgtabs button.on{background:#e8b52a;color:#2a160a}
 .amgpan{text-align:center;max-width:520px;margin-left:auto;margin-right:auto;animation:amgEntra .3s ease}
@@ -3335,7 +3343,7 @@ function vinylToast(m){const l=filaLer();if(!l.includes(m.id))filaGuardar([...l,
 function aJogar(){try{const S=L.screen;
   if(typeof AR!=='undefined'&&AR.on&&AR.on.run&&!AR.on.done)return true;
   if(S==='qm')return !!(L.qm&&!L.qm.end);if(S==='cv')return !!(L.cv&&!L.cv.end);if(S==='vz')return !!(L.vz&&!L.vz.end);if(S==='rs')return !!(L.rs&&!L.rs.fim);
-  if(S==='festa')return !!(L.fe&&L.fe.ph!=='end');if(S==='banca')return !!(L.bk&&L.bk.phase!=='end');
+  if(S==='fa')return !!(FAG.on&&FAG.on.data&&FAG.on.data.meta.state==='go'&&!FAG.on.fim);if(S==='festa')return !!(L.fe&&L.fe.ph!=='end');if(S==='banca')return !!(L.bk&&L.bk.phase!=='end');
   if(S==='gar')return !!(L.gar&&L.gar.data&&L.gar.data.meta&&['play','reveal'].includes(L.gar.data.meta.state));
   if(!S&&MODE&&G&&G.seed)return !document.querySelector('.view .winner');
   return S==='boneco'}catch(e){return false}}
@@ -5584,6 +5592,78 @@ async function salaMut(c,fn){for(let k=0;k<6;k++){const cur=await salaGet(c);if(
 async function salaNewCode(){for(let n=0;n<8;n++){const c=genCode();const cur=await salaGet(c);if(cur&&!cur.exists)return c}return genCode()}
 const salaRead=(t)=>async c=>{const cur=await salaGet(c);if(!cur||!cur.exists||!cur.data||cur.data.t!==t)return null;return {meta:cur.data.meta||null,pl:cur.data.pl||{}}};
 const salaWrite=(t)=>async(c,obj)=>salaMut(c,d=>{d=d&&d.t===t?d:{t,meta:null,pl:{}};d.pl=d.pl||{};for(const k in obj){if(k==='meta')d.meta=obj[k];else if(k.startsWith('p_'))d.pl[k.slice(2)]=obj[k]}return d});
+/* ======== álbum em grupo (3 ou mais): todos contra todos ou duas equipas ======== */
+const faGet=salaRead('fa'),faPatch=salaWrite('fa');
+const FA_MODOS={todos:['⚔️','Todos contra todos','Cada um monta o seu álbum e luta contra todos os outros.'],equipas:['🤝','Equipas','Duas equipas, um álbum por equipa. Escolhem as músicas à vez.']};
+const FAG={on:null};
+const faNovoEu=()=>({n:(ME&&ME.n)||'?',e:(ME&&ME.e)||'🙂',v:null,m:null,t:null,tr:{},ord:null,nome:'',done:0,at:Date.now()});
+function faAbre(code,host,data){faPara();FAG.on={code,host,data,eu:null,fila:Promise.resolve()};L.screen='fa';render();scrollTo(0,0)}
+function faPara(){if(FAG.on)clearTimeout(FAG.on.to);FAG.on=null}
+function faSair(){faPara();L.screen='amigoModes';L.amg='album';render();scrollTo(0,0)}
+async function faCriar(){if(!(db&&db.cloud)){toast('Sem ligação: o multijogador precisa de internet');return}const code=await salaNewCode(),eu=faNovoEu();
+  try{await faPatch(code,{meta:{host:myPid(),state:'lobby'},['p_'+myPid()]:eu})}catch(e){toast('Não deu para criar a sala');return}
+  faAbre(code,1,{meta:{host:myPid(),state:'lobby'},pl:{[myPid()]:eu}});FAG.on.eu=eu;faPoll()}
+/* devolve true se o código é de uma sala de grupo (e trata da entrada) */
+async function faEntrar(code){if(!(db&&db.cloud))return false;const d=await faGet(code);if(!d||!d.meta)return false;const me=myPid(),ja=d.pl[me];
+  if(!ja&&d.meta.state!=='lobby'){toast('Esse jogo já começou');return true}
+  const eu=ja||faNovoEu();if(!ja){try{await faPatch(code,{['p_'+me]:eu})}catch(e){toast('Não deu para entrar');return true}d.pl[me]=eu}
+  faAbre(code,d.meta.host===me?1:0,d);FAG.on.eu=eu;faPoll();return true}
+async function faPoll(){const A=FAG.on;if(!A)return;clearTimeout(A.to);if(L.screen!=='fa'){faPara();return}
+  try{const d=await faGet(A.code);if(d&&d.meta&&FAG.on===A){if(A.eu)d.pl[myPid()]=A.eu;A.data=d;if(A.host&&d.meta.state==='lobby')await faArranca();faPinta()}}catch(e){}
+  if(FAG.on===A)A.to=setTimeout(faPoll,1800)}
+/* grava a minha parte (uma gravação de cada vez, para não se atropelarem) */
+function faEu(muda){const A=FAG.on;if(!A)return;Object.assign(A.eu,muda);A.data.pl[myPid()]=A.eu;faPinta();const eu=JSON.parse(JSON.stringify(A.eu));
+  A.fila=A.fila.then(()=>faPatch(A.code,{['p_'+myPid()]:eu})).catch(()=>toast('Sem ligação: tenta outra vez')).then(()=>{if(A.host&&FAG.on===A&&A.data.meta.state==='lobby')return faArranca()})}
+/* o que a maioria escolheu (com dois, têm de ser os dois) */
+function faMaioria(campo){const l=Object.values(FAG.on.data.pl),preciso=Math.floor(l.length/2)+1,c={};l.forEach(p=>{if(p[campo]!=null)c[p[campo]]=(c[p[campo]]||0)+1});return Object.keys(c).find(k=>c[k]>=preciso)??null}
+function faEquipas(pl){const ids=Object.keys(pl).sort(),eq=[[],[]];ids.filter(i=>pl[i].t!=null).forEach(i=>eq[pl[i].t].push(i));ids.filter(i=>pl[i].t==null).forEach(i=>eq[eq[0].length<=eq[1].length?0:1].push(i));return eq}
+async function faArranca(){const A=FAG.on;if(!A||!A.host||A.arrancar)return;const pl=A.data.pl,n=Object.keys(pl).length,m=faMaioria('m'),v=faMaioria('v');if(n<2||!m||!v)return;
+  const eq=faEquipas(pl);if(m==='equipas'&&(!eq[0].length||!eq[1].length))return;
+  const lados=m==='equipas'?eq.map((ids,k)=>({id:'e'+k,ids})):Object.keys(pl).sort().map(i=>({id:i,ids:[i]}));
+  const meta={...A.data.meta,state:'go',modo:m,per:+v,seed:newSeed(),lados};A.arrancar=1;try{await faPatch(A.code,{meta});A.data.meta=meta;faPinta()}catch(e){}A.arrancar=0}
+/* contas do jogo, usando o número desta partida sem mexer no jogo a dois */
+function faCom(fn){const m=FAG.on.data.meta,g=G;G={seed:m.seed,per:m.per};try{return fn()}finally{G=g}}
+function faLado(l){const A=FAG.on,pl=A.data.pl,tr={};l.ids.forEach(i=>Object.assign(tr,(pl[i]||{}).tr||{}));const cap=pl[l.ids[0]]||{};
+  const nomes=l.ids.map(i=>(pl[i]||{}).n||'?').join(' & '),eq=l.id[0]==='e'&&l.id.length===2;
+  return {...l,tr,cap,k:Object.keys(tr).length,meu:l.ids.includes(myPid()),quem:eq?`Equipa ${l.id==='e0'?'A':'B'}`:nomes,nomes}}
+const faMeuLado=()=>FAG.on.data.meta.lados.map(faLado).find(l=>l.meu);
+function faEscolhe(k,i){const l=faMeuLado();if(!l||l.tr[k]!=null||l.ids[k%l.ids.length]!==myPid())return;faEu({tr:{...FAG.on.eu.tr,[k]:i}})}
+function faMove(k,d){const A=FAG.on,per=A.data.meta.per,o=(A.eu.ord||[...Array(per).keys()]).slice();if(k+d<0||k+d>=per)return;[o[k],o[k+d]]=[o[k+d],o[k]];faEu({ord:o})}
+function faFecha(){const A=FAG.on,per=A.data.meta.per;faEu({ord:A.eu.ord||[...Array(per).keys()],nome:String(A.eu.nome||'').trim().slice(0,30),done:1});scrollTo(0,0)}
+async function faTerminar(){const A=FAG.on;if(!A||!A.host)return;const meta={...A.data.meta,fim:1};try{await faPatch(A.code,{meta});A.data.meta=meta;faPinta()}catch(e){}}
+/* cada álbum duela, faixa a faixa, contra todos os outros (2 pontos por duelo ganho, 1 no empate); soma-se a média às combinações */
+function faClassifica(lados){return faCom(()=>{const per=FAG.on.data.meta.per,L_=lados.map(l=>{const base=Object.keys(l.tr).sort((a,b)=>a-b).map(k=>song(l.tr[k])),tr=(l.cap.ord||[...Array(per).keys()]).map(k=>base[k]);return {...l,faixas:tr,comb:combos(tr).reduce((a,x)=>a+x.p,0)}});
+  L_.forEach(a=>{let p=0;L_.forEach(b=>{if(a===b)return;a.faixas.forEach((t,d)=>{const x=ev(t.i).nota,y=ev(b.faixas[d].i).nota;p+=Math.abs(x-y)<.05?1:x>y?2:0})});a.duelos=Math.round(p/(L_.length-1)*10)/10;a.total=Math.round((a.duelos+a.comb)*10)/10});
+  return L_.sort((a,b)=>b.total-a.total)})}
+function faPinta(){const w=document.getElementById('faw');if(!w||!FAG.on)return;const h=faHtml();if(w.__h!==h){const foco=document.activeElement&&document.activeElement.id==='faNome';if(foco)return;w.__h=h;w.innerHTML=h}}
+function faScreen(){setTimeout(faPinta,0);return `<div id="faw">${FAG.on?faHtml():''}</div>`}
+function faHtml(){const A=FAG.on;if(!A||!A.data)return '';const m=A.data.meta,pl=A.data.pl,me=myPid(),eu=A.eu||pl[me]||{};
+  const topo=(t,s)=>`<div class="tot-head"><div class="mono" style="color:var(--muted)">sala ${esc(A.code)} · álbum em grupo</div><h2>${t}</h2><div class="sub">${s}</div></div>`;
+  const sair=`<div class="actions"><button class="btn ghost" onclick="faSair()">← Sair da sala</button></div>`;
+  if(m.state==='lobby'){const ids=Object.keys(pl),n=ids.length,preciso=Math.floor(n/2)+1,eq=faEquipas(pl);const votos=(c,x)=>ids.filter(i=>String(pl[i][c])===String(x)).map(i=>esc(pl[i].e)).join('');
+    return `${topo('Quem vem jogar?',`Envia o código <b>${esc(A.code)}</b>. Os amigos entram em Jogar com amigos → Álbum.`)}
+    <div class="panel amgpan"><div class="faquem">${ids.map(i=>`<span>${bnAv(i,2,'cara')} ${esc(pl[i].n)}</span>`).join('')}</div>
+    <div class="amgtabs faduas">${Object.entries(FA_MODOS).map(([k,x])=>`<button class="${eu.m===k?'on':''}" onclick="faEu({m:'${k}'})"><b>${x[0]}</b><span>${x[1]}</span><em>${votos('m',k)}</em></button>`).join('')}</div>
+    <p class="hint">${eu.m?FA_MODOS[eu.m][2]:'Escolhe o tipo de jogo.'}</p>
+    ${faMaioria('m')==='equipas'||eu.m==='equipas'?`<div class="faeqs">${[0,1].map(k=>`<button class="${eq[k].includes(me)?'on':''}" onclick="faEu({t:${k}})"><b>Equipa ${k?'B':'A'}</b>${eq[k].map(i=>`<span>${esc(pl[i].e)} ${esc(pl[i].n)}</span>`).join('')||'<span>vazia</span>'}</button>`).join('')}</div><p class="hint">Toca numa equipa para mudares.</p>`:''}
+    <div class="mono" style="color:var(--muted)">músicas por álbum</div><div class="chips">${[5,8,10].map(k=>`<button class="chip ${eu.v===k?'on':''}" onclick="faEu({v:${k}})">${k} ${votos('v',k)}</button>`).join('')}</div>
+    <p class="vhint">${n<2?'À espera de mais alguém…':`Começa quando ${n===2?'os dois escolherem':`pelo menos ${preciso} de ${n} escolherem`} o mesmo tipo de jogo e o mesmo número.`}</p></div>${sair}`}
+  const lados=m.lados.map(faLado),meu=lados.find(l=>l.meu),prontos=lados.filter(l=>l.cap.done&&l.k>=m.per);
+  const estado=`<div class="panel mt faestado">${lados.map(l=>`<div class="${l.meu?'me':''}"><span>${esc(l.quem)}${l.id==='e0'||l.id==='e1'?` <small>${esc(l.nomes)}</small>`:''}</span><b>${l.cap.done?'✓ pronto':l.k<m.per?`${l.k}/${m.per}`:'a ordenar'}</b></div>`).join('')}</div>`;
+  if(m.fim||prontos.length===lados.length){const r=faClassifica(m.fim?prontos:lados);if(r.length>1){if(!A.fim){A.fim=1;if(r[0].total>r[1].total){const q=l=>({id:l.meu?me:l.ids[0],n:l.quem});setTimeout(()=>bnDuelo('fa'+A.code+m.seed,q(r[0]),q(r.find((l,i)=>i&&l.meu)||r[1])),1200)}}
+    return `${topo(r[0].total===r[1].total?'🤝 Empate no topo':`🏆 ${esc(r[0].quem)}`,'Cada álbum duelou contra todos os outros, faixa a faixa, e somou as suas combinações.')}
+    ${r.map((l,i)=>`<div class="panel mt farank ${l.meu?'me':''}"><div class="falinha"><span class="ddpos">${['🥇','🥈','🥉'][i]||i+1}</span><div><b>“${esc(l.cap.nome||(l.id==='e0'||l.id==='e1'?'Álbum da ':'Álbum de ')+l.quem)}”</b><small>${esc(l.quem===l.nomes?l.quem:l.quem+': '+l.nomes)}</small></div><em>${fmt(l.total)}</em></div><small>⚔️ duelos ${fmt(l.duelos)} · 🧩 combinações ${sg(l.comb)||0}</small><details ${l.meu?'open':''}><summary>Ver as músicas</summary><ol>${l.faixas.map(t=>`<li>${esc(t.t)} <span>— ${esc(t.a)}</span></li>`).join('')}</ol></details></div>`).join('')}${sair}`}}
+  const fim=A.host&&prontos.length>=2?`<div class="center mt"><button class="linkbtn" onclick="faTerminar()">Ver o resultado sem esperar pelos outros</button></div>`:'';
+  if(!meu)return topo('Jogo a decorrer','Já não dá para entrar nesta partida.')+estado+sair;
+  if(meu.k<m.per){let k=0;while(meu.tr[k]!=null)k++;const dono=meu.ids[k%meu.ids.length],minha=dono===me;
+    return faCom(()=>{const [a,b]=offer(k),card=s=>`<div class="pick ${minha?'tappable':'waiting-pick'}" ${minha?`onclick="if(!event.target.closest('a'))faEscolhe(${k},${s.i})"`:''}>${sleeve(s)}<div class="info"><div class="tt">${esc(s.t)}</div><div class="ta">${esc(s.a)}</div>${chips(s)}<div class="dlisten">${listen(s)}</div>${minha?`<button class="btn" onclick="event.stopPropagation();faEscolhe(${k},${s.i})">Fica comigo</button>`:''}</div></div>`;
+      return `<div class="meta mono"><span>escolha ${k+1} / ${m.per}</span><span>${minha?'a tua vez':'vez de '+esc(pl[dono].n)}</span></div>${topo(minha?'Isto ou aquilo?':`${esc(pl[dono].n)} está a escolher`,meu.ids.length>1?'Falem entre vocês: o álbum é da equipa.':'Todos recebem os mesmos pares.')}<div class="fapedido">${pedidoBox()}</div><div class="pair">${card(a)}<div class="ou">ou</div>${card(b)}</div>${Object.keys(meu.tr).length?`<div class="fatenho">${Object.values(meu.tr).map(i=>mini(song(i))).join('')}</div>`:''}${estado}${fim}${sair}`})}
+  if(meu.cap.done)return topo('Álbum fechado 🔒','À espera que os outros acabem.')+estado+fim+sair;
+  if(meu.ids[0]!==me)return topo('Álbum completo',`${esc(meu.cap.n||'?')} está a ordenar as faixas e a dar nome ao álbum.`)+estado+fim+sair;
+  const base=Object.keys(meu.tr).sort((a,b)=>a-b).map(k=>song(meu.tr[k])),o=A.eu.ord||[...Array(m.per).keys()];
+  return `${topo('Ordena o álbum','Faixas seguidas que combinam dão mais pontos.')}${faCom(()=>pedidoBox())}<div class="panel mt"><input id="faNome" class="inp" maxlength="30" placeholder="Nome do álbum" value="${esc(A.eu.nome||'')}" oninput="FAG.on.eu.nome=this.value" onblur="faPinta()">
+  ${o.map((x,k)=>`<div class="faord"><i>${k+1}</i><span><b>${esc(base[x].t)}</b><small>${esc(base[x].a)}</small></span><button class="btn ghost sm" onclick="faMove(${k},-1)" ${k?'':'disabled'}>▲</button><button class="btn ghost sm" onclick="faMove(${k},1)" ${k<m.per-1?'':'disabled'}>▼</button></div>`).join('')}
+  <button class="btn full mt" onclick="faFecha()">🔒 Fechar o álbum</button></div>${fim}${sair}`}
 /* ---- DJ multijogador ---- */
 const djmGet=salaRead('djm'),djmPatch=salaWrite('djm');
 const djmMe=(done)=>{const F=L.fe&&L.fe.mp?L.fe:null;return {n:(ME&&ME.n)||'?',e:(ME&&ME.e)||'🙂',nota:F?Math.round(F.nota*20)/10:0,alc:F?Math.round((F.alc||0)*100)/100:0,ain:F&&F.alcIn||0,exp:F&&F.exp||'',done:done?1:0,at:Date.now()}};
@@ -6977,7 +7057,7 @@ const AMG=[['album','🎵','Álbum'],['gar','🎨','Desenha'],['dj','🎧','DJ']
 function amgVai(k){L.amg=k;render()}
 function albPrep(){unsub?.();unsub=null;MODE='online';G=null;CODE=null;lsSet({mode:'online',code:null});L.screen=null;L.err='';L.status=db?'room':'nodb';render();scrollTo(0,0);return !!db}
 function albCriar(){if(albPrep())createRoom()}
-function albEntrar(){const c=String((document.getElementById('albIn')||{}).value||'').trim().toUpperCase();if(c.length!==4){toast('O código tem 4 letras');return}L.joinCode=c;if(albPrep())enterRoom()}
+async function albEntrar(){const c=String((document.getElementById('albIn')||{}).value||'').trim().toUpperCase();if(c.length!==4){toast('O código tem 4 letras');return}if(await faEntrar(c))return;L.joinCode=c;if(albPrep())enterRoom()}
 /* na sala: um separador por tipo de jogo; começa o que a maioria escolher (com dois, têm de ser os dois) */
 const AB_TIPOS=[['alb','🎵','Álbum'],['ab','💿','Lado A × B'],['onda','🌊','Mesma onda'],['noite','🌙','Turno da noite']];
 function abTipoVai(k){L.abTab=k;render()}
@@ -6989,7 +7069,7 @@ function abTiposBox(){const mv=coMyVote(),ov=coOtherVote(),k=L.abTab||mv||ov||'a
   return `<div class="amgtabs abtipos">${AB_TIPOS.map(([t,e,n])=>`<button class="${t===k?'on':''}" onclick="abTipoVai('${t}')"><b>${e}</b><span>${n}</span>${votos(t)?`<em>${votos(t)}</em>`:''}</button>`).join('')}</div><div class="panel mt amgpan">${corpo}</div>`}
 function amgEntrar(id,fn){return `<div class="amgou">ou entra com o código de alguém</div><div class="bkmjoin"><input id="${id}" class="inp sm" maxlength="4" placeholder="CÓDIGO" autocomplete="off" oninput="this.value=this.value.toUpperCase()" onkeydown="if(event.key==='Enter')${fn}()"><button class="btn sm" onclick="${fn}()">Entrar na sala</button></div>`}
 function amgPainel(k){const T=(t,h)=>`<h3 class="amgh">${t}</h3><p class="hint">${h}</p>`;
-  if(k==='album'){const c=lsGet().code;return `${T('🎵 Jogo do álbum','Cada um no seu telemóvel. Já na sala, escolhem o tipo de jogo: Álbum, Lado A × Lado B, Na mesma onda ou Turno da noite. Para dois jogadores.')}<div class="bkmjoin"><button class="btn" onclick="albCriar()">Criar sala</button>${c?`<button class="btn ghost sm" onclick="L.screen=null;setMode('online')">↩ Voltar à sala ${esc(c)}</button>`:''}</div>${amgEntrar('albIn','albEntrar')}`}
+  if(k==='album'){const c=lsGet().code;return `${T('🎵 Jogo do álbum','Cada um no seu telemóvel. A dois há Álbum, Lado A × Lado B, Na mesma onda e Turno da noite. Em grupo há todos contra todos ou equipas.')}<div class="bkmjoin"><button class="btn" onclick="albCriar()">👥 Sala a dois</button><button class="btn" onclick="faCriar()">🎉 Sala de grupo</button>${c?`<button class="btn ghost sm" onclick="L.screen=null;setMode('online')">↩ Voltar à sala ${esc(c)}</button>`:''}</div>${amgEntrar('albIn','albEntrar')}`}
   if(k==='gar')return `${T('🎨 Desenha e adivinha','Um desenha, os outros adivinham. Bonecos fáceis e disparatados. Dois ou mais jogadores.')}<div class="bkmjoin"><button class="btn" onclick="garCreate()">Criar sala</button></div>${amgEntrar('garIn','garJoin')}`;
   if(k==='dj')return `${T('🎧 Quem é o melhor DJ?','Todos tocam a mesma festa ao mesmo tempo. Ganha quem somar mais pontos: desempenho (0 a 20) mais 0,75 por cada 0,1 g/L bebido. Podes escolher qualquer sítio.')}<div class="bkmjoin">${djmVenSel('djmVen',Math.min(carDone(),CAR.length-1),0)}<button class="btn sm" onclick="djmCreate()">Criar sala</button></div>${amgEntrar('djmIn','djmJoin')}`;
   if(k==='bk')return `${T('💰 Quem vende mais?','Os mesmos discos e os mesmos clientes para todos. No fim vê-se quem fez mais dinheiro. Escolhe a feira para criar a sala.')}<div class="chips">${[['facil','🧺 Bairro'],['normal','🏮 Ladra'],['dificil','🎪 São Cristóvão']].map(([q,n])=>`<button class="chip" onclick="bkmCreate('${q}')">${n}</button>`).join('')}</div>${amgEntrar('bkmIn','bkmJoin')}`;
@@ -7224,6 +7304,7 @@ function body(){
   if(L.screen==='carreira')return careerScreen();
   if(L.screen==='festa')return L.fe?festaHtml():careerScreen();
   if(L.screen==='desafio')return ddScreen();
+  if(L.screen==='fa')return faScreen();
   if(L.screen==='qm')return qmScreen();
   if(L.screen==='rs')return rsScreen();
   if(L.screen==='cv'){setTimeout(()=>cvPlace(),0);return cvScreen()}
@@ -7904,7 +7985,7 @@ setInterval(bnFlut,600);
 
 </script>
 <script>/* aviso de versão nova: compara com o index.html publicado e oferece atualizar */
-const BUILD='1796151792';
+const BUILD='1796152500';
 (function(){let shown=0;async function chk(){if(shown||document.hidden)return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text(),m=t.match(/const BUILD='(\d+)'/);
  if(m&&m[1]!==BUILD){shown=1;const d=document.createElement('button');d.className='newver';d.textContent='✨ Há uma versão nova do jogo · tocar para atualizar';d.onclick=()=>location.reload();document.body.appendChild(d)}}catch(e){}}
  setTimeout(chk,4000);setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
