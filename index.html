@@ -4799,7 +4799,7 @@ const IMPREV={lampada:{e:'💡',n:'A lâmpada do teto fundiu',fix:'Trocar a lâm
 const todayN=()=>dayNum(lisNow().ymd);
 /* agenda da semana: 0=domingo */
 const AGENDA={1:['limpeza'],2:['rega'],3:['revisao'],4:['limpeza'],5:['rega'],6:['festa'],0:['visitas']};
-const AGT={limpeza:['🧹','Dia de limpeza','Aparece pó e loiça. Toca em cada coisa para arrumar (grátis) ou usa a vassoura.'],rega:['🪴','Dia de regar as plantas','Toca nas plantas para as regar (1 a 2 BPM cada). Se ninguém regar, murcham até à próxima rega.'],revisao:['🪡','Revisão do gira-discos','Vejam o estado da agulha e restaurem um disco gasto, se for preciso.'],festa:['🎉','Dia de festa','Podem dar uma festa: luzes, bola de espelhos e um prémio no fim.'],visitas:['🎟️','Domingo de portas abertas','Visitar outros quartos é grátis: não se paga bilhete.']};
+const AGT={limpeza:['🧹','Dia de limpeza','Aparece pó e loiça. Toca em cada coisa para arrumar (grátis) ou usa a vassoura.'],rega:['🪴','Dia de regar as plantas','Toca nas plantas para as regar (1 a 2 BPM cada). Se ninguém regar, murcham até à próxima rega.'],revisao:['🪡','Revisão do gira-discos','Vejam o estado da agulha e restaurem um disco gasto, se for preciso.'],festa:['🎉','Dia de festa','Podem dar uma festa: luzes, bola de espelhos e um prémio no fim.'],visitas:['🎟️','Domingo de portas abertas','Visitem os quartos dos outros: cada visita deixa um presente de BPM a quem lá vive.']};
 const DSEM=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
 const wdOf=n=>((n%7)+7+4)%7;/* dayNum 0 = 1970-01-01, quinta-feira */
 /* cada semana tem a sua agenda, igual para todos (sorteio fixo pelo número da semana) */
@@ -4914,11 +4914,12 @@ function festaStart(){if(!canEdit())return;const q=roomQ(),hoje=todayN();if(!isD
 /* ---------- visitas: bilhete para o dono do quarto ---------- */
 function tixLocalN(qid){try{return +(localStorage.getItem('tixn:'+qid)||0)}catch(e){return 0}}
 async function tixPay(qid){try{const me=myPid(),mine=myRoomId();if(!me||!qid||qid===mine||!mine)return;const t=todayN(),k='tixd:'+qid;if(+localStorage.getItem(k)===t)return;localStorage.setItem(k,t);
-  if(isDay('visitas',t)){tixFx(qid,1);return}localStorage.setItem('tixdue',String((+localStorage.getItem('tixdue')||0)+TIX));tixFx(qid);
+  tixFx(qid);
   if(!(db&&db.cloud))return;const fld='tix_'+me;const r=await fetch(PROF_URL(qid),{cache:'no-store'});let cur=0;if(r.ok){const j=await r.json();cur=+((j.fields||{})[fld]||{}).stringValue||0}
   await fetch(PROF_URL(qid)+'&updateMask.fieldPaths='+fld,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{[fld]:{stringValue:String(cur+1)}}})})}catch(e){}}
-function tixFx(qid,free){const own=roomMembers(qid).map(w=>plOf(w).n).filter(Boolean).join(' e ')||'o dono';setTimeout(()=>{const sc=document.querySelector('.roomscene');if(!sc)return;const t=document.createElement('div');t.className='tixcard';t.innerHTML=free?`<b>🎟️ Domingo de portas abertas</b><span>Visita grátis ao quarto de ${esc(own)}</span><i>GRÁTIS</i>`:`<b>🎟️ Bilhete de visita</b><span>−${TIX} BPM para ${esc(own)}</span><i>PAGO</i>`;sc.appendChild(t);setTimeout(()=>t.remove(),3600)},700)}
-function tixApplyDue(){try{const due=+localStorage.getItem('tixdue')||0;if(!due||!canEdit())return;const q=roomQ();q.spent+=due;roomSave(q);localStorage.setItem('tixdue','0');setTimeout(()=>toast(`🎟️ Bilhetes das visitas a outros quartos: −${due} BPM`),1500)}catch(e){}}
+function tixFx(qid){const own=roomMembers(qid).map(w=>plOf(w).n).filter(Boolean).join(' e ')||'o dono';setTimeout(()=>{const sc=document.querySelector('.roomscene');if(!sc)return;const t=document.createElement('div');t.className='tixcard';t.innerHTML=`<b>🎟️ Visita ao quarto</b><span>+${TIX} BPM de presente para ${esc(own)}</span><i>GRÁTIS</i>`;sc.appendChild(t);setTimeout(()=>t.remove(),3600)},700)}
+/* visitar é grátis: apaga bilhetes antigos que ainda estivessem por cobrar */
+function tixApplyDue(){try{localStorage.removeItem('tixdue')}catch(e){}}
 /* ---------- ao abrir o próprio quarto ---------- */
 function vidaOpen(){if(!canEdit())return;const q=roomQ();let ch=false;if(sujoGerar(q))ch=true;if(impRoll(q))ch=true;if(ch){roomSave(q);setTimeout(()=>{roomRedraw();roomHud();if((q.sujo||[]).length)toast('🧹 Esteve ninguém por cá uns dias: há coisas para arrumar. Toca nelas para limpar.')},300)}
   tixApplyDue();setTimeout(()=>impPlayFx(roomQ()),400)}
@@ -4932,7 +4933,7 @@ function vidaHud(){const q=roomQ(),ed=canEdit(),ps=plantState(q);let h='';
   return h}
 
 const MESES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
-function agTaskState(tg,q,t){if(tg==='rega')return +q.rega===t?'✓ feito':plantIds(q).length?'por fazer':'sem plantas';if(tg==='limpeza')return (q.sujo||[]).length?`${q.sujo.length} coisas por arrumar`:'✓ arrumado';if(tg==='festa')return q.festa===t?'✓ houve festa':'disponível';if(tg==='revisao')return `agulha ${Math.min(100,Math.round(100*(+q.agu||0)/AGULHA_MAX))}% gasta`;if(tg==='visitas')return 'bilhetes grátis';return ''}
+function agTaskState(tg,q,t){if(tg==='rega')return +q.rega===t?'✓ feito':plantIds(q).length?'por fazer':'sem plantas';if(tg==='limpeza')return (q.sujo||[]).length?`${q.sujo.length} coisas por arrumar`:'✓ arrumado';if(tg==='festa')return q.festa===t?'✓ houve festa':'disponível';if(tg==='revisao')return `agulha ${Math.min(100,Math.round(100*(+q.agu||0)/AGULHA_MAX))}% gasta`;if(tg==='visitas')return 'há quartos para visitar';return ''}
 function agendaZoom(mo,sel){const q=roomQ(),t=todayN(),ps=plantState(q),[Y,M]=lisNow().ymd.split('-').map(Number);mo=mo||0;
   const d0=new Date(Date.UTC(Y,M-1+mo,1)),y=d0.getUTCFullYear(),m=d0.getUTCMonth(),first=Math.round(d0/864e5),start=first-wdOf(first),last=Math.round(Date.UTC(y,m+1,1)/864e5)-1,end=last+(6-wdOf(last));sel=sel==null?(mo?first:t):sel;
   let cells='';for(let n=start;n<=end;n++){const dd=new Date(n*864e5).getUTCDate(),inM=n>=first&&n<=last,tags=dayVis(n);
@@ -7872,7 +7873,7 @@ setInterval(bnFlut,600);
 
 </script>
 <script>/* aviso de versão nova: compara com o index.html publicado e oferece atualizar */
-const BUILD='1796142000';
+const BUILD='1796142100';
 (function(){let shown=0;async function chk(){if(shown||document.hidden)return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text(),m=t.match(/const BUILD='(\d+)'/);
  if(m&&m[1]!==BUILD){shown=1;const d=document.createElement('button');d.className='newver';d.textContent='✨ Há uma versão nova do jogo · tocar para atualizar';d.onclick=()=>location.reload();document.body.appendChild(d)}}catch(e){}}
  setTimeout(chk,4000);setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
