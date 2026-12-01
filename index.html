@@ -4228,7 +4228,7 @@ function roomTopBar(){const mine=myRoomId(),cv=myInvite();let b='<div class="rto
   b+=`<button class="btn ghost sm" onclick="visitZoom()">👀 Ver outros quartos</button><button class="btn ghost sm" onclick="agendaZoom()">📅 Agenda</button></div>`;
   if(cv&&!L.visit)b+=inviteCard(cv);return b}
 function myInvite(){if(!ME)return null;const c=(PLAYERS[ME.id]||{}).cv||'';if(!c)return null;const [q,de]=c.split('|');if(!q||q===myRoomId())return null;return {q,de}}
-function inviteCard(cv){return `<div class="rinvite"><b>💌 ${esc(plE(cv.de)+' '+plOf(cv.de).n)} convidou-te para partilhar o quarto.</b><span>${myRoomId()?'Se aceitares, passas a viver lá e deixas o teu quarto atual.':'Vão decorar juntos com os BPM dos dois.'}</span><div><button class="btn sm" onclick="inviteAccept()">Aceitar</button><button class="btn ghost sm" onclick="inviteDecline()">Recusar</button><button class="btn ghost sm" onclick="visitRoom('${cv.q}')">Ver o quarto</button></div></div>`}
+function inviteCard(cv){return `<div class="rinvite"><b>💌 ${esc(plE(cv.de)+' '+plOf(cv.de).n)} convidou-te para partilhar o quarto.</b><span>Se aceitares, começam um quarto novo, do zero. Os BPM que cada um ganhou, incluindo os já gastos, voltam para gastarem juntos. O que está nos quartos atuais não passa.</span><div><button class="btn sm" onclick="inviteAccept()">Aceitar</button><button class="btn ghost sm" onclick="inviteDecline()">Recusar</button><button class="btn ghost sm" onclick="visitRoom('${cv.q}')">Ver o quarto</button></div></div>`}
 function noRoomScreen(){const cv=myInvite();
   return `<div class="tot-head"><div class="mono" style="color:var(--muted)">quarto</div><h2>Ainda não tens quarto</h2><div class="sub">Cria o teu quarto e decora-o com os BPM das missões. Depois podes convidar alguém para o partilhar contigo.</div></div>
   ${cv?inviteCard(cv):''}<div class="center mt"><button class="btn" onclick="roomCreate()">🏠 Criar o meu quarto</button></div>
@@ -4237,11 +4237,22 @@ function backBtn(){return `<div class="center mt"><button class="btn ghost" oncl
 function roomCreate(){if(!ME||BASE_PL[ME.id])return;const q='u-quarto-'+myPid().replace(/^u-/,'');plPatch(ME.id,{q,cv:''}).then(()=>{});useRoom(q);toast('🏠 O teu quarto está pronto!');render()}
 function canInvite(pid){if(!ME||pid===myPid()||pid==='p0'||pid==='p1')return false;const r=roomOf(pid);return !r||roomMembers(r).length<2}
 function inviteZoom(){plLoad();const mine=myRoomId(),cand=Object.values(PLAYERS).filter(p=>!BASE_PL[p.id]&&canInvite(pidOf(p)));
-  zoomOpen(`<div class="rzlist"><h3>💌 Convidar para o quarto</h3><p class="hint">Escolhe alguém que ainda não partilhe quarto com ninguém. A pessoa recebe o convite quando abrir o jogo.</p>
+  zoomOpen(`<div class="rzlist"><h3>💌 Convidar para o quarto</h3><p class="hint">Escolhe alguém que ainda não partilhe quarto com ninguém. A pessoa recebe o convite quando abrir o jogo. Se aceitar, começam um quarto novo do zero e os BPM dos dois voltam para gastar.</p>
    ${cand.length?`<div class="rinvlist">${cand.map(p=>{const sent=(p.cv||'').startsWith(mine+'|');return `<button ${sent?'disabled':''} onclick="inviteSend('${p.id}')"><span>${esc(p.e)}</span><b>${esc(p.n)}</b><i>${sent?'convite enviado':p.q?'tem quarto sozinho':'ainda sem quarto'}</i></button>`}).join('')}</div>`:'<p class="hint">Ainda não há ninguém para convidar. Quem entrar no jogo como “Outra pessoa” aparece aqui.</p>'}</div>`,'wide')}
 async function inviteSend(id){const mine=myRoomId();if(!mine||!canEdit())return;await plPatch(id,{cv:mine+'|'+myPid()});toast(`💌 Convite enviado a ${(PLAYERS[id]||{}).n||''}`);inviteZoom()}
-async function inviteAccept(){const cv=myInvite();if(!cv)return;await plLoad();if(roomMembers(cv.q).length>=2){toast('Esse quarto já tem duas pessoas');await plPatch(ME.id,{cv:''});render();return}
-  await plPatch(ME.id,{q:cv.q,cv:''});L.visit=null;useRoom(cv.q);CASAL.forEach(w=>profLoad(w));toast('🏠 Bem-vindo ao quarto!');L.screen='quarto';render();scrollTo(0,0)}
+/* o que um quarto antigo ganhou por si (música a tocar, visitas, missões pagas por partes) passa para o novo; as compras e as contas não */
+async function quartoGanhos(q){const r=await fetch(PROF_URL(q),{cache:'no-store'});if(r.status===404)return {mus:0,leg:{}};if(!r.ok)throw 0;const f=(await r.json()).fields||{},d=f.d?JSON.parse(f.d.stringValue):{};
+  let tix=0;for(const k in f)if(k.startsWith('tix_'))tix+=+f[k].stringValue||0;return {mus:(+d.mus||0)+TIX*tix,leg:d.leg||{}}}
+/* quarto a dois: começa vazio e sem nada gasto, por isso os BPM dos dois voltam todos para gastar. Os quartos antigos ficam guardados, não se apagam */
+async function quartoNovo(a,b){if(!(db&&db.cloud))throw 0;const velhos=await Promise.all([a,b].map(id=>quartoGanhos(quartoDe(PLAYERS[id]))));
+  const d={...sqBlank(),rf1:1,bm1:1,mus:0,leg:{_:1}};velhos.forEach(v=>{d.mus+=v.mus;for(const k in v.leg)d.leg[k]=Math.max(+d.leg[k]||0,+v.leg[k]||0)});
+  const q='u-quarto-p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  const r=await fetch(PROF_URL(q)+'&updateMask.fieldPaths=d&updateMask.fieldPaths=at&currentDocument.exists=false',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{d:{stringValue:JSON.stringify(d)},at:{stringValue:new Date().toISOString()}}})});if(!r.ok)throw 0;return q}
+async function inviteAccept(){const cv=myInvite();if(!cv||inviteAccept.busy)return;inviteAccept.busy=1;try{await plLoad();const de=String(cv.de||'');
+  if(!PLAYERS[de]||quartoDe(PLAYERS[de])!==cv.q||roomMembers(cv.q).length>=2){toast('Esse convite já não é válido');await plPatch(ME.id,{cv:''});render();return}
+  const meu=myRoomId();if(meu&&roomMembers(meu).length>=2){toast('Já partilhas um quarto com outra pessoa');await plPatch(ME.id,{cv:''});render();return}
+  toast('A preparar o vosso quarto…');let q;try{q=await quartoNovo(de,ME.id)}catch(e){toast('Sem ligação: o convite fica à espera. Tenta outra vez.');return}
+  await plPatch(de,{q,cv:''});await plPatch(ME.id,{q,cv:''});L.visit=null;useRoom(q);CASAL.forEach(w=>profLoad(w));toast('🏠 Quarto novo a dois! Os vossos BPM estão todos disponíveis.');L.screen='quarto';render();scrollTo(0,0)}finally{inviteAccept.busy=0}}
 async function inviteDecline(){await plPatch(ME.id,{cv:''});toast('Convite recusado');render()}
 function roomList(){const m={};m[CASA_ID]=1;Object.values(PLAYERS).forEach(p=>{if(!BASE_PL[p.id])m[quartoDe(p)]=1});return Object.keys(m).filter(q=>roomMembers(q).length)}
 async function visitZoom(){await Promise.race([plLoad(),new Promise(r=>setTimeout(r,4000))]);const mine=myRoomId(),L_=roomList().filter(q=>q!==mine);
@@ -7873,7 +7884,7 @@ setInterval(bnFlut,600);
 
 </script>
 <script>/* aviso de versão nova: compara com o index.html publicado e oferece atualizar */
-const BUILD='1796142100';
+const BUILD='1796142300';
 (function(){let shown=0;async function chk(){if(shown||document.hidden)return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text(),m=t.match(/const BUILD='(\d+)'/);
  if(m&&m[1]!==BUILD){shown=1;const d=document.createElement('button');d.className='newver';d.textContent='✨ Há uma versão nova do jogo · tocar para atualizar';d.onclick=()=>location.reload();document.body.appendChild(d)}}catch(e){}}
  setTimeout(chk,4000);setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
