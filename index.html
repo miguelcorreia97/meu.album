@@ -6343,18 +6343,15 @@ function rulesBox(md){
 
 /* ======== ações ======== */
 /* ======== 🔒 código de 4 algarismos por perfil ========
-   Guardado (baralhado) em perfis/u-pin-<id> (as regras do Firestore só aceitam p0, p1 e u-…). Cada aparelho lembra-se só da última pessoa que lá escreveu o código.
+   Guardado (baralhado) em perfis/u-pin-<id> (as regras do Firestore só aceitam p0, p1 e u-…). É pedido sempre que se escolhe quem está a jogar; o aparelho não o guarda.
    Esqueceu-se do código: apagar o documento u-pin-<id> na consola do Firebase. */
-const PIN_KEY='pinAqui';
 function pinHash(id,c){let h=2166136261;const t='meu-album|'+id+'|'+c;for(let n=0;n<500;n++)for(let k=0;k<t.length;k++){h^=t.charCodeAt(k)+n;h=Math.imul(h,16777619)>>>0}return h.toString(36)}
-const pinMem=()=>{try{return JSON.parse(localStorage.getItem(PIN_KEY)||'null')}catch(e){return null}};
-const pinKeep=(id,h)=>{try{localStorage.setItem(PIN_KEY,JSON.stringify({id,h}))}catch(e){}};
+try{localStorage.removeItem('pinAqui')}catch(e){}
 async function pinFetch(id){try{const r=await fetch(PROF_URL('u-pin-'+id),{cache:'no-store'});if(r.status===404)return {h:null};if(!r.ok)return null;const j=await r.json();return {h:j.fields.d.stringValue}}catch(e){return null}}
 async function pinCreate(id,h){try{const r=await fetch(PROF_URL('u-pin-'+id)+'&currentDocument.exists=false',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{d:{stringValue:h},at:{stringValue:new Date().toISOString()}}})});return r.ok}catch(e){return false}}
 function setMe(id){if(!PLAYERS[id])return;if(!(db&&db.cloud))return pinEnter(id);pinOpen(id)}
 async function pinOpen(id){const P0=L.pin={id,mode:'wait',buf:'',msg:''};L.newP=null;L.err='';render();scrollTo(0,0);
-  const r=await pinFetch(id),m=pinMem();if(L.pin!==P0)return;
-  if(m&&m.id===id&&(!r||r.h===m.h))return pinEnter(id);
+  const r=await pinFetch(id);if(L.pin!==P0)return;
   if(!r)P0.mode='off';else if(r.h){P0.mode='ask';P0.h=r.h}else P0.mode='new';render()}
 function pinKey(k){const P0=L.pin;if(!P0||P0.busy||!['ask','new','again'].includes(P0.mode))return;
   if(k==='del'){P0.buf=P0.buf.slice(0,-1);render();return}
@@ -6364,16 +6361,16 @@ async function pinDone(P0){if(L.pin!==P0)return;const c=P0.buf,id=P0.id;P0.buf='
   if(P0.mode==='new'){P0.first=c;P0.mode='again'}
   else if(P0.mode==='again'){
     if(c!==P0.first){P0.mode='new';P0.msg='Não eram iguais. Escolhe outra vez.'}
-    else{const h=pinHash(id,c);if(await pinCreate(id,h)){if(L.pin!==P0)return;pinKeep(id,h);return pinEnter(id)}
+    else{const h=pinHash(id,c);if(await pinCreate(id,h)){if(L.pin!==P0)return;return pinEnter(id)}
       if(L.pin!==P0)return;await pinOpen(id);if(L.pin&&L.pin.mode==='new'){L.pin.msg='Não consegui guardar o código. Tenta outra vez.';render()}return}}
-  else{const h=pinHash(id,c);if(h===P0.h){pinKeep(id,h);return pinEnter(id)}
+  else{const h=pinHash(id,c);if(h===P0.h)return pinEnter(id);
     P0.bad=(P0.bad||0)+1;P0.msg='Código errado.';if(P0.bad%5===0){P0.lock=Date.now()+30000;P0.msg='Muitas tentativas. Espera meio minuto.'}}
   P0.busy=0;render()}
 function pinBack(){L.pin=null;render()}
 addEventListener('keydown',e=>{if(!L.pin||WHO!=null)return;if(/^[0-9]$/.test(e.key))pinKey(e.key);else if(e.key==='Backspace'){e.preventDefault();pinKey('del')}else if(e.key==='Escape')pinBack()});
 function pinScreen(){const P0=L.pin,p=PLAYERS[P0.id]||{n:'',e:''},keys=['ask','new','again'].includes(P0.mode);
   const tit={wait:'Um momento…',off:'Sem ligação',ask:'Escreve o teu código',new:'Cria o teu código',again:'Repete o código'}[P0.mode];
-  const sub={wait:'',off:'Não consegui confirmar o código. Vê a internet e tenta outra vez.',ask:'Os 4 algarismos que escolheste.',new:'4 algarismos só teus. Vão ser pedidos a quem tentar entrar como tu noutro aparelho.',again:'Só para confirmar.'}[P0.mode];
+  const sub={wait:'',off:'Não consegui confirmar o código. Vê a internet e tenta outra vez.',ask:'Os 4 algarismos que escolheste.',new:'4 algarismos só teus. Vão ser pedidos sempre que alguém entrar como tu.',again:'Só para confirmar.'}[P0.mode];
   return `<div class="panel pinbox"><div class="pinwho">${esc(p.e)} ${esc(p.n)}</div><h2>🔒 ${tit}</h2><p class="hint">${sub}</p>
   ${keys?`<div class="pindots">${[0,1,2,3].map(k=>`<i class="${k<P0.buf.length?'on':''}"></i>`).join('')}</div><div class="pinmsg">${esc(P0.msg)}</div>
   <div class="pinpad">${['1','2','3','4','5','6','7','8','9','','0','del'].map(k=>k?`<button onclick="pinKey('${k}')" ${k==='del'?'aria-label="apagar"':''}>${k==='del'?'⌫':k}</button>`:'<span></span>').join('')}</div>`:''}
@@ -6866,13 +6863,15 @@ let _bgW=0;window.addEventListener('resize',()=>{const n=Math.ceil(window.innerW
 
 /* ======== arranque ======== */
 buildBg();
-{const ls=lsGet(),fresh=ls.alive&&Date.now()-ls.alive<120000;if(fresh&&ls.me&&(ls.who===0||ls.who===1)){ME=ls.me;WHO=ls.who}else{WHO=null;ME=null}}
+{const ls=lsGet(),fresh=ls.alive&&Date.now()-ls.alive<120000;if(fresh&&ls.mode&&ls.me&&(ls.who===0||ls.who===1)){ME=ls.me;WHO=ls.who}/* sem jogo a meio: escolher quem é e escrever o código */else{WHO=null;ME=null}}
 useRoom(myRoomId());
 /* abrir o site de novo começa sempre no menu principal (mantém quem és);
    só um recarregar acidental a meio do jogo (menos de 2 min) continua onde estava */
 {const ls=lsGet();if(!(ls.alive&&Date.now()-ls.alive<120000))lsSet({mode:null,code:null,cpuGame:null})}
 const _alive=()=>{if(!document.hidden)lsSet({alive:Date.now()})};_alive();setInterval(_alive,15000);
-addEventListener('pagehide',()=>lsSet({alive:Date.now()}));document.addEventListener('visibilitychange',()=>{if(document.hidden)lsSet({alive:Date.now()})});
+addEventListener('pagehide',()=>lsSet({alive:Date.now()}));
+/* o iPhone guarda a página aberta em segundo plano: passados 2 minutos fora (e sem jogo a meio), volta a pedir quem é */
+{let fora=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){fora=Date.now();return}if(fora&&Date.now()-fora>120000&&WHO!=null&&!MODE){try{zoomClose()}catch(e){}WHO=null;ME=null;L.pin=null;L.screen=null;L.visit=null;L.edit=false;useRoom(null);render();scrollTo(0,0)}fora=0})}document.addEventListener('visibilitychange',()=>{if(document.hidden)lsSet({alive:Date.now()})});
 render();
 try{fxInit()}catch(e){}
 (async()=>{
@@ -7105,7 +7104,7 @@ function vzScreen(){const V=L.vz,back=`<button class="btn ghost" onclick="L.vz=n
 
 </script>
 <script>/* aviso de versão nova: compara com o index.html publicado e oferece atualizar */
-const BUILD='1796130648';
+const BUILD='1796130915';
 (function(){let shown=0;async function chk(){if(shown||document.hidden)return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text(),m=t.match(/const BUILD='(\d+)'/);
  if(m&&m[1]!==BUILD){shown=1;const d=document.createElement('button');d.className='newver';d.textContent='✨ Há uma versão nova do jogo · tocar para atualizar';d.onclick=()=>location.reload();document.body.appendChild(d)}}catch(e){}}
  setTimeout(chk,4000);setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
