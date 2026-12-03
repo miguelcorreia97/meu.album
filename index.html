@@ -4671,9 +4671,9 @@ function flipChip(id,el){const sc=document.querySelector('.roomscene');if(!sc)re
   if(el){const b=el.getBoundingClientRect();x=b.left-a.left+b.width/2;y=b.bottom-a.top+4}const d=document.createElement('button');const fl=FLIPOK.has((RIT[id]||{}).s);d.className='rplacechip';d.textContent='↔ Virar';d.style.left=Math.max(50,Math.min(a.width-50,x))+'px';d.style.top=Math.max(30,Math.min(a.height-40,y))+'px';
   d.onclick=e=>{e.stopPropagation();roomFlip(id);setTimeout(()=>flipChip(id,document.querySelector(`.ract[data-id="${id}"]`)),60)};
   posterChip(id,d);
-  const rb=rotOk(id)?document.createElement('button'):null;if(rb){rb.className='rplacechip';rb.textContent='↻ Rodar';rb.style.top=d.style.top;const lx=parseFloat(d.style.left);rb.onclick=e=>{e.stopPropagation();roomRot(id);setTimeout(()=>flipChip(id,document.querySelector(`.ract[data-id="${id}"]`)),90)};
-    if(fl){d.style.left=Math.max(50,lx-48)+'px';rb.style.left=Math.min(a.width-50,lx+48)+'px'}else rb.style.left=d.style.left;sc.appendChild(rb)}
-  if(fl||!rb)sc.appendChild(d);clearTimeout(flipChip.t);flipChip.t=setTimeout(()=>{d.remove();if(rb)rb.remove()},4000)}
+  const bs=[];if(fl)bs.push(d);if(rotOk(id))[['x','X ↕'],['y','Y ↔'],['z','Z ↻']].forEach(([ax,t])=>{const rb=document.createElement('button');rb.className='rplacechip';rb.textContent=t;rb.title='Rodar no eixo '+ax.toUpperCase();rb.onclick=e=>{e.stopPropagation();roomRot(id,ax);setTimeout(()=>flipChip(id,document.querySelector(`.ract[data-id="${id}"]`)),90)};bs.push(rb)});
+  if(!bs.length)bs.push(d);const lx=parseFloat(d.style.left),sp=bs.length>3?76:64;bs.forEach((x,i)=>{x.style.top=d.style.top;x.style.left=Math.max(40,Math.min(a.width-40,lx+(i-(bs.length-1)/2)*sp))+'px';sc.appendChild(x)});
+  clearTimeout(flipChip.t);flipChip.t=setTimeout(()=>bs.forEach(x=>x.remove()),4000)}
 function placeChip(k,id,el){const sc=document.querySelector('.roomscene');if(!sc)return;sc.querySelectorAll('.rplacechip').forEach(x=>x.remove());const a=sc.getBoundingClientRect();let x=a.width/2,y=a.height*.6;el=liveEl(el);
   if(el){const b=el.getBoundingClientRect();x=b.left-a.left+b.width/2;y=b.bottom-a.top+4}
   const d=document.createElement('button');d.className='rplacechip';d.innerHTML='✏️ Mover';d.style.left=Math.max(70,Math.min(a.width-70,x))+'px';d.style.top=Math.max(30,Math.min(a.height-40,y))+'px';
@@ -4747,10 +4747,16 @@ const FLIPOK=new Set(['assento','planta','planta2','mesa','extra','luz','cabecei
 /* rodar objetos de chão 90/180/270/360 à volta do centro; depois de rodar, volta a pousar no chão */
 const ROTS=new Set(['assento','planta','planta2','mesa','cabeceira','secretaria','pet','tapete','cama','movel','leitor']),ROTX=new Set(['l-candeeiro','l-bambu','x-guitplantas','x-bengaleiro','x-espelholed']);
 function rotOk(id){const it=RIT[id];return !!it&&(ROTS.has(it.s)||ROTX.has(id))}
-function rotT(id){const q=roomQ(),r=q.rot&&q.rot[id];return r&&rotOk(id)?r*90:0}
-function fixRots(root){(root||document).querySelectorAll('g[data-rot]:not([data-rd])').forEach(g=>{try{const d=+g.dataset.rot,b=g.getBBox();if(!b.width)return;const cx=b.x+b.width/2,cy=b.y+b.height/2;let dy=0;if(d%180)dy=(b.y+b.height)-(cy+b.width/2);g.setAttribute('transform',`translate(0 ${dy.toFixed(1)}) rotate(${d} ${cx.toFixed(1)} ${cy.toFixed(1)})`);g.dataset.rd=1}catch(e){}})}
-function roomRot(id){if(!canEdit()||!rotOk(id))return;const q=roomQ();q.rot={...(q.rot||{})};const n=((+q.rot[id]||0)+1)%4;if(n)q.rot[id]=n;else delete q.rot[id];roomSave(q);roomRedraw()}
-function rotBtn(id){if(!canEdit()||!rotOk(id))return '';const r=(roomQ().rot||{})[id]||0;return `<button class="btn ghost sm" onclick="roomRot('${id}')">↻ Rodar ${r?'('+r*90+'°)':''}</button>`}
+function rotV(id){const r=roomQ().rot&&roomQ().rot[id];if(!r)return [0,0,0];if(typeof r==='number')return [0,0,r];return [(+r.x||0)%4,(+r.y||0)%4,(+r.z||0)%4]}
+function rotT(id){if(!rotOk(id))return '';const v=rotV(id);return v.some(Boolean)?v.join(','):''}
+/* 3 eixos com profundidade: Z gira no plano, Y gira de lado (como uma porta), X inclina para trás/frente. O objeto mantém o chão por baixo */
+function fixRots(root){(root||document).querySelectorAll('g[data-rot]:not([data-rd])').forEach(g=>{try{const [rx,ry,rz]=g.dataset.rot.split(',').map(Number),b=g.getBBox();if(!b.width)return;const cx=b.x+b.width/2,cy=b.y+b.height/2,by=b.y+b.height,f=n=>n.toFixed(2);let t='';
+  if(rz){const d=rz*90;let dy=0;if(d%180)dy=by-(cy+b.width/2);t+=`translate(0 ${f(dy)}) rotate(${d} ${f(cx)} ${f(cy)}) `}
+  if(ry){const e=ry===2?-1:.28,sk=ry===1?-9:ry===3?9:0;t+=`translate(${f(cx)} ${f(by)}) skewY(${sk}) scale(${e} 1) translate(${f(-cx)} ${f(-by)}) `}
+  if(rx){if(rx===2)t+=`translate(0 ${f(2*cy)}) scale(1 -1) `;else{const sk=rx===1?14:-14;t+=`translate(${f(cx)} ${f(by)}) skewX(${sk}) scale(1 .28) translate(${f(-cx)} ${f(-by)}) `}}
+  g.setAttribute('transform',t.trim());g.dataset.rd=1}catch(e){}})}
+function roomRot(id,ax){if(!canEdit()||!rotOk(id))return;ax=ax||'z';const q=roomQ(),v=rotV(id),o={x:v[0],y:v[1],z:v[2]};o[ax]=(o[ax]+1)%4;q.rot={...(q.rot||{})};if(o.x||o.y||o.z)q.rot[id]=o;else delete q.rot[id];roomSave(q);roomRedraw()}
+function rotBtn(id){if(!canEdit()||!rotOk(id))return '';const v=rotV(id);const B=(ax,i,t)=>`<button class="btn ghost sm" onclick="roomRot('${id}','${ax}')">${t} ${v[i]?'('+v[i]*90+'°)':''}</button>`;return B('x',0,'↕ Rodar X')+B('y',1,'↔ Rodar Y')+B('z',2,'↻ Rodar Z')}
 function flipT(id,k){const q=roomQ();return q.flip&&q.flip[id]?'F':''}
 /* centro real do objeto: medido no ecrã depois de desenhado */
 function fixFlips(root){const C={};(root||document).querySelectorAll('g[data-flip]:not([data-fd])').forEach(g=>{try{const k=g.dataset.flip;let cx=C[k];if(cx==null){const b=g.getBBox();if(!b.width)return;cx=C[k]=b.x+b.width/2}g.setAttribute('transform',`translate(${2*cx} 0) scale(-1 1)`);g.dataset.fd=1}catch(e){}})}
@@ -8017,7 +8023,7 @@ setInterval(bnFlut,600);
 </script>
 <script>/* aviso de versão nova: compara com o index.html publicado e oferece atualizar */
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;try{if(L.djm)djmPoll();if(L.bkm)bkmPoll();if(L.gar)garPoll();if(AR.on)arPoll();if(FAG.on)faPoll()}catch(e){}});
-const BUILD='1796303883';
+const BUILD='1796304500';
 (function(){let shown=0;async function chk(){if(shown||document.hidden)return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text(),m=t.match(/const BUILD='(\d+)'/);
  if(m&&m[1]!==BUILD){shown=1;const d=document.createElement('button');d.className='newver';d.textContent='✨ Há uma versão nova do jogo · tocar para atualizar';d.onclick=()=>location.reload();document.body.appendChild(d)}}catch(e){}}
  setTimeout(chk,4000);setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
