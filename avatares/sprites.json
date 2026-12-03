@@ -1,0 +1,602 @@
+{
+  "miguel-front": {
+    "file": "miguel-front.png",
+    "width": 256,
+    "height": 480,
+    "anchors": {
+      "ground": [
+        128,
+        464
+      ]
+    },
+    "scaleRelativeToStanding": 1
+  },
+  "miguel-left": {
+    "file": "miguel-left.png",
+    "width": 256,
+    "height": 480,
+    "anchors": {
+      "ground": [
+        128,
+        464
+      ]
+    },
+    "scaleRelativeToStanding": 1
+  },
+  "miguel-back": {
+    "file": "miguel-back.png",
+    "width": 256,
+    "height": 480,
+    "anchors": {
+      "ground": [
+        128,
+        464
+      ]
+    },
+    "scaleRelativeToStanding": 1
+  },
+  "miguel-right": {
+    "file": "miguel-right.png",
+    "width": 256,
+    "height": 480,
+    "anchors": {
+      "ground": [
+        128,
+        464
+      ]
+    },
+    "scaleRelativeToStanding": 1
+  },
+  "miguel-bed": {
+    "file": "miguel-bed.png",
+    "width": 285,
+    "height": 492,
+    "anchors": {
+      "seat": [
+        142,
+        480
+      ]
+    },
+    "scaleRelativeToStanding": 0.6910569105691057
+  },
+  "miguel-bed-left": {
+    "file": "miguel-bed-left.png",
+    "width": 197,
+    "height": 377,
+    "anchors": {
+      "seat": [
+        114,
+        362
+      ]
+    },
+    "scaleRelativeToStanding": 0.9
+  },
+  "miguel-bed-right": {
+    "file": "miguel-bed-right.png",
+    "width": 195,
+    "height": 377,
+    "anchors": {
+      "seat": [
+        82,
+        362
+      ]
+    },
+    "scaleRelativeToStanding": 0.9
+  },
+  "miguel-sofa": {
+    "file": "miguel-sofa.png",
+    "width": 215,
+    "height": 579,
+    "anchors": {
+      "seat": [
+        108,
+        418
+      ],
+      "ground": [
+        108,
+        579
+      ]
+    },
+    "scaleRelativeToStanding": 0.687392055267703
+  },
+  "miguel-sofa-left": {
+    "file": "miguel-sofa-left.png",
+    "width": 189,
+    "height": 400,
+    "anchors": {
+      "seat": [
+        146,
+        312
+      ],
+      "ground": [
+        47,
+        400
+      ]
+    },
+    "scaleRelativeToStanding": 0.9
+  },
+  "miguel-sofa-right": {
+    "file": "miguel-sofa-right.png",
+    "width": 194,
+    "height": 401,
+    "anchors": {
+      "seat": [
+        45,
+        313
+      ],
+      "ground": [
+        146,
+        401
+      ]
+    },
+    "scaleRelativeToStanding": 0.9
+  },
+  "clara-front": {
+    "file": "clara-front.png",
+    "width": 256,
+    "height": 480,
+    "anchors": {
+      "ground": [
+        128,
+        464
+      ]
+    },
+    "scaleRelativeToStanding": 1
+  },
+  "clara-left": {
+    "file": "clara-left.png",
+    "width": 256,
+    "height": 480,
+    "anchors": {
+      "ground": [
+        128,
+        464
+      ]
+    },
+    "scaleRelativeToStanding": 1
+  },
+  "clara-back": {
+    "file": "clara-back.png",
+    "width": 256,
+    "height": 480,
+    "anchors": {
+      "ground": [
+        128,
+        464
+      ]
+    },
+    "scaleRelativeToStanding": 1
+  },
+  "clara-right": {
+    "file": "clara-right.png",
+    "width": 256,
+    "height": 480,
+    "anchors": {
+      "ground": [
+        128,
+        464
+      ]
+    },
+    "scaleRelativeToStanding": 1
+  },
+  "clara-bed": {
+    "file": "clara-bed.png",
+    "width": 284,
+    "height": 492,
+    "anchors": {
+      "seat": [
+        142,
+        480
+      ]
+    },
+    "scaleRelativeToStanding": 0.6910569105691057
+  },
+  "clara-bed-left": {
+    "file": "clara-bed-left.png",
+    "width": 207,
+    "height": 369,
+    "anchors": {
+      "seat": [
+        120,
+        354
+      ]
+    },
+    "scaleRelativeToStanding": 0.9
+  },
+  "clara-bed-right": {
+    "file": "clara-bed-right.png",
+    "width": 206,
+    "height": 370,
+    "anchors": {
+      "seat": [
+        87,
+        355
+      ]
+    },
+    "scaleRelativeToStanding": 0.9
+  },
+  "clara-sofa": {
+    "file": "clara-sofa.png",
+    "width": 254,
+    "height": 577,
+    "anchors": {
+      "seat": [
+        127,
+        417
+      ],
+      "ground": [
+        127,
+        577
+      ]
+    },
+    "scaleRelativeToStanding": 0.6897746967071057
+  },
+  "clara-sofa-left": {
+    "file": "clara-sofa-left.png",
+    "width": 205,
+    "height": 398,
+    "anchors": {
+      "seat": [
+        158,
+        310
+      ],
+      "ground": [
+        51,
+        398
+      ]
+    },
+    "scaleRelativeToStanding": 0.9
+  },
+  "clara-sofa-right": {
+    "file": "clara-sofa-right.png",
+    "width": 204,
+    "height": 398,
+    "anchors": {
+      "seat": [
+        47,
+        310
+      ],
+      "ground": [
+        153,
+        398
+      ]
+    },
+    "scaleRelativeToStanding": 0.9
+  },
+  "miguel-type-left-01": {
+    "file": "miguel-type-left-01.png",
+    "width": 320,
+    "height": 480,
+    "anchors": {
+      "ground": [
+        160,
+        464
+      ],
+      "seat": [
+        160,
+        377
+      ]
+    },
+    "scaleRelativeToStanding": 1
+  },
+  "miguel-type-left-02": {
+    "file": "miguel-type-left-02.png",
+    "width": 320,
+    "height": 480,
+    "anchors": {
+      "ground": [
+        160,
+        464
+      ],
+      "seat": [
+        160,
+        377
+      ]
+    },
+    "scaleRelativeToStanding": 1
+  },
+  "miguel-type-left-03": {
+    "file": "miguel-type-left-03.png",
+    "width": 320,
+    "height": 480,
+    "anchors": {
+      "ground": [
+        160,
+        464
+      ],
+      "seat": [
+        160,
+        377
+      ]
+    },
+    "scaleRelativeToStanding": 1
+  },
+  "miguel-type-back-01": {
+    "file": "miguel-type-back-01.png",
+    "width": 320,
+    "height": 480,
+    "anchors": {
+      "ground": [
+        160,
+        464
+      ],
+      "seat": [
+        160,
+        369
+      ]
+    },
+    "scaleRelativeToStanding": 1
+  },
+  "miguel-type-back-02": {
+    "file": "miguel-type-back-02.png",
+    "width": 320,
+    "height": 480,
+    "anchors": {
+      "ground": [
+        160,
+        464
+      ],
+      "seat": [
+        160,
+        369
+      ]
+    },
+    "scaleRelativeToStanding": 1
+  },
+  "miguel-type-back-03": {
+    "file": "miguel-type-back-03.png",
+    "width": 320,
+    "height": 480,
+    "anchors": {
+      "ground": [
+        160,
+        464
+      ],
+      "seat": [
+        160,
+        369
+      ]
+    },
+    "scaleRelativeToStanding": 1
+  },
+  "clara-type-left-01": {
+    "file": "clara-type-left-01.png",
+    "width": 320,
+    "height": 480,
+    "anchors": {
+      "ground": [
+        160,
+        464
+      ],
+      "seat": [
+        160,
+        374
+      ]
+    },
+    "scaleRelativeToStanding": 1
+  },
+  "clara-type-left-02": {
+    "file": "clara-type-left-02.png",
+    "width": 320,
+    "height": 480,
+    "anchors": {
+      "ground": [
+        160,
+        464
+      ],
+      "seat": [
+        160,
+        374
+      ]
+    },
+    "scaleRelativeToStanding": 1
+  },
+  "clara-type-left-03": {
+    "file": "clara-type-left-03.png",
+    "width": 320,
+    "height": 480,
+    "anchors": {
+      "ground": [
+        160,
+        464
+      ],
+      "seat": [
+        160,
+        374
+      ]
+    },
+    "scaleRelativeToStanding": 1
+  },
+  "clara-type-back-01": {
+    "file": "clara-type-back-01.png",
+    "width": 320,
+    "height": 480,
+    "anchors": {
+      "ground": [
+        160,
+        464
+      ],
+      "seat": [
+        160,
+        366
+      ]
+    },
+    "scaleRelativeToStanding": 1
+  },
+  "clara-type-back-02": {
+    "file": "clara-type-back-02.png",
+    "width": 320,
+    "height": 480,
+    "anchors": {
+      "ground": [
+        160,
+        464
+      ],
+      "seat": [
+        160,
+        366
+      ]
+    },
+    "scaleRelativeToStanding": 1
+  },
+  "clara-type-back-03": {
+    "file": "clara-type-back-03.png",
+    "width": 320,
+    "height": 480,
+    "anchors": {
+      "ground": [
+        160,
+        464
+      ],
+      "seat": [
+        160,
+        366
+      ]
+    },
+    "scaleRelativeToStanding": 1
+  },
+  "miguel-record-back-01": {
+    "file": "miguel-record-back-01.png",
+    "width": 320,
+    "height": 480,
+    "anchors": {
+      "ground": [
+        160,
+        464
+      ]
+    },
+    "scaleRelativeToStanding": 1
+  },
+  "miguel-record-back-02": {
+    "file": "miguel-record-back-02.png",
+    "width": 320,
+    "height": 480,
+    "anchors": {
+      "ground": [
+        160,
+        464
+      ]
+    },
+    "scaleRelativeToStanding": 1
+  },
+  "miguel-record-back-03": {
+    "file": "miguel-record-back-03.png",
+    "width": 320,
+    "height": 480,
+    "anchors": {
+      "ground": [
+        160,
+        464
+      ]
+    },
+    "scaleRelativeToStanding": 1
+  },
+  "miguel-dance-front-01": {
+    "file": "miguel-dance-front-01.png",
+    "width": 320,
+    "height": 480,
+    "anchors": {
+      "ground": [
+        160,
+        464
+      ]
+    },
+    "scaleRelativeToStanding": 1
+  },
+  "miguel-dance-front-02": {
+    "file": "miguel-dance-front-02.png",
+    "width": 320,
+    "height": 480,
+    "anchors": {
+      "ground": [
+        160,
+        464
+      ]
+    },
+    "scaleRelativeToStanding": 1
+  },
+  "miguel-dance-front-03": {
+    "file": "miguel-dance-front-03.png",
+    "width": 320,
+    "height": 480,
+    "anchors": {
+      "ground": [
+        160,
+        464
+      ]
+    },
+    "scaleRelativeToStanding": 1
+  },
+  "clara-record-back-01": {
+    "file": "clara-record-back-01.png",
+    "width": 320,
+    "height": 480,
+    "anchors": {
+      "ground": [
+        160,
+        464
+      ]
+    },
+    "scaleRelativeToStanding": 1
+  },
+  "clara-record-back-02": {
+    "file": "clara-record-back-02.png",
+    "width": 320,
+    "height": 480,
+    "anchors": {
+      "ground": [
+        160,
+        464
+      ]
+    },
+    "scaleRelativeToStanding": 1
+  },
+  "clara-record-back-03": {
+    "file": "clara-record-back-03.png",
+    "width": 320,
+    "height": 480,
+    "anchors": {
+      "ground": [
+        160,
+        464
+      ]
+    },
+    "scaleRelativeToStanding": 1
+  },
+  "clara-dance-front-01": {
+    "file": "clara-dance-front-01.png",
+    "width": 320,
+    "height": 480,
+    "anchors": {
+      "ground": [
+        160,
+        464
+      ]
+    },
+    "scaleRelativeToStanding": 1
+  },
+  "clara-dance-front-02": {
+    "file": "clara-dance-front-02.png",
+    "width": 320,
+    "height": 480,
+    "anchors": {
+      "ground": [
+        160,
+        464
+      ]
+    },
+    "scaleRelativeToStanding": 1
+  },
+  "clara-dance-front-03": {
+    "file": "clara-dance-front-03.png",
+    "width": 320,
+    "height": 480,
+    "anchors": {
+      "ground": [
+        160,
+        464
+      ]
+    },
+    "scaleRelativeToStanding": 1
+  }
+}
