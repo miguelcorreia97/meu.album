@@ -4190,7 +4190,7 @@ function roomSvg(w,o){o=o||{};RUID=0;const q=roomQ(),eq={...q.eq,...(o.eq||{})};
     let LST;if(RPOS[k]){const a=mulGet(roomQ(),k);if(L.pv&&L.pv.k===k){const j=a.indexOf(L.pv.id);if(j>=0)a[j]=null;if(RSINGLE.has(k))a.fill(null);if(L.pv.i>=0)a[L.pv.i]=L.pv.id}if(eq[k]&&!a.includes(eq[k])){let j;if(RSINGLE.has(k)){j=Math.max(0,a.findIndex(Boolean));a.fill(null)}else{j=a.indexOf(null);if(j<0)j=0}a[j]=eq[k]}LST=a.map((x,i)=>[x,i]).filter(x=>x[0])}else LST=[[k==='janela'?k:k==='recados'?(RIT[eq.recados]?eq.recados:'qr-giz'):eq[k],null]];
     if(k==='fita'&&eq.fita){const pa=mulGet(roomQ(),'prat');LST=pa.map((x,i)=>[x?eq.fita:null,i,x]).filter(z=>z[0])}
     for(const [id,pi,pid] of LST){
-    if(!id)continue;const it=RIT[id]||{},f=RDR[k==='cor'||k==='chao'?k:id];if(!f)continue;const r=f(it,pid?{...c,eq:{...c.eq,prat:pid}}:c)||{};if((k==='poster'||k==='quadros')&&r.b){const pf=PSZ[(roomQ().psz||{})[id]];if(pf&&pf!==1)r.b=`<g data-psz="${pf}">${r.b}</g>`}const T=ST[id]||ST[k],PT=posT(k,c,pi),FT=flipT(id,k),OK_=pid?offKey('prat',pid):offKey(k,id);let OF=offGet(OK_);const BK=BACKY[k]??BACKY[FOLLOW[k]];if(BK!=null&&(!OF||(OF.y||0)<BK))OF={x:(OF||{}).x||0,y:BK,z:(OF||{}).z||1};if((k==='mesa'||k==='planta2')&&pi!==1){if(pi===2&&!eq.cabeceira)continue;const bk=pi===2?'cabeceira':'movel';let mo=offGet(offKey(bk,eq[bk]));if(!mo||(mo.y||0)<BACKY[bk])mo={x:(mo||{}).x||0,y:BACKY[bk]};OF={x:mo.x+((OF||{}).x||0),y:mo.y,z:(OF||{}).z||1}}if(k==='leitor'){let mo=offGet(offKey('movel',eq.movel));if(!mo||(mo.y||0)<BACKY.movel)mo={x:(mo||{}).x||0,y:BACKY.movel};if(mo||OF)OF={x:((mo||{}).x||0)+((OF||{}).x||0),y:((mo||{}).y||0),z:1}}const RT=rotT(id),wrF=x=>{x=x&&FT?`<g data-flip="${id}_${pi==null?0:pi}_${RUID}">${x}</g>`:(x||'');return x&&RT?`<g data-rot="${RT}">${x}</g>`:x},wr0=x=>(x=wrF(x))&&T?`<g transform="${T}">${x}</g>`:(x||''),wr1=x=>x&&PT?`<g transform="${PT}">${wr0(x)}</g>`:wr0(x),wr=x=>x&&OF?`<g data-off="${OK_}" transform="translate(${OF.x} ${OF.y})"><g data-zs="${OK_}_${RUID}" data-z="${OF.z}">${wr1(x)}</g></g>`:wr1(x);
+    if(!id)continue;const it=RIT[id]||{},f=RDR[k==='cor'||k==='chao'?k:id];if(!f)continue;const r=f(it,pid?{...c,eq:{...c.eq,prat:pid}}:c)||{};if((k==='poster'||k==='quadros')&&r.b){const pf=PSZ[(roomQ().psz||{})[id]];if(pf&&pf!==1)r.b=`<g data-psz="${pf}">${r.b}</g>`}const T=ST[id]||ST[k],PT=posT(k,c,pi),FT=flipT(id,k),OK_=pid?offKey('prat',pid):offKey(k,id);let OF=offGet(OK_);const BK=BACKY[k]??BACKY[FOLLOW[k]];if(BK!=null&&(!OF||(OF.y||0)<BK))OF={x:(OF||{}).x||0,y:BK,z:(OF||{}).z||1};if((k==='mesa'||k==='planta2')&&pi!==1){if(pi===2&&!eq.cabeceira)continue;const bk=pi===2?'cabeceira':'movel';let mo=offGet(offKey(bk,eq[bk]));if(!mo||(mo.y||0)<BACKY[bk])mo={x:(mo||{}).x||0,y:BACKY[bk]};OF={x:mo.x+((OF||{}).x||0),y:mo.y,z:(OF||{}).z||1}}if(k==='leitor'){let mo=offGet(offKey('movel',eq.movel));if(!mo||(mo.y||0)<BACKY.movel)mo={x:(mo||{}).x||0,y:BACKY.movel};if(mo||OF)OF={x:((mo||{}).x||0)+((OF||{}).x||0),y:((mo||{}).y||0),z:1}}const RT=rotT(id),wrF=x=>{x=x&&FT?`<g data-flip="${id}_${pi==null?0:pi}_${RUID}">${x}</g>`:(x||'');return x&&RT?`<g data-rot="${RT}" data-rid="${id}">${x}</g>`:x},wr0=x=>(x=wrF(x))&&T?`<g transform="${T}">${x}</g>`:(x||''),wr1=x=>x&&PT?`<g transform="${PT}">${wr0(x)}</g>`:wr0(x),wr=x=>x&&OF?`<g data-off="${OK_}" transform="translate(${OF.x} ${OF.y})"><g data-zs="${OK_}_${RUID}" data-z="${OF.z}">${wr1(x)}</g></g>`:wr1(x);
     if(part==='w'){if(r.w&&tod==='dia')b+=wr(r.w);continue}
     const ACT=!['cor','chao','recados'].includes(k),open=ACT?`<g class="ract ract-${k}${k==='cortina'&&L.rWin?' win-open':''}" data-id="${id}" onclick="roomAct('${k}',event)">`:'<g>';
     b+=open+'<g class="ri">'+(k==='leitor'?`<g id="rleitor">${wr(r.b)}</g>`:wr(r.b))+'</g></g>';
@@ -4671,8 +4671,8 @@ function flipChip(id,el){const sc=document.querySelector('.roomscene');if(!sc)re
   if(el){const b=el.getBoundingClientRect();x=b.left-a.left+b.width/2;y=b.bottom-a.top+4}const d=document.createElement('button');const fl=FLIPOK.has((RIT[id]||{}).s);d.className='rplacechip';d.textContent='↔ Virar';d.style.left=Math.max(50,Math.min(a.width-50,x))+'px';d.style.top=Math.max(30,Math.min(a.height-40,y))+'px';
   d.onclick=e=>{e.stopPropagation();roomFlip(id);setTimeout(()=>flipChip(id,document.querySelector(`.ract[data-id="${id}"]`)),60)};
   posterChip(id,d);
-  const bs=[];if(fl)bs.push(d);if(rotOk(id))[['x','X ↕'],['y','Y ↔'],['z','Z ↻']].forEach(([ax,t])=>{const rb=document.createElement('button');rb.className='rplacechip';rb.textContent=t;rb.title='Rodar no eixo '+ax.toUpperCase();rb.onclick=e=>{e.stopPropagation();roomRot(id,ax);setTimeout(()=>flipChip(id,document.querySelector(`.ract[data-id="${id}"]`)),90)};bs.push(rb)});
-  if(!bs.length)bs.push(d);const lx=parseFloat(d.style.left),sp=bs.length>3?76:64;bs.forEach((x,i)=>{x.style.top=d.style.top;x.style.left=Math.max(40,Math.min(a.width-40,lx+(i-(bs.length-1)/2)*sp))+'px';sc.appendChild(x)});
+  const bs=[];if(fl)bs.push(d);if(rotOk(id)){const rb=document.createElement('button');rb.className='rplacechip';rb.textContent='↻ Rodar';rb.onclick=e=>{e.stopPropagation();roomRot(id);setTimeout(()=>flipChip(id,document.querySelector(`.ract[data-id="${id}"]`)),90)};bs.push(rb)}
+  if(!bs.length)bs.push(d);const lx=parseFloat(d.style.left);bs.forEach((x,i)=>{x.style.top=d.style.top;x.style.left=Math.max(40,Math.min(a.width-40,lx+(i-(bs.length-1)/2)*76))+'px';sc.appendChild(x)});
   clearTimeout(flipChip.t);flipChip.t=setTimeout(()=>bs.forEach(x=>x.remove()),4000)}
 function placeChip(k,id,el){const sc=document.querySelector('.roomscene');if(!sc)return;sc.querySelectorAll('.rplacechip').forEach(x=>x.remove());const a=sc.getBoundingClientRect();let x=a.width/2,y=a.height*.6;el=liveEl(el);
   if(el){const b=el.getBoundingClientRect();x=b.left-a.left+b.width/2;y=b.bottom-a.top+4}
@@ -4745,18 +4745,59 @@ function luzToggle(id){if(!canEdit())return;const q=roomQ();lightAccrue(q);const
 /* virar objetos (espelho horizontal), à volta do centro do próprio objeto */
 const FLIPOK=new Set(['assento','planta','planta2','mesa','extra','luz','cabeceira','secretaria','pet','suspensa','tapete']);
 /* rodar objetos de chão 90/180/270/360 à volta do centro; depois de rodar, volta a pousar no chão */
-const ROTS=new Set(['assento','planta','planta2','mesa','cabeceira','secretaria','pet','tapete','cama','movel','leitor']),ROTX=new Set(['l-candeeiro','l-bambu','x-guitplantas','x-bengaleiro','x-espelholed']);
-function rotOk(id){const it=RIT[id];return !!it&&(ROTS.has(it.s)||ROTX.has(id))}
-function rotV(id){const r=roomQ().rot&&roomQ().rot[id];if(!r)return [0,0,0];if(typeof r==='number')return [0,0,r];return [(+r.x||0)%4,(+r.y||0)%4,(+r.z||0)%4]}
-function rotT(id){if(!rotOk(id))return '';const v=rotV(id);return v.some(Boolean)?v.join(','):''}
-/* 3 eixos com profundidade: Z gira no plano, Y gira de lado (como uma porta), X inclina para trás/frente. O objeto mantém o chão por baixo */
-function fixRots(root){(root||document).querySelectorAll('g[data-rot]:not([data-rd])').forEach(g=>{try{const [rx,ry,rz]=g.dataset.rot.split(',').map(Number),b=g.getBBox();if(!b.width)return;const cx=b.x+b.width/2,cy=b.y+b.height/2,by=b.y+b.height,f=n=>n.toFixed(2);let t='';
-  if(rz){const d=rz*90;let dy=0;if(d%180)dy=by-(cy+b.width/2);t+=`translate(0 ${f(dy)}) rotate(${d} ${f(cx)} ${f(cy)}) `}
-  if(ry){const e=ry===2?-1:.28,sk=ry===1?-9:ry===3?9:0;t+=`translate(${f(cx)} ${f(by)}) skewY(${sk}) scale(${e} 1) translate(${f(-cx)} ${f(-by)}) `}
-  if(rx){if(rx===2)t+=`translate(0 ${f(2*cy)}) scale(1 -1) `;else{const sk=rx===1?14:-14;t+=`translate(${f(cx)} ${f(by)}) skewX(${sk}) scale(1 .28) translate(${f(-cx)} ${f(-by)}) `}}
-  g.setAttribute('transform',t.trim());g.dataset.rd=1}catch(e){}})}
-function roomRot(id,ax){if(!canEdit()||!rotOk(id))return;ax=ax||'z';const q=roomQ(),v=rotV(id),o={x:v[0],y:v[1],z:v[2]};o[ax]=(o[ax]+1)%4;q.rot={...(q.rot||{})};if(o.x||o.y||o.z)q.rot[id]=o;else delete q.rot[id];roomSave(q);roomRedraw()}
-function rotBtn(id){if(!canEdit()||!rotOk(id))return '';const v=rotV(id);const B=(ax,i,t)=>`<button class="btn ghost sm" onclick="roomRot('${id}','${ax}')">${t} ${v[i]?'('+v[i]*90+'°)':''}</button>`;return B('x',0,'↕ Rodar X')+B('y',1,'↔ Rodar Y')+B('z',2,'↻ Rodar Z')}
+/* ---------- rodar objetos: desenhos novos de cada ângulo (frente 0°, lado 90°, costas 180°, lado 270°) ---------- */
+const RVB=(x,y,z,w,h,d,c,o)=>({k:'b',x,y,z,w,h,d,c,o}),RVC=(x,y,z,r,h,c)=>({k:'c',x,y,z,r,h,c});
+const RVM={};
+function rvBed(id,c){const o=LEN(c),sheet=o.sheet||'#e8e2d6',blk=o.blk||'#3d7a9a',pc=o.pc||['#fbf8f2','#fbf8f2'],low=id==='cm-futon';
+  if(id==='cm-dourada'){Object.assign(o,{sheet:'#fbf6ea',blk:'#f1e2b8'})}
+  const H={'cm-casal':['w','#7a4a2a'],'cm-dossel':['w','#7a4a2a'],'cm-estofada':['t','#e2d6c4'],'cm-luz':['t','#e9e6df'],'cm-dourada':['t','#c9a43a'],'cm-ferro':['f','#1d1a18'],'cm-futon':['n']}[id]||['w','#7a4a2a'];
+  const fy=low?3:14,fh=low?12:14,sh=id==='cm-dourada'?'#fbf6ea':sheet,bk=id==='cm-dourada'?'#f1e2b8':blk,P=[];
+  P.push(RVB(0,fy,0,204,fh,156,low?'#cfc5b4':'#5e3a20'));
+  if(!low)[[-98,-72],[98,-72],[-98,72],[98,72]].forEach(([x,z])=>P.push(RVB(x,0,z,7,fy,7,'#3a2414')));
+  P.push(RVB(0,fy+fh,0,200,20,150,sh));P.push(RVB(26,fy+fh,0,150,22,154,bk));P.push(RVB(-48,fy+fh+22,0,4,1.6,154,shade(bk,.18)));
+  const n=pc.length,pw=(150-8)/n;pc.forEach((col,i)=>P.push(RVB(-80,fy+fh+20,-71+pw/2+4+i*pw,32,12,pw-4,col,{soft:1})));
+  if(H[0]==='w')P.push(RVB(-104,0,0,7,100,162,H[1]),RVB(105,0,0,6,44,160,H[1]));
+  if(H[0]==='t')P.push(RVB(-105,0,0,12,108,164,H[1],{soft:1}));
+  if(H[0]==='f'){[-76,76].forEach(z=>P.push(RVB(-104,0,z,5,98,5,H[1])));P.push(RVB(-104,92,0,4,4,156,H[1]),RVB(-104,34,0,3,3,156,H[1]));for(let i=-5;i<=5;i++)P.push(RVB(-104,36,i*13,2,56,2,H[1]));[-76,76].forEach(z=>P.push(RVB(105,0,z,5,52,5,H[1])));P.push(RVB(105,46,0,4,4,156,H[1]))}
+  if(id==='cm-dossel'){[[-104,-78],[104,-78],[-104,78],[104,78]].forEach(([x,z])=>P.push(RVB(x,0,z,6,200,6,'#6e4325')));P.push(RVB(-104,196,0,5,5,162,'#6e4325'),RVB(104,196,0,5,5,162,'#6e4325'),RVB(0,196,-78,208,5,5,'#6e4325'),RVB(0,196,78,208,5,5,'#6e4325'))}
+  return P}
+['cm-casal','cm-futon','cm-dossel','cm-estofada','cm-luz','cm-ferro','cm-dourada'].forEach(id=>RVM[id]=c=>rvBed(id,c));
+const rvLegs=(w,d,h,c,t)=>[[-1,-1],[1,-1],[-1,1],[1,1]].map(([a,b])=>RVB(a*(w/2-t),0,b*(d/2-t),t*1.6,h,t*1.6,c));
+RVM['a-sofa']=()=>[...rvLegs(160,84,10,'#3a2a1a',6),RVB(0,10,0,160,22,84,'#9b9891',{soft:1}),RVB(0,32,-33,160,50,18,'#8a8781',{soft:1}),RVB(-70,10,0,20,48,84,'#8a8781',{soft:1}),RVB(70,10,0,20,48,84,'#8a8781',{soft:1}),RVB(-28,32,8,54,11,58,'#a8a59e',{soft:1}),RVB(28,32,8,54,11,58,'#a8a59e',{soft:1}),RVB(-30,43,-18,30,28,10,'#efe6d6',{soft:1}),RVB(30,43,-18,30,28,10,'#2f7d55',{soft:1})];
+RVM['a-poltrona']=()=>[...rvLegs(86,76,12,'#4a2a17',4),RVB(0,12,0,86,18,76,'#e0a838',{soft:1}),RVB(0,30,-31,86,60,14,'#d49a2a',{soft:1}),RVB(-34,12,0,18,40,76,'#d49a2a',{soft:1}),RVB(34,12,0,18,40,76,'#d49a2a',{soft:1}),RVB(0,30,4,50,8,52,'#c98f22',{soft:1})];
+RVM['a-cadeira']=()=>[RVB(0,0,0,56,3,5,'#8b8780'),RVB(0,0,0,5,3,56,'#8b8780'),RVB(0,0,0,40,3,40,'#8b8780',{r:1}),RVC(0,3,0,3,28,'#8b8780'),RVB(0,31,0,50,10,48,'#ece8e1',{soft:1}),RVB(0,41,-22,46,50,8,'#f4f1ec',{soft:1})];
+RVM['a-puff']=()=>[RVC(0,0,0,36,36,'#cdb48c')];
+RVM['a-bola14']=()=>[RVC(0,0,0,36,36,'#efe6d2'),RVC(0,12,0,36.6,12,'#1f6b55')];
+RVM['a-laranja']=()=>[...rvLegs(50,50,28,'#b9b9be',3),RVB(0,28,0,52,12,50,'#c74e1c',{soft:1}),RVB(0,40,-20,52,56,12,'#e8642a',{soft:1}),RVB(0,40,6,40,10,30,'#d62f2a',{soft:1})];
+RVM['a-azulejo']=()=>[...rvLegs(80,80,38,'#205c2e',4),RVB(0,38,0,84,8,84,'#2c7a3e'),RVB(0,46,0,76,1,76,'#358a49')];
+RVM['a-papasan']=()=>[...rvLegs(80,80,22,'#3a2a1a',4),RVC(0,18,0,50,14,'#6e4a2a'),RVC(0,30,0,46,14,'#c0302a'),RVC(0,44,0,34,5,'#d8443a')];
+const rvDesk=(top,leg,drw,mon)=>c=>{const P=[RVB(0,66,0,136,5,62,top),RVB(-62,0,-24,6,66,6,leg),RVB(62,0,-24,6,66,6,leg),RVB(62,0,24,6,66,6,leg),RVB(-48,0,0,32,66,56,leg),RVB(-48,40,29,28,3,1.5,drw),RVB(-48,20,29,28,3,1.5,drw),RVB(-48,58,29,28,3,1.5,drw),RVB(24,71,-8,50,2,16,'#2a2622'),RVB(24,73,-8,6,12,6,'#2a2622'),RVB(24,85,-10,58,36,4,'#2a2622'),RVB(24,88,-7.6,52,30,.8,mon),RVB(-6,71,16,34,2,12,'#f3ede2'),RVB(58,71,-12,10,20,10,'#2a2622')];return P};
+RVM['sc-madeira']=rvDesk('#b68e57','#8a5a2a','#6a4220','#3a4a5a');RVM['sc-branca']=rvDesk('#f1ede6','#e6e0d6','#c9c2b6','#3a4a5a');
+RVM['cb-papel']=()=>[RVB(0,0,0,56,40,40,'#b68e57'),RVB(0,40,0,60,5,44,'#c9a46c'),RVB(0,24,20.6,48,14,1.4,'#a67e48'),RVB(0,6,20.6,48,14,1.4,'#a67e48'),RVB(0,28,21.8,10,3,1.2,'#5a3a20'),RVB(0,10,21.8,10,3,1.2,'#5a3a20')];
+RVM['cb-cogumelo']=()=>[RVC(0,0,0,3,40,'#d9d3c8'),RVB(-18,0,0,3,40,3,'#d9d3c8'),RVB(18,0,0,3,40,3,'#d9d3c8'),RVC(0,40,0,30,5,'#f4f0ea')];
+RVM['cb-velas']=()=>[RVB(0,0,0,52,42,40,'#c9a46c',{soft:1}),RVB(0,42,0,56,3,44,'#b08a52')];
+RVM['m-caixote']=()=>[RVB(0,0,0,120,44,42,'#5a3a20'),RVB(0,44,0,124,3,46,'#7a5030'),RVB(0,14,21.4,116,1.2,.8,'#3e2716'),RVB(0,28,21.4,116,1.2,.8,'#3e2716')];
+RVM['m-retro']=()=>[...rvLegs(112,36,16,'#4a2a17',4),RVB(0,16,0,120,56,38,'#9a5a2a'),RVB(0,72,0,124,3,42,'#b87038'),RVB(-30,22,19.6,52,42,1.4,'#8a4f22'),RVB(30,22,19.6,52,42,1.4,'#8a4f22'),RVB(-8,40,21,3,10,1.2,'#e8c88a'),RVB(8,40,21,3,10,1.2,'#e8c88a')];
+RVM['m-cubos']=()=>[RVB(0,0,0,112,84,36,'#f4efe6'),RVB(0,84,0,116,3,40,'#fffdf8'),...[-37,0,37].flatMap(x=>[RVB(x,6,18.4,30,34,.8,'#d9d2c4'),RVB(x,46,18.4,30,34,.8,'#d9d2c4')])];
+RVM['m-preto']=()=>[RVB(0,0,0,124,64,40,'#1d1a18'),RVB(0,64,0,128,3,44,'#3a3430'),RVB(-30,6,20.4,56,52,.8,'#2c2825'),RVB(30,6,20.4,56,52,.8,'#2c2825'),RVB(0,30,21.2,6,10,.8,'#6b6560')];
+function rvRender(P,k){const th=k*Math.PI/2,co=Math.round(Math.cos(th)),si=Math.round(Math.sin(th)),R=P.map(p=>{const x=p.x*co+p.z*si,z=-p.x*si+p.z*co,odd=k%2;return {...p,x,z,w:odd?p.d||0:p.w,d:odd?p.w||0:p.d}});
+  const kx=.28,ky=.18,X=(x,z)=>x-z*kx,Y=(y,z)=>-y+z*ky,pt=(x,y,z)=>X(x,z).toFixed(1)+','+Y(y,z).toFixed(1);R.sort((a,b)=>(a.z-b.z)||(a.y-b.y));
+  const fx=Math.max(...R.map(p=>Math.abs(p.x)+(p.k==='c'?p.r:p.w/2))),fz=Math.max(...R.map(p=>Math.abs(p.z)+(p.k==='c'?p.r:p.d/2)));
+  let g=`<ellipse cx="${X(0,0)}" cy="${Y(0,0)}" rx="${(fx*1.12+fz*kx).toFixed(1)}" ry="${(fz*ky+8).toFixed(1)}" fill="url(#gsh)"/>`,x0=1e9,x1=-1e9,F=p=>p;const ext=P.map(p=>p.k==='c'?[p.x-p.r,p.x+p.r]:[p.x-p.w/2,p.x+p.w/2]);
+  const ex0=Math.min(...ext.map(e=>e[0])),ex1=Math.max(...ext.map(e=>e[1]));
+  R.forEach(p=>{const c=p.c;if(p.k==='c'){const t=Y(p.y+p.h,p.z),b=Y(p.y,p.z),cx=X(p.x,p.z),ry=p.r*.3;g+=`<path d="M${cx-p.r} ${t} V${b} A${p.r} ${ry} 0 0 0 ${cx+p.r} ${b} V${t}Z" fill="${shade(c,-.1)}"/><ellipse cx="${cx}" cy="${t}" rx="${p.r}" ry="${ry}" fill="${shade(c,.16)}"/>`;return}
+    const a=p.x-p.w/2,b=p.x+p.w/2,za=p.z-p.d/2,zb=p.z+p.d/2,y0=p.y,y1=p.y+p.h,sf=p.o&&p.o.soft?` stroke-linejoin="round" stroke-width="3"`:'',S=(col)=>sf?` stroke="${col}"${sf}`:'';
+    g+=`<polygon points="${pt(a,y0,zb)} ${pt(b,y0,zb)} ${pt(b,y1,zb)} ${pt(a,y1,zb)}" fill="${c}"${S(c)}/><polygon points="${pt(a,y1,zb)} ${pt(b,y1,zb)} ${pt(b,y1,za)} ${pt(a,y1,za)}" fill="${shade(c,.16)}"${S(shade(c,.16))}/><polygon points="${pt(b,y0,zb)} ${pt(b,y0,za)} ${pt(b,y1,za)} ${pt(b,y1,zb)}" fill="${shade(c,-.2)}"${S(shade(c,-.2))}/>`});
+  return {g,w:ex1-ex0}}
+function rvOk(id){return !!RVM[id]}
+
+function rotOk(id){return rvOk(id)}
+function rotT(id){if(!rotOk(id))return '';const r=roomQ().rot&&roomQ().rot[id];return typeof r==='number'&&r%4?String(r%4):''}
+/* troca o desenho da frente pelo desenho do ângulo escolhido, no mesmo sítio e com a mesma largura */
+function fixRots(root){(root||document).querySelectorAll('g[data-rot]:not([data-rd])').forEach(g=>{try{const k=+g.dataset.rot,id=g.dataset.rid,b=g.getBBox();if(!b.width||!RVM[id])return;const r=rvRender(RVM[id]({eq:roomQ().eq}),k),r0=rvRender(RVM[id]({eq:roomQ().eq}),0),s=b.width/r0.w,fl=!!g.querySelector('[data-flip]');
+  g.innerHTML=`<g transform="translate(${(b.x+b.width/2).toFixed(1)} ${(b.y+b.height-6).toFixed(1)}) scale(${(fl?-s:s).toFixed(3)} ${s.toFixed(3)})">${r.g}</g>`;g.dataset.rd=1}catch(e){console.warn(e)}})}
+function roomRot(id){if(!canEdit()||!rotOk(id))return;const q=roomQ();q.rot={...(q.rot||{})};const n=((+q.rot[id]||0)+1)%4;if(n)q.rot[id]=n;else delete q.rot[id];roomSave(q);roomRedraw()}
+function rotBtn(id){if(!canEdit()||!rotOk(id))return '';const r=+(roomQ().rot||{})[id]||0;return `<button class="btn ghost sm" onclick="roomRot('${id}')">↻ Rodar ${r?'('+r*90+'°)':''}</button>`}
 function flipT(id,k){const q=roomQ();return q.flip&&q.flip[id]?'F':''}
 /* centro real do objeto: medido no ecrã depois de desenhado */
 function fixFlips(root){const C={};(root||document).querySelectorAll('g[data-flip]:not([data-fd])').forEach(g=>{try{const k=g.dataset.flip;let cx=C[k];if(cx==null){const b=g.getBBox();if(!b.width)return;cx=C[k]=b.x+b.width/2}g.setAttribute('transform',`translate(${2*cx} 0) scale(-1 1)`);g.dataset.fd=1}catch(e){}})}
@@ -8023,7 +8064,7 @@ setInterval(bnFlut,600);
 </script>
 <script>/* aviso de versão nova: compara com o index.html publicado e oferece atualizar */
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;try{if(L.djm)djmPoll();if(L.bkm)bkmPoll();if(L.gar)garPoll();if(AR.on)arPoll();if(FAG.on)faPoll()}catch(e){}});
-const BUILD='1796304500';
+const BUILD='1796306000';
 (function(){let shown=0;async function chk(){if(shown||document.hidden)return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text(),m=t.match(/const BUILD='(\d+)'/);
  if(m&&m[1]!==BUILD){shown=1;const d=document.createElement('button');d.className='newver';d.textContent='✨ Há uma versão nova do jogo · tocar para atualizar';d.onclick=()=>location.reload();document.body.appendChild(d)}}catch(e){}}
  setTimeout(chk,4000);setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
