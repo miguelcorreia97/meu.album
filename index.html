@@ -2091,14 +2091,18 @@ html.phland body.has-ddock #app,html.phland.has-ddock #app{padding-bottom:150px!
 
 .rtopbtns{position:absolute;top:8px;right:8px;z-index:3;display:flex;gap:6px;align-items:center}
 .rtopbtns .redbtn,.rtopbtns .rfullbtn{position:static!important;inset:auto!important;transform:none!important}
-.roomscene.editing .rtopbtns{display:none}
-.roomscene:not(.full):not(.editing){padding-top:50px}
+/* barra única por cima do quarto: música | BPM, discos, hora | ecrã inteiro */
+.roomscene.editing .rtopbtns,.roomscene.editing .qbar,.roomscene.full .qbar{display:none}
+.roomscene:not(.full):not(.editing){display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;align-items:center}
+.roomscene:not(.full):not(.editing)::before{content:'';grid-area:1/1/2/-1;align-self:stretch;background:linear-gradient(180deg,#2a160c,#1d0f07);border-bottom:1px solid rgba(255,214,150,.18)}
+.roomscene:not(.full):not(.editing)>.roomscroll{grid-area:2/1/3/-1}
+.roomscene:not(.full):not(.editing)>.hud{grid-area:1/1;position:static;inset:auto;transform:none;width:auto;padding:5px 8px;flex-direction:row;align-items:center;gap:8px;z-index:2}
+.roomscene:not(.full):not(.editing)>.hud>*{pointer-events:auto;zoom:.85}
+.roomscene:not(.full):not(.editing)>.qbar{grid-area:1/2;margin:0;padding:6px 4px;gap:6px 10px;z-index:2;justify-content:center}
+.roomscene:not(.full):not(.editing)>.qbar .qcoins{padding:5px 12px;font-size:.85rem}
+.roomscene:not(.full):not(.editing)>.rtopbtns{grid-area:1/3;position:static;padding:5px 10px;z-index:2}
 .roomscene:not(.full) .rtopbtns .redbtn{display:none}
-.roomscene:not(.full) .rtopbtns{top:0;bottom:auto;left:0;right:0;height:50px;justify-content:flex-end;padding:0 10px;background:linear-gradient(180deg,#2a160c,#1d0f07);border-bottom:1px solid rgba(255,214,150,.18)}
-.roomscene:not(.full):not(.editing) .hud{inset:0 auto auto 0;right:232px;width:auto;height:50px;flex-direction:row;align-items:center;gap:8px;padding:0 8px;overflow-x:auto;overflow-y:hidden;transform:none;z-index:4;scrollbar-width:none}
-.roomscene:not(.full):not(.editing) .hud>*{flex:none;pointer-events:auto;zoom:.85}
-.roomscene:not(.full):not(.editing) .hud::-webkit-scrollbar{display:none}
-@media(max-width:700px){.roomscene:not(.full):not(.editing) .hud{right:108px;transform:none;width:auto}}
+@media(max-width:700px){.roomscene:not(.full):not(.editing){grid-template-columns:1fr auto}.roomscene:not(.full):not(.editing)::before{grid-area:1/1/3/-1}.roomscene:not(.full):not(.editing)>.hud{grid-area:1/1}.roomscene:not(.full):not(.editing)>.qbar{grid-area:2/1/3/-1}.roomscene:not(.full):not(.editing)>.rtopbtns{grid-area:1/2}.roomscene:not(.full):not(.editing)>.roomscroll{grid-area:3/1/4/-1}.roomscene:not(.full):not(.editing){grid-template-rows:auto auto auto}}
 .roomscene.full .rtopbtns{top:calc(env(safe-area-inset-top,0px) + 16px);right:calc(env(safe-area-inset-right,0px) + 16px);zoom:var(--iz,1);gap:8px}
 .roomscene.full .rtopbtns button{padding:10px 16px!important;font-size:.95rem!important;min-height:44px;background:rgba(20,10,4,.82)!important}
 @media(pointer:coarse){.roomscene.full .rtopbtns{top:calc(env(safe-area-inset-top,0px) + 22px)}}
@@ -4390,8 +4394,7 @@ const TODN={manha:'amanhecer',dia:'dia',tarde:'pôr do sol',noite:'noite'};
 function quartoScreen(){if(!QID)return noRoomScreen();const ed=canEdit(),coins=roomCoins(),q=roomQ(),pl=discPlaces(),n=lisNow(),tnow=todNow(n),prev=L.rPrev&&RIT[L.rPrev],falta=prev?prev.p-coins:0,pd=pl.play&&DISCO(pl.play),on=q.on&&pd;
   let h=`<div class="tot-head"><div class="mono" style="color:var(--muted)">${L.visit?'de visita':'quarto'}</div><h2>${esc(roomTitle())}</h2><div class="sub">${ed?(CASAL.length>1?'Decorem juntos com os BPM que os dois ganham nas missões. Com música a tocar no quarto também ganham BPM.':'Decora com os BPM que ganhas nas missões. Podes convidar alguém para partilhar o quarto contigo.'):'Estás de visita: só quem vive aqui pode mudar as coisas.'}</div></div>
   ${roomTopBar()}
-  <div class="qbar"><button class="qcoins" onclick="bpmZoom()" title="Ver os BPM de hoje">♩ <b id="bpmv">${roomReady()?coins:'…'}</b> BPM</button><span class="rdisc">💿 ${pl.own.length} discos</span><span class="rdisc">🕰️ <b id="rclock">${n.hh}</b> em Portugal</span>${ed?`<button class="rdisc rbill" onclick="billsZoom()">🧾 −${billDay()} BPM/dia</button>`:''}</div>
-  <div class="roomscene${L.rFull?' full':''}${L.edit?' editing':''} p-${plantState()}"><div class="roomscroll">${roomSceneInner()}</div>${sceneHud()}<div class="rtopbtns">${canEdit()&&!L.edit?`<button class="redbtn" onclick="editStart()"><b>✏️</b><span> Editar posições</span></button>`:''}<button class="rfullbtn" onclick="roomFull()">${L.rFull?'<b>✕</b><span> Sair</span>':'<b>⛶</b><span> Ecrã inteiro</span>'}</button></div><span class="rfullhint">📱 Vira o telemóvel para ver maior</span></div>${L.edit?'<div id="redit" class="redit"></div>':''}
+  <div class="roomscene${L.rFull?' full':''}${L.edit?' editing':''} p-${plantState()}"><div class="roomscroll">${roomSceneInner()}</div><div class="qbar"><button class="qcoins" onclick="bpmZoom()" title="Ver os BPM de hoje">♩ <b id="bpmv">${roomReady()?coins:'…'}</b> BPM</button><span class="rdisc">💿 ${pl.own.length} discos</span><span class="rdisc">🕰️ <b id="rclock">${n.hh}</b> em Portugal</span>${ed?`<button class="rdisc rbill" onclick="billsZoom()">🧾 −${billDay()} BPM/dia</button>`:''}</div>${sceneHud()}<div class="rtopbtns">${canEdit()&&!L.edit?`<button class="redbtn" onclick="editStart()"><b>✏️</b><span> Editar posições</span></button>`:''}<button class="rfullbtn" onclick="roomFull()">${L.rFull?'<b>✕</b><span> Sair</span>':'<b>⛶</b><span> Ecrã inteiro</span>'}</button></div><span class="rfullhint">📱 Vira o telemóvel para ver maior</span></div>${L.edit?'<div id="redit" class="redit"></div>':''}
   <p class="hint center todinfo">👆 Toquem nas coisas do quarto: gira-discos, prateleira, móvel, molduras, quadro de recados, janela, luzes, animais… Agora é ${TODN[tnow]} em Portugal: o quarto segue a hora real. O sol nasce às ${n.f(n.rise)} e põe-se às ${n.f(n.set)}.</p>`;
   if(prev)h+=`<div class="rprev"><div><span class="mono">a experimentar</span><b>${esc(prev.n)}</b><em>${prev.lock?`🔒 Só com a missão a dois “${esc(lockM(prev).n)}”: ${esc(lockM(prev).d)}`:`♩ ${prev.p} BPM`}</em></div><div class="acts">${prev.lock?'':falta>0?`<button class="btn" disabled>Faltam ${falta} BPM</button>`:`<button class="btn" onclick="roomBuy('${prev.id}')">Comprar</button>`}<button class="btn ghost" onclick="L.rPrev=null;render()">Tirar</button></div></div>`;
   if(!ed)return h+`<div class="actions"><button class="btn" onclick="L.screen=null;render()">← Voltar</button></div>`;
@@ -4673,12 +4676,12 @@ function posterChip(id,d){const sc=document.querySelector('.roomscene');const it
     w.innerHTML=['A2','A3','A4','A5'].map(z=>`<button class="${z===cur?'on':''}" onclick="event.stopPropagation();posterSize('${id}','${z}')">${z}</button>`).join('');sc.appendChild(w);clearTimeout(flipChip.t2);flipChip.t2=setTimeout(()=>w.remove(),6000)}}
 function posterAt(id,el){const sc=document.querySelector('.roomscene');if(!sc)return;sc.querySelectorAll('.rplacechip').forEach(x=>x.remove());const a=sc.getBoundingClientRect();let x=a.width/2,y=a.height*.5;el=liveEl(el);if(el){const b=el.getBoundingClientRect();x=b.left-a.left+b.width/2;y=b.bottom-a.top+4}posterChip(id,{style:{left:Math.max(80,Math.min(a.width-80,x))+'px',top:Math.max(30,Math.min(a.height-40,y))+'px'}})}
 function flipChip(id,el){const sc=document.querySelector('.roomscene');if(!sc)return;sc.querySelectorAll('.rplacechip').forEach(x=>x.remove());const a=sc.getBoundingClientRect();let x=a.width/2,y=a.height*.6;el=liveEl(el);
-  if(el){const b=el.getBoundingClientRect();x=b.left-a.left+b.width/2;y=b.bottom-a.top+4}const d=document.createElement('button');const fl=FLIPOK.has((RIT[id]||{}).s);d.className='rplacechip';d.textContent='↔ Virar';d.style.left=Math.max(50,Math.min(a.width-50,x))+'px';d.style.top=Math.max(30,Math.min(a.height-40,y))+'px';
+  if(el){const b=el.getBoundingClientRect();x=b.left-a.left+b.width/2;y=(b.top+b.bottom)/2-a.top-15}const d=document.createElement('button');const fl=FLIPOK.has((RIT[id]||{}).s);d.className='rplacechip';d.textContent='↔ Virar';d.style.left=Math.max(50,Math.min(a.width-50,x))+'px';d.style.top=Math.max(60,Math.min(a.height-60,y))+'px';
   d.onclick=e=>{e.stopPropagation();roomFlip(id);setTimeout(()=>flipChip(id,document.querySelector(`.ract[data-id="${id}"]`)),60)};
   posterChip(id,d);
   const bs=[];if(fl)bs.push(d);if(rotOk(id)){const rb=document.createElement('button');rb.className='rplacechip';rb.textContent='↻ Rodar';rb.onclick=e=>{e.stopPropagation();roomRot(id);setTimeout(()=>flipChip(id,document.querySelector(`.ract[data-id="${id}"]`)),90)};bs.push(rb)}
   if(!bs.length)bs.push(d);const lx=parseFloat(d.style.left);bs.forEach((x,i)=>{x.style.top=d.style.top;x.style.left=Math.max(40,Math.min(a.width-40,lx+(i-(bs.length-1)/2)*76))+'px';sc.appendChild(x)});
-  clearTimeout(flipChip.t);flipChip.t=setTimeout(()=>bs.forEach(x=>x.remove()),4000)}
+  clearTimeout(flipChip.t);flipChip.t=setTimeout(()=>bs.forEach(x=>x.remove()),6000)}
 function placeChip(k,id,el){const sc=document.querySelector('.roomscene');if(!sc)return;sc.querySelectorAll('.rplacechip').forEach(x=>x.remove());const a=sc.getBoundingClientRect();let x=a.width/2,y=a.height*.6;el=liveEl(el);
   if(el){const b=el.getBoundingClientRect();x=b.left-a.left+b.width/2;y=b.bottom-a.top+4}
   const d=document.createElement('button');d.className='rplacechip';d.innerHTML='✏️ Mover';d.style.left=Math.max(70,Math.min(a.width-70,x))+'px';d.style.top=Math.max(30,Math.min(a.height-40,y))+'px';
@@ -4801,7 +4804,10 @@ function rotOk(id){return rvOk(id)}
 function rotT(id){if(!rotOk(id))return '';const r=roomQ().rot&&roomQ().rot[id];return typeof r==='number'&&r%4?String(r%4):''}
 /* troca o desenho da frente pelo desenho do ângulo escolhido, no mesmo sítio e com a mesma largura */
 function fixRots(root){(root||document).querySelectorAll('g[data-rot]:not([data-rd])').forEach(g=>{try{const k=+g.dataset.rot,id=g.dataset.rid,b=g.getBBox();if(!b.width||!RVM[id])return;const r=rvRender(RVM[id]({eq:roomQ().eq}),k),r0=rvRender(RVM[id]({eq:roomQ().eq}),0),s=b.width/r0.w,fl=!!g.querySelector('[data-flip]');
-  g.innerHTML=`<g transform="translate(${(b.x+b.width/2).toFixed(1)} ${(b.y+b.height-6).toFixed(1)}) scale(${(fl?-s:s).toFixed(3)} ${s.toFixed(3)})">${r.g}</g>`;g.dataset.rd=1}catch(e){console.warn(e)}})}
+  g.innerHTML=`<g transform="translate(${(b.x+b.width/2).toFixed(1)} ${(b.y+b.height-6).toFixed(1)}) scale(${(fl?-s:s).toFixed(3)} ${s.toFixed(3)})">${r.g}</g>`;g.dataset.rd=1;
+  /* mantém o objeto rodado dentro do quarto (paredes laterais) */
+  const sv=g.ownerSVGElement,m=g.getCTM(),SR=sv.getBoundingClientRect(),kk=SR.width/1080,gr=g.getBoundingClientRect(),lo=SR.left+134*kk,hi=SR.left+1074*kk;let dx=0;if(gr.right>hi)dx=hi-gr.right;else if(gr.left<lo)dx=lo-gr.left;
+  if(dx&&m&&m.a){const inner=g.firstChild,t=inner.getAttribute('transform').replace(/translate\(([-\d.]+) /,(q,x)=>'translate('+(+x+dx/Math.abs(m.a)*(m.a<0?-1:1)).toFixed(1)+' ');inner.setAttribute('transform',t)}}catch(e){console.warn(e)}})}
 function roomRot(id){if(!canEdit()||!rotOk(id))return;const q=roomQ();q.rot={...(q.rot||{})};const n=((+q.rot[id]||0)+1)%4;if(n)q.rot[id]=n;else delete q.rot[id];roomSave(q);roomRedraw()}
 function rotBtn(id){if(!canEdit()||!rotOk(id))return '';const r=+(roomQ().rot||{})[id]||0;return `<button class="btn ghost sm" onclick="roomRot('${id}')">↻ Rodar ${r?'('+r*90+'°)':''}</button>`}
 function flipT(id,k){const q=roomQ();return q.flip&&q.flip[id]?'F':''}
