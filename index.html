@@ -2091,6 +2091,10 @@ html.phland body.has-ddock #app,html.phland.has-ddock #app{padding-bottom:150px!
 
 .rtopbtns{position:absolute;top:8px;right:8px;z-index:3;display:flex;gap:6px;align-items:center}
 .rtopbtns .redbtn,.rtopbtns .rfullbtn{position:static!important;inset:auto!important;transform:none!important}
+.roomscene.editing .rtopbtns{display:none}
+.roomscene:not(.full):not(.editing){padding-top:50px}
+.roomscene:not(.full) .rtopbtns{top:0;left:0;right:0;height:50px;justify-content:flex-end;padding:0 10px;background:linear-gradient(180deg,#2a160c,#1d0f07);border-bottom:1px solid rgba(255,214,150,.18)}
+.roomscene:not(.full):not(.editing) .hud{padding-top:58px}
 .roomscene.full .rtopbtns{top:calc(env(safe-area-inset-top,0px) + 16px);right:calc(env(safe-area-inset-right,0px) + 16px);zoom:var(--iz,1);gap:8px}
 .roomscene.full .rtopbtns button{padding:10px 16px!important;font-size:.95rem!important;min-height:44px;background:rgba(20,10,4,.82)!important}
 @media(pointer:coarse){.roomscene.full .rtopbtns{top:calc(env(safe-area-inset-top,0px) + 22px)}}
@@ -3522,7 +3526,7 @@ function sqMerge(base,loc,rem){const S=x=>JSON.stringify(x),o=JSON.parse(S(rem||
   o.eq={...(o.eq||{})};for(const k of new Set([...Object.keys(loc.eq||{}),...Object.keys(base.eq||{})]))if(S(ev(loc,k))!==S(ev(base,k)))o.eq[k]=ev(loc,k);
   if((+loc.lt||0)>(+o.lt||0)){o.lt=loc.lt;o.lb=loc.lb}
   if(loc.md){const a=o.md||{},b=loc.md;if(!a.d||b.d>a.d)o.md={...b};else if(a.d===b.d){o.md={...a};for(const k in b)if(k!=='d')o.md[k]=Math.max(+a[k]||0,+b[k]||0)}}
-  for(const k of ['sh','wl','px','play','on','cl','pos','mul','li','rf1','bm1','lon','flip','off','cc','psz','wear','agu','sujo','rega','limpD','pn','imp','impD','impW','festa','restD'])if(S(loc[k])!==S(base[k]))o[k]=loc[k];return o}
+  for(const k of ['sh','wl','px','play','on','cl','pos','mul','li','rf1','bm1','lon','flip','rot','off','cc','psz','wear','agu','sujo','rega','limpD','pn','imp','impD','impW','festa','restD'])if(S(loc[k])!==S(base[k]))o[k]=loc[k];return o}
 async function sqSync(){if(!(db&&db.cloud)||!QID||!canEdit())return;if(SQ.busy){SQ.again=1;return}SQ.busy=true;SQ.again=0;
   const snap=JSON.parse(JSON.stringify(SQ.d)),base=SQ.base;
   for(let k=0;k<8;k++){const cur=await sqFetch();if(!cur)break;const m=sqMerge(base,snap,cur.d);
@@ -4150,7 +4154,7 @@ Object.assign(RDR,{
 });
 
 let GRAIN='';function grainUrl(){if(GRAIN)return GRAIN;try{const c=document.createElement('canvas');c.width=c.height=140;const x=c.getContext('2d'),d=x.createImageData(140,140);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255|0;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=22}x.putImageData(d,0,0);GRAIN=c.toDataURL()}catch(e){GRAIN='data:,'}return GRAIN}
-const ST={fita:'translate(130 -14)',secretaria:'translate(662 366) scale(1.1) translate(-666 -366)',prat:'translate(130 -14)',extra:'translate(125 16)',poster:'translate(643 -14)',movel:'translate(260 -62)',leitor:'translate(260 -62)',mesa:'translate(260 -62)',planta2:'translate(260 -62)',planta:'translate(-6 -64) scale(1.3)',assento:'translate(-120 -32) scale(1.2)',tapete:'translate(300 -66) scale(1.1)',
+const ST={cama:'translate(1080 496) scale(.82) translate(-1080 -496)',fita:'translate(130 -14)',secretaria:'translate(662 366) scale(1.1) translate(-666 -366)',prat:'translate(130 -14)',extra:'translate(125 16)',poster:'translate(643 -14)',movel:'translate(260 -62)',leitor:'translate(260 -62)',mesa:'translate(260 -62)',planta2:'translate(260 -62)',planta:'translate(-6 -64) scale(1.3)',assento:'translate(-120 -32) scale(1.2)',tapete:'translate(300 -66) scale(1.1)',
   'l-candeeiro':'translate(-235 -60)','l-neon':'translate(740 4)','l-sunset':'translate(640 -14)','pet-caramelo':'translate(110 0)','pet-tartaruga':'translate(170 0)'};
 /* lugares à escolha: [nome, dx, dy, escala, ox, oy] (escala à volta da base do objeto) */
 const RPOS={pet:[['No sítio dele'],['No sítio dele',0,0,1,0,0],['No sítio dele',0,0,1,0,0],['No sítio dele',0,0,1,0,0],['No sítio dele',0,0,1,0,0]],planta:[['Canto esquerdo'],['Ao lado do móvel',260,-123,.62,85,491],['À frente, junto à cama',640,5,.95,85,491]],
@@ -4186,7 +4190,7 @@ function roomSvg(w,o){o=o||{};RUID=0;const q=roomQ(),eq={...q.eq,...(o.eq||{})};
     let LST;if(RPOS[k]){const a=mulGet(roomQ(),k);if(L.pv&&L.pv.k===k){const j=a.indexOf(L.pv.id);if(j>=0)a[j]=null;if(RSINGLE.has(k))a.fill(null);if(L.pv.i>=0)a[L.pv.i]=L.pv.id}if(eq[k]&&!a.includes(eq[k])){let j;if(RSINGLE.has(k)){j=Math.max(0,a.findIndex(Boolean));a.fill(null)}else{j=a.indexOf(null);if(j<0)j=0}a[j]=eq[k]}LST=a.map((x,i)=>[x,i]).filter(x=>x[0])}else LST=[[k==='janela'?k:k==='recados'?(RIT[eq.recados]?eq.recados:'qr-giz'):eq[k],null]];
     if(k==='fita'&&eq.fita){const pa=mulGet(roomQ(),'prat');LST=pa.map((x,i)=>[x?eq.fita:null,i,x]).filter(z=>z[0])}
     for(const [id,pi,pid] of LST){
-    if(!id)continue;const it=RIT[id]||{},f=RDR[k==='cor'||k==='chao'?k:id];if(!f)continue;const r=f(it,pid?{...c,eq:{...c.eq,prat:pid}}:c)||{};if((k==='poster'||k==='quadros')&&r.b){const pf=PSZ[(roomQ().psz||{})[id]];if(pf&&pf!==1)r.b=`<g data-psz="${pf}">${r.b}</g>`}const T=ST[id]||ST[k],PT=posT(k,c,pi),FT=flipT(id,k),OK_=pid?offKey('prat',pid):offKey(k,id);let OF=offGet(OK_);const BK=BACKY[k]??BACKY[FOLLOW[k]];if(BK!=null&&(!OF||(OF.y||0)<BK))OF={x:(OF||{}).x||0,y:BK,z:(OF||{}).z||1};if((k==='mesa'||k==='planta2')&&pi!==1){if(pi===2&&!eq.cabeceira)continue;const bk=pi===2?'cabeceira':'movel';let mo=offGet(offKey(bk,eq[bk]));if(!mo||(mo.y||0)<BACKY[bk])mo={x:(mo||{}).x||0,y:BACKY[bk]};OF={x:mo.x+((OF||{}).x||0),y:mo.y,z:(OF||{}).z||1}}if(k==='leitor'){let mo=offGet(offKey('movel',eq.movel));if(!mo||(mo.y||0)<BACKY.movel)mo={x:(mo||{}).x||0,y:BACKY.movel};if(mo||OF)OF={x:((mo||{}).x||0)+((OF||{}).x||0),y:((mo||{}).y||0),z:1}}const wrF=x=>x&&FT?`<g data-flip="${id}_${pi==null?0:pi}_${RUID}">${x}</g>`:(x||''),wr0=x=>(x=wrF(x))&&T?`<g transform="${T}">${x}</g>`:(x||''),wr1=x=>x&&PT?`<g transform="${PT}">${wr0(x)}</g>`:wr0(x),wr=x=>x&&OF?`<g data-off="${OK_}" transform="translate(${OF.x} ${OF.y})"><g data-zs="${OK_}_${RUID}" data-z="${OF.z}">${wr1(x)}</g></g>`:wr1(x);
+    if(!id)continue;const it=RIT[id]||{},f=RDR[k==='cor'||k==='chao'?k:id];if(!f)continue;const r=f(it,pid?{...c,eq:{...c.eq,prat:pid}}:c)||{};if((k==='poster'||k==='quadros')&&r.b){const pf=PSZ[(roomQ().psz||{})[id]];if(pf&&pf!==1)r.b=`<g data-psz="${pf}">${r.b}</g>`}const T=ST[id]||ST[k],PT=posT(k,c,pi),FT=flipT(id,k),OK_=pid?offKey('prat',pid):offKey(k,id);let OF=offGet(OK_);const BK=BACKY[k]??BACKY[FOLLOW[k]];if(BK!=null&&(!OF||(OF.y||0)<BK))OF={x:(OF||{}).x||0,y:BK,z:(OF||{}).z||1};if((k==='mesa'||k==='planta2')&&pi!==1){if(pi===2&&!eq.cabeceira)continue;const bk=pi===2?'cabeceira':'movel';let mo=offGet(offKey(bk,eq[bk]));if(!mo||(mo.y||0)<BACKY[bk])mo={x:(mo||{}).x||0,y:BACKY[bk]};OF={x:mo.x+((OF||{}).x||0),y:mo.y,z:(OF||{}).z||1}}if(k==='leitor'){let mo=offGet(offKey('movel',eq.movel));if(!mo||(mo.y||0)<BACKY.movel)mo={x:(mo||{}).x||0,y:BACKY.movel};if(mo||OF)OF={x:((mo||{}).x||0)+((OF||{}).x||0),y:((mo||{}).y||0),z:1}}const RT=rotT(id),wrF=x=>{x=x&&FT?`<g data-flip="${id}_${pi==null?0:pi}_${RUID}">${x}</g>`:(x||'');return x&&RT?`<g data-rot="${RT}">${x}</g>`:x},wr0=x=>(x=wrF(x))&&T?`<g transform="${T}">${x}</g>`:(x||''),wr1=x=>x&&PT?`<g transform="${PT}">${wr0(x)}</g>`:wr0(x),wr=x=>x&&OF?`<g data-off="${OK_}" transform="translate(${OF.x} ${OF.y})"><g data-zs="${OK_}_${RUID}" data-z="${OF.z}">${wr1(x)}</g></g>`:wr1(x);
     if(part==='w'){if(r.w&&tod==='dia')b+=wr(r.w);continue}
     const ACT=!['cor','chao','recados'].includes(k),open=ACT?`<g class="ract ract-${k}${k==='cortina'&&L.rWin?' win-open':''}" data-id="${id}" onclick="roomAct('${k}',event)">`:'<g>';
     b+=open+'<g class="ri">'+(k==='leitor'?`<g id="rleitor">${wr(r.b)}</g>`:wr(r.b))+'</g></g>';
@@ -4645,8 +4649,8 @@ function liveEl(el){if(!el||!el.getBoundingClientRect)return null;if(el.isConnec
 function roomBubble(t,el){const sc=document.querySelector('.roomscene');if(!sc)return;const a=sc.getBoundingClientRect();let x=a.width/2,y=a.height*.35;el=liveEl(el);if(el){const b=el.getBoundingClientRect();x=b.left-a.left+b.width/2;y=b.top-a.top}
   sc.querySelectorAll('.rbubble').forEach(e=>e.remove());const d=document.createElement('div');d.className='rbubble';d.textContent=t;d.style.left=Math.max(Math.min(130,a.width/2),Math.min(a.width-Math.min(130,a.width/2),x))+'px';d.style.top=Math.max(44,Math.min(a.height-30,y))+'px';sc.appendChild(d);setTimeout(()=>d.remove(),2400)}
 function roomOnce(sel,cls,ms){document.querySelectorAll(sel).forEach(e=>{e.classList.remove(cls);void e.getBoundingClientRect();e.classList.add(cls);setTimeout(()=>e.classList.remove(cls),ms||1400)})}
-function roomAct(k,ev){if(k==='serie'&&!L.edit){strZoom();return}if(L.edit){if(ev)ev.stopPropagation();return}const el=ev&&ev.currentTarget,id=(el&&el.dataset&&el.dataset.id)||roomQ().eq[k];if(canEdit()&&FLIPOK.has(k)&&!RPOS[k]&&!LUZES.has(id))setTimeout(()=>flipChip(id,el),30);
-  if(canEdit()&&RPOS[k]&&!LUZES.has(id)&&FLIPOK.has(k)){roomAct0(k,ev);setTimeout(()=>flipChip(id,el),30);return}roomAct0(k,ev)}
+function roomAct(k,ev){if(k==='serie'&&!L.edit){strZoom();return}if(L.edit){if(ev)ev.stopPropagation();return}const el=ev&&ev.currentTarget,id=(el&&el.dataset&&el.dataset.id)||roomQ().eq[k];if(canEdit()&&(FLIPOK.has(k)||rotOk(id))&&!RPOS[k]&&!LUZES.has(id))setTimeout(()=>flipChip(id,el),30);
+  if(canEdit()&&RPOS[k]&&!LUZES.has(id)&&(FLIPOK.has(k)||rotOk(id))){roomAct0(k,ev);setTimeout(()=>flipChip(id,el),30);return}roomAct0(k,ev)}
 /* painel de um objeto do quarto: mudar de lugar (com pré-visualização) ou guardar */
 function itemZoom(k,id,sel){const q=roomQ(),mv=k==='movel';id=mv?q.eq.movel:id;const it=RIT[id];if(!it)return;
   const first=sel==null;
@@ -4664,10 +4668,12 @@ function posterChip(id,d){const sc=document.querySelector('.roomscene');const it
     w.innerHTML=['A2','A3','A4','A5'].map(z=>`<button class="${z===cur?'on':''}" onclick="event.stopPropagation();posterSize('${id}','${z}')">${z}</button>`).join('');sc.appendChild(w);clearTimeout(flipChip.t2);flipChip.t2=setTimeout(()=>w.remove(),6000)}}
 function posterAt(id,el){const sc=document.querySelector('.roomscene');if(!sc)return;sc.querySelectorAll('.rplacechip').forEach(x=>x.remove());const a=sc.getBoundingClientRect();let x=a.width/2,y=a.height*.5;el=liveEl(el);if(el){const b=el.getBoundingClientRect();x=b.left-a.left+b.width/2;y=b.bottom-a.top+4}posterChip(id,{style:{left:Math.max(80,Math.min(a.width-80,x))+'px',top:Math.max(30,Math.min(a.height-40,y))+'px'}})}
 function flipChip(id,el){const sc=document.querySelector('.roomscene');if(!sc)return;sc.querySelectorAll('.rplacechip').forEach(x=>x.remove());const a=sc.getBoundingClientRect();let x=a.width/2,y=a.height*.6;el=liveEl(el);
-  if(el){const b=el.getBoundingClientRect();x=b.left-a.left+b.width/2;y=b.bottom-a.top+4}const d=document.createElement('button');d.className='rplacechip';d.textContent='↔ Virar';d.style.left=Math.max(50,Math.min(a.width-50,x))+'px';d.style.top=Math.max(30,Math.min(a.height-40,y))+'px';
+  if(el){const b=el.getBoundingClientRect();x=b.left-a.left+b.width/2;y=b.bottom-a.top+4}const d=document.createElement('button');const fl=FLIPOK.has((RIT[id]||{}).s);d.className='rplacechip';d.textContent='↔ Virar';d.style.left=Math.max(50,Math.min(a.width-50,x))+'px';d.style.top=Math.max(30,Math.min(a.height-40,y))+'px';
   d.onclick=e=>{e.stopPropagation();roomFlip(id);setTimeout(()=>flipChip(id,document.querySelector(`.ract[data-id="${id}"]`)),60)};
   posterChip(id,d);
-  sc.appendChild(d);clearTimeout(flipChip.t);flipChip.t=setTimeout(()=>d.remove(),4000)}
+  const rb=rotOk(id)?document.createElement('button'):null;if(rb){rb.className='rplacechip';rb.textContent='↻ Rodar';rb.style.top=d.style.top;const lx=parseFloat(d.style.left);rb.onclick=e=>{e.stopPropagation();roomRot(id);setTimeout(()=>flipChip(id,document.querySelector(`.ract[data-id="${id}"]`)),90)};
+    if(fl){d.style.left=Math.max(50,lx-48)+'px';rb.style.left=Math.min(a.width-50,lx+48)+'px'}else rb.style.left=d.style.left;sc.appendChild(rb)}
+  if(fl||!rb)sc.appendChild(d);clearTimeout(flipChip.t);flipChip.t=setTimeout(()=>{d.remove();if(rb)rb.remove()},4000)}
 function placeChip(k,id,el){const sc=document.querySelector('.roomscene');if(!sc)return;sc.querySelectorAll('.rplacechip').forEach(x=>x.remove());const a=sc.getBoundingClientRect();let x=a.width/2,y=a.height*.6;el=liveEl(el);
   if(el){const b=el.getBoundingClientRect();x=b.left-a.left+b.width/2;y=b.bottom-a.top+4}
   const d=document.createElement('button');d.className='rplacechip';d.innerHTML='✏️ Mover';d.style.left=Math.max(70,Math.min(a.width-70,x))+'px';d.style.top=Math.max(30,Math.min(a.height-40,y))+'px';
@@ -4738,14 +4744,21 @@ setInterval(()=>{if(L.screen==='quarto')lightTick()},60000);
 function luzToggle(id){if(!canEdit())return;const q=roomQ();lightAccrue(q);const m=q.lon===1?Object.fromEntries(luzList(q).map(x=>[x[0],1])):{...(q.lon&&typeof q.lon==='object'?q.lon:{})};if(m[id])delete m[id];else m[id]=1;q.lon=m;roomSave(q);roomRedraw();if(document.querySelector('.rzoom.itemz'))itemZoom(RIT[id].s,id,L.izSel);else luzZoom(id)}
 /* virar objetos (espelho horizontal), à volta do centro do próprio objeto */
 const FLIPOK=new Set(['assento','planta','planta2','mesa','extra','luz','cabeceira','secretaria','pet','suspensa','tapete']);
+/* rodar objetos de chão 90/180/270/360 à volta do centro; depois de rodar, volta a pousar no chão */
+const ROTS=new Set(['assento','planta','planta2','mesa','cabeceira','secretaria','pet','tapete','cama','movel','leitor']),ROTX=new Set(['l-candeeiro','l-bambu','x-guitplantas','x-bengaleiro','x-espelholed']);
+function rotOk(id){const it=RIT[id];return !!it&&(ROTS.has(it.s)||ROTX.has(id))}
+function rotT(id){const q=roomQ(),r=q.rot&&q.rot[id];return r&&rotOk(id)?r*90:0}
+function fixRots(root){(root||document).querySelectorAll('g[data-rot]:not([data-rd])').forEach(g=>{try{const d=+g.dataset.rot,b=g.getBBox();if(!b.width)return;const cx=b.x+b.width/2,cy=b.y+b.height/2;let dy=0;if(d%180)dy=(b.y+b.height)-(cy+b.width/2);g.setAttribute('transform',`translate(0 ${dy.toFixed(1)}) rotate(${d} ${cx.toFixed(1)} ${cy.toFixed(1)})`);g.dataset.rd=1}catch(e){}})}
+function roomRot(id){if(!canEdit()||!rotOk(id))return;const q=roomQ();q.rot={...(q.rot||{})};const n=((+q.rot[id]||0)+1)%4;if(n)q.rot[id]=n;else delete q.rot[id];roomSave(q);roomRedraw()}
+function rotBtn(id){if(!canEdit()||!rotOk(id))return '';const r=(roomQ().rot||{})[id]||0;return `<button class="btn ghost sm" onclick="roomRot('${id}')">↻ Rodar ${r?'('+r*90+'°)':''}</button>`}
 function flipT(id,k){const q=roomQ();return q.flip&&q.flip[id]?'F':''}
 /* centro real do objeto: medido no ecrã depois de desenhado */
 function fixFlips(root){const C={};(root||document).querySelectorAll('g[data-flip]:not([data-fd])').forEach(g=>{try{const k=g.dataset.flip;let cx=C[k];if(cx==null){const b=g.getBBox();if(!b.width)return;cx=C[k]=b.x+b.width/2}g.setAttribute('transform',`translate(${2*cx} 0) scale(-1 1)`);g.dataset.fd=1}catch(e){}})}
 document.addEventListener('click',e=>{if(!L.edit)return;const t=e.target;if(t.closest&&t.closest('.roomscene svg')){e.stopPropagation();e.preventDefault()}},true);
 function fixSizes(){document.querySelectorAll('g[data-psz]:not([data-pd])').forEach(g=>{try{const b=g.getBBox();if(!b.width)return;const f=+g.dataset.psz,cx=b.x+b.width/2,cy=b.y+b.height/2;g.setAttribute('transform',`translate(${cx} ${cy}) scale(${f}) translate(${-cx} ${-cy})`);g.dataset.pd=1}catch(e){}})}
-new MutationObserver(()=>{if(document.querySelector('g[data-psz]:not([data-pd])'))requestAnimationFrame(()=>fixSizes());if(document.querySelector('g[data-flip]:not([data-fd])'))requestAnimationFrame(()=>fixFlips())}).observe(document.documentElement,{childList:true,subtree:true});
+new MutationObserver(()=>{if(document.querySelector('g[data-psz]:not([data-pd])'))requestAnimationFrame(()=>fixSizes());if(document.querySelector('g[data-flip]:not([data-fd])'))requestAnimationFrame(()=>fixFlips());if(document.querySelector('g[data-rot]:not([data-rd])'))requestAnimationFrame(()=>requestAnimationFrame(()=>fixRots()))}).observe(document.documentElement,{childList:true,subtree:true});
 function roomFlip(id){if(!canEdit())return;const q=roomQ();q.flip={...(q.flip||{})};if(q.flip[id])delete q.flip[id];else q.flip[id]=1;roomSave(q);roomRedraw()}
-function flipBtn(id){const it=RIT[id];if(!it||!FLIPOK.has(it.s)||!canEdit())return '';return `<button class="btn ghost sm" onclick="roomFlip('${id}')">↔ Virar ${(roomQ().flip||{})[id]?'(está virado)':''}</button>`}
+function flipBtn(id){const it=RIT[id];if(!it||!canEdit())return '';return (FLIPOK.has(it.s)?`<button class="btn ghost sm" onclick="roomFlip('${id}')">↔ Virar ${(roomQ().flip||{})[id]?'(está virado)':''}</button>`:'')+rotBtn(id)}
 function luzBox(id){const q=roomQ(),noite=roomTodOf()==='noite',on=noite||lonOf(q,id),ed=canEdit();
   return `<div class="pfrow"><span>${roomDebt()?'🔌 Cortada (contas em atraso)':noite?'🌙 Acesa (à noite não se desliga)':on?'💡 Acesa':'Apagada'}</span>${ed?`<button class="pfsw ${on?'on':''}" ${noite?'disabled':''} onclick="luzToggle('${id}')"><i></i></button>`:''}</div>
   ${id!=='plafon'?`<div class="ledrow">${(id==='l-led'||id==='l-casal')?'':`<button class="ledc ${lcOf(id)?'':'on'}" style="--c:#ffd98a" ${ed?'':'disabled'} onclick="ledSet('orig','${id}')"><i></i><span>Original</span></button>`}${Object.entries(LEDC).map(([k,[n,c]])=>`<button class="ledc ${((id==='l-led'||id==='l-casal')?ledK(id):lcOf(id))===k?'on':''} ${k==='rgb'?'rgb':''}" style="--c:${c}" ${ed?'':'disabled'} onclick="ledSet('${k}','${id}')" title="${n}"><i></i><span>${n}</span></button>`).join('')}</div>`:''}
@@ -8004,7 +8017,7 @@ setInterval(bnFlut,600);
 </script>
 <script>/* aviso de versão nova: compara com o index.html publicado e oferece atualizar */
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;try{if(L.djm)djmPoll();if(L.bkm)bkmPoll();if(L.gar)garPoll();if(AR.on)arPoll();if(FAG.on)faPoll()}catch(e){}});
-const BUILD='1796160000';
+const BUILD='1796303883';
 (function(){let shown=0;async function chk(){if(shown||document.hidden)return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text(),m=t.match(/const BUILD='(\d+)'/);
  if(m&&m[1]!==BUILD){shown=1;const d=document.createElement('button');d.className='newver';d.textContent='✨ Há uma versão nova do jogo · tocar para atualizar';d.onclick=()=>location.reload();document.body.appendChild(d)}}catch(e){}}
  setTimeout(chk,4000);setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
