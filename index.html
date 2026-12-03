@@ -5076,15 +5076,19 @@ function rotOk(id){return rvOk(id)}
 function rotT(id){if(!rotOk(id))return '';const r=(roomQ().rot||{})[id];return String(typeof r==='number'?((r%4)+4)%4:0)}
 /* troca o desenho de frente pelo modelo 3D no ângulo escolhido: mesmo sítio, mesma largura a 0°, e roda à volta do próprio centro */
 /* escala do quarto: um vinil de 31 cm na parede do fundo (chão em y=340) mede 48 px; a parede esquerda dá o ponto de fuga do chão (y=-165) */
-const r3pxcm=Y=>.00307*(Math.max(300,Y)+165);
+const R3FURN=.75;/* os móveis ficam à mesma escala dos bonecos (GE_H=262 → 1,70 m) */
+const r3pxcm=Y=>R3FURN*.00307*(Math.max(300,Y)+165);
 const R3BACK={};
 function r3zmin(P,k){let m=1e9;const up=(x,z)=>{const q=r3rot([x,0,z],k);if(q[2]<m)m=q[2]};for(const p of P){if(p.t==='b')[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>up(p.x+a*p.w/2,p.z+b*p.d/2));else if(p.t==='c'){const r=Math.max(p.r,p.o.r2||0);[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>up(p.x+a*r,p.z+b*r))}else if(p.t==='s')[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>up(p.x+a*p.rx,p.z+b*p.rz));else if(p.t==='l'){up(p.a[0],p.a[2]);up(p.b[0],p.b[2])}else if(p.t==='e')p.pts.forEach(q=>{up(q[0],p.z0);up(q[0],p.z1)});else if(p.t==='p')p.pts.forEach(q=>up(q[0],q[2]))}return m}
 const r3glow=x=>(x||'').replace(/<g data-rot="(\d)" data-rid="[^"]*" data-rc="\d+">/g,(m,k)=>k==='0'?'<g>':'<g style="display:none">');
+/* altura igual a qualquer rotação: a vista em perspetiva faz o objeto parecer mais alto ou mais baixo conforme a profundidade; aqui iguala-se a altura dos 4 lados à média */
+const R3FY={};
+function r3fy(id,P,k){try{let t=R3FY[id];if(!t){const cam=r3cam(540,430),H=[0,1,2,3].map(j=>{const q=r3render(P,j,cam,false);return q.y1-q.y0}),m=H.reduce((x,y)=>x+y,0)/4;t=R3FY[id]=H.map(h=>h>0?m/h:1)}return t[((k%4)+4)%4]||1}catch(e){return 1}}
 function fixRots(root){(root||document).querySelectorAll('g[data-rot]:not([data-rd])').forEach(g=>{try{const k=+g.dataset.rot,id=g.dataset.rid;if(!RVM[id])return;const fl=!!g.querySelector('[data-flip]');
   const sh=[...g.querySelectorAll('[fill="url(#gsh)"]')];sh.forEach(e=>e.style.display='none');const b=g.getBBox();sh.forEach(e=>e.style.display='');if(!b.width)return;
   const sv=g.ownerSVGElement;let X=540,Y=430,M=null;try{M=sv.getScreenCTM().inverse().multiply(g.getScreenCTM());const pt=new DOMPoint(b.x+b.width/2,b.y+b.height).matrixTransform(M);if(isFinite(pt.x)&&isFinite(pt.y)){X=pt.x;Y=pt.y}}catch(e){}
   const ctx=R3CTX[+g.dataset.rc]||{eq:roomQ().eq},P=RVM[id](ctx),cam=r3cam(X,Y),r0=r3render(P,0,cam,false),s=M&&M.a?r3pxcm(Y)/M.a:b.width/Math.max(1,r0.x1-r0.x0),r=k||fl?r3render(P,k,cam,fl):r0,ax=(r0.x0+r0.x1)/2*(fl?-1:1);
-  g.innerHTML=`<g transform="translate(${(b.x+b.width/2-ax*s).toFixed(1)} ${(b.y+b.height-r0.y1*s).toFixed(1)}) scale(${s.toFixed(4)})">${r.g}</g>`;g.dataset.rd=1;
+  const fy=r3fy(id,P,k);g.innerHTML=`<g transform="translate(${(b.x+b.width/2-ax*s).toFixed(1)} ${(b.y+b.height-r0.y1*s).toFixed(1)}) scale(${s.toFixed(4)})"><g${fy&&Math.abs(fy-1)>.002?` transform="translate(0 ${r.y1.toFixed(2)}) scale(1 ${fy.toFixed(4)}) translate(0 ${(-r.y1).toFixed(2)})"`:''}>${r.g}</g></g>`;g.dataset.rd=1;
   /* encostar à parede do fundo: a parte de trás do objeto nunca entra na parede, e no modo de edição pode recuar até lhe tocar */
   if(M&&X>140){const zm=r3zmin(P,k),tx0=b.x+b.width/2-ax*s,ty0=b.y+b.height-r0.y1*s,ly=ty0+zm*cam.g*cam.hc*s,lx=tx0,by=M.b*lx+M.d*ly+M.f,sl=(RIT[id]||{}).s,ky=offKey(sl,id),cur=(offGet(ky)||{}).y||0;
     let gap=by-341;if(gap<0){const inner=g.firstChild,t=inner.getAttribute('transform').replace(/translate\(([-\d.]+) ([-\d.]+)\)/,(q,x,y)=>'translate('+x+' '+(+y-gap/M.d).toFixed(1)+')');inner.setAttribute('transform',t);gap=0}
@@ -8254,7 +8258,7 @@ function bnPresenca(app){try{if(!ME)return;if(L.screen==='qm'){const e=app.query
 function bnLuzDefs(){if(document.getElementById('bnLuz')||!document.body)return;const d=document.createElement('div');d.id='bnDefs';d.style.cssText='position:absolute;width:0;height:0;overflow:hidden';
   d.innerHTML='<svg width="0" height="0"><defs><linearGradient id="bnLuz" x1="0" y1="0" x2="1" y2=".35"><stop offset="0" stop-color="#ffe6bc" stop-opacity=".28"/><stop offset=".45" stop-color="#ffe6bc" stop-opacity="0"/><stop offset="1" stop-color="#180700" stop-opacity=".38"/></linearGradient><clipPath id="bnT-h"><path d="'+BN_TR.h+'"/></clipPath><clipPath id="bnT-m"><path d="'+BN_TR.m+'"/></clipPath><clipPath id="bnM"><path d="M19.5 49.4 Q13 50.4 12 59 L10.8 74.6 Q13.8 76.8 17 75.4 L18.6 62 L21 55Z"/></clipPath><clipPath id="bnMc"><path d="M19.5 49.4 Q13 50.4 12.100 59 L11.700 63.500 Q14.800 66 17.900 64.300 L18.600 61 L21 55Z"/></clipPath></defs></svg>';document.body.appendChild(d)}
 /* quem vive no quarto aparece lá dentro; com música, dançam */
-const GE_H=350;/* altura do desenho dos bonecos no quarto: 1,70 m à escala do quarto */
+const GE_H=262;/* altura do desenho dos bonecos no quarto: 1,70 m à escala do quarto (a cabeceira da cama chega-lhes ao peito) */
 const GENTE_X=[318,604],GE_CHAO=[318,604],GE={x:[318,604],cena:null,prox:0,raf:0};
 function roomGente(c){if(L.edit)return '';try{const m=(CASAL.length?CASAL:[myPid()]).filter(Boolean).slice(0,2);GE.m=m;GE.musica=!!c.music;GE.divida=!!c.debt;return m.map((w,k)=>{bnPede(w);const x=m.length===1?330:GENTE_X[k],h=GE_H,wd=h*60/124;if(m.length===1)GE.x[0]=330;
   return `<g class="rgente" data-k="${k}" data-x="${x}" onclick="roomOla(${k},event)" transform="translate(${(GE.x[k]-x).toFixed(1)} 0)"><ellipse cx="${x}" cy="466" rx="${(34*GE_H/196).toFixed(1)}" ry="${(6.5*GE_H/196).toFixed(1)}" fill="rgba(20,8,0,.32)"/><g class="rg-corpo"><svg x="${x-wd/2}" y="${466-h*121/124}" width="${wd}" height="${h}" viewBox="0 0 60 124" overflow="visible" data-bn="${esc(w)}" data-m="${c.music?3:c.debt?0:2}" data-c="dentro">${bnDentro(w,c.music?3:c.debt?0:2)}</svg></g></g>`}).join('')}catch(e){return ''}}
@@ -8378,7 +8382,7 @@ setInterval(bnFlut,600);
 </script>
 <script>/* aviso de versão nova: compara com o index.html publicado e oferece atualizar */
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;try{if(L.djm)djmPoll();if(L.bkm)bkmPoll();if(L.gar)garPoll();if(AR.on)arPoll();if(FAG.on)faPoll()}catch(e){}});
-const BUILD='1796308642';
+const BUILD='1796309204';
 (function(){let shown=0;async function chk(){if(shown||document.hidden)return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text(),m=t.match(/const BUILD='(\d+)'/);
  if(m&&m[1]!==BUILD){shown=1;const d=document.createElement('button');d.className='newver';d.textContent='✨ Há uma versão nova do jogo · tocar para atualizar';d.onclick=()=>location.reload();document.body.appendChild(d)}}catch(e){}}
  setTimeout(chk,4000);setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
