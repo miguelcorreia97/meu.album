@@ -2092,9 +2092,10 @@ html.phland body.has-ddock #app,html.phland.has-ddock #app{padding-bottom:150px!
 .rtopbtns{position:absolute;top:8px;right:8px;z-index:3;display:flex;gap:6px;align-items:center}
 .rtopbtns .redbtn,.rtopbtns .rfullbtn{position:static!important;inset:auto!important;transform:none!important}
 .roomscene.editing .rtopbtns{display:none}
-.roomscene:not(.full):not(.editing){padding-bottom:50px}
-.roomscene:not(.full) .rtopbtns{top:auto;bottom:0;left:0;right:0;height:50px;justify-content:flex-end;padding:0 10px;background:linear-gradient(0deg,#2a160c,#1d0f07);border-top:1px solid rgba(255,214,150,.18)}
-.roomscene:not(.full):not(.editing) .hud{inset:auto auto 0 0;right:232px;width:auto;height:50px;flex-direction:row;align-items:center;gap:8px;padding:0 8px;overflow-x:auto;overflow-y:hidden;transform:none;z-index:4;scrollbar-width:none}
+.roomscene:not(.full):not(.editing){padding-top:50px}
+.roomscene:not(.full) .rtopbtns .redbtn{display:none}
+.roomscene:not(.full) .rtopbtns{top:0;bottom:auto;left:0;right:0;height:50px;justify-content:flex-end;padding:0 10px;background:linear-gradient(180deg,#2a160c,#1d0f07);border-bottom:1px solid rgba(255,214,150,.18)}
+.roomscene:not(.full):not(.editing) .hud{inset:0 auto auto 0;right:232px;width:auto;height:50px;flex-direction:row;align-items:center;gap:8px;padding:0 8px;overflow-x:auto;overflow-y:hidden;transform:none;z-index:4;scrollbar-width:none}
 .roomscene:not(.full):not(.editing) .hud>*{flex:none;pointer-events:auto;zoom:.85}
 .roomscene:not(.full):not(.editing) .hud::-webkit-scrollbar{display:none}
 @media(max-width:700px){.roomscene:not(.full):not(.editing) .hud{right:108px;transform:none;width:auto}}
