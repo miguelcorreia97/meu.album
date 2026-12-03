@@ -2092,9 +2092,9 @@ html.phland body.has-ddock #app,html.phland.has-ddock #app{padding-bottom:150px!
 .rtopbtns{position:absolute;top:8px;right:8px;z-index:3;display:flex;gap:6px;align-items:center}
 .rtopbtns .redbtn,.rtopbtns .rfullbtn{position:static!important;inset:auto!important;transform:none!important}
 .roomscene.editing .rtopbtns{display:none}
-.roomscene:not(.full):not(.editing){padding-top:50px}
-.roomscene:not(.full) .rtopbtns{top:0;left:0;right:0;height:50px;justify-content:flex-end;padding:0 10px;background:linear-gradient(180deg,#2a160c,#1d0f07);border-bottom:1px solid rgba(255,214,150,.18)}
-.roomscene:not(.full):not(.editing) .hud{inset:0 auto auto 0;right:232px;width:auto;height:50px;flex-direction:row;align-items:center;gap:8px;padding:0 8px;overflow-x:auto;overflow-y:hidden;transform:none;z-index:4;scrollbar-width:none}
+.roomscene:not(.full):not(.editing){padding-bottom:50px}
+.roomscene:not(.full) .rtopbtns{top:auto;bottom:0;left:0;right:0;height:50px;justify-content:flex-end;padding:0 10px;background:linear-gradient(0deg,#2a160c,#1d0f07);border-top:1px solid rgba(255,214,150,.18)}
+.roomscene:not(.full):not(.editing) .hud{inset:auto auto 0 0;right:232px;width:auto;height:50px;flex-direction:row;align-items:center;gap:8px;padding:0 8px;overflow-x:auto;overflow-y:hidden;transform:none;z-index:4;scrollbar-width:none}
 .roomscene:not(.full):not(.editing) .hud>*{flex:none;pointer-events:auto;zoom:.85}
 .roomscene:not(.full):not(.editing) .hud::-webkit-scrollbar{display:none}
 @media(max-width:700px){.roomscene:not(.full):not(.editing) .hud{right:108px;transform:none;width:auto}}
@@ -4339,13 +4339,14 @@ function edLimit(id,bb,x,y,px,py){const it=RIT[id]||{},k=it.s,rb=edRelBase(id);i
   const fb=Math.max(BACKY[k]!=null?355:356+Math.min(24,bb.height*.1),Math.min(498,bb.y+bb.height+y));y=fb-bb.y-bb.height;if(BACKY[k]!=null)y=Math.max(BACKY[k],y);x=Math.max(-bb.x+4,Math.min(1076-bb.width-bb.x,x));return [x,y]}
 const edGroup=k=>k==='plafon'?null:WALLS.has(k)?'w':FREE.has(k)?null:k==='tapete'?'r':'f';
 function edObstacles(svg,key,grp){const out=[];if(!grp)return out;const seen=new Set([key]);svg.querySelectorAll('.ract[data-id]').forEach(g=>{const id=g.dataset.id,it=RIT[id];if(!it)return;const k2=edKeyOf(id);if(seen.has(k2))return;seen.add(k2);
-  if(edGroup(it.s)!==grp||NOEDIT.has(it.s))return;const w=svg.querySelector(`[data-off="${k2}"]`);if(!w)return;try{const b=w.getBBox(),o=L.edOff[k2]||{};out.push([b.x+(o.x||0)+5,b.y+(o.y||0)+5,b.x+b.width+(o.x||0)-5,b.y+b.height+(o.y||0)-5])}catch(e){}});return out}
+  if(edGroup(it.s)!==grp||NOEDIT.has(it.s))return;const w=svg.querySelector(`[data-off="${k2}"]`);if(!w)return;try{const b=edBB(w),o=L.edOff[k2]||{};out.push([b.x+(o.x||0)+5,b.y+(o.y||0)+5,b.x+b.width+(o.x||0)-5,b.y+b.height+(o.y||0)-5])}catch(e){}});return out}
+function edBB(w){const sh=[...w.querySelectorAll('ellipse[fill="url(#gsh)"]')];sh.forEach(e=>e.style.display='none');try{return w.getBBox()}finally{sh.forEach(e=>e.style.display='')}}
 const hit=(a,b)=>!(a[2]<b[0]||a[0]>b[2]||a[3]<b[1]||a[1]>b[3]);
 /* sobreposições: deixa passar por cima, mas o objeto fica transparente e não se pode confirmar */
 L.edBad=L.edBad||{};L.edStart=L.edStart||{};
 function edMark(key,bad,els){if(bad)L.edBad[key]=1;else delete L.edBad[key];(els||document.querySelectorAll(`.roomscene [data-off="${key}"]`)).forEach(n=>n.style.opacity=bad?'.38':'');edBtnState()}
 function edBtnState(){const b=document.getElementById('edok'),n=Object.keys(L.edBad||{}).length;if(b){b.disabled=!!n;b.title=n?'Há objetos sobrepostos':''}const w=document.getElementById('edwarn');if(w)w.style.display=n?'block':'none'}
-function edRecheck(){const svg=document.querySelector('.roomscene .roomsvg');if(!svg)return;for(const key of Object.keys(L.edBad)){const id=key.slice(2),it=RIT[id];if(!it){delete L.edBad[key];continue}const w=svg.querySelector(`[data-off="${key}"]`);if(!w)continue;let b;try{b=w.getBBox()}catch(e){continue}const o=L.edOff[key]||{},bx=[b.x+(o.x||0)+5,b.y+(o.y||0)+5,b.x+b.width+(o.x||0)-5,b.y+b.height+(o.y||0)-5];
+function edRecheck(){const svg=document.querySelector('.roomscene .roomsvg');if(!svg)return;for(const key of Object.keys(L.edBad)){const id=key.slice(2),it=RIT[id];if(!it){delete L.edBad[key];continue}const w=svg.querySelector(`[data-off="${key}"]`);if(!w)continue;let b;try{b=edBB(w)}catch(e){continue}const o=L.edOff[key]||{},bx=[b.x+(o.x||0)+5,b.y+(o.y||0)+5,b.x+b.width+(o.x||0)-5,b.y+b.height+(o.y||0)-5];
   const obs=edObstacles(svg,key,edGroup(it.s)),st=L.edStart[key]||[];edMark(key,obs.some(q=>!st.some(t=>t[0]===q[0]&&t[1]===q[1])&&hit(bx,q)))}}
 function edDiscDown(e,dg){e.preventDefault();e.stopPropagation();const svg=dg.ownerSVGElement,k=dg.dataset.k,row=dg.dataset.row,bx=+dg.dataset.bx,w=+dg.dataset.w,x0=+dg.dataset.x0,x1=+dg.dataset.x1,sc=1080/svg.getBoundingClientRect().width,sx=e.clientX;
   const cur=(L.edOff['d:'+k]||{}).x||0,others=[...svg.querySelectorAll(`.shdisc[data-row="${row}"]`)].filter(n=>n!==dg).map(n=>{const ox=(L.edOff['d:'+n.dataset.k]||{}).x||0;return [+n.dataset.bx+ox,+n.dataset.bx+ox+(+n.dataset.w)]});
@@ -4357,7 +4358,7 @@ function edDiscDown(e,dg){e.preventDefault();e.stopPropagation();const svg=dg.ow
     removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up)};addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)}
 function edPointerDown(e){if(!L.edit)return;const dg=e.target.closest&&e.target.closest('.shdisc');if(dg){edDiscDown(e,dg);return}const g=e.target.closest&&e.target.closest('.ract');if(!g)return;const id=g.dataset.id,it=RIT[id];if(!it||NOEDIT.has(it.s))return;e.preventDefault();e.stopPropagation();edSel(id);
   const svg=g.ownerSVGElement,key=edKeyOf(id),st=L.edOff[key]||{};let x0=st.x||0,y0=st.y||0,sx=e.clientX,sy=e.clientY,sc=1080/svg.getBoundingClientRect().width;let moved=0;
-  const els=[...svg.querySelectorAll(`[data-off="${key}"]`)];const rb=edRelBase(id),isL=!!rb,mo0=isL?(L.edOff[offKey(rb,roomQ().eq[rb])]||{}):null;if(isL){x0=(st.x||0)+(mo0.x||0);y0=Math.max(BACKY[rb],mo0.y||0)}let bb=null;try{bb=els[0]&&els[0].getBBox()}catch(_){}let lx=x0,ly=y0;const obs=bb?edObstacles(svg,key,edGroup(it.s)):[],box=(x,y)=>[bb.x+x+5,bb.y+y+5,bb.x+bb.width+x-5,bb.y+bb.height+y-5],start=bb?(L.edStart[key]=L.edStart[key]||obs.filter(o=>hit(box(x0,y0),o))):[];
+  const els=[...svg.querySelectorAll(`[data-off="${key}"]`)];const rb=edRelBase(id),isL=!!rb,mo0=isL?(L.edOff[offKey(rb,roomQ().eq[rb])]||{}):null;if(isL){x0=(st.x||0)+(mo0.x||0);y0=Math.max(BACKY[rb],mo0.y||0)}let bb=null;try{bb=els[0]&&edBB(els[0])}catch(_){}let lx=x0,ly=y0;const obs=bb?edObstacles(svg,key,edGroup(it.s)):[],box=(x,y)=>[bb.x+x+5,bb.y+y+5,bb.x+bb.width+x-5,bb.y+bb.height+y-5],start=bb?(L.edStart[key]=L.edStart[key]||obs.filter(o=>hit(box(x0,y0),o))):[];
   if(!els.length){L.edOff[key]={...st,x:0,y:0,z:st.z||1};roomRedraw();edSel(id);return}
   const mv=ev=>{const dx=(ev.clientX-sx)*sc,dy=(ev.clientY-sy)*sc;if(Math.abs(dx)+Math.abs(dy)>2)moved=1;let [nx,ny]=bb?edLimit(id,bb,x0+dx,y0+dy,lx,ly):[x0+dx,y0+dy];lx=nx;ly=ny;L.edOff[key]=isL?{...(L.edOff[key]||{}),x:nx-(mo0.x||0),y:0}:{...(L.edOff[key]||{}),x:nx,y:ny};els.forEach(n=>n.setAttribute('transform',isL?`translate(${nx} ${ny})`:`translate(${nx} ${ny})`));if(bb){const b2=box(nx,ny),isBad=obs.some(o=>!start.some(t=>t[0]===o[0]&&t[1]===o[1])&&hit(b2,o));edMark(key,isBad,els)}};
   const up=()=>{setTimeout(edRecheck,30);removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up)};
