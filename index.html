@@ -8495,7 +8495,7 @@ const gvPvP=a=>a.pose==='de'||a.pose==='lado'||a.pose==='costas';/* poses feitas
 const RSP={"clara-front":[256,480,0,0,128,464,1],"clara-left":[256,480,0,0,128,464,1],"clara-back":[256,480,0,0,128,464,1],"clara-right":[256,480,0,0,128,464,1],"clara-bed":[284,492,142,480,0,0,0.6911],"clara-bed-left":[207,369,120,354,0,0,0.9],"clara-bed-right":[206,370,87,355,0,0,0.9],"clara-sofa":[254,577,127,417,127,577,0.6898],"clara-sofa-left":[205,398,158,310,51,398,0.9],"clara-sofa-right":[204,398,47,310,153,398,0.9],"clara-type-left-01":[320,480,160,374,160,464,1],"clara-type-left-02":[320,480,160,374,160,464,1],"clara-type-left-03":[320,480,160,374,160,464,1],"clara-type-back-01":[320,480,160,366,160,464,1],"clara-type-back-02":[320,480,160,366,160,464,1],"clara-type-back-03":[320,480,160,366,160,464,1],"clara-record-back-01":[320,480,0,0,160,464,1],"clara-record-back-02":[320,480,0,0,160,464,1],"clara-record-back-03":[320,480,0,0,160,464,1],"clara-dance-front-01":[320,480,0,0,160,464,1],"clara-dance-front-02":[320,480,0,0,160,464,1],"clara-dance-front-03":[320,480,0,0,160,464,1]};
 const RANI={"type-left":[1,[[1,220],[2,160],[1,220],[3,160]]],"type-back":[1,[[1,220],[2,160],[1,220],[3,160]]],"record-back":[0,[[1,350],[2,450],[3,450]]],"dance-front":[1,[[1,240],[2,260],[1,240],[3,260]]]};
 /* versão dos desenhos em pé: mudar este valor faz o telemóvel descarregar as imagens novas (não mexe no progresso nem nas preferências) */
-const RSV='6',RSU=n=>'avatares/'+n+'.png?v='+RSV;
+const RSV='7',RSU=n=>'avatares/'+n+'.png?v='+RSV;
 const RSC=.2385,RBED_DY=6,RPID={p0:'miguel',p1:'clara'};
 Object.keys(RSP).forEach(n=>{const i=new Image();i.src=RSU(n)});
 const RAS_NO=['aceno','cena','relax'];/* só os gestos de braços ficam com o desenho animado */
@@ -8550,12 +8550,12 @@ const M2={ver:0,raw:null,set:null,c:null,img:{},lay:{},cache:{},pend:{},asked:0,
   cor:{pele:[218,143,88],sapatos:[230,219,207],calcas:[237,221,204],polo:[76,46,29],cabelo:[58,31,15]},
   P:{skin:'pele',hair:'cabelo',shirt:'polo',pants:'calcas',shoe:'sapatos'},DEF:{skin:'#da8f58',hair:'#3a1e0f',shirt:'#4c2e1c',pants:'#eddccc',shoe:'#e6dace'},
   PAL:{skin:BN_PELE,hair:BN_CAB,shirt:BN_ROUPA,pants:BN_ROUPA,shoe:BN_ROUPA},
-  K:{f:[['f-pele','pele'],['f-bochechas','bochechas'],['f-rosto'],['f-sapatos','sapatos'],['f-calcas','calcas'],['f-polo','polo'],['f-relogio','relogio'],['f-cabelo','cabelo']],
-     l:[['l-pele','pele'],['l-bochechas','bochechas'],['l-rosto'],['l-sapatos','sapatos'],['l-calcas','calcas'],['l-polo','polo'],['l-relogio','relogio'],['l-cabelo','cabelo']],
+  K:{f:[['f-pele','pele'],['f-rosto'],['f-sapatos','sapatos'],['f-calcas','calcas'],['f-polo','polo'],['f-relogio','relogio'],['f-cabelo','cabelo']],
+     l:[['l-pele','pele'],['l-rosto'],['l-sapatos','sapatos'],['l-calcas','calcas'],['l-polo','polo'],['l-relogio','relogio'],['l-cabelo','cabelo']],
      b:[['b-pele','pele'],['b-sapatos','sapatos'],['b-calcas','calcas'],['b-polo','polo'],['b-relogio','relogio'],['b-cabelo','cabelo']],
-     Fc:[['fc-pele','pele'],['f-bochechas','bochechas'],['f-rosto'],['f-sapatos','sapatos'],['f-calcas','calcas'],['fc-polo','polo'],['f-cabelo','cabelo']],
+     Fc:[['fc-pele','pele'],['f-rosto'],['f-sapatos','sapatos'],['f-calcas','calcas'],['fc-polo','polo'],['f-cabelo','cabelo']],
      Fe:[['fe-pele','pele'],['fe-polo','polo']],Fd:[['fd-pele','pele'],['fd-polo','polo'],['fd-relogio','relogio']],
-     Lc:[['lc-pele','pele'],['l-bochechas','bochechas'],['l-rosto'],['l-sapatos','sapatos'],['lc-calcas','calcas'],['lc-polo','polo'],['l-cabelo','cabelo']],
+     Lc:[['lc-pele','pele'],['l-rosto'],['l-sapatos','sapatos'],['lc-calcas','calcas'],['lc-polo','polo'],['l-cabelo','cabelo']],
      Lr:[['la-pele','pele'],['la-polo','polo'],['la-relogio','relogio']],Ln:[['la-pele','pele'],['la-polo','polo']]}};
 /* lê o conjunto guardado; o que já não existe (cor fora da lista, campo em falta) volta ao conjunto novo por defeito */
 function m2Set(raw){let o={};try{o=raw?JSON.parse(raw)||{}:{}}catch(e){}const s={};
@@ -8576,13 +8576,11 @@ function m2Look(){if(!M2.set)m2Poll();const s=M2.set;return {gen:'h',skin:s.skin
 const m2Rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 function m2Load(n){return M2.img[n]||(M2.img[n]=new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=RSU('m2/'+n)}))}
 async function m2Layer(n,peca,cor){const k=n+'|'+(cor||'');if(M2.lay[k])return M2.lay[k];const im=await m2Load(n),cv=document.createElement('canvas');cv.width=256;cv.height=480;const x=cv.getContext('2d');x.drawImage(im,0,0);
-  if(peca==='bochechas'){const d=x.getImageData(0,0,256,480),a=d.data,T=m2Rgb(cor);for(let i=0;i<a.length;i+=4){a[i]=T[0];a[i+1]=T[1];a[i+2]=T[2];a[i+3]*=.8}x.putImageData(d,0,0);return M2.lay[k]=cv}
   if(cor&&peca&&M2.cor[peca]){const d=x.getImageData(0,0,256,480),a=d.data,B=M2.cor[peca],T=m2Rgb(cor),lb=.299*B[0]+.587*B[1]+.114*B[2];
     for(let i=0;i<a.length;i+=4){if(!a[i+3])continue;const s=(.299*a[i]+.587*a[i+1]+.114*a[i+2])/lb;for(let c=0;c<3;c++){let v=T[c]*s;if(s>1)v=T[c]+(255-T[c])*Math.min(.3,(s-1)*.2);a[i+c]=v<0?0:v>255?255:v}}x.putImageData(d,0,0)}
   return M2.lay[k]=cv}
 async function m2Make(kind,c){const esp=kind==='r',cv=document.createElement('canvas');cv.width=256;cv.height=480;const x=cv.getContext('2d');
-  const pele=m2Rgb(c.pele||M2.DEF.skin),cheek='#'+pele.map((v,i)=>Math.round(v+([224,105,95][i]-v)*.38).toString(16).padStart(2,'0')).join('');
-  for(const [n,peca] of M2.K[esp?'l':kind]){if(peca==='relogio'&&(esp||!c.relogio))continue;x.drawImage(await m2Layer(n,peca,peca==='bochechas'?cheek:c[peca]),0,0)}
+  for(const [n,peca] of M2.K[esp?'l':kind]){if(peca==='relogio'&&(esp||!c.relogio))continue;x.drawImage(await m2Layer(n,peca,c[peca]),0,0)}
   if(!esp)return cv.toDataURL();const e=document.createElement('canvas');e.width=256;e.height=480;const y=e.getContext('2d');y.translate(256,0);y.scale(-1,1);y.drawImage(cv,0,0);return e.toDataURL()}
 /* imagem de uma vista com o conjunto (o guardado, ou o que se está a experimentar); enquanto a pintura não está pronta fica vazia, nunca um desenho antigo */
 function m2Url(kind,c){if(c===undefined){if(!M2.c)m2Poll();c=M2.c}const key=kind+JSON.stringify(c);if(M2.cache[key])return M2.cache[key];
@@ -8959,7 +8957,7 @@ setInterval(bnFlut,600);
 </script>
 <script>/* aviso de versão nova: compara com o index.html publicado e oferece atualizar */
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;try{if(L.djm)djmPoll();if(L.bkm)bkmPoll();if(L.gar)garPoll();if(AR.on)arPoll();if(FAG.on)faPoll()}catch(e){}});
-const BUILD='1796486000';
+const BUILD='1796488000';
 (function(){let shown=0;async function chk(){if(shown||document.hidden)return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text(),m=t.match(/const BUILD='(\d+)'/);
  if(m&&m[1]!==BUILD){shown=1;const d=document.createElement('button');d.className='newver';d.textContent='✨ Há uma versão nova do jogo · tocar para atualizar';d.onclick=()=>location.reload();document.body.appendChild(d)}}catch(e){}}
  setTimeout(chk,4000);setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
