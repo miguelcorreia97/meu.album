@@ -2274,7 +2274,9 @@ body .view:has(.rs){padding-top:6px;padding-bottom:6px;margin-bottom:0}body:has(
 .bnpal{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;height:34%;min-height:180px;border-radius:18px;padding:8px;background:#ee7f62}
 .bnpal>.btn{padding:6px 10px!important;font-size:.75rem!important;white-space:nowrap;min-height:0!important}
 .bnfig{height:100%;flex:1;display:flex;justify-content:center}.bnfig svg{height:100%;width:auto}
-.bnfig.pula{animation:bnPula .35s ease}@keyframes bnPula{45%{transform:scale(1.06)}}
+.bnfig.pula{animation:bnPula .35s ease}
+.m2vistas{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.m2mini{height:100%;width:auto}@keyframes bnPula{45%{transform:scale(1.06)}}
 .bnabas{display:flex;gap:6px;overflow-x:auto;flex:none;scrollbar-width:none;padding:2px}
 .bnabas button{flex:none;min-width:66px;padding:6px 8px;border-radius:14px;border:1px solid rgba(232,181,42,.35);background:rgba(40,22,12,.85);color:#f6e3bf;font:inherit;font-size:.72rem;cursor:pointer}
 .bnabas b{display:block;font-size:1.2rem}.bnabas button.on{background:#e8b52a;color:#2a160a}
@@ -3321,9 +3323,9 @@ async function profFlush(w){if(!(db&&db.cloud)||!w)return;const pd=pend(w);if(!O
     await new Promise(z=>setTimeout(z,300+Math.random()*500))}
   /* falhou: volta a pôr na fila */
   const q=pend(w);for(const k in pd.add)q.add[k]=(q.add[k]||0)+pd.add[k];Object.assign(q.set,pd.set);Object.assign(q.u,pd.u);if(pd.q&&!q.q)q.q=pd.q}
-async function profLoad(w){if(!w)return;let mudou=false;const cur=await profFetch(w);if(cur){const bnAntes=((profGet(w).st||{}).boneco)||'',j0=JSON.stringify(PROF[w]||null);PROF[w]=profMerge(cur.d,pend(w));mudou=JSON.stringify(PROF[w])!==j0;
+async function profLoad(w){if(!w)return;let mudou=false;const cur=await profFetch(w);if(cur){const bnAntes=((profGet(w).st||{}).boneco)||'',m2Antes=((profGet(w).st||{}).m2)||'',j0=JSON.stringify(PROF[w]||null);PROF[w]=profMerge(cur.d,pend(w));mudou=JSON.stringify(PROF[w])!==j0;
   /* o boneco vem da conta: se mudou (por exemplo, num telemóvel novo), redesenha-o logo */
-  if(w===myPid()&&bnAntes!==(PROF[w].st.boneco||'')){if(L.screen==='boneco'&&L.bn&&!L.bn.mud)setTimeout(bnOpen,0);else if(!L.screen&&!MODE)setTimeout(render,0)}PROF_OK.add(w);profSaveLocal(w);
+  if(w===myPid()&&(bnAntes!==(PROF[w].st.boneco||'')||m2Antes!==(PROF[w].st.m2||''))){if(L.screen==='boneco'&&((L.bn&&!L.bn.mud)||(L.m2&&!L.m2.mud)))setTimeout(bnOpen,0);else if(!L.screen&&!MODE)setTimeout(render,0)}PROF_OK.add(w);profSaveLocal(w);
   /* se este telemóvel tinha progresso que nunca chegou ao servidor, envia-o */
   if(w===myPid()){const loc=profLocal(w);if(!cur.ut&&Object.keys(loc.st||{}).length){PEND[w].add={...loc.st};delete PEND[w].add['#artistas'];delete PEND[w].add.streak;delete PEND[w].add.bestStreak;PEND[w].set={streak:+loc.st.streak||0,bestStreak:+loc.st.bestStreak||0};PEND[w].u={...loc.u};if(loc.q)PEND[w].q=loc.q;profFlush(w)}}}
   {const mb=document.getElementById('mbpm');if(mb&&roomReady())mb.textContent=roomCoins()}if(mudou&&(L.screen==='missoes'||L.screen==='quarto'))render()}
@@ -6386,7 +6388,7 @@ function gvLegs(p,s,sh,leg){const cp=p.pants||'#333',hh=p.hh||30,hy=118-hh,d=p.p
 function meLook(extra){return lookDe(myPid(),extra)}
 /* o boneco de qualquer pessoa (p0 = Miguel, p1 = Clara, ou o id de quem entrou como «outra pessoa») */
 function lookDe(w,extra){const id=w==='p0'?'miguel':w==='p1'?'clara':w;let o={};if(id==='miguel')o={skin:'#da8f58',hair:'#3a1e0f',hs:5,shirt:'#4c2e1c',pants:'#eddccc',shoe:'#e6dace',out:'m',sk:false};else if(id==='clara')o={skin:'#a8714a',hair:'#24140c',hs:6,shirt:'#e5823e',pants:'#efe4d2',shoe:'#a8693e',wide:true,out:'c',sk:false,acc:'earr lash'};
-  const base={...rndPerson('me'+id,o),...bonecoGuardado(w)};if(extra&&extra.acc&&base.acc)extra={...extra,acc:extra.acc+' '+base.acc};return {...base,...(extra||{})}}
+  const base={...rndPerson('me'+id,o),...(w==='p0'?m2Look():bonecoGuardado(w))};if(extra&&extra.acc&&base.acc)extra={...extra,acc:extra.acc+' '+base.acc};return {...base,...(extra||{})}}
 /* ======================= 🎧 A FESTA (carreira de DJ, jogo novo) ======================= */
 const GEN_IC={mpb:'🎙️',suingue:'🕺',samba:'🥁',rock:'🎸',bossa:'🎷',pop:'💿',reggae:'🌴',nordeste:'🪗'},GEN_N={mpb:'MPB',suingue:'Suingue',samba:'Samba',rock:'Rock',bossa:'Bossa',pop:'Pop',reggae:'Reggae',nordeste:'Nordeste'};
 const genTx=g=>g==='mpb'?'MPB':GEN_N[g].toLowerCase();
@@ -7491,7 +7493,7 @@ function modeScreen(){
   return `<div class="hero"><div class="kick">um jogo de música brasileira</div><h1 class="herot">Meu <em>Álbum</em></h1><div class="turntable"><div class="record"></div></div>${heroVs()}<p>Olá, ${esc(ME?ME.e+' '+ME.n:'')}! O que vamos fazer?</p><div id="bnotice">${bdNotice()}</div></div>
   <div class="modes one mt"><button class="modebtn play" onclick="L.screen='jogar';render();scrollTo(0,0)"><span class="ic">▶️</span><b>Jogar</b><span>Contra o computador ou com um amigo, cada um no seu telemóvel. Com um amigo também podem jogar em equipa.</span></button></div>
   <div class="modes one mt"><button class="modebtn room" onclick="openRoom()"><span class="ic">🛋️</span><b>Quarto</b><span>${myInvite()?`💌 ${esc(plOf(myInvite().de).n)} convidou-te para partilhar o quarto!`:QID?`♩ <span id="mbpm">${roomReady()?roomCoins():'…'}</span> BPM para decorar ${esc(roomTitle().replace(/^O /,'o '))}. ${strResumo()?strResumo()+'. ':''}Música de hoje: ${musWho()}. O quadro de recados está lá dentro${bdFresh()?' — e há um recado novo! 💌':'.'}`:'Cria o teu quarto e decora-o com os BPM das missões.'}</span></button></div>
-  <div class="modes one mt"><button class="modebtn bnmenu" onclick="bnOpen()"><span class="bnmini">${ME?personSvg(meLook(),3):''}</span><b>O meu boneco</b><span>Pele, cabelo, olhos, roupa, sapatos e acessórios. É assim que apareces nos jogos.</span></button></div>
+  <div class="modes one mt"><button class="modebtn bnmenu" onclick="bnOpen()"><span class="bnmini">${ME?(myPid()==='p0'?m2Mini(0):personSvg(meLook(),3)):''}</span><b>O meu boneco</b><span>Pele, cabelo, olhos, roupa, sapatos e acessórios. É assim que apareces nos jogos.</span></button></div>
   <div class="modes mt">
    <button class="modebtn" onclick="openMissions()"><span class="ic">💿</span><b>Missões e vinis</b><span>${ME?`${nv} de ${MISSOES.length} vinis conquistados. Completa missões e ganha mais.`:'Completa missões e ganha vinis personalizados.'}</span></button>
    <button class="modebtn" onclick="openRanking()"><span class="ic">🏆</span><b>Top 5</b><span>As melhores pontuações de sempre em todos os jogos.</span></button>
@@ -7766,7 +7768,7 @@ function body(){
   if(L.screen==='cpuModes')return cpuModesScreen();
   if(L.screen==='amigoModes')return amigoModes();
   if(L.screen==='vz')return vzScreen();
-  if(L.screen==='boneco')return bnScreen();
+  if(L.screen==='boneco')return L.m2?m2Screen():bnScreen();
   if(L.screen==='ar'){setTimeout(arDraw,0);return '<div id="arl"></div>'}
   if(L.screen==='gar'){setTimeout(()=>garDraw(1),0);return '<div id="gar"></div>'}
   if(L.screen==='carreira')return careerScreen();
@@ -8194,10 +8196,10 @@ function bnAbas(g){const O=BN_G[g]||BN_G.h;return [['gen','🧑','Quem',[]],['pe
  ['calcas','👖','Calças',[['Modelo',bnOp('leg',O.leg)],['Cor',bnCor('pants',BN_ROUPA)]]],
  ['sapatos','👟','Sapatos',[['Modelo',bnOp('sapt',O.sapt)],['Cor',bnCor('shoe',BN_ROUPA)]]],
  ['extras','🕶️','Acessórios',[['Toca para pôr ou tirar',{tipo:'acc',l:O.ac}],...Object.entries(BN_CORAC).map(([a,[k,n]])=>[n,{k,acc:a,tipo:'cor',l:BN_ROUPA}])]]]}
-function bnOpen(){if(!ME)return;try{bnLivres()}catch(e){}
+function bnOpen(){if(!ME)return;if(myPid()==='p0')return m2Open();try{bnLivres()}catch(e){}
   /* antes de mexer, confirma o que está guardado na conta, para não o substituir por um boneco antigo deste aparelho */
   if(db&&db.cloud&&!PROF_OK.has(myPid())&&!bnOpen.espera){bnOpen.espera=1;toast('A carregar o teu boneco…');Promise.race([profLoad(myPid()),new Promise(r=>setTimeout(r,5000))]).then(()=>{bnOpen();bnOpen.espera=0});return}const p=meLook(),escolheu=!!bonecoGuardado().gen,g=p.gen||(myPid()==='p1'?'m':'h');
-  L.bn={aba:escolheu?'pele':'gen',falta:!escolheu,p:{...p,gen:g,leg:p.leg||(p.sk?'saia':p.wide?'largas':'calcas'),sapt:p.sapt||'sapatilhas',shoe:p.shoe||'#1c1c1e',eye:p.eye||'#2a170c',pat:p.pat||'',top:p.top||'',acc:p.acc||(myPid()==='p0'&&!escolheu?'watch':'')},mud:0};L.screen='boneco';render();scrollTo(0,0)}
+  L.bn={aba:escolheu?'pele':'gen',falta:!escolheu,p:{...p,gen:g,leg:p.leg||(p.sk?'saia':p.wide?'largas':'calcas'),sapt:p.sapt||'sapatilhas',shoe:p.shoe||'#1c1c1e',eye:p.eye||'#2a170c',pat:p.pat||'',top:p.top||'',acc:p.acc||''},mud:0};L.screen='boneco';render();scrollTo(0,0)}
 /* passar de homem para mulher (ou ao contrário) tira o que não existe nessa escolha */
 function bnAdapta(p,g){const O=BN_G[g],muda=p.gen!==g,pode=new Set([...O.cara,...O.ac].map(x=>x[0]));p.gen=g;
   let acc=(p.acc||'').split(' ').filter(a=>pode.has(a));if(muda&&g==='m'&&!acc.includes('lash'))acc.push('lash');p.acc=acc.join(' ');
@@ -8212,12 +8214,8 @@ function bnTira(f){const B=L.bn;B.prova=(B.prova||[]).filter(k=>!f(...k.split(':
 function bnProva(k){const B=L.bn,[t,v]=k.split(':'),tem=(B.prova||[]).includes(k);
   bnTira((a,b)=>a===t&&(t!=='acc'||b===v||BN_NAO.some(g=>g.includes(v)&&g.includes(b))));if(!tem){if(t==='top')bnTira((a,b)=>a==='pat'&&['vasco','corinthians','brasil'].includes(b));B.prova.push(k)}bnDraw(1)}
 function bnProvaFim(){L.bn.prova=[];bnDraw(1)}
-/* no Miguel mostra-se o desenho 2D com o conjunto; quem tiver outro boneco continua a ver o desenho animado */
-const bnM2=()=>myPid()==='p0'&&L.bn&&L.bn.p.gen==='h'&&!L.bn.falta;
-function bnFig(){const p=bnVer();if(!bnM2())return personSvg(p,3);M2.onb=()=>{const f=document.getElementById('bnfig');if(f&&L.bn&&bnM2())f.innerHTML=bnFig()};return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 480" aria-label="O Miguel"><image href="${m2Url('f',m2CfgOf(p))}" width="256" height="480"/></svg>`}
-function bnProvaHtml(){const pv=(L.bn&&L.bn.prova)||[],fl=bnM2()?m2Falta(bnVer()):[];
-  const nota=fl.length?`<div><b>🖼️ Ainda não aparecem no Miguel novo</b>${fl.map(x=>`<span>${x}</span>`).join('')}</div>`:'';if(!pv.length)return nota;
-  return nota+`<div><b>👀 Só a experimentar</b>${pv.map(k=>{const m=MISSOES.find(x=>x.id===MTRANCA[k]);return `<span>🔒 ${pecaNome(k)}${m?`: ${m.d} (${Math.min(stVal(profGet(myPid()),m.s),m.t)}/${m.t})`:''}</span>`}).join('')}</div><button class="btn ghost sm" onclick="bnProvaFim()">Tirar</button>`}
+function bnProvaHtml(){const pv=(L.bn&&L.bn.prova)||[];if(!pv.length)return '';
+  return `<div><b>👀 Só a experimentar</b>${pv.map(k=>{const m=MISSOES.find(x=>x.id===MTRANCA[k]);return `<span>🔒 ${pecaNome(k)}${m?`: ${m.d} (${Math.min(stVal(profGet(myPid()),m.s),m.t)}/${m.t})`:''}</span>`}).join('')}</div><button class="btn ghost sm" onclick="bnProvaFim()">Tirar</button>`}
 function bnSet(k,v){const B=L.bn,p=B.p;bnTira((a,b)=>a===k||((k==='shirt'||k==='top')&&a==='pat'&&['vasco','corinthians','brasil'].includes(b)));if((k==='shirt'||k==='top')&&['vasco','corinthians','brasil'].includes(p.pat))p.pat='';if(k==='top')delete p.out;p[k]=k==='hs'?+v:v;if(k==='shirt'||k==='pat')delete p.out;if(k==='leg'){p.sk=false;p.wide=false}B.mud=1;bnDraw(1)}
 function bnAcc(a){const B=L.bn,l=(B.p.acc||'').split(' ').filter(Boolean),tem=l.includes(a);bnTira((t,v)=>t==='acc'&&BN_NAO.some(g=>g.includes(a)&&g.includes(v)));let n=tem?l.filter(x=>x!==a):[...l,a];
   if(!tem){BN_NAO.filter(g=>g.includes(a)).forEach(g=>{n=n.filter(x=>x===a||!g.includes(x))});if(['hat','gorro','boina','balde','bandana'].includes(a)&&B.p.hs===4)B.p.hs=BN_G[B.p.gen].hs[0][0]}B.p.acc=n.join(' ');B.mud=1;bnDraw(1)}
@@ -8225,7 +8223,7 @@ function bnSorte(){const B=L.bn,r=l=>l[Math.random()*l.length|0];if(B.falta)retu
   B.p.acc=B.p.gen==='m'?'lash':'';const O=BN_G[B.p.gen];if(Math.random()<.7)bnAcc(r(O.ac)[0]);if(Math.random()<.35)bnAcc(r(O.ac)[0]);/* a surpresa só usa o que já está aberto */
   if(!pecaAberta('top:'+(B.p.top||'')))B.p.top='';if(!pecaAberta('pat:'+(B.p.pat||'')))B.p.pat='';if(!pecaAberta('leg:'+B.p.leg))B.p.leg='calcas';B.p.acc=(B.p.acc||'').split(' ').filter(a=>pecaAberta('acc:'+a)).join(' ');delete B.p.out;B.p.sk=false;B.p.wide=false;B.mud=1;bnDraw(1)}
 function bnGuardar(){const B=L.bn,o={};['gen','top',...new Set(Object.values(BN_CORAC).map(x=>x[0])),'skin','hair','hs','cap','eye','lip','shirt','pat','patc','pants','leg','sapt','shoe','acc','sk','wide','out'].forEach(k=>o[k]=B.p[k]===undefined?null:B.p[k]);o.sk=!!o.sk;o.wide=!!o.wide;
-  profSet('boneco',JSON.stringify(o));m2Poll();B.mud=0;bnNaConta();confetti(24);L.bn=null;L.screen=null;render();scrollTo(0,0)}
+  profSet('boneco',JSON.stringify(o));B.mud=0;bnNaConta();confetti(24);L.bn=null;L.screen=null;render();scrollTo(0,0)}
 /* envia logo para a conta e diz se ficou lá */
 async function bnNaConta(){const w=myPid();if(!(db&&db.cloud)){toast('✨ Boneco guardado neste aparelho');return}clearTimeout(profAfter.t);try{await profFlush(w)}catch(e){}
   if(pend(w).set.boneco){toast('Sem ligação: o boneco ainda não ficou na tua conta. Vou tentar outra vez.');setTimeout(()=>profFlush(w),8000)}else toast('✨ Boneco guardado na tua conta!')}
@@ -8237,18 +8235,18 @@ function bnOpcoes(){const B=L.bn,p=B.p,v_=bnVer(),pv=B.prova||[],ab=bnAbas(p.gen
     :g.l.map(([v,n])=>{const k='acc:'+v,on=(p.acc||'').split(' ').includes(v);return pecaAberta(k)||on?`<button class="bnb ${on?'on':''}" onclick="bnAcc('${v}')">${n}</button>`:`<button class="bnb tranca ${pv.includes(k)?'prova':''}" onclick="bnProva('${k}')">🔒 ${n}</button>`}).join('')}</div>`).join('')}
 const BN_PRAIA="<svg xmlns='http://www.w3.org/2000/svg' class='praia' aria-hidden='true' viewBox='0 0 400 220' preserveAspectRatio='xMidYMax slice'><defs><linearGradient id='prc' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#4a3a78'/><stop offset='0.28' stop-color='#a8537f'/><stop offset='0.52' stop-color='#ee7f62'/><stop offset='0.76' stop-color='#ffb066'/><stop offset='1' stop-color='#ffe0a0'/></linearGradient><linearGradient id='prm' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#d9776a'/><stop offset='0.35' stop-color='#8a5578'/><stop offset='1' stop-color='#3d3a66'/></linearGradient><linearGradient id='pra' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#d8975f'/><stop offset='0.4' stop-color='#c07a48'/><stop offset='1' stop-color='#8a5030'/></linearGradient><radialGradient id='prh'><stop offset='0' stop-color='#fff0bc' stop-opacity='.95'/><stop offset='.45' stop-color='#ffd286' stop-opacity='.55'/><stop offset='1' stop-color='#ffb066' stop-opacity='0'/></radialGradient></defs><rect width='400' height='146' fill='url(#prc)'/><ellipse class='pr-halo' cx='225' cy='108' rx='140' ry='100' fill='url(#prh)'/><g class='pr-nuv' fill='#7d3f70' opacity='.45'><path d='M20 62q22-9 46-5 16-10 34-2 22-1 34 6-60 7-114 1z'/><path d='M262 40q20-8 40-3 20-9 40 0 26 0 44 7-66 6-124-4z'/></g><g class='pr-nuv n2' fill='#ffc58a' opacity='.55'><path d='M45 95q30-6 62-2 20-5 40 1-52 7-102 1z'/><path d='M285 80q24-6 48-1 22-4 44 2-48 7-92-1z'/></g><circle class='pr-sol' cx='272' cy='134' r='22' fill='#ffdf8a'/><circle cx='272' cy='134' r='17' fill='#fff0c0'/><path d='M0 141q22-12 46-9 20-19 40-5 18 3 34 14z' fill='#6e3a5e'/><rect y='140' width='400' height='50' fill='url(#prm)'/><g stroke='#ffd890' stroke-linecap='round' fill='none'><path d='M246 144h52M255 149h36M240 155h28M278 155h30M258 162h34M236 170h22M282 170h28' stroke-width='1.6' opacity='.85'/><path d='M30 150h26M110 157h20M60 167h34M340 148h30M355 165h24M150 147h16' stroke-width='1' opacity='.4'/></g><g class='pr-barco'><path d='M96 143h26l-5 5h-16z' fill='#35203a'/><path d='M108 142v-20l13 19zM106 142v-15l-9 15z' fill='#ffdcae'/></g><g class='pr-brilho' stroke='#fff0c0' stroke-width='1.8' stroke-linecap='round'><path d='M250 150h18M286 159h14M262 167h22'/></g><path class='pr-onda' d='M-20 176q40-7 80 0t80 0 80 0 80 0 80 0 80 0' fill='none' stroke='#ffe6c4' stroke-width='1.6' opacity='.6'/><g class='pr-aves' fill='none' stroke='#3a1d34' stroke-width='1.4' stroke-linecap='round'><path class='pr-ave' d='M0 52q5-6 9 0 4-6 9 0'/><path class='pr-ave a2' d='M24 66q4-5 7 0 3-5 7 0'/></g><path d='M0 186q60-9 130-2t140 1q70-8 130-2v37H0z' fill='url(#pra)'/><g class='pr-mare'><path d='M0 180q60-9 130-2t140 1q70-8 130-2v43H0z' fill='url(#pra)'/><path d='M0 180q60-9 130-2t140 1q70-8 130-2' fill='none' stroke='#ffe6c4' stroke-width='2.4' opacity='.8'/></g><ellipse cx='200' cy='214' rx='120' ry='12' fill='#f0b274' opacity='.35'/><g fill='#2c1526'><path d='M30 220q8-62 28-112l6 2q-18 52-22 110z'/><g class='pr-folhas'><path d='M61 108q-24-22-58-12 30-1 56 17zM61 108q-8-30-40-36 26 14 36 40zM61 108q12-28 44-26-27 7-39 30zM61 108q30-10 48 12-23-12-47-6zM61 108q-26 0-38 26 17-19 40-20zM61 108q22 8 24 34-9-22-28-28z'/></g><circle cx='59' cy='113' r='4'/><circle cx='66' cy='114' r='3.6'/></g></svg>";
 function bnScreen(){const B=L.bn;if(!B)return '';
-  return `<div class="bn"><div class="bnpal"><button class="btn ghost sm" onclick="bnSair()">← Voltar</button>${BN_PRAIA}<div class="bnfig" id="bnfig">${bnFig()}</div><button class="btn ghost sm" onclick="bnSorte()">🎲 Surpresa</button></div>
+  return `<div class="bn"><div class="bnpal"><button class="btn ghost sm" onclick="bnSair()">← Voltar</button>${BN_PRAIA}<div class="bnfig" id="bnfig">${personSvg(bnVer(),3)}</div><button class="btn ghost sm" onclick="bnSorte()">🎲 Surpresa</button></div>
    <div class="bnprova" id="bnprova">${bnProvaHtml()}</div>
    <div class="bnabas" id="bnabas">${bnAbasHtml()}</div><div class="bnops" id="bnops">${bnOpcoes()}</div><button class="btn bnok" id="bnok" ${B.falta?'hidden':''} onclick="bnGuardar()">✓ Guardar o meu boneco</button></div>`}
 const bnAbasHtml=()=>L.bn.falta?'':bnAbas(L.bn.p.gen).map(([k,e,n])=>`<button class="${L.bn.aba===k?'on':''}" onclick="bnAba('${k}')"><b>${e}</b><span>${n}</span></button>`).join('');
 /* muda só o que é preciso, para a página não saltar */
-function bnDraw(pula){const f=document.getElementById('bnfig'),o=document.getElementById('bnops'),a=document.getElementById('bnabas');if(!f||!o||!a)return render();const y=o.scrollTop;f.innerHTML=bnFig();const pr=document.getElementById('bnprova');if(pr)pr.innerHTML=bnProvaHtml();o.innerHTML=bnOpcoes();o.scrollTop=pula?y:0;a.innerHTML=bnAbasHtml();const ok=document.getElementById('bnok');if(ok)ok.hidden=!!L.bn.falta;
+function bnDraw(pula){const f=document.getElementById('bnfig'),o=document.getElementById('bnops'),a=document.getElementById('bnabas');if(!f||!o||!a)return render();const y=o.scrollTop;f.innerHTML=personSvg(bnVer(),3);const pr=document.getElementById('bnprova');if(pr)pr.innerHTML=bnProvaHtml();o.innerHTML=bnOpcoes();o.scrollTop=pula?y:0;a.innerHTML=bnAbasHtml();const ok=document.getElementById('bnok');if(ok)ok.hidden=!!L.bn.falta;
   if(pula){f.classList.remove('pula');void f.offsetWidth;f.classList.add('pula')}}
 
 
 /* o boneco em pequeno (corpo inteiro) ou só a cara; o de outra pessoa é pedido à nuvem e atualiza-se sozinho */
 const BN_T={};
-function bnSvg(w,mood,cls){const svg=personSvg(lookDe(w),mood);return cls==='cara'?svg.replace('viewBox="0 0 60 124"','viewBox="5 9 50 50"'):svg}
+function bnSvg(w,mood,cls){if(w==='p0')return m2Mini(cls==='cara');const svg=personSvg(lookDe(w),mood);return cls==='cara'?svg.replace('viewBox="0 0 60 124"','viewBox="5 9 50 50"'):svg}
 function bnPede(w){if(!w||w===myPid()||w==='cpu'||Date.now()-(BN_T[w]||0)<60000)return;BN_T[w]=Date.now();
   Promise.resolve(profLoad(w)).then(()=>document.querySelectorAll('[data-bn]').forEach(e=>{if(e.dataset.bn===w)e.innerHTML=e.dataset.c==='dentro'?bnDentro(w,+e.dataset.m):bnSvg(w,+e.dataset.m,e.dataset.c)})).catch(()=>{})}
 function bnAv(w,mood,cls){if(!w)return '';mood=mood==null?2:mood;bnPede(w);return `<span class="bnav ${cls||''}" data-bn="${esc(w)}" data-m="${mood}" data-c="${cls||''}">${bnSvg(w,mood,cls)}</span>`}
@@ -8494,29 +8492,30 @@ function roomGente(c){if(L.edit)return '';try{const m=(CASAL.length?CASAL:[myPid
 const gvV=a=>a.dir==='l'||a.dir==='r'?a.dir:a.dir==='b'?'b':'f';
 const gvPvP=a=>a.pose==='de'||a.pose==='lado'||a.pose==='costas';/* poses feitas com as vistas de perfil e de costas */
 /* Miguel e Clara: usam as ilustrações da pasta avatares/ (de pé nas quatro vistas; sentados na cama, no sofá e nas cadeiras). Os outros jogadores e os gestos de braços usam o desenho animado. */
-const RSP={"miguel-front":[256,480,0,0,128,464,1],"miguel-left":[256,480,0,0,128,464,1],"miguel-back":[256,480,0,0,128,464,1],"miguel-right":[256,480,0,0,128,464,1],"miguel-bed":[285,492,142,480,0,0,0.6911],"miguel-bed-left":[197,377,114,362,0,0,0.9],"miguel-bed-right":[195,377,82,362,0,0,0.9],"miguel-sofa":[215,579,108,418,108,579,0.6874],"miguel-sofa-left":[189,400,146,312,47,400,0.9],"miguel-sofa-right":[194,401,45,313,146,401,0.9],"clara-front":[256,480,0,0,128,464,1],"clara-left":[256,480,0,0,128,464,1],"clara-back":[256,480,0,0,128,464,1],"clara-right":[256,480,0,0,128,464,1],"clara-bed":[284,492,142,480,0,0,0.6911],"clara-bed-left":[207,369,120,354,0,0,0.9],"clara-bed-right":[206,370,87,355,0,0,0.9],"clara-sofa":[254,577,127,417,127,577,0.6898],"clara-sofa-left":[205,398,158,310,51,398,0.9],"clara-sofa-right":[204,398,47,310,153,398,0.9],"miguel-type-left-01":[320,480,160,377,160,464,1],"miguel-type-left-02":[320,480,160,377,160,464,1],"miguel-type-left-03":[320,480,160,377,160,464,1],"miguel-type-back-01":[320,480,160,369,160,464,1],"miguel-type-back-02":[320,480,160,369,160,464,1],"miguel-type-back-03":[320,480,160,369,160,464,1],"clara-type-left-01":[320,480,160,374,160,464,1],"clara-type-left-02":[320,480,160,374,160,464,1],"clara-type-left-03":[320,480,160,374,160,464,1],"clara-type-back-01":[320,480,160,366,160,464,1],"clara-type-back-02":[320,480,160,366,160,464,1],"clara-type-back-03":[320,480,160,366,160,464,1],"miguel-record-back-01":[320,480,0,0,160,464,1],"miguel-record-back-02":[320,480,0,0,160,464,1],"miguel-record-back-03":[320,480,0,0,160,464,1],"miguel-dance-front-01":[320,480,0,0,160,464,1],"miguel-dance-front-02":[320,480,0,0,160,464,1],"miguel-dance-front-03":[320,480,0,0,160,464,1],"clara-record-back-01":[320,480,0,0,160,464,1],"clara-record-back-02":[320,480,0,0,160,464,1],"clara-record-back-03":[320,480,0,0,160,464,1],"clara-dance-front-01":[320,480,0,0,160,464,1],"clara-dance-front-02":[320,480,0,0,160,464,1],"clara-dance-front-03":[320,480,0,0,160,464,1]};
+const RSP={"clara-front":[256,480,0,0,128,464,1],"clara-left":[256,480,0,0,128,464,1],"clara-back":[256,480,0,0,128,464,1],"clara-right":[256,480,0,0,128,464,1],"clara-bed":[284,492,142,480,0,0,0.6911],"clara-bed-left":[207,369,120,354,0,0,0.9],"clara-bed-right":[206,370,87,355,0,0,0.9],"clara-sofa":[254,577,127,417,127,577,0.6898],"clara-sofa-left":[205,398,158,310,51,398,0.9],"clara-sofa-right":[204,398,47,310,153,398,0.9],"clara-type-left-01":[320,480,160,374,160,464,1],"clara-type-left-02":[320,480,160,374,160,464,1],"clara-type-left-03":[320,480,160,374,160,464,1],"clara-type-back-01":[320,480,160,366,160,464,1],"clara-type-back-02":[320,480,160,366,160,464,1],"clara-type-back-03":[320,480,160,366,160,464,1],"clara-record-back-01":[320,480,0,0,160,464,1],"clara-record-back-02":[320,480,0,0,160,464,1],"clara-record-back-03":[320,480,0,0,160,464,1],"clara-dance-front-01":[320,480,0,0,160,464,1],"clara-dance-front-02":[320,480,0,0,160,464,1],"clara-dance-front-03":[320,480,0,0,160,464,1]};
 const RANI={"type-left":[1,[[1,220],[2,160],[1,220],[3,160]]],"type-back":[1,[[1,220],[2,160],[1,220],[3,160]]],"record-back":[0,[[1,350],[2,450],[3,450]]],"dance-front":[1,[[1,240],[2,260],[1,240],[3,260]]]};
 /* versão dos desenhos em pé: mudar este valor faz o telemóvel descarregar as imagens novas (não mexe no progresso nem nas preferências) */
-const RSV='3',RSU=n=>'avatares/'+n+'.png?v='+RSV;
+const RSV='4',RSU=n=>'avatares/'+n+'.png?v='+RSV;
 const RSC=.2385,RBED_DY=6,RPID={p0:'miguel',p1:'clara'};
 Object.keys(RSP).forEach(n=>{const i=new Image();i.src=RSU(n)});
-['front-corpo','front-braco-e','front-braco-d','lado-corpo','lado-braco-r','lado-braco-n'].forEach(f=>{const i=new Image();i.src=RSU('miguel-'+f)});
 const RAS_NO=['aceno','cena','relax'];/* só os gestos de braços ficam com o desenho animado */
 /* animações em quadros (escrever, trocar o disco, dançar) */
-const gvAnim=a=>{if(!RPID[a.pid])return null;const s=a.sit||0,G=a.gest;if(s>.3&&a.pose==='lado'&&G==='tecla')return 'type-left|'+(a.dir==='r'?1:0);if(s>.3&&a.pose==='costas')return 'type-back|0';if(a.pose==='de'&&!(a.sit>0)&&!(a.cz>0)){if(G==='disco')return 'record-back|0';if(a.pid!=='p0'&&(G==='danca'||(!G&&GE.musica&&!a.walk&&gvV(a)==='f')))return 'dance-front|0'}return null};
+const gvAnim=a=>{if(!RPID[a.pid])return null;const s=a.sit||0,G=a.gest;if(s>.3&&a.pose==='lado'&&G==='tecla')return 'type-left|'+(a.dir==='r'?1:0);if(s>.3&&a.pose==='costas')return 'type-back|0';if(a.pose==='de'&&!(a.sit>0)&&!(a.cz>0)){if(G==='disco')return 'record-back|0';if(G==='danca'||(!G&&GE.musica&&!a.walk&&gvV(a)==='f'))return 'dance-front|0'}return null};
 const gvRas=a=>RPID[a.pid]&&(a.pose==='de'||((a.pose==='lado'||a.pose==='borda'||a.pose==='costas')&&!(a.sit>.3)))&&!RAS_NO.includes(a.gest);
 /* pose sentada com ilustração: nome do ficheiro ou null */
 const gvSit=a=>{if(!RPID[a.pid])return null;if(a.pose==='cruz')return 'bed';if(!(a.sit>.3)||a.gest==='tecla'||a.pose==='costas')return null;if(a.pose==='borda')return 'sofa';if(a.pose==='lado')return a.dir==='r'?'sofa-right':'sofa-left';return null};
-const gvKey=a=>{const an=gvAnim(a);if(an)return 'A'+a.pid+'|'+an;const t=gvSit(a);return t?'T'+a.pid+'|'+t:gvKey2(a)};
-const gvArm=a=>a.pid==='p0'&&a.pose==='de'&&!(a.sit>0)&&gvV(a)==='f'&&(a.gest==='aceno'||a.gest==='cena'||a.gest==='danca'||(!a.gest&&GE.musica&&!a.walk));
-const gvArmL=a=>a.pid==='p0'&&a.pose==='de'&&!(a.sit>0)&&gvLado(a)&&(a.gest==='aceno'||a.gest==='cena');
-const gvKey2=a=>a.pose==='cruz'?'cruz':gvArm(a)?'B'+a.pid+'f':gvArmL(a)?'Q'+a.pid+a.dir:gvRas(a)?'R'+a.pid+gvV(a):(gvPvP(a)&&gvV(a)!=='f')?'p'+gvV(a):'f|'+a.pose+'|'+(a.pdir||0);
+/* o Miguel: vista em pé (ou braços a mexer) mesmo quando a pose ainda não tem desenho próprio */
+const gvKeyM=a=>{const G=a.gest;
+  if(a.pose==='de'&&!(a.sit>0)&&!(a.cz>0)){if(gvV(a)==='f'&&(G==='aceno'||G==='cena'||G==='danca'||(!G&&GE.musica&&!a.walk)))return 'Bp0f';if(gvLado(a)&&(G==='aceno'||G==='cena'))return 'Qp0'+a.dir}
+  let v=gvV(a);if(a.pose==='costas'||G==='disco')v='b';else if(a.pose==='cruz')v='f';return 'Rp0'+v};
+const gvKey=a=>{if(a.pid==='p0')return gvKeyM(a);const an=gvAnim(a);if(an)return 'A'+a.pid+'|'+an;const t=gvSit(a);return t?'T'+a.pid+'|'+t:gvKey2(a)};
+const gvKey2=a=>a.pose==='cruz'?'cruz':gvRas(a)?'R'+a.pid+gvV(a):(gvPvP(a)&&gvV(a)!=='f')?'p'+gvV(a):'f|'+a.pose+'|'+(a.pdir||0);
 /* de pé: o ponto de apoio dos pés [128,464] fica no sítio do avatar */
 /* de frente com os braços a mexer: corpo sem braços + braço esquerdo + braço direito (rodam à volta dos ombros) */
 const RARM=['front-corpo','front-braco-e','front-braco-d'];
-const gvSprArm=key=>{const n=RPID[key.slice(1,3)];const im=f=>`<image href="${n==='miguel'?m2Url({'front-corpo':'Fc','front-braco-e':'Fe','front-braco-d':'Fd'}[f]):RSU(n+'-'+f)}" x="${(30-128*RSC).toFixed(2)}" y="${(118.2-464*RSC).toFixed(2)}" width="${(256*RSC).toFixed(2)}" height="${(480*RSC).toFixed(2)}"/>`;return `<g class="bb">${im(RARM[0])}<g class="bl">${im(RARM[1])}</g><g class="br">${im(RARM[2])}</g></g>`};
+const gvSprArm=key=>{const im=f=>`<image href="${m2Url({'front-corpo':'Fc','front-braco-e':'Fe','front-braco-d':'Fd'}[f])}" x="${(30-128*RSC).toFixed(2)}" y="${(118.2-464*RSC).toFixed(2)}" width="${(256*RSC).toFixed(2)}" height="${(480*RSC).toFixed(2)}"/>`;return `<g class="bb">${im(RARM[0])}<g class="bl">${im(RARM[1])}</g><g class="br">${im(RARM[2])}</g></g>`};
 /* de perfil com os braços a mexer: braço de trás, corpo e braço da frente (o perfil direito é o esquerdo espelhado) */
-const gvSprArmL=key=>{const n=RPID[key.slice(1,3)],V=key[3],im=f=>`<image href="${n==='miguel'?m2Url({'lado-corpo':'Lc','lado-braco-r':'Lr','lado-braco-n':'Ln'}[f]):RSU(n+'-'+f)}" x="${(30-128*RSC).toFixed(2)}" y="${(118.2-464*RSC).toFixed(2)}" width="${(256*RSC).toFixed(2)}" height="${(480*RSC).toFixed(2)}"/>`;
+const gvSprArmL=key=>{const V=key[3],im=f=>`<image href="${m2Url({'lado-corpo':'Lc','lado-braco-r':'Lr','lado-braco-n':'Ln'}[f])}" x="${(30-128*RSC).toFixed(2)}" y="${(118.2-464*RSC).toFixed(2)}" width="${(256*RSC).toFixed(2)}" height="${(480*RSC).toFixed(2)}"/>`;
   /* com o relógio no braço esquerdo: no perfil esquerdo vê-se à frente, no direito fica atrás */
   const fr=V==='l'?'lado-braco-r':'lado-braco-n',tr=V==='l'?'lado-braco-n':'lado-braco-r';
   return `<g class="bm"${V==='r'?' transform="translate(60 0) scale(-1 1)"':''}><g class="bb"><g class="bt">${im(tr)}</g>${im('lado-corpo')}<g class="bf">${im(fr)}</g></g></g>`};
@@ -8544,11 +8543,13 @@ function gvHtml(a,k){a.key=gvKey(a);const u=GV_U*gvS(a.y);
   return `<g class="rgente" data-k="${k}" onclick="roomOla(${k},event)" transform="translate(${a.x.toFixed(1)} ${a.y.toFixed(1)})"><ellipse class="gsom" cx="0" cy="0" rx="${(19*u).toFixed(1)}" ry="${(3.6*u).toFixed(1)}" fill="rgba(20,8,0,.34)"/><g class="gesc" transform="scale(${u.toFixed(3)})"><g class="gspr" transform="translate(-30 -118)">${gvSpr(a)}</g></g></g>`}
 
 
-/* ---------- Miguel 2D por peças: pele, rosto, sapatilhas, calças, polo, relógio e cabelo pintados com o conjunto guardado no perfil ---------- */
-const M2={ver:0,raw:null,c:null,img:{},lay:{},cache:{},pend:{},asked:0,onb:null,
+/* ---------- O meu boneco (o Miguel em 2D): só existem as peças e as cores que já estão desenhadas ----------
+   O conjunto guardado no perfil (chave «m2») tem: pele, cabelo, polo, calças, sapatilhas (cores) e relógio (com/sem).
+   O desenho é feito por peças separadas (avatares/m2/), pintadas aqui; o quarto, o personalizador e as vistas pequenas usam o mesmo conjunto. */
+const M2={ver:0,raw:null,set:null,c:null,img:{},lay:{},cache:{},pend:{},asked:0,onb:null,
   cor:{pele:[218,143,88],sapatos:[230,219,207],calcas:[237,221,204],polo:[76,46,29],cabelo:[58,31,15]},
   P:{skin:'pele',hair:'cabelo',shirt:'polo',pants:'calcas',shoe:'sapatos'},DEF:{skin:'#da8f58',hair:'#3a1e0f',shirt:'#4c2e1c',pants:'#eddccc',shoe:'#e6dace'},
-  D:{f:'miguel-front',l:'miguel-left',b:'miguel-back',r:'miguel-right',Fc:'miguel-front-corpo',Fe:'miguel-front-braco-e',Fd:'miguel-front-braco-d',Lc:'miguel-lado-corpo',Lr:'miguel-lado-braco-r',Ln:'miguel-lado-braco-n'},
+  PAL:{skin:BN_PELE,hair:BN_CAB,shirt:BN_ROUPA,pants:BN_ROUPA,shoe:BN_ROUPA},
   K:{f:[['f-pele','pele'],['f-rosto'],['f-sapatos','sapatos'],['f-calcas','calcas'],['f-polo','polo'],['f-relogio','relogio'],['f-cabelo','cabelo']],
      l:[['l-pele','pele'],['l-rosto'],['l-sapatos','sapatos'],['l-calcas','calcas'],['l-polo','polo'],['l-relogio','relogio'],['l-cabelo','cabelo']],
      b:[['b-pele','pele'],['b-sapatos','sapatos'],['b-calcas','calcas'],['b-polo','polo'],['b-relogio','relogio'],['b-cabelo','cabelo']],
@@ -8556,12 +8557,22 @@ const M2={ver:0,raw:null,c:null,img:{},lay:{},cache:{},pend:{},asked:0,onb:null,
      Fe:[['fe-pele','pele'],['fe-polo','polo']],Fd:[['fd-pele','pele'],['fd-polo','polo'],['fd-relogio','relogio']],
      Lc:[['lc-pele','pele'],['l-rosto'],['l-sapatos','sapatos'],['lc-calcas','calcas'],['lc-polo','polo'],['l-cabelo','cabelo']],
      Lr:[['la-pele','pele'],['la-polo','polo'],['la-relogio','relogio']],Ln:[['la-pele','pele'],['la-polo','polo']]}};
-/* conjunto → pintura: só o que for diferente do desenho de origem; o relógio só aparece se estiver nos acessórios */
-function m2CfgOf(p){if(!p||!p.gen)return null;const c={};Object.keys(M2.P).forEach(k=>{const v=String(p[k]||'').toLowerCase();if(/^#[0-9a-f]{6}$/.test(v)&&v!==M2.DEF[k])c[M2.P[k]]=v});
-  c.relogio=(p.acc||'').split(' ').includes('watch');if(c.relogio&&Object.keys(c).length===1)return null;return c}
-/* ao mudar o boneco guardado (guardar, ou chegar da conta) o quarto volta a desenhar */
-function m2Poll(){let r='';try{r=((profGet('p0').st||{}).boneco)||''}catch(e){}if(r!==M2.raw){M2.raw=r;try{M2.c=m2CfgOf(r?JSON.parse(r):null)}catch(e){M2.c=null}M2.ver++}
+/* lê o conjunto guardado; o que já não existe (cor fora da lista, campo em falta) volta ao conjunto novo por defeito */
+function m2Set(raw){let o={};try{o=raw?JSON.parse(raw)||{}:{}}catch(e){}const s={};
+  for(const k in M2.DEF){const v=String(o[k]||'').toLowerCase();s[k]=v===M2.DEF[k]||M2.PAL[k].some(c=>c.toLowerCase()===v)?v:M2.DEF[k]}
+  s.watch=o.watch===undefined?true:!!o.watch;return s}
+/* conjunto → pintura (só o que difere do desenho de origem) */
+function m2CfgOf(set){const c={};for(const k in M2.P)if(set[k]!==M2.DEF[k])c[M2.P[k]]=set[k];c.relogio=!!set.watch;return c}
+/* ao mudar o conjunto guardado (guardar, ou chegar da conta) o quarto volta a desenhar */
+function m2Poll(){let r='';try{r=((profGet('p0').st||{}).m2)||''}catch(e){}
+  if(r!==M2.raw||!M2.set){M2.raw=r;M2.set=m2Set(r);M2.c=m2CfgOf(M2.set);M2.ver++;m2Warm();m2Refresh()}
   if(!M2.asked){M2.asked=1;try{Promise.resolve(profLoad('p0')).catch(()=>{})}catch(e){}}}
+/* o desenho de cada vista fica pronto antes de ser preciso */
+/* atualiza os Migueis pequenos que já estão no ecrã */
+function m2Refresh(){try{document.querySelectorAll('[data-bn="p0"]').forEach(e=>{e.innerHTML=bnSvg('p0',+e.dataset.m,e.dataset.c)});if(myPid()==='p0')document.querySelectorAll('.bnmini').forEach(e=>{e.innerHTML=m2Mini(0)})}catch(x){}}
+function m2Warm(){['f','l','b','r','Fc','Fe','Fd','Lc','Lr','Ln'].forEach(k=>m2Url(k))}
+/* o Miguel nos desenhos animados dos outros jogos usa as mesmas cores */
+function m2Look(){if(!M2.set)m2Poll();const s=M2.set;return {gen:'h',skin:s.skin,hair:s.hair,shirt:s.shirt,pants:s.pants,shoe:s.shoe,acc:s.watch?'watch':'',c_watch:'#fffaf0',hs:5}}
 const m2Rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 function m2Load(n){return M2.img[n]||(M2.img[n]=new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=RSU('m2/'+n)}))}
 async function m2Layer(n,peca,cor){const k=n+'|'+(cor||'');if(M2.lay[k])return M2.lay[k];const im=await m2Load(n),cv=document.createElement('canvas');cv.width=256;cv.height=480;const x=cv.getContext('2d');x.drawImage(im,0,0);
@@ -8571,15 +8582,34 @@ async function m2Layer(n,peca,cor){const k=n+'|'+(cor||'');if(M2.lay[k])return M
 async function m2Make(kind,c){const esp=kind==='r',cv=document.createElement('canvas');cv.width=256;cv.height=480;const x=cv.getContext('2d');
   for(const [n,peca] of M2.K[esp?'l':kind]){if(peca==='relogio'&&(esp||!c.relogio))continue;x.drawImage(await m2Layer(n,peca,c[peca]),0,0)}
   if(!esp)return cv.toDataURL();const e=document.createElement('canvas');e.width=256;e.height=480;const y=e.getContext('2d');y.translate(256,0);y.scale(-1,1);y.drawImage(cv,0,0);return e.toDataURL()}
-/* endereço da imagem de uma vista; enquanto a pintura não está pronta usa o desenho de origem */
-function m2Url(kind,c){if(c===undefined)c=M2.c;if(!c)return RSU(M2.D[kind]);const key=kind+JSON.stringify(c);if(M2.cache[key])return M2.cache[key];
-  if(!M2.pend[key]){M2.pend[key]=1;m2Make(kind,c).then(u=>{M2.cache[key]=u;M2.ver++;if(M2.onb)M2.onb()}).catch(()=>{})}return RSU(M2.D[kind])}
-/* peças escolhidas que ainda não existem no desenho 2D */
-function m2Falta(p){if(!p||!p.gen)return [];const O=BN_G.h,nome=(l,v)=>{const q=l.find(x=>x[0]===v);return q?q[1]:v},f=[];
-  if(p.hs!==5)f.push('Penteado: '+nome(O.hs,p.hs));if((p.top||'')!==''&&p.top!=='polo')f.push('Roupa: '+nome(O.top,p.top));if(p.pat)f.push('Estampa');
-  if(!['calcas','wide','largas'].includes(p.leg||'calcas'))f.push('Calças: '+nome(O.leg,p.leg));if((p.sapt||'sapatilhas')!=='sapatilhas')f.push('Calçado: '+nome(O.sapt,p.sapt));
-  if(String(p.eye||'').toLowerCase()!=='#2a170c'&&p.eye)f.push('Cor dos olhos');
-  (p.acc||'').split(' ').filter(a=>a&&a!=='watch'&&a!=='blush').forEach(a=>{const q=[...O.ac,...O.cara].find(x=>x[0]===a);f.push(q?q[1]:a)});return f}
+/* imagem de uma vista com o conjunto (o guardado, ou o que se está a experimentar); enquanto a pintura não está pronta fica vazia, nunca um desenho antigo */
+function m2Url(kind,c){if(c===undefined){if(!M2.c)m2Poll();c=M2.c}const key=kind+JSON.stringify(c);if(M2.cache[key])return M2.cache[key];
+  if(!M2.pend[key]){M2.pend[key]=1;m2Make(kind,c).then(u=>{M2.cache[key]=u;M2.ver++;m2Refresh();if(M2.onb)M2.onb()}).catch(()=>{M2.pend[key]=0})}return ''}
+/* o Miguel pequeno (menus, listas): corpo inteiro ou só a cara */
+function m2Mini(cara){const u=m2Url('f');return `<svg xmlns="http://www.w3.org/2000/svg" class="psvg m2mini" viewBox="${cara?'66 18 124 124':'40 14 176 456'}" aria-label="O Miguel">${u?`<image href="${u}" width="256" height="480"/>`:''}</svg>`}
+
+/* ---------- ecrã «O meu boneco» do Miguel ---------- */
+const M2_ABAS=[['pele','✋','Pele','skin'],['cabelo','💇','Cabelo','hair'],['polo','👕','Polo','shirt'],['calcas','👖','Calças','pants'],['sapatos','👟','Sapatilhas','shoe'],['relogio','⌚','Relógio',null]];
+function m2Open(){if(!ME)return;m2Poll();L.m2={p:{...M2.set},aba:'pele',v:'f',mud:0};L.bn=null;L.screen='boneco';render();scrollTo(0,0)}
+const m2Fig=()=>{const B=L.m2,u=m2Url(B.v,m2CfgOf(B.p));M2.onb=()=>{const f=document.getElementById('bnfig');if(f&&L.m2)f.innerHTML=m2Fig()};return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 480" aria-label="O Miguel">${u?`<image href="${u}" width="256" height="480"/>`:''}</svg>`};
+const m2Vistas=()=>[['f','Frente'],['l','Esquerda'],['b','Costas'],['r','Direita']].map(([v,n])=>`<button class="bnb ${L.m2.v===v?'on':''}" onclick="m2Vista('${v}')">${n}</button>`).join('');
+const m2Abas=()=>M2_ABAS.map(([k,e,n])=>`<button class="${L.m2.aba===k?'on':''}" onclick="m2Aba('${k}')"><b>${e}</b><span>${n}</span></button>`).join('');
+function m2Ops(){const B=L.m2,ab=M2_ABAS.find(x=>x[0]===B.aba);
+  if(!ab[3])return `<div class="bnt">Relógio no pulso esquerdo</div><div class="bng op">${[[true,'⌚ Com relógio'],[false,'Sem relógio']].map(([v,n])=>`<button class="bnb ${B.p.watch===v?'on':''}" onclick="m2Set_('watch',${v})">${n}</button>`).join('')}</div>`;
+  return `<div class="bnt">${ab[2]==='Pele'?'Cor da pele':ab[2]==='Cabelo'?'Cor do cabelo':ab[2]==='Polo'?'Cor do polo':ab[2]==='Calças'?'Cor das calças':'Cor das sapatilhas'}</div><div class="bng cor"><button class="bnc ${B.p[ab[3]]===M2.DEF[ab[3]]?'on':''}" style="background:${M2.DEF[ab[3]]}" onclick="m2Set_('${ab[3]}','${M2.DEF[ab[3]]}')" aria-label="original"></button>${M2.PAL[ab[3]].map(c=>`<button class="bnc ${B.p[ab[3]]===c.toLowerCase()?'on':''}" style="background:${c}" onclick="m2Set_('${ab[3]}','${c.toLowerCase()}')" aria-label="cor"></button>`).join('')}</div>`}
+function m2Screen(){return `<div class="bn m2"><div class="bnpal"><button class="btn ghost sm" onclick="m2Sair()">← Voltar</button>${BN_PRAIA}<div class="bnfig" id="bnfig">${m2Fig()}</div><button class="btn ghost sm" onclick="m2Repor()">↺ Conjunto original</button></div>
+  <div class="m2vistas" id="m2vistas">${m2Vistas()}</div><div class="bnabas" id="bnabas">${m2Abas()}</div><div class="bnops" id="bnops">${m2Ops()}</div><button class="btn bnok" onclick="m2Guardar()">✓ Guardar o meu boneco</button></div>`}
+function m2Draw(){const f=document.getElementById('bnfig'),o=document.getElementById('bnops'),a=document.getElementById('bnabas'),v=document.getElementById('m2vistas');if(!f||!o||!a||!v)return render();const y=o.scrollTop;f.innerHTML=m2Fig();o.innerHTML=m2Ops();o.scrollTop=y;a.innerHTML=m2Abas();v.innerHTML=m2Vistas()}
+function m2Aba(a){L.m2.aba=a;m2Draw();const o=document.getElementById('bnops');if(o)o.scrollTop=0}
+function m2Vista(v){L.m2.v=v;m2Draw()}
+function m2Set_(k,v){L.m2.p[k]=v;L.m2.mud=1;m2Draw()}
+function m2Repor(){L.m2.p={...m2Set('')};L.m2.mud=1;m2Draw()}
+/* cancelar mantém o conjunto que estava guardado */
+function m2Sair(){L.m2=null;L.screen=null;render();scrollTo(0,0)}
+async function m2Guardar(){const B=L.m2;if(!B)return;profSet('m2',JSON.stringify(B.p));m2Poll();B.mud=0;confetti(24);const w=myPid();L.m2=null;L.screen=null;render();scrollTo(0,0);
+  if(!(db&&db.cloud)){toast('✨ Boneco guardado neste aparelho');return}clearTimeout(profAfter.t);try{await profFlush(w)}catch(e){}
+  if(pend(w).set.m2){toast('Sem ligação: o boneco ainda não ficou na tua conta. Vou tentar outra vez.');setTimeout(()=>profFlush(w),8000)}else toast('✨ Boneco guardado na tua conta!')}
+
 /* ---------- medir o quarto: obstáculos e sítios de interação (acompanham os móveis movidos ou rodados) ---------- */
 /* lado onde se senta quem usa a secretária (o teclado está virado para lá): rodada 0 → de costas para a câmara, 1 → à direita a olhar para a esquerda... */
 const gvTeclado=(D,d)=>{const q=D&&D.q;if(!q)return null;const m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2],E=d==='l'?m(q.nr,q.fr):d==='r'?m(q.nl,q.fl):d==='b'?m(q.nl,q.nr):m(q.fl,q.fr),O=d==='l'?m(q.nl,q.fl):d==='r'?m(q.nr,q.fr):d==='b'?m(q.fl,q.fr):m(q.nl,q.nr);return [E[0]+(O[0]-E[0])*.37,E[1]+(O[1]-E[1])*.37]};
@@ -8927,7 +8957,7 @@ setInterval(bnFlut,600);
 </script>
 <script>/* aviso de versão nova: compara com o index.html publicado e oferece atualizar */
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;try{if(L.djm)djmPoll();if(L.bkm)bkmPoll();if(L.gar)garPoll();if(AR.on)arPoll();if(FAG.on)faPoll()}catch(e){}});
-const BUILD='1796481000';
+const BUILD='1796484000';
 (function(){let shown=0;async function chk(){if(shown||document.hidden)return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text(),m=t.match(/const BUILD='(\d+)'/);
  if(m&&m[1]!==BUILD){shown=1;const d=document.createElement('button');d.className='newver';d.textContent='✨ Há uma versão nova do jogo · tocar para atualizar';d.onclick=()=>location.reload();document.body.appendChild(d)}}catch(e){}}
  setTimeout(chk,4000);setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>

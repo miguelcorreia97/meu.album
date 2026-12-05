@@ -1,46 +1,4 @@
 {
-  "miguel-type-left": {
-    "loop": true,
-    "frames": [
-      {
-        "sprite": "miguel-type-left-01",
-        "durationMs": 220
-      },
-      {
-        "sprite": "miguel-type-left-02",
-        "durationMs": 160
-      },
-      {
-        "sprite": "miguel-type-left-01",
-        "durationMs": 220
-      },
-      {
-        "sprite": "miguel-type-left-03",
-        "durationMs": 160
-      }
-    ]
-  },
-  "miguel-type-back": {
-    "loop": true,
-    "frames": [
-      {
-        "sprite": "miguel-type-back-01",
-        "durationMs": 220
-      },
-      {
-        "sprite": "miguel-type-back-02",
-        "durationMs": 160
-      },
-      {
-        "sprite": "miguel-type-back-01",
-        "durationMs": 220
-      },
-      {
-        "sprite": "miguel-type-back-03",
-        "durationMs": 160
-      }
-    ]
-  },
   "clara-type-left": {
     "loop": true,
     "frames": [
@@ -80,44 +38,6 @@
       {
         "sprite": "clara-type-back-03",
         "durationMs": 160
-      }
-    ]
-  },
-  "miguel-record-back": {
-    "loop": false,
-    "frames": [
-      {
-        "sprite": "miguel-record-back-01",
-        "durationMs": 350
-      },
-      {
-        "sprite": "miguel-record-back-02",
-        "durationMs": 450
-      },
-      {
-        "sprite": "miguel-record-back-03",
-        "durationMs": 450
-      }
-    ]
-  },
-  "miguel-dance-front": {
-    "loop": true,
-    "frames": [
-      {
-        "sprite": "miguel-dance-front-01",
-        "durationMs": 240
-      },
-      {
-        "sprite": "miguel-dance-front-02",
-        "durationMs": 260
-      },
-      {
-        "sprite": "miguel-dance-front-01",
-        "durationMs": 240
-      },
-      {
-        "sprite": "miguel-dance-front-03",
-        "durationMs": 260
       }
     ]
   },
