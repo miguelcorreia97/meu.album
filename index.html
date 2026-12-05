@@ -3323,9 +3323,9 @@ async function profFlush(w){if(!(db&&db.cloud)||!w)return;const pd=pend(w);if(!O
     await new Promise(z=>setTimeout(z,300+Math.random()*500))}
   /* falhou: volta a pôr na fila */
   const q=pend(w);for(const k in pd.add)q.add[k]=(q.add[k]||0)+pd.add[k];Object.assign(q.set,pd.set);Object.assign(q.u,pd.u);if(pd.q&&!q.q)q.q=pd.q}
-async function profLoad(w){if(!w)return;let mudou=false;const cur=await profFetch(w);if(cur){const bnAntes=((profGet(w).st||{}).boneco)||'',m2Antes=((profGet(w).st||{}).m2)||'',j0=JSON.stringify(PROF[w]||null);PROF[w]=profMerge(cur.d,pend(w));mudou=JSON.stringify(PROF[w])!==j0;
+async function profLoad(w){if(!w)return;let mudou=false;const cur=await profFetch(w);if(cur){const bnAntes=((profGet(w).st||{}).boneco)||'',m2Antes=((profGet(w).st||{}).m2)||'',c2Antes=((profGet(w).st||{}).c2)||'',j0=JSON.stringify(PROF[w]||null);PROF[w]=profMerge(cur.d,pend(w));mudou=JSON.stringify(PROF[w])!==j0;
   /* o boneco vem da conta: se mudou (por exemplo, num telemóvel novo), redesenha-o logo */
-  if(w===myPid()&&(bnAntes!==(PROF[w].st.boneco||'')||m2Antes!==(PROF[w].st.m2||''))){if(L.screen==='boneco'&&((L.bn&&!L.bn.mud)||(L.m2&&!L.m2.mud)))setTimeout(bnOpen,0);else if(!L.screen&&!MODE)setTimeout(render,0)}PROF_OK.add(w);profSaveLocal(w);
+  if(w===myPid()&&(bnAntes!==(PROF[w].st.boneco||'')||m2Antes!==(PROF[w].st.m2||'')||c2Antes!==(PROF[w].st.c2||''))){if(L.screen==='boneco'&&((L.bn&&!L.bn.mud)||(L.m2&&!L.m2.mud)||(L.c2&&!L.c2.mud)))setTimeout(bnOpen,0);else if(!L.screen&&!MODE)setTimeout(render,0)}PROF_OK.add(w);profSaveLocal(w);
   /* se este telemóvel tinha progresso que nunca chegou ao servidor, envia-o */
   if(w===myPid()){const loc=profLocal(w);if(!cur.ut&&Object.keys(loc.st||{}).length){PEND[w].add={...loc.st};delete PEND[w].add['#artistas'];delete PEND[w].add.streak;delete PEND[w].add.bestStreak;PEND[w].set={streak:+loc.st.streak||0,bestStreak:+loc.st.bestStreak||0};PEND[w].u={...loc.u};if(loc.q)PEND[w].q=loc.q;profFlush(w)}}}
   {const mb=document.getElementById('mbpm');if(mb&&roomReady())mb.textContent=roomCoins()}if(mudou&&(L.screen==='missoes'||L.screen==='quarto'))render()}
@@ -7768,7 +7768,7 @@ function body(){
   if(L.screen==='cpuModes')return cpuModesScreen();
   if(L.screen==='amigoModes')return amigoModes();
   if(L.screen==='vz')return vzScreen();
-  if(L.screen==='boneco')return L.m2?m2Screen():bnScreen();
+  if(L.screen==='boneco')return L.c2?c2Screen():L.m2?m2Screen():bnScreen();
   if(L.screen==='ar'){setTimeout(arDraw,0);return '<div id="arl"></div>'}
   if(L.screen==='gar'){setTimeout(()=>garDraw(1),0);return '<div id="gar"></div>'}
   if(L.screen==='carreira')return careerScreen();
@@ -8196,7 +8196,7 @@ function bnAbas(g){const O=BN_G[g]||BN_G.h;return [['gen','🧑','Quem',[]],['pe
  ['calcas','👖','Calças',[['Modelo',bnOp('leg',O.leg)],['Cor',bnCor('pants',BN_ROUPA)]]],
  ['sapatos','👟','Sapatos',[['Modelo',bnOp('sapt',O.sapt)],['Cor',bnCor('shoe',BN_ROUPA)]]],
  ['extras','🕶️','Acessórios',[['Toca para pôr ou tirar',{tipo:'acc',l:O.ac}],...Object.entries(BN_CORAC).map(([a,[k,n]])=>[n,{k,acc:a,tipo:'cor',l:BN_ROUPA}])]]]}
-function bnOpen(){if(!ME)return;if(myPid()==='p0')return m2Open();try{bnLivres()}catch(e){}
+function bnOpen(){if(!ME)return;if(myPid()==='p0')return m2Open();if(myPid()==='p1')return c2Open();try{bnLivres()}catch(e){}
   /* antes de mexer, confirma o que está guardado na conta, para não o substituir por um boneco antigo deste aparelho */
   if(db&&db.cloud&&!PROF_OK.has(myPid())&&!bnOpen.espera){bnOpen.espera=1;toast('A carregar o teu boneco…');Promise.race([profLoad(myPid()),new Promise(r=>setTimeout(r,5000))]).then(()=>{bnOpen();bnOpen.espera=0});return}const p=meLook(),escolheu=!!bonecoGuardado().gen,g=p.gen||(myPid()==='p1'?'m':'h');
   L.bn={aba:escolheu?'pele':'gen',falta:!escolheu,p:{...p,gen:g,leg:p.leg||(p.sk?'saia':p.wide?'largas':'calcas'),sapt:p.sapt||'sapatilhas',shoe:p.shoe||'#1c1c1e',eye:p.eye||'#2a170c',pat:p.pat||'',top:p.top||'',acc:p.acc||''},mud:0};L.screen='boneco';render();scrollTo(0,0)}
@@ -8495,7 +8495,7 @@ const gvPvP=a=>a.pose==='de'||a.pose==='lado'||a.pose==='costas';/* poses feitas
 const RSP={"clara-front":[256,480,0,0,128,464,1],"clara-left":[256,480,0,0,128,464,1],"clara-back":[256,480,0,0,128,464,1],"clara-right":[256,480,0,0,128,464,1],"clara-bed":[284,492,142,480,0,0,0.6911],"clara-bed-left":[207,369,120,354,0,0,0.9],"clara-bed-right":[206,370,87,355,0,0,0.9],"clara-sofa":[254,577,127,417,127,577,0.6898],"clara-sofa-left":[205,398,158,310,51,398,0.9],"clara-sofa-right":[204,398,47,310,153,398,0.9],"clara-type-left-01":[320,480,160,374,160,464,1],"clara-type-left-02":[320,480,160,374,160,464,1],"clara-type-left-03":[320,480,160,374,160,464,1],"clara-type-back-01":[320,480,160,366,160,464,1],"clara-type-back-02":[320,480,160,366,160,464,1],"clara-type-back-03":[320,480,160,366,160,464,1],"clara-record-back-01":[320,480,0,0,160,464,1],"clara-record-back-02":[320,480,0,0,160,464,1],"clara-record-back-03":[320,480,0,0,160,464,1],"clara-dance-front-01":[320,480,0,0,160,464,1],"clara-dance-front-02":[320,480,0,0,160,464,1],"clara-dance-front-03":[320,480,0,0,160,464,1]};
 const RANI={"type-left":[1,[[1,220],[2,160],[1,220],[3,160]]],"type-back":[1,[[1,220],[2,160],[1,220],[3,160]]],"record-back":[0,[[1,350],[2,450],[3,450]]],"dance-front":[1,[[1,240],[2,260],[1,240],[3,260]]]};
 /* versão dos desenhos em pé: mudar este valor faz o telemóvel descarregar as imagens novas (não mexe no progresso nem nas preferências) */
-const RSV='8',RSU=n=>'avatares/'+n+'.png?v='+RSV;
+const RSV='9',RSU=n=>'avatares/'+n+'.png?v='+RSV;
 const RSC=.2385,RBED_DY=6,RPID={p0:'miguel',p1:'clara'};
 Object.keys(RSP).forEach(n=>{const i=new Image();i.src=RSU(n)});
 const RAS_NO=['aceno','cena','relax'];/* só os gestos de braços ficam com o desenho animado */
@@ -8519,7 +8519,7 @@ const gvSprArmL=key=>{const V=key[3],im=f=>`<image href="${m2Url({'lado-corpo':'
   /* com o relógio no braço esquerdo: no perfil esquerdo vê-se à frente, no direito fica atrás */
   const fr=V==='l'?'lado-braco-r':'lado-braco-n',tr=V==='l'?'lado-braco-n':'lado-braco-r';
   return `<g class="bm"${V==='r'?' transform="translate(60 0) scale(-1 1)"':''}><g class="bb"><g class="bt">${im(tr)}</g>${im('lado-corpo')}<g class="bf">${im(fr)}</g></g></g>`};
-const gvSprRas=key=>{const n=RPID[key.slice(1,3)]+'-'+({f:'front',l:'left',b:'back',r:'right'})[key[3]];return `<g><image href="${key.slice(1,3)==='p0'?m2Url(key[3]):RSU(n)}" x="${(30-128*RSC).toFixed(2)}" y="${(118.2-464*RSC).toFixed(2)}" width="${(256*RSC).toFixed(2)}" height="${(480*RSC).toFixed(2)}"/></g>`};
+const gvSprRas=key=>{const n=RPID[key.slice(1,3)]+'-'+({f:'front',l:'left',b:'back',r:'right'})[key[3]];return `<g><image href="${key.slice(1,3)==='p0'?m2Url(key[3]):key.slice(1,3)==='p1'?c2Url(key[3]):RSU(n)}" x="${(30-128*RSC).toFixed(2)}" y="${(118.2-464*RSC).toFixed(2)}" width="${(256*RSC).toFixed(2)}" height="${(480*RSC).toFixed(2)}"/></g>`};
 /* sentado: fatias de cima, canela (esticável) e pés; a canela estica ou encolhe para o assento ficar à altura do móvel e os pés no chão */
 const gvAnN=key=>{const q=key.slice(4).split('|');return {c:RPID[key.slice(1,3)],an:q[0],fl:q[1]==='1'}};
 const gvSprAnim=key=>{const {c,an,fl}=gvAnN(key),n=c+'-'+an+'-01',d=RSP[n];if(!d[4]||!d[2])return `<g class="gan"><image href="${RSU(n)}" x="${(30-d[4]*RSC).toFixed(2)}" y="${(118.2-d[5]*RSC).toFixed(2)}" width="${(d[0]*RSC).toFixed(2)}" height="${(d[1]*RSC).toFixed(2)}"/></g>`;
@@ -8587,6 +8587,37 @@ function m2Url(kind,c){if(c===undefined){if(!M2.c)m2Poll();c=M2.c}const key=kind
   if(!M2.pend[key]){M2.pend[key]=1;m2Make(kind,c).then(u=>{M2.cache[key]=u;M2.ver++;m2Refresh();if(M2.onb)M2.onb()}).catch(()=>{M2.pend[key]=0})}return ''}
 /* o Miguel pequeno (menus, listas): corpo inteiro ou só a cara */
 function m2Mini(cara){const u=m2Url('f');return `<svg xmlns="http://www.w3.org/2000/svg" class="psvg m2mini" viewBox="${cara?'66 18 124 124':'40 14 176 456'}" aria-label="O Miguel">${u?`<image href="${u}" width="256" height="480"/>`:''}</svg>`}
+
+/* ---------- Clara 2D em camadas: cabelo atrás, corpo, calças, sapatilhas, camisola (polo ou T-shirt), cabelo à frente ---------- */
+const C2={ver:0,raw:null,top:'polo',img:{},cache:{},pend:{},asked:0,onb:null,TOPS:[['polo','Polo'],['tshirt','T-shirt']]};
+const c2Top=raw=>{let o={};try{o=raw?JSON.parse(raw)||{}:{}}catch(e){}return o.top==='tshirt'?'tshirt':'polo'};
+/* quando o conjunto guardado muda (guardar, ou chegar da conta) o quarto volta a desenhar */
+function c2Poll(){let r='';try{r=((profGet('p1').st||{}).c2)||''}catch(e){}
+  if(r!==C2.raw){C2.raw=r;C2.top=c2Top(r);C2.ver++;c2Warm()}
+  if(!C2.asked){C2.asked=1;try{Promise.resolve(profLoad('p1')).catch(()=>{})}catch(e){}}}
+function c2Warm(){['f','l','b','r'].forEach(k=>c2Url(k,C2.top))}
+function c2Load(n){return C2.img[n]||(C2.img[n]=new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=RSU('c2/'+n)}))}
+async function c2Make(kind,top){const cv=document.createElement('canvas');cv.width=256;cv.height=480;const x=cv.getContext('2d');
+  for(const p of ['cabtras','corpo','calcas','sapatos',top,'cabfrente'])x.drawImage(await c2Load(kind+'-'+p),0,0);return cv.toDataURL()}
+/* imagem de uma vista; enquanto não está pronta fica vazia, nunca um desenho antigo */
+function c2Url(kind,top){if(top===undefined){if(C2.raw===null)c2Poll();top=C2.top}const key=kind+top;if(C2.cache[key])return C2.cache[key];
+  if(!C2.pend[key]){C2.pend[key]=1;c2Make(kind,top).then(u=>{C2.cache[key]=u;C2.ver++;if(C2.onb)C2.onb()}).catch(()=>{C2.pend[key]=0})}return ''}
+function c2Mini(cara){const u=c2Url('f');return `<svg xmlns="http://www.w3.org/2000/svg" class="psvg m2mini" viewBox="${cara?'66 18 124 124':'40 14 176 456'}" aria-label="A Clara">${u?`<image href="${u}" width="256" height="480"/>`:''}</svg>`}
+/* ecrã «O meu boneco» da Clara */
+function c2Open(){if(!ME)return;c2Poll();L.c2={top:C2.top,v:'f',mud:0};L.bn=null;L.m2=null;L.screen='boneco';render();scrollTo(0,0)}
+const c2Fig=()=>{const B=L.c2,u=c2Url(B.v,B.top);C2.onb=()=>{const f=document.getElementById('bnfig');if(f&&L.c2)f.innerHTML=c2Fig()};return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 480" aria-label="A Clara">${u?`<image href="${u}" width="256" height="480"/>`:''}</svg>`};
+const c2Vistas=()=>[['f','Frente'],['l','Esquerda'],['b','Costas'],['r','Direita']].map(([v,n])=>`<button class="bnb ${L.c2.v===v?'on':''}" onclick="c2Vista('${v}')">${n}</button>`).join('');
+const c2Ops=()=>`<div class="bnt">Camisola</div><div class="bng op">${C2.TOPS.map(([k,n])=>`<button class="bnb ${L.c2.top===k?'on':''}" onclick="c2Set_('${k}')">${k==='polo'?'👕 ':'👚 '}${n}</button>`).join('')}</div>`;
+function c2Screen(){return `<div class="bn m2"><div class="bnpal"><button class="btn ghost sm" onclick="c2Sair()">← Voltar</button>${BN_PRAIA}<div class="bnfig" id="bnfig">${c2Fig()}</div></div>
+  <div class="m2vistas" id="m2vistas">${c2Vistas()}</div><div class="bnops" id="bnops">${c2Ops()}</div><button class="btn bnok" onclick="c2Guardar()">✓ Guardar o meu boneco</button></div>`}
+function c2Draw(){const f=document.getElementById('bnfig'),o=document.getElementById('bnops'),v=document.getElementById('m2vistas');if(!f||!o||!v)return render();f.innerHTML=c2Fig();o.innerHTML=c2Ops();v.innerHTML=c2Vistas()}
+function c2Vista(v){L.c2.v=v;c2Draw()}
+function c2Set_(t){L.c2.top=t;L.c2.mud=1;c2Draw()}
+/* cancelar mantém o que estava guardado */
+function c2Sair(){L.c2=null;L.screen=null;render();scrollTo(0,0)}
+async function c2Guardar(){const B=L.c2;if(!B)return;profSet('c2',JSON.stringify({top:B.top}));c2Poll();B.mud=0;confetti(24);const w=myPid();L.c2=null;L.screen=null;render();scrollTo(0,0);
+  if(!(db&&db.cloud)){toast('✨ Boneco guardado neste aparelho');return}clearTimeout(profAfter.t);try{await profFlush(w)}catch(e){}
+  if(pend(w).set.c2){toast('Sem ligação: o boneco ainda não ficou na tua conta. Vou tentar outra vez.');setTimeout(()=>profFlush(w),8000)}else toast('✨ Boneco guardado na tua conta!')}
 
 /* ---------- ecrã «O meu boneco» do Miguel ---------- */
 const M2_ABAS=[['pele','✋','Pele','skin'],['cabelo','💇','Cabelo','hair'],['polo','👕','Polo','shirt'],['calcas','👖','Calças','pants'],['sapatos','👟','Sapatilhas','shoe'],['relogio','⌚','Relógio',null]];
@@ -8813,7 +8844,7 @@ function gvPose(a,k,now,o){/* devolve ângulos dos braços e balanço; ângulo p
     if(!dois){r=-bf;l=bi}else if(kk===0){r=-bi;l=bf}else{l=bi;r=-bf}}
   return Object.assign(o,{l,r,dy,incl,dx})}
 function gvDraw(a,k,g,now){if(!g)return;
-  m2Poll();if(g.dataset.v!==String(M2.ver)){g.dataset.v=String(M2.ver);g.dataset.key=''}
+  m2Poll();c2Poll();const vv=M2.ver+'.'+C2.ver;if(g.dataset.v!==vv){g.dataset.v=vv;g.dataset.key=''}
   const key=gvKey(a);if(g.dataset.key!==key){a.key=key;g.querySelector('.gspr').innerHTML=gvSpr(a);g.dataset.key=key;g._r=null;g._pv=null}
   const o={};gvPose(a,k,now,o);const V=gvV(a),pv=key[0]==='p',sy=gvS(a.y),u=GV_U*sy,lift=(a.lift||0)+(a.hop||0);
   if(key[0]==='A'){gvDrawAnim(a,g,key,u,lift,now);return}
@@ -8957,7 +8988,7 @@ setInterval(bnFlut,600);
 </script>
 <script>/* aviso de versão nova: compara com o index.html publicado e oferece atualizar */
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;try{if(L.djm)djmPoll();if(L.bkm)bkmPoll();if(L.gar)garPoll();if(AR.on)arPoll();if(FAG.on)faPoll()}catch(e){}});
-const BUILD='1796490000';
+const BUILD='1796576400';
 (function(){let shown=0;async function chk(){if(shown||document.hidden)return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text(),m=t.match(/const BUILD='(\d+)'/);
  if(m&&m[1]!==BUILD){shown=1;const d=document.createElement('button');d.className='newver';d.textContent='✨ Há uma versão nova do jogo · tocar para atualizar';d.onclick=()=>location.reload();document.body.appendChild(d)}}catch(e){}}
  setTimeout(chk,4000);setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
