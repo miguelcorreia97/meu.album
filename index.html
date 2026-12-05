@@ -8495,7 +8495,7 @@ const gvPvP=a=>a.pose==='de'||a.pose==='lado'||a.pose==='costas';/* poses feitas
 const RSP={"clara-front":[256,480,0,0,128,464,1],"clara-left":[256,480,0,0,128,464,1],"clara-back":[256,480,0,0,128,464,1],"clara-right":[256,480,0,0,128,464,1],"clara-bed":[284,492,142,480,0,0,0.6911],"clara-bed-left":[207,369,120,354,0,0,0.9],"clara-bed-right":[206,370,87,355,0,0,0.9],"clara-sofa":[254,577,127,417,127,577,0.6898],"clara-sofa-left":[205,398,158,310,51,398,0.9],"clara-sofa-right":[204,398,47,310,153,398,0.9],"clara-type-left-01":[320,480,160,374,160,464,1],"clara-type-left-02":[320,480,160,374,160,464,1],"clara-type-left-03":[320,480,160,374,160,464,1],"clara-type-back-01":[320,480,160,366,160,464,1],"clara-type-back-02":[320,480,160,366,160,464,1],"clara-type-back-03":[320,480,160,366,160,464,1],"clara-record-back-01":[320,480,0,0,160,464,1],"clara-record-back-02":[320,480,0,0,160,464,1],"clara-record-back-03":[320,480,0,0,160,464,1],"clara-dance-front-01":[320,480,0,0,160,464,1],"clara-dance-front-02":[320,480,0,0,160,464,1],"clara-dance-front-03":[320,480,0,0,160,464,1]};
 const RANI={"type-left":[1,[[1,220],[2,160],[1,220],[3,160]]],"type-back":[1,[[1,220],[2,160],[1,220],[3,160]]],"record-back":[0,[[1,350],[2,450],[3,450]]],"dance-front":[1,[[1,240],[2,260],[1,240],[3,260]]]};
 /* versão dos desenhos em pé: mudar este valor faz o telemóvel descarregar as imagens novas (não mexe no progresso nem nas preferências) */
-const RSV='10',RSU=n=>'avatares/'+n+'.png?v='+RSV;
+const RSV='11',RSU=n=>'avatares/'+n+'.png?v='+RSV;
 const RSC=.2385,RBED_DY=6,RPID={p0:'miguel',p1:'clara'};
 Object.keys(RSP).forEach(n=>{const i=new Image();i.src=RSU(n)});
 const RAS_NO=['aceno','cena','relax'];/* só os gestos de braços ficam com o desenho animado */
@@ -8589,35 +8589,111 @@ function m2Url(kind,c){if(c===undefined){if(!M2.c)m2Poll();c=M2.c}const key=kind
 function m2Mini(cara){const u=m2Url('f');return `<svg xmlns="http://www.w3.org/2000/svg" class="psvg m2mini" viewBox="${cara?'66 18 124 124':'40 14 176 456'}" aria-label="O Miguel">${u?`<image href="${u}" width="256" height="480"/>`:''}</svg>`}
 
 /* ---------- Clara 2D em camadas: cabelo atrás, corpo, calças, sapatilhas, camisola (polo ou T-shirt), cabelo à frente ---------- */
-const C2={ver:0,raw:null,top:'polo',img:{},cache:{},pend:{},asked:0,onb:null,TOPS:[['polo','Polo'],['tshirt','T-shirt']]};
+const C2={ver:0,raw:null,top:'polo',hair:'',img:{},cache:{},pend:{},asked:0,onb:null,TOPS:[['polo','Polo'],['tshirt','T-shirt']]};
 const c2Top=raw=>{let o={};try{o=raw?JSON.parse(raw)||{}:{}}catch(e){}return o.top==='tshirt'?'tshirt':'polo'};
+const c2Hair=raw=>{let o={};try{o=raw?JSON.parse(raw)||{}:{}}catch(e){}const h=String(o.hair||'').toLowerCase();return BN_CAB.some(c=>c.toLowerCase()===h)?h:''};
 /* quando o conjunto guardado muda (guardar, ou chegar da conta) o quarto volta a desenhar */
 function c2Poll(){let r='';try{r=((profGet('p1').st||{}).c2)||''}catch(e){}
-  if(r!==C2.raw){C2.raw=r;C2.top=c2Top(r);C2.ver++;c2Warm()}
+  if(r!==C2.raw){C2.raw=r;C2.top=c2Top(r);C2.hair=c2Hair(r);C2.ver++;c2Warm()}
   if(!C2.asked){C2.asked=1;try{Promise.resolve(profLoad('p1')).catch(()=>{})}catch(e){}}}
-function c2Warm(){['f','l','b','r'].forEach(k=>c2Url(k,C2.top))}
+function c2Warm(){['f','l','b','r'].forEach(k=>c2Url(k,C2.top,C2.hair))}
 function c2Load(n){return C2.img[n]||(C2.img[n]=new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=RSU('c2/'+n)}))}
-async function c2Make(kind,top){const cv=document.createElement('canvas');cv.width=256;cv.height=480;const x=cv.getContext('2d');
-  for(const p of ['cabtras','corpo','calcas','sapatos',top,'cabfrente'])x.drawImage(await c2Load(kind+'-'+p),0,0);return cv.toDataURL()}
+async function c2Make(kind,top,hair){const cv=document.createElement('canvas');cv.width=256;cv.height=480;const x=cv.getContext('2d');
+  for(const p of ['cabtras','corpo','calcas','sapatos',top,'cabfrente'])x.drawImage(hair&&p.startsWith('cab')?await wkLay('c2/'+kind+'-'+p,hair,null):await c2Load(kind+'-'+p),0,0);return cv.toDataURL()}
 /* imagem de uma vista; enquanto não está pronta fica vazia, nunca um desenho antigo */
-function c2Url(kind,top){if(top===undefined){if(C2.raw===null)c2Poll();top=C2.top}const key=kind+top;if(C2.cache[key])return C2.cache[key];
-  if(!C2.pend[key]){C2.pend[key]=1;c2Make(kind,top).then(u=>{C2.cache[key]=u;C2.ver++;if(C2.onb)C2.onb()}).catch(()=>{C2.pend[key]=0})}return ''}
+function c2Url(kind,top,hair){if(top===undefined){if(C2.raw===null)c2Poll();top=C2.top;hair=C2.hair}hair=hair||'';const key=kind+top+'|'+hair;if(C2.cache[key])return C2.cache[key];
+  if(!C2.pend[key]){C2.pend[key]=1;c2Make(kind,top,hair).then(u=>{C2.cache[key]=u;C2.ver++;if(C2.onb)C2.onb()}).catch(()=>{C2.pend[key]=0})}return ''}
 function c2Mini(cara){const u=c2Url('f');return `<svg xmlns="http://www.w3.org/2000/svg" class="psvg m2mini" viewBox="${cara?'66 18 124 124':'40 14 176 456'}" aria-label="A Clara">${u?`<image href="${u}" width="256" height="480"/>`:''}</svg>`}
 /* ecrã «O meu boneco» da Clara */
-function c2Open(){if(!ME)return;c2Poll();L.c2={top:C2.top,v:'f',mud:0};L.bn=null;L.m2=null;L.screen='boneco';render();scrollTo(0,0)}
-const c2Fig=()=>{const B=L.c2,u=c2Url(B.v,B.top);C2.onb=()=>{const f=document.getElementById('bnfig');if(f&&L.c2)f.innerHTML=c2Fig()};return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 480" aria-label="A Clara">${u?`<image href="${u}" width="256" height="480"/>`:''}</svg>`};
+function c2Open(){if(!ME)return;c2Poll();L.c2={top:C2.top,hair:C2.hair,v:'f',mud:0};L.bn=null;L.m2=null;L.screen='boneco';render();scrollTo(0,0)}
+const c2Fig=()=>{const B=L.c2,u=c2Url(B.v,B.top,B.hair);C2.onb=()=>{const f=document.getElementById('bnfig');if(f&&L.c2)f.innerHTML=c2Fig()};return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 480" aria-label="A Clara">${u?`<image href="${u}" width="256" height="480"/>`:''}</svg>`};
 const c2Vistas=()=>[['f','Frente'],['l','Esquerda'],['b','Costas'],['r','Direita']].map(([v,n])=>`<button class="bnb ${L.c2.v===v?'on':''}" onclick="c2Vista('${v}')">${n}</button>`).join('');
-const c2Ops=()=>`<div class="bnt">Camisola</div><div class="bng op">${C2.TOPS.map(([k,n])=>`<button class="bnb ${L.c2.top===k?'on':''}" onclick="c2Set_('${k}')">${k==='polo'?'👕 ':'👚 '}${n}</button>`).join('')}</div>`;
+const C2_CAB='#4a2a18';
+const c2Ops=()=>`<div class="bnt">Camisola</div><div class="bng op">${C2.TOPS.map(([k,n])=>`<button class="bnb ${L.c2.top===k?'on':''}" onclick="c2Set_('${k}')">${k==='polo'?'👕 ':'👚 '}${n}</button>`).join('')}</div>
+  <div class="bnt">Cor do cabelo</div><div class="bng cor"><button class="bnc ${!L.c2.hair?'on':''}" style="background:${C2_CAB}" onclick="c2Hair_('')" aria-label="original"></button>${BN_CAB.map(c=>`<button class="bnc ${L.c2.hair===c.toLowerCase()?'on':''}" style="background:${c}" onclick="c2Hair_('${c.toLowerCase()}')" aria-label="cor"></button>`).join('')}</div>`;
 function c2Screen(){return `<div class="bn m2"><div class="bnpal"><button class="btn ghost sm" onclick="c2Sair()">← Voltar</button>${BN_PRAIA}<div class="bnfig" id="bnfig">${c2Fig()}</div></div>
   <div class="m2vistas" id="m2vistas">${c2Vistas()}</div><div class="bnops" id="bnops">${c2Ops()}</div><button class="btn bnok" onclick="c2Guardar()">✓ Guardar o meu boneco</button></div>`}
 function c2Draw(){const f=document.getElementById('bnfig'),o=document.getElementById('bnops'),v=document.getElementById('m2vistas');if(!f||!o||!v)return render();f.innerHTML=c2Fig();o.innerHTML=c2Ops();v.innerHTML=c2Vistas()}
 function c2Vista(v){L.c2.v=v;c2Draw()}
 function c2Set_(t){L.c2.top=t;L.c2.mud=1;c2Draw()}
+function c2Hair_(h){L.c2.hair=h;L.c2.mud=1;c2Draw()}
 /* cancelar mantém o que estava guardado */
 function c2Sair(){L.c2=null;L.screen=null;render();scrollTo(0,0)}
-async function c2Guardar(){const B=L.c2;if(!B)return;profSet('c2',JSON.stringify({top:B.top}));c2Poll();B.mud=0;confetti(24);const w=myPid();L.c2=null;L.screen=null;render();scrollTo(0,0);
+async function c2Guardar(){const B=L.c2;if(!B)return;profSet('c2',JSON.stringify({top:B.top,hair:B.hair||''}));c2Poll();B.mud=0;confetti(24);const w=myPid();L.c2=null;L.screen=null;render();scrollTo(0,0);
   if(!(db&&db.cloud)){toast('✨ Boneco guardado neste aparelho');return}clearTimeout(profAfter.t);try{await profFlush(w)}catch(e){}
   if(pend(w).set.c2){toast('Sem ligação: o boneco ainda não ficou na tua conta. Vou tentar outra vez.');setTimeout(()=>profFlush(w),8000)}else toast('✨ Boneco guardado na tua conta!')}
+
+/* ---------- caminhada em quadros (Miguel e Clara): braços e pernas mexem-se, com as cores guardadas no «Meu Boneco» ----------
+   as peças (braço, corpo sem braço, roupa com o buraco do braço fechado, tampa da manga) estão em avatares/w/; os quadros fazem-se uma vez por conjunto */
+const WK_RIG={mf:[[61.2,212,238,331,49,86],[197.6,211,237,332,172,209]],ml:[[147.3,213,239,332,128,161]],mb:[[69.3,214,240,328,55,86],[185.4,215,241,328,172,200]],cf:[[73.3,183,209,315,52,94],[181.1,183,209,315,162,203]],cl:[[134.8,185,211,315,115,149]],cb:[[71.8,183,209,315,51,91],[183.8,183,209,315,164,204]],cr:[[117,185,211,315,103,136]]};
+const WK={N:12,SY:{m:322,c:270},PE:464,STEP:46,LIFT:10,BOB:3,img:{},lay:{},cache:{},pend:{},ver:0};
+const wkPasso=(q,L,lev)=>{q=((q%1)+1)%1;if(q<.5)return {x:L-2*L*(q/.5),y:0};const s=(q-.5)/.5,e=s*s*(3-2*s);return {x:-L+2*L*e,y:lev*Math.sin(Math.PI*s)}};
+function wkImg(p){return WK.img[p]||(WK.img[p]=new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=RSU(p)}))}
+/* peça em canvas; com cor, pinta pela luminosidade (como no «Meu Boneco» do Miguel) */
+async function wkLay(p,cor,base){const k=p+'|'+(cor||'');if(WK.lay[k])return WK.lay[k];const im=await wkImg(p),cv=document.createElement('canvas');cv.width=256;cv.height=480;const x=cv.getContext('2d');x.drawImage(im,0,0);
+  if(cor){const d=x.getImageData(0,0,256,480),a=d.data;let B=base;
+    if(!B){let r=0,g=0,b=0,n=0;for(let i=0;i<a.length;i+=4)if(a[i+3]>200){r+=a[i];g+=a[i+1];b+=a[i+2];n++}B=n?[r/n,g/n,b/n]:[128,128,128]}
+    const T=m2Rgb(cor),lb=.299*B[0]+.587*B[1]+.114*B[2];
+    for(let i=0;i<a.length;i+=4){if(!a[i+3])continue;const s=(.299*a[i]+.587*a[i+1]+.114*a[i+2])/lb;for(let c=0;c<3;c++){let v=T[c]*s;if(s>1)v=T[c]+(255-T[c])*Math.min(.3,(s-1)*.2);a[i+c]=v<0?0:v>255?255:v}}x.putImageData(d,0,0)}
+  return WK.lay[k]=cv}
+/* conjunto de peças de uma vista */
+async function wkSet(ch,v,c){const T=(p,peca,base)=>wkLay(p,peca?c[peca]:null,base),rig=WK_RIG[ch+v],o={ch,v,n:rig.length};
+  if(ch==='m'){o.skin=await T(`w/m${v}-pele-sb`,'pele',M2.cor.pele);o.bra=await Promise.all(rig.map((_,i)=>T(`w/m${v}-braco${i}`,'pele',M2.cor.pele)));
+    o.rosto=v==='b'?null:await T(`m2/${v}-rosto`);o.sapatos=await T(`m2/${v}-sapatos`,'sapatos',M2.cor.sapatos);o.calcas=await T(`w/m${v}-calcas`,'calcas',M2.cor.calcas);
+    o.polo=await T(`w/m${v}-polo`,'polo',M2.cor.polo);o.cap=await T(`w/m${v}-polo-cap`,'polo',M2.cor.polo);o.relogio=c.relogio?await T(`m2/${v}-relogio`):null;o.hair=await T(`m2/${v}-cabelo`,'cabelo',M2.cor.cabelo)}
+  else{o.skin=await T(`w/c${v}-corpo-sb`);o.bra=await Promise.all(rig.map((_,i)=>T(`w/c${v}-braco${i}`)));o.sapatos=await T(`c2/${v}-sapatos`);o.calcas=await T(`w/c${v}-calcas`);
+    o.polo=await T(`w/c${v}-${c.top}`);o.cap=await T(`w/c${v}-${c.top}-cap`);o.hairB=await wkLay(`c2/${v}-cabtras`,c.hair||'',null);o.hair=await wkLay(`c2/${v}-cabfrente`,c.hair||'',null)}
+  /* pivô da anca: o meio das calças à altura da anca */
+  const sy=WK.SY[ch],d=o.calcas.getContext('2d').getImageData(0,sy,256,1).data;let a=-1,b=-1;for(let i=0;i<256;i++)if(d[i*4+3]>127){if(a<0)a=i;b=i}o.hx=a<0?128:(a+b)/2;return o}
+/* um quadro: fase ph (0..1) e amplitude k (0 = em pé, 1 = a andar) */
+function wkQuadro(o,ph,k){const ch=o.ch,v=o.v,SY=WK.SY[ch],PE=WK.PE,rig=WK_RIG[ch+v],cv=document.createElement('canvas');cv.width=256;cv.height=480;const x=cv.getContext('2d');
+  const prof=v==='l'||v==='r',dir=v==='l'?-1:1;
+  const pA=wkPasso(ph,WK.STEP,WK.LIFT),pB=wkPasso(ph+.5,WK.STEP,WK.LIFT),bob=-WK.BOB*k*Math.abs(Math.sin(ph*2*Math.PI));
+  const clip=(f,x0,y0,x1,y1)=>{x.save();x.beginPath();x.rect(x0,y0,x1-x0,y1-y0);x.clip();f();x.restore()};
+  const dr=(im)=>{if(im)x.drawImage(im,0,0)};
+  const hairL=Math.sin(ph*2*Math.PI)*k;
+  const hairD=im=>{if(!im)return;x.save();x.translate(0,bob*.65);x.translate(128,170);x.rotate(-hairL*1.3*Math.PI/180);x.translate(-128,-170);x.drawImage(im,0,0);x.restore()};
+  if(o.hairB)hairD(o.hairB);
+  /* pernas: de frente e de costas sobem e descem; de perfil rodam à volta da anca com o pé a assentar no chão */
+  const perna=(p,lado_,far)=>{const tmp=far?document.createElement('canvas'):null;let c=x;if(far){tmp.width=256;tmp.height=480;c=tmp.getContext('2d')}
+    const px=p.x*k,lift=p.y*k;
+    c.save();
+    if(prof){const L=PE-SY,th=Math.asin(Math.max(-.95,Math.min(.95,px/L))),rot=-dir*th,hx=o.hx,dy=PE-SY,y2=SY+0*Math.sin(rot)+dy*Math.cos(rot),ty=PE-lift-y2;
+      c.beginPath();c.rect(0,SY-14,256,480-SY+14);c.clip();c.translate(0,ty);c.translate(hx,SY);c.rotate(rot);c.translate(-hx,-SY)}
+    else{const y0=lift-(v==='f'?1:-1)*3*(px/WK.STEP);c.beginPath();if(lado_<0)c.rect(0,SY-14,o.hx,480-SY+14);else c.rect(o.hx,SY-14,256-o.hx,480-SY+14);c.clip();c.translate(0,-y0)}
+    c.save();c.beginPath();c.rect(0,SY-14,256,480);c.clip();if(o.skin)c.drawImage(o.skin,0,0);c.restore();if(ch==='m'){c.drawImage(o.sapatos,0,0);c.drawImage(o.calcas,0,0)}else{c.drawImage(o.calcas,0,0);c.drawImage(o.sapatos,0,0)}c.restore();
+    if(far){c.globalCompositeOperation='source-atop';c.fillStyle='rgba(110,70,40,.12)';c.fillRect(0,0,256,480);x.drawImage(tmp,0,0)}};
+  if(prof){x.save();x.translate(0,bob);clip(()=>dr(o.calcas),0,SY-10,256,SY+34);x.restore();perna(pB,1,true);perna(pA,1,false)}else{perna(pA,-1,false);perna(pB,1,false)}
+  /* tronco */
+  x.save();x.translate(0,bob);
+  clip(()=>{dr(o.skin);dr(o.rosto);dr(o.calcas)},0,0,256,prof?SY:SY+12);
+  dr(o.polo);
+  /* braços */
+  o.bra.forEach((b,i)=>{const [px,py,top,bot,x0,x1]=rig[i];let rot=0,sy=1;
+    if(prof)rot=dir*20*(pA.x*k/WK.STEP);
+    else{const f=(i===0?-1:1)*(pA.x*k/WK.STEP);rot=f*5;sy=1+(v==='f'?1:-1)*.03*f}
+    const arm=document.createElement('canvas');arm.width=256;arm.height=480;const c=arm.getContext('2d');c.drawImage(b,0,0);
+    if(o.relogio){c.save();c.beginPath();c.rect(x0-4,top-2,x1-x0+9,bot-top+9);c.clip();c.drawImage(o.relogio,0,0);c.restore()}
+    x.save();x.translate(px,py);x.rotate(rot*Math.PI/180);x.scale(1,sy);x.translate(-px,-py);x.drawImage(arm,0,0);x.restore()});
+  dr(o.cap);
+  x.restore();
+  if(o.hair)hairD(o.hair);
+  return cv}
+/* todos os quadros de uma vista: em pé, meia amplitude e amplitude total (8 fases cada) */
+async function wkBuild(ch,v,c){const mir=ch==='m'&&v==='r',cc=mir?{...c,relogio:false}:c,o=await wkSet(ch,mir?'l':v,cc),out={};
+  const enc=cv=>{if(!mir)return cv.toDataURL();const e=document.createElement('canvas');e.width=256;e.height=480;const y=e.getContext('2d');y.translate(256,0);y.scale(-1,1);y.drawImage(cv,0,0);return e.toDataURL()};
+  out.s=enc(wkQuadro(o,0,0));let n=0;for(const [li,k] of [[1,.5],[2,1]])for(let i=0;i<WK.N;i++){out[li+'.'+i]=enc(wkQuadro(o,i/WK.N,k));if(++n%4===0)await new Promise(r=>setTimeout(r,0))}return out}
+WK.q=Promise.resolve();/* um conjunto de cada vez, para o telemóvel não travar */
+function wkGet(ch,v,c,name){const key=ch+v+JSON.stringify(c);const r=WK.cache[key];if(r)return r[name]||'';if(!WK.pend[key]){WK.pend[key]=1;WK.q=WK.q.then(()=>wkBuild(ch,v,c)).then(o=>{for(const k in WK.cache)if(k.startsWith(ch+v+'{')&&k!==key)delete WK.cache[k];WK.cache[key]=o;WK.ver++}).catch(()=>{WK.pend[key]=0})}return ''}
+/* prepara as quatro vistas dos dois, uma vez por conjunto de cores */
+function wkWarm(){const t=M2.ver+'.'+C2.ver;if(WK.w===t)return;WK.w=t;for(const ch of ['m','c'])for(const v of ['f','l','b','r'])wkGet(ch,v,wkCfg(ch),'s')}
+/* a configuração de cada personagem, pronta a usar */
+function wkCfg(ch){if(ch==='m'){if(!M2.c)m2Poll();return M2.c}return {top:C2.top,hair:C2.hair}}
+/* quadro a mostrar no quarto: devolve o endereço da imagem, ou '' se ainda não está pronto */
+function wkFrame(a){const ch=a.pid==='p0'?'m':'c',v=(a.key||'')[3];if(!v)return '';const S=a._wk||(a._wk={k:0,t:0,ph:0}),now=performance.now(),tgt=a.walk?1:0;
+  if(a.walk)S.ph=a.ph;if(now-S.t>75){S.t=now;if(S.k<tgt)S.k=Math.min(tgt,S.k+.5);else if(S.k>tgt)S.k=Math.max(tgt,S.k-.5)}
+  const c=wkCfg(ch),li=S.k===0?0:S.k===.5?1:2,fi=Math.floor((((S.ph%1)+1)%1)*WK.N)%WK.N;
+  return wkGet(ch,v,c,li===0?'s':li+'.'+fi)}
 
 /* ---------- ecrã «O meu boneco» do Miguel ---------- */
 const M2_ABAS=[['pele','✋','Pele','skin'],['cabelo','💇','Cabelo','hair'],['polo','👕','Polo','shirt'],['calcas','👖','Calças','pants'],['sapatos','👟','Sapatilhas','shoe'],['relogio','⌚','Relógio',null]];
@@ -8844,7 +8920,7 @@ function gvPose(a,k,now,o){/* devolve ângulos dos braços e balanço; ângulo p
     if(!dois){r=-bf;l=bi}else if(kk===0){r=-bi;l=bf}else{l=bi;r=-bf}}
   return Object.assign(o,{l,r,dy,incl,dx})}
 function gvDraw(a,k,g,now){if(!g)return;
-  m2Poll();c2Poll();const vv=M2.ver+'.'+C2.ver;if(g.dataset.v!==vv){g.dataset.v=vv;g.dataset.key=''}
+  m2Poll();c2Poll();wkWarm();const vv=M2.ver+'.'+C2.ver;if(g.dataset.v!==vv){g.dataset.v=vv;g.dataset.key=''}
   const key=gvKey(a);if(g.dataset.key!==key){a.key=key;g.querySelector('.gspr').innerHTML=gvSpr(a);g.dataset.key=key;g._r=null;g._pv=null}
   const o={};gvPose(a,k,now,o);const V=gvV(a),pv=key[0]==='p',sy=gvS(a.y),u=GV_U*sy,lift=(a.lift||0)+(a.hop||0);
   if(key[0]==='A'){gvDrawAnim(a,g,key,u,lift,now);return}
@@ -8886,7 +8962,8 @@ function gvDrawArmL(a,g,o,u,lift){
   g.querySelector('.bb').setAttribute('transform',`translate(0 ${(o.dy||0).toFixed(2)}) rotate(${(sg*((a.lean||0)+(o.incl||0))).toFixed(2)} 30 82)`);
   g.querySelector('.bf').setAttribute('transform',`rotate(${ang(mx).toFixed(1)} 34.05 55.2)`);g.querySelector('.bt').setAttribute('transform',`rotate(${(ang(mn)*.8).toFixed(1)} 34.05 55.2)`);
   const som=g.querySelector('.gsom');som.setAttribute('rx',(19*u).toFixed(1));som.setAttribute('ry',(3.6*u).toFixed(1));som.setAttribute('cx',0)}
-function gvDrawRas(a,g,o,u,lift){const w=a.walk?Math.sin(a.ph*Math.PI*2):0,bob=a.walk?-Math.abs(w)*1.5:Math.sin(performance.now()/700)*.25;
+function gvDrawRas(a,g,o,u,lift){const fr=wkFrame(a),im=g.querySelector('.gspr image');if(fr&&im&&im._h!==fr){im._h=fr;im.setAttribute('href',fr)}
+  const w=fr?0:a.walk?Math.sin(a.ph*Math.PI*2):0,bob=fr?0:a.walk?-Math.abs(w)*1.5:Math.sin(performance.now()/700)*.25;
   g.setAttribute('transform',`translate(${(a.x+(o.dx||0)).toFixed(1)} ${(a.y-lift).toFixed(1)})`);
   g.querySelector('.gesc').setAttribute('transform',`scale(${u.toFixed(3)} ${u.toFixed(3)})`);
   g.querySelector('.gspr').setAttribute('transform',`translate(-30 -118) translate(0 ${bob.toFixed(2)}) rotate(${(w*(a.walk?1.2:0)).toFixed(2)} 30 118)`);
@@ -8988,7 +9065,7 @@ setInterval(bnFlut,600);
 </script>
 <script>/* aviso de versão nova: compara com o index.html publicado e oferece atualizar */
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;try{if(L.djm)djmPoll();if(L.bkm)bkmPoll();if(L.gar)garPoll();if(AR.on)arPoll();if(FAG.on)faPoll()}catch(e){}});
-const BUILD='1796580000';
+const BUILD='1796583600';
 (function(){let shown=0;async function chk(){if(shown||document.hidden)return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text(),m=t.match(/const BUILD='(\d+)'/);
  if(m&&m[1]!==BUILD){shown=1;const d=document.createElement('button');d.className='newver';d.textContent='✨ Há uma versão nova do jogo · tocar para atualizar';d.onclick=()=>location.reload();document.body.appendChild(d)}}catch(e){}}
  setTimeout(chk,4000);setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
