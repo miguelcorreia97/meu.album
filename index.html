@@ -2412,34 +2412,83 @@ body.rfull>#bnDefs#bnDefs{visibility:visible!important}
 @keyframes desbPisca{50%{opacity:.4}}
 @media (prefers-reduced-motion:reduce){.desb *,.desb{animation:none!important}}
 
-/* ======== Modo História: mapa de níveis ======== */
-.hhead{text-align:center;margin:0 0 6px}.hhead h2{margin:0;font-size:clamp(21px,5.5vw,30px);line-height:1.2}.hhead .sub{color:var(--cream2);font-size:14px}
-.hmap{position:relative;height:clamp(150px,calc(100svh - 550px),360px);margin:0 auto;max-width:520px;border-radius:18px;overflow:hidden;
- background:radial-gradient(ellipse 60% 50% at 50% 100%,rgba(242,163,58,.18),transparent 70%),linear-gradient(#2a1a10,#1f140c);box-shadow:inset 0 0 0 1px rgba(246,231,201,.08)}
-.hdot{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:rgba(246,231,201,.14)}
-.hdot.on{background:#f2a33a;box-shadow:0 0 8px rgba(242,163,58,.7);opacity:0;transform:scale(.3);animation:hdotOn .35s ease-out forwards;animation-delay:calc(var(--k)*70ms + .15s)}
+/* ======== Modo História: mapa de níveis e cenas ======== */
+.hhead{text-align:center;margin:0 0 6px}.hhead h2{margin:0;font-size:clamp(21px,5.5vw,30px);line-height:1.2}.hhead .sub{color:var(--cream2);font-size:14px}.hhead.sm h2{font-size:clamp(19px,5vw,26px)}
+.hhead .linkbtn{font-size:13px}
+.hmap{position:relative;height:clamp(170px,calc(100svh - 560px),380px);margin:0 auto;max-width:560px;border-radius:18px;overflow:hidden;background:#24170e;box-shadow:inset 0 0 0 1px rgba(246,231,201,.08),0 10px 24px rgba(0,0,0,.35)}
+.hdeco,.hstage{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hsign2{position:absolute;left:10px;top:8px;display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:4px 9px 5px;border-radius:6px;background:#2a1a10;box-shadow:0 2px 0 #5e3a20,inset 0 0 0 1px rgba(255,201,60,.25);z-index:1}
+.hsign2 span{font-family:"Playfair Display",serif;font-weight:900;font-size:13px;color:#ffc93c;letter-spacing:.02em;animation:hneon 4s ease-in-out infinite}.hsign2 b{font-family:"Space Mono",monospace;font-size:11px;color:var(--cream2);font-weight:400}
+@keyframes hneon{0%,100%{opacity:1}46%{opacity:1}48%{opacity:.55}50%{opacity:1}52%{opacity:.7}54%{opacity:1}}
+.hlamp{animation:hswing 5s ease-in-out infinite}@keyframes hswing{0%,100%{transform:rotate(1.6deg)}50%{transform:rotate(-1.6deg)}}
+.hcone{animation:hglow 3.5s ease-in-out infinite}.hglow,.hsun{animation:hglow 4s ease-in-out infinite}@keyframes hglow{0%,100%{opacity:1}50%{opacity:.65}}
+.hdust{fill:#f6e7c9;opacity:0;animation:hdust var(--t) linear infinite;animation-delay:var(--d)}@keyframes hdust{0%{opacity:0;transform:translate(0,0)}20%{opacity:.55}80%{opacity:.35}100%{opacity:0;transform:translate(14px,-46px)}}
+.hwave{animation:hwave 6s linear infinite}@keyframes hwave{to{transform:translateX(20px)}}
+.hcar{animation:hcar 9s ease-in-out infinite alternate}@keyframes hcar{0%{transform:translate(-14px,14px)}100%{transform:translate(18px,-20px)}}
+.hfrond{animation:hfrond 4s ease-in-out infinite}.hleaf{animation:hfrond 5s ease-in-out infinite}@keyframes hfrond{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.hspin{animation:hspin 2.4s linear infinite}
+.hbird{animation:hbird 14s linear infinite}@keyframes hbird{0%{transform:translate(-40px,40px)}100%{transform:translate(440px,10px)}}
+.hblink{animation:hblink 5s infinite;transform-box:fill-box;transform-origin:center}@keyframes hblink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.hsign{animation:hneon 5s ease-in-out infinite}
+.hbell{animation:hswing 1.2s ease-in-out infinite}
+.hdot{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:rgba(246,231,201,.2);z-index:1}
+.hdot.on{background:#f2a33a;box-shadow:0 0 8px rgba(242,163,58,.75);opacity:0;transform:scale(.3);animation:hdotOn .35s ease-out forwards;animation-delay:calc(var(--k)*70ms + .15s)}
 @keyframes hdotOn{to{opacity:1;transform:scale(1)}}
-.hnode{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border:0;padding:0;background:none;cursor:pointer;color:var(--cream);font:inherit;-webkit-tap-highlight-color:transparent}
-.hnode .hdisc{position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,#1a1210 0 2px,#2b201b 2px 4px);box-shadow:0 4px 10px rgba(0,0,0,.5),inset 0 0 0 2px rgba(246,231,201,.12)}
-.hnode .hdisc::after{content:"";position:absolute;inset:34%;border-radius:50%;background:var(--hc,var(--terra));box-shadow:inset 0 0 0 2px rgba(0,0,0,.25)}
+.hnode{position:absolute;width:62px;height:62px;margin:-31px 0 0 -31px;border:0;padding:0;background:none;cursor:pointer;color:var(--cream);font:inherit;-webkit-tap-highlight-color:transparent;z-index:2}
+.hnode .hdisc{position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,#1a1210 0 2px,#2b201b 2px 4px);box-shadow:0 5px 12px rgba(0,0,0,.6),inset 0 0 0 2px rgba(246,231,201,.12)}
+.hnode .hdisc::before{content:"";position:absolute;inset:8%;border-radius:50%;background:linear-gradient(135deg,rgba(246,231,201,.16),transparent 40%)}
+.hnode .hdisc::after{content:"";position:absolute;inset:34%;border-radius:50%;background:var(--hc,#e8433a);box-shadow:inset 0 0 0 2px rgba(0,0,0,.25)}
 .hnode .hn{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:15px;color:#2a1a10;z-index:1}
 .hnode.lock{cursor:default}.hnode.lock .hdisc{filter:grayscale(1) brightness(.55)}.hnode.lock .hn{color:var(--cream2)}
-.hnode.sel .hdisc{box-shadow:0 0 0 3px #f2a33a,0 4px 12px rgba(0,0,0,.5)}
+.hnode.sel .hdisc{box-shadow:0 0 0 3px #f2a33a,0 5px 14px rgba(0,0,0,.6)}
 .hnode.now .hdisc{animation:hspin 3.2s linear infinite}
 .hnode.now::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid #f2a33a;opacity:0;animation:hpulse 1.6s ease-out infinite}
 @keyframes hspin{to{transform:rotate(360deg)}}
 @keyframes hpulse{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.35);opacity:0}}
-.hstars{position:absolute;left:50%;top:100%;transform:translate(-50%,2px);display:flex;gap:1px;font-size:14px;line-height:1;white-space:nowrap}
-.hstars i{font-style:normal;color:rgba(246,231,201,.2)}
+.hnote{position:absolute;right:-6px;top:2px;font-size:15px;color:#ffc93c;opacity:0;animation:hnote 2.7s ease-out infinite;animation-delay:calc(var(--k)*.9s);pointer-events:none}
+@keyframes hnote{0%{opacity:0;transform:translate(0,0) rotate(0)}20%{opacity:1}100%{opacity:0;transform:translate(16px,-34px) rotate(18deg)}}
+.hstars{position:absolute;left:50%;top:100%;transform:translate(-50%,1px);display:flex;gap:1px;font-size:14px;line-height:1;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.8)}
+.hstars i{font-style:normal;color:rgba(246,231,201,.25)}
 .hstars i.on{color:#ffc93c;opacity:0;transform:scale(.2) rotate(-40deg);animation:hstarIn .45s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:calc(.5s + var(--k)*160ms)}
 @keyframes hstarIn{to{opacity:1;transform:scale(1) rotate(0)}}
-.hcard{max-width:520px;margin:10px auto 0;padding:12px 14px;opacity:0;transform:translateY(8px);animation:hcardIn .35s ease-out forwards}
+.hface{width:54px;height:58px;flex:0 0 54px;opacity:0;transform:translateY(6px) scale(.85);animation:hcardIn .4s .1s ease-out forwards}
+.hcard{max-width:560px;margin:10px auto 0;padding:12px 14px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:flex-start;opacity:0;transform:translateY(8px);animation:hcardIn .35s ease-out forwards}
+.hcard .hcbody{flex:1;min-width:0}
 @keyframes hcardIn{to{opacity:1;transform:none}}
-.hcard h3{margin:0 0 2px;font-size:18px}.hcard .mono{color:var(--muted);font-size:12px}.hcard p{margin:6px 0;font-size:14px;color:var(--cream2)}
-.hcard .hobj{font-size:13px;color:var(--cream);margin:2px 0}.hcard .hbtns{display:flex;gap:8px;margin-top:8px}.hcard .hbtns .btn{flex:1}.hcard .hbtns .ghost{flex:0 0 auto}
+.hcard h3{margin:0 0 2px;font-size:18px}.hcard .mono{color:var(--muted);font-size:12px}.hcard p{margin:4px 0;font-size:14px;color:var(--cream2)}
+.hcard .hobj{font-size:13px;color:var(--cream);margin:2px 0}
+.hbtns{display:flex;gap:8px;margin-top:8px;width:100%}.hbtns .btn{flex:1}.hbtns .ghost{flex:0 0 auto}
 .hres{display:flex;justify-content:center;gap:6px;font-size:34px;margin:4px 0}
 .hres i{font-style:normal;color:rgba(246,231,201,.18)}.hres i.on{color:#ffc93c;opacity:0;transform:scale(.2) rotate(-40deg);animation:hstarIn .5s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:calc(.4s + var(--k)*220ms)}
-@media (prefers-reduced-motion:reduce){.hdot.on,.hstars i.on,.hres i.on,.hcard{animation:none!important;opacity:1;transform:none}.hstars i.on{transform:none}.hnode.now .hdisc,.hnode.now::before{animation:none!important}.hnode.now::before{opacity:.8}}
+.hend .hface{display:block;margin:0 auto 4px}
+/* cenas */
+.hcena{max-width:560px;margin:0 auto}
+.hstagebox{position:relative;aspect-ratio:400/280;max-height:max(170px,calc(100svh - 470px));margin:0 auto;border-radius:18px;overflow:hidden;background:#24170e;box-shadow:inset 0 0 0 1px rgba(246,231,201,.08),0 10px 24px rgba(0,0,0,.35)}
+.hstep{position:absolute;right:10px;top:8px;font-size:11px;color:var(--cream2);background:rgba(26,18,16,.75);padding:2px 8px;border-radius:10px}
+.hdlg{display:flex;gap:12px;align-items:flex-start;margin:10px 0 0;padding:12px 14px;min-height:96px}
+.hdlg .hq{color:#f2a33a;font-size:12px;letter-spacing:.06em;text-transform:uppercase}.hdlg p{margin:4px 0 0;font-size:16px;line-height:1.45}
+.hdlg.bil p{font-family:Kalam,cursive;font-size:19px;color:#f6e7c9}
+.hw{display:inline-block;opacity:0;transform:translateY(5px);animation:hcardIn .3s ease-out forwards;animation-delay:calc(.25s + var(--k)*55ms)}
+.hin{animation:hin .7s cubic-bezier(.2,.8,.3,1) both}@keyframes hin{from{opacity:0;transform:translateX(-120px)}to{opacity:1;transform:none}}
+.hzr.hin{animation-name:hinr}@keyframes hinr{from{opacity:0;transform:translateX(120px)}to{opacity:1;transform:none}}
+.hze>g,.hzr>g{animation:hbreath 3s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}@keyframes hbreath{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.015)}}
+.hsil *{fill:#140c08!important;stroke:#140c08!important}.hq2{animation:hglow 1.4s ease-in-out infinite}
+.hwavearm{animation:hwavearm .7s ease-in-out 4 alternate}@keyframes hwavearm{from{transform:rotate(-10deg)}to{transform:rotate(16deg)}}
+.hbox.hin{animation:hrise .6s ease-out both}@keyframes hrise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.hbox.hin .hlid{animation:hlid .7s .6s ease-in-out both}@keyframes hlid{from{transform:none}to{transform:rotate(-70deg)}}
+.hbox:not(.hin) .hlid{transform:rotate(-70deg)}
+.hbox .hrec{transform:translateY(24px)}.hbox.hin .hrec{animation:hrec .6s ease-out forwards}.hbox:not(.hin) .hrec{transform:none}
+.hbox.hin .r1{animation-delay:1.1s}.hbox.hin .r2{animation-delay:1.3s}.hbox.hin .r3{animation-delay:1.5s}@keyframes hrec{to{transform:none}}
+.hbil.hin{animation:hbil .9s cubic-bezier(.2,.8,.3,1) both}@keyframes hbil{from{opacity:0;transform:translateY(60px) scale(.3)}to{opacity:1;transform:none}}
+.hbil2{transform:rotate(-3deg)}
+.hshop{animation:hrise .8s ease-out both}
+.hmd{opacity:0;animation:hdotOn .35s ease-out forwards;animation-delay:calc(.3s + var(--k)*.5s);transform-box:fill-box;transform-origin:center}
+.hmdot{opacity:0;animation:hdotOn .3s ease-out forwards;animation-delay:calc(.5s + var(--k)*.15s);transform-box:fill-box;transform-origin:center}
+.hmstar{opacity:0;animation:hcardIn .4s 1.8s ease-out forwards}
+.hmd,.hmdot,.hdust,.hblink,.hrec,.hlid,.hbil,.hbox,.hze,.hzr{transform-box:fill-box}
+.hlid{transform-box:view-box}
+@media (max-height:720px){.hcard .hobj{display:none}.hcard p{margin:2px 0}.hmap{height:clamp(150px,calc(100svh - 515px),380px)}}
+@media (prefers-reduced-motion:reduce){.hcena *,.hmap *,.hcard,.hcard *,.hend *{animation:none!important}.hdot.on,.hstars i.on,.hres i.on,.hcard,.hface,.hw,.hmd,.hmdot,.hmstar,.hin,.hbil,.hbox{opacity:1!important;transform:none!important}.hnote,.hdust{opacity:0!important}.hbox .hrec{transform:none!important}.hbox .hlid{transform:rotate(-70deg)!important}.hnode.now::before{opacity:.8}.hbil2{transform:rotate(-3deg)!important}}
 </style>
 </head>
 <body>
@@ -7548,7 +7597,7 @@ function spModesHtml(){return `  <div class="mono" style="color:var(--muted);mar
 function rulesDet(g){return `<details class="panel mt rgdet" open><summary>📖 Regras: ${RG.find(x=>x[0]===g)[2]}</summary><div class="rgbody">${rulesGame(g)}</div></details>`}
 function cpuModesScreen(){return `<div class="tot-head"><div class="mono" style="color:var(--muted)">contra o computador</div><h2>Que jogo queres?</h2><div class="sub">Escolhe o jogo. Lá dentro tens as regras de cada um.</div></div>
   <div class="modes spmodes">
-   <button class="modebtn sp2" onclick="L.histSel=null;L.screen='historia';render();scrollTo(0,0)"><span class="ic">📦</span><b>Modo história</b><span>A caixa de vinis da avó. Passa os níveis e ganha estrelas.</span><em class="spprog">${NIVEIS.reduce((a,v)=>a+histStars(v.id),0)}/${NIVEIS.length*3} ★</em></button>
+   <button class="modebtn sp2" onclick="L.histSel=null;L.histPre=null;L.histCena=null;L.screen='historia';render();scrollTo(0,0)"><span class="ic">📦</span><b>Modo história</b><span>A avó Lídia deixou-te uma caixa de vinis e um mistério. Monta os álbuns que faltam.</span><em class="spprog">${NIVEIS.reduce((a,v)=>a+histStars(v.id),0)}/${NIVEIS.length*3} ★</em></button>
    <button class="modebtn" onclick="L.screen=null;setMode('cpu')"><span class="ic">🎵</span><b>Jogo do álbum</b><span>Monta o melhor álbum contra o computador. Escolhes o nível e o número de músicas.</span></button>
    <button class="modebtn sp3" onclick="rsOpen()"><span class="ic">🥁</span><b>Roda de samba</b><span>Toca os instrumentos ao ritmo do samba. Tens 3 vidas.</span>${rsRec()?`<em class="spprog">🏅 ${rsRec()}</em>`:'<em class="spprog new">novo</em>'}</button>
    <button class="modebtn sp1" onclick="vzOpen()"><span class="ic">📈</span><b>Qual tem mais visualizações?</b><span>Duas músicas: qual foi mais vista no YouTube? Tens 3 vidas.</span>${vzRec()?`<em class="spprog">🏅 ${vzRec()}</em>`:'<em class="spprog new">novo</em>'}</button>
@@ -7559,49 +7608,169 @@ function cpuModesScreen(){return `<div class="tot-head"><div class="mono" style=
    <button class="modebtn sp3" onclick="L.screen='bancaMenu';render();scrollTo(0,0)"><span class="ic">💰</span><b>Banca de vinis</b><span>2 minutos a vender discos na feira. Negoceia com cada cliente.</span></button>
   </div><div class="actions"><button class="btn" onclick="L.screen='jogar';render();scrollTo(0,0)">← Voltar</button></div>`}
 
-/* ======== Modo História ("A caixa da avó"): níveis, estrelas e mapa ======== */
+/* ======== Modo História ("A caixa da avó"): níveis, estrelas, mapa e cenas ======== */
 /* cada nível é uma linha; {nome} é trocado pelo nome do jogador */
 const NIVEIS=[
- {id:1,t:'A loja da avó',adv:'Seu Zé',lvl:'facil',per:5,cor:'#e8b52a',txt:'{nome}, a loja da Dona Lídia ainda cheira a vinil. O Seu Zé quer ver se sabes montar um álbum.',duelos:4},
- {id:2,t:'O primeiro cliente',adv:'Seu Zé',lvl:'normal',per:5,cor:'#2f7d55',txt:'Entra um cliente à procura de bossa nova. Mostra-lhe, {nome}, o melhor da caixa da avó.',duelos:4},
- {id:3,t:'O Tonico aparece',adv:'Tonico',lvl:'normal',per:8,cor:'#c2477a',txt:'Um colecionador rico quer comprar a caixa. {nome}, prova-lhe que estes discos têm dona.',duelos:6}
+ {id:1,t:'A loja da avó',adv:'Seu Zé',lvl:'facil',per:5,cor:'#e8b52a',txt:'{nome}, a loja da Dona Lídia ainda cheira a vinil. O Seu Zé quer ver se sabes montar um álbum.',duelos:4,
+  cena:[['Seu Zé','Esta era a loja da tua avó, {nome}. Cada disco nestas prateleiras tem uma história.'],['Seu Zé','Vamos ver se tens o ouvido dela. Eu monto um álbum, tu montas outro. Ganha quem combinar melhor as faixas.']]},
+ {id:2,t:'O primeiro cliente',adv:'Seu Zé',lvl:'normal',per:5,cor:'#2f7d55',txt:'Entra um cliente à procura de bossa nova. Mostra-lhe, {nome}, o melhor da caixa da avó.',duelos:4,
+  cena:[['Narrador','A porta da loja abre-se pela primeira vez em meses. Um cliente procura bossa nova.'],['Seu Zé','A Lídia nunca deixava ninguém sair de mãos vazias. Mostra-lhe o que sabes, {nome}. Desta vez não facilito.']]},
+ {id:3,t:'O Tonico aparece',adv:'Tonico',lvl:'normal',per:8,cor:'#c2477a',txt:'Um colecionador rico quer comprar a caixa. {nome}, prova-lhe que estes discos têm dona.',duelos:6,
+  cena:[['Tonico','Então és tu quem ficou com a caixa da Lídia? Dou-te um bom dinheiro por ela, {nome}.'],['Seu Zé','Não lhe dês ouvidos. Ganha-lhe e ele que vá procurar discos para outro lado.'],['Tonico','Vamos ver. Oito músicas cada um. Se eu ganhar, a caixa vem comigo.']]}
 ];
 const histNome=()=>(ME&&ME.n)||'Jogador';
 const histTxt=t=>esc(String(t).replace(/\{nome\}/g,histNome()));
 const HIST_KEY=w=>'hist-'+w;
-function histGet(){const w=myPid();if(!w)return {s:{}};try{return JSON.parse(localStorage.getItem(HIST_KEY(w))||'null')||{s:{}}}catch(e){return {s:{}}}}
-function histMerge(a,b){const s={...((a&&a.s)||{})};for(const k in ((b&&b.s)||{}))s[k]=Math.max(+s[k]||0,+b.s[k]||0);return {s}}
+function histGet(){const w=myPid();if(!w)return {s:{},v:{}};try{const h=JSON.parse(localStorage.getItem(HIST_KEY(w))||'null')||{};return {s:h.s||{},v:h.v||{}}}catch(e){return {s:{},v:{}}}}
+/* junta dois progressos: o melhor de cada nível e todas as cenas já vistas */
+function histMerge(a,b){const s={...((a&&a.s)||{})};for(const k in ((b&&b.s)||{}))s[k]=Math.max(+s[k]||0,+b.s[k]||0);return {s,v:{...((a&&a.v)||{}),...((b&&b.v)||{})}}}
 function histPut(h){const w=myPid();if(!w)return;try{localStorage.setItem(HIST_KEY(w),JSON.stringify(h))}catch(e){}}
 const histStars=id=>+(histGet().s[id]||0);
 const histOpen=id=>id<=1||histStars(id-1)>0;
 const histNow=()=>{const n=NIVEIS.find(v=>histOpen(v.id)&&!histStars(v.id));return n?n.id:NIVEIS[NIVEIS.length-1].id};
 /* o progresso fica no perfil, num campo próprio (hist), escrito só com updateMask */
 async function histCloud(){const w=myPid();if(!w||!(db&&db.cloud))return null;const r=await fetch(PROF_URL(w),{cache:'no-store'});if(r.status===404)return {none:1};if(!r.ok)return null;const f=(await r.json()).fields||{};return {h:f.hist?JSON.parse(f.hist.stringValue):{s:{}}}}
-async function histLoad(){try{const c=await histCloud();if(!c||c.none)return;const loc=histGet(),m=histMerge(loc,c.h);if(JSON.stringify(m)!==JSON.stringify(loc)){histPut(m);if(L.screen==='historia')render()}if(JSON.stringify(m)!==JSON.stringify(histMerge({s:{}},c.h)))histSave()}catch(e){}}
+async function histLoad(){try{const c=await histCloud();if(!c||c.none)return;const loc=histGet(),m=histMerge(loc,c.h);if(JSON.stringify(m)!==JSON.stringify(loc)){histPut(m);if(L.screen==='historia'&&L.histCena==null)render()}if(JSON.stringify(m)!==JSON.stringify(histMerge({s:{}},c.h)))histSave()}catch(e){}}
 async function histSave(){const w=myPid();try{const c=await histCloud();if(!c||c.none)return;const m=histMerge(c.h,histGet());
   await fetch(PROF_URL(w)+'&updateMask.fieldPaths=hist',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{hist:{stringValue:JSON.stringify(m)}}})})}catch(e){}}
+
+/* ---- desenhos (SVG) ---- */
+/* número "aleatório" sempre igual, para as lombadas não mudarem a cada ecrã */
+const hRnd=seed=>{let x=seed;return ()=>(x=(x*9301+49297)%233280)/233280};
+/* prateleira cheia de discos: lombadas de várias cores e alturas */
+function hShelf(x0,x1,ys,seed){const r=hRnd(seed),cs=['#8a3b2e','#9c3d62','#2f6a4b','#b8862a','#1f5452','#5e3a20','#b5532f','#3d4f78','#6b2f45'];let o='';
+  for(const y of ys){o+=`<rect x="${x0-4}" y="${y}" width="${x1-x0+8}" height="5" fill="#5e3a20"/><rect x="${x0-4}" y="${y+5}" width="${x1-x0+8}" height="3" fill="#24160d" opacity=".7"/>`;
+    let x=x0;while(x<x1-4){const w=3+Math.floor(r()*4),h=26+Math.floor(r()*14);if(r()<.12){x+=6;continue}o+=`<rect x="${x}" y="${y-h}" width="${w}" height="${h}" rx=".6" fill="${cs[Math.floor(r()*cs.length)]}" opacity="${(.55+r()*.35).toFixed(2)}"/>`;x+=w+.6}
+    if(r()<.9){const cx=x0+10+r()*(x1-x0-30);o+=`<g transform="translate(${cx.toFixed(0)} ${y}) rotate(-12)"><rect x="0" y="-30" width="28" height="28" rx="1.5" fill="${cs[Math.floor(r()*cs.length)]}"/><circle cx="14" cy="-16" r="8" fill="#1a1210" opacity=".75"/></g>`}}
+  return o}
+/* candeeiro pendurado que balança e uma luz quente por baixo */
+const hLamp=(x,len,h)=>`<g class="hlamp" style="transform-origin:${x}px 0px"><line x1="${x}" y1="0" x2="${x}" y2="${len}" stroke="#1a1210" stroke-width="1.5"/><path d="M${x-16} ${len+16} L${x-7} ${len} L${x+7} ${len} L${x+16} ${len+16} Z" fill="#7a4a24"/><path d="M${x-16} ${len+16} L${x+16} ${len+16}" stroke="#b8862a" stroke-width="1.5"/><circle cx="${x}" cy="${len+17}" r="4" fill="#ffd98a"/>
+  <polygon class="hcone" points="${x-14},${len+17} ${x+14},${len+17} ${x+110},${h} ${x-110},${h}" fill="url(#hLuz)"/></g>`;
+const hDefs=`<defs><linearGradient id="hLuz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd98a" stop-opacity=".38"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></linearGradient>
+  <linearGradient id="hCeu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c1a33"/><stop offset=".55" stop-color="#9c4a3a"/><stop offset="1" stop-color="#f2a33a"/></linearGradient>
+  <linearGradient id="hMad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6638"/><stop offset="1" stop-color="#6e4325"/></linearGradient>
+  <radialGradient id="hSol"><stop offset="0" stop-color="#ffc93c" stop-opacity=".55"/><stop offset="1" stop-color="#ffc93c" stop-opacity="0"/></radialGradient></defs>`;
+/* pó a flutuar na luz */
+const hDust=(n,x0,x1,y0,y1,seed)=>{const r=hRnd(seed);let o='';for(let i=0;i<n;i++)o+=`<circle class="hdust" cx="${(x0+r()*(x1-x0)).toFixed(0)}" cy="${(y0+r()*(y1-y0)).toFixed(0)}" r="${(.8+r()*1.2).toFixed(1)}" style="--d:${(r()*6).toFixed(1)}s;--t:${(5+r()*4).toFixed(1)}s"/>`;return o};
+/* vista do Rio: Corcovado, Pão de Açúcar, mar e sol */
+const hRio=(w,hz)=>`<rect width="${w}" height="${hz+30}" fill="url(#hCeu)"/><circle class="hsun" cx="${w*.72}" cy="${hz-18}" r="40" fill="url(#hSol)"/><circle cx="${w*.72}" cy="${hz-18}" r="15" fill="#ffc93c" opacity=".9"/>
+  <path d="M0 ${hz} L${w*.08} ${hz-48} L${w*.15} ${hz-92} L${w*.18} ${hz-96} L${w*.21} ${hz-84} L${w*.3} ${hz-40} L${w*.4} ${hz} Z" fill="#4a2738" opacity=".85"/><rect x="${w*.175}" y="${hz-112}" width="2.4" height="16" fill="#4a2738"/><rect x="${w*.168}" y="${hz-107}" width="13" height="2.4" fill="#4a2738"/>
+  <path d="M${w*.5} ${hz} Q${w*.53} ${hz-40} ${w*.57} ${hz-42} Q${w*.6} ${hz-36} ${w*.62} ${hz} Z" fill="#3a1f2e"/><path d="M${w*.6} ${hz} Q${w*.66} ${hz-92} ${w*.72} ${hz-95} Q${w*.79} ${hz-88} ${w*.84} ${hz} Z" fill="#331a28"/>
+  <line x1="${w*.57}" y1="${hz-42}" x2="${w*.72}" y2="${hz-95}" stroke="#1a1210" stroke-width=".8"/><rect class="hcar" x="${w*.63}" y="${hz-66}" width="5" height="4" fill="#e8b52a"/>
+  <rect y="${hz}" width="${w}" height="30" fill="#2f3c4c"/><g class="hwave"><path d="M-40 ${hz+8} q10 -3 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" stroke="#f2a33a" stroke-opacity=".35" fill="none"/><path d="M-30 ${hz+18} q10 -3 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" stroke="#d9c29b" stroke-opacity=".2" fill="none"/></g>`;
+/* palmeira com as folhas a abanar */
+const hPalm=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0 Q-6 -50 6 -100" stroke="#3a2414" stroke-width="7" fill="none" stroke-linecap="round"/><g class="hfrond" style="transform-origin:6px -100px">${[-150,-115,-75,-35,0,30].map(a=>`<path d="M6 -100 q30 -18 58 6 q-30 -6 -58 -6Z" fill="#2f5a3a" transform="rotate(${a} 6 -100)"/>`).join('')}</g></g>`;
+/* caixote de vinis */
+const hCrate=(x,y,w)=>`<g transform="translate(${x} ${y})">${[0,1,2,3,4].map(i=>`<rect x="${6+i*(w-16)/5}" y="-14" width="${(w-16)/5-2}" height="18" rx="1" fill="${['#9c3d62','#2f6a4b','#b8862a','#3d4f78','#b5532f'][i]}" transform="rotate(${-6+i*3} ${10+i*(w-16)/5} 4)"/>`).join('')}<rect width="${w}" height="30" rx="2" fill="url(#hMad)"/><rect y="9" width="${w}" height="2" fill="#4a2a14" opacity=".6"/><rect y="19" width="${w}" height="2" fill="#4a2a14" opacity=".6"/></g>`;
+/* planta num vaso */
+const hPlant=(x,y)=>`<g transform="translate(${x} ${y})"><g class="hleaf" style="transform-origin:0px -14px">${[-60,-30,-8,15,40,65].map((a,i)=>`<path d="M0 -14 q-6 -26 0 -44 q6 18 0 44Z" fill="${i%2?'#2f6a4b':'#3a7d55'}" transform="rotate(${a} 0 -14)"/>`).join('')}</g><path d="M-14 -14 L14 -14 L10 12 L-10 12Z" fill="#a0522d"/><rect x="-16" y="-17" width="32" height="5" rx="1" fill="#b5632f"/></g>`;
+
+/* personagens: corpo inteiro (para as cenas) e só a cara (para o cartão do nível) */
+const HPERS={
+ 'Seu Zé':{pele:'#b97a4f',cab:'#d8cbb4',roupa:'#9a6a2a',calca:'#3e2a1c',chapeu:'#4a3020'},
+ 'Tonico':{pele:'#d29b74',cab:'#1e1410',roupa:'#6b1f2e',calca:'#1e1a22',chapeu:null}
+};
+function hHead(n){const p=HPERS[n]||HPERS['Seu Zé'];
+  if(n==='Tonico')return `<g><rect x="-6" y="14" width="12" height="10" fill="${p.pele}"/><ellipse cx="0" cy="0" rx="17" ry="20" fill="${p.pele}"/><path d="M-18 -4 Q-19 -26 0 -25 Q20 -26 18 -4 Q14 -16 4 -17 Q-10 -18 -18 -4Z" fill="${p.cab}"/><path d="M-4 -24 Q8 -30 16 -18" stroke="#3a2a20" stroke-width="2" fill="none"/>
+   <rect x="-14" y="-4" width="12" height="7" rx="3" fill="#1a1210"/><rect x="2" y="-4" width="12" height="7" rx="3" fill="#1a1210"/><line x1="-2" y1="-1" x2="2" y2="-1" stroke="#1a1210" stroke-width="1.5"/><path d="M-5 10 Q2 13 7 9" stroke="#7a3a2a" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="-17" cy="2" r="3" fill="${p.pele}"/><circle cx="17" cy="2" r="3" fill="${p.pele}"/></g>`;
+  return `<g><rect x="-6" y="14" width="12" height="10" fill="${p.pele}"/><ellipse cx="0" cy="0" rx="17" ry="20" fill="${p.pele}"/><circle cx="-17" cy="2" r="3.4" fill="${p.pele}"/><circle cx="17" cy="2" r="3.4" fill="${p.pele}"/><path d="M-17 -2 Q-18 8 -14 12" stroke="${p.cab}" stroke-width="3" fill="none"/><path d="M17 -2 Q18 8 14 12" stroke="${p.cab}" stroke-width="3" fill="none"/>
+   <circle cx="-7" cy="-2" r="5.5" fill="none" stroke="#2a1a10" stroke-width="1.6"/><circle cx="7" cy="-2" r="5.5" fill="none" stroke="#2a1a10" stroke-width="1.6"/><line x1="-1.5" y1="-2" x2="1.5" y2="-2" stroke="#2a1a10" stroke-width="1.4"/><circle class="hblink" cx="-7" cy="-2" r="1.6" fill="#2a1a10"/><circle class="hblink" cx="7" cy="-2" r="1.6" fill="#2a1a10"/>
+   <path d="M-11 -10 L-3 -9 M3 -9 L11 -10" stroke="${p.cab}" stroke-width="2.2" stroke-linecap="round"/><path d="M-10 8 Q-5 4 0 6 Q5 4 10 8 Q5 11 0 9 Q-5 11 -10 8Z" fill="${p.cab}"/><path d="M-4 13 Q0 15 4 13" stroke="#7a3a2a" stroke-width="1.4" fill="none"/>
+   <path d="M-19 -9 Q-18 -27 0 -27 Q18 -27 19 -9Z" fill="${p.chapeu}"/><path d="M-21 -9 Q0 -4 26 -11 L24 -8 Q0 -1 -20 -6Z" fill="#3a2414"/></g>`}
+function hBody(n,wave){const p=HPERS[n]||HPERS['Seu Zé'];
+  return `<g><rect x="-13" y="58" width="10" height="44" rx="3" fill="${p.calca}"/><rect x="3" y="58" width="10" height="44" rx="3" fill="${p.calca}"/><ellipse cx="-8" cy="103" rx="9" ry="4" fill="#1a1210"/><ellipse cx="9" cy="103" rx="9" ry="4" fill="#1a1210"/>
+   <path d="M-20 4 Q-22 30 -17 62 L17 62 Q22 30 20 4 Q10 -2 0 -2 Q-10 -2 -20 4Z" fill="${p.roupa}"/><path d="M0 -2 L-5 10 L0 60 L5 10Z" fill="#e2cfa6" opacity=".75"/>${n==='Tonico'?'<path d="M-6 0 Q0 14 6 0" stroke="#e8b52a" stroke-width="1.6" fill="none"/>':'<circle cx="0" cy="22" r="1.6" fill="#3a2414"/><circle cx="0" cy="34" r="1.6" fill="#3a2414"/><circle cx="0" cy="46" r="1.6" fill="#3a2414"/>'}
+   <path d="M-19 6 Q-28 30 -22 52" stroke="${p.roupa}" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="-22" cy="54" r="4.5" fill="${p.pele}"/>
+   <g class="${wave?'hwavearm':''}" style="transform-origin:19px 6px"><path d="M19 6 Q30 -6 34 -24" stroke="${p.roupa}" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="35" cy="-27" r="4.5" fill="${p.pele}"/></g>
+   <g transform="translate(0 -24)">${hHead(n)}</g></g>`}
+const hFace=n=>`<svg class="hface" viewBox="-30 -34 60 64" aria-hidden="true"><circle cx="0" cy="-2" r="30" fill="#3e2414"/><g transform="translate(0 2)">${hHead(n)}</g><path d="M-22 30 Q-20 20 0 20 Q20 20 22 30Z" fill="${(HPERS[n]||HPERS['Seu Zé']).roupa}"/></svg>`;
+
+/* fundo do mapa: a loja da avó por dentro */
+function hMapDecor(){const W=400,H=360;
+  return `<svg class="hdeco" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${hDefs}
+   <rect width="${W}" height="${H}" fill="#24170e"/>${[0,1,2,3,4,5,6,7,8,9].map(i=>`<rect x="${i*40}" y="0" width="1" height="${H-62}" fill="#1a1009" opacity=".55"/>`).join('')}
+   <g transform="translate(276 26)"><rect x="-6" y="-6" width="112" height="112" rx="3" fill="#5e3a20"/><svg x="0" y="0" width="100" height="100" viewBox="0 0 160 160" preserveAspectRatio="none">${hRio(160,118)}</svg><rect x="48" y="0" width="4" height="100" fill="#5e3a20"/><rect x="0" y="48" width="100" height="4" fill="#5e3a20"/><rect x="-10" y="104" width="120" height="6" rx="2" fill="#7a4a24"/></g>
+   ${hShelf(18,128,[92,160,228],7)}
+   <g transform="translate(230 190)"><rect x="0" y="0" width="42" height="30" rx="3" fill="#3e2414"/><rect x="3" y="3" width="36" height="5" fill="#5e3a20"/><circle cx="21" cy="5" r="11" fill="#1a1210"/><circle class="hspin" cx="21" cy="5" r="3.5" fill="#e8433a" style="transform-origin:21px 5px"/><line x1="36" y1="-2" x2="28" y2="6" stroke="#b8862a" stroke-width="1.6"/></g>
+   <rect y="${H-62}" width="${W}" height="62" fill="#3a2212"/>${[0,1,2,3].map(i=>`<rect y="${H-62+i*16}" width="${W}" height="1.2" fill="#24160b"/>`).join('')}<rect y="${H-64}" width="${W}" height="4" fill="#5e3a20"/>
+   ${hCrate(268,H-90,92)}${hPlant(44,H-58)}
+   ${hLamp(196,34,H)}${hDust(16,90,300,80,330,3)}
+   <rect width="${W}" height="${H}" fill="#1c120b" opacity=".28"/></svg>`}
+
+/* ---- cena de abertura: a história explicada com animações ---- */
+const HCENA=[
+ {q:'Narrador',t:'A avó, Dona Lídia, tinha uma loja de discos no Rio de Janeiro. Toda a gente do bairro passava lá.'},
+ {q:'Narrador',t:'Quando partiu, deixou-te uma caixa cheia de vinis, {nome}.'},
+ {q:'Bilhete da avó',t:'«Faltam dez álbuns. Quando os acabares, vais perceber porquê.»',bil:1},
+ {q:'Seu Zé',t:'{nome}! Sou o Zé, amigo da tua avó há quarenta anos. Vou ajudar-te a montar esses álbuns.'},
+ {q:'Narrador',t:'Mas há quem também queira essa caixa. Um colecionador rico anda a fazer perguntas pelo bairro…',rival:1},
+ {q:'Seu Zé',t:'Cada nível é um álbum contra alguém. Ganha estrelas e o caminho da loja vai-se acendendo.'}
+];
+function hStage(k){const W=400,H=230,in_=n=>k===n?'hin':'';
+  if(k===0)return `<svg class="hstage" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${hDefs}${hRio(W,150)}
+   <g class="hbird"><path d="M0 0 q5 -5 10 0 q5 -5 10 0" stroke="#1a1210" stroke-width="1.4" fill="none"/><path d="M22 8 q4 -4 8 0 q4 -4 8 0" stroke="#1a1210" stroke-width="1.2" fill="none"/></g>
+   <rect y="180" width="${W}" height="50" fill="#2a1a10"/><rect y="178" width="${W}" height="4" fill="#4a3020"/>
+   <g class="hshop"><rect x="18" y="62" width="190" height="128" fill="#6e4325"/><rect x="18" y="62" width="190" height="6" fill="#4a2a14"/>
+    <rect x="34" y="70" width="158" height="26" rx="3" fill="#2a1a10"/><text x="113" y="89" text-anchor="middle" font-family="Playfair Display,serif" font-weight="900" font-size="17" fill="#ffc93c" class="hsign">DISCOS LÍDIA</text>
+    <g>${Array.from({length:10},(_,i)=>`<path d="M${18+i*19} 100 h19 v14 q-9.5 8 -19 0Z" fill="${i%2?'#e9d8b4':'#c23a32'}"/>`).join('')}</g>
+    <rect x="30" y="124" width="96" height="62" fill="#f2a33a" opacity=".3"/><rect class="hglow" x="30" y="124" width="96" height="62" fill="#ffd98a" opacity=".18"/><rect x="30" y="124" width="96" height="62" fill="none" stroke="#3e2414" stroke-width="3"/>
+    <g transform="translate(36 140)"><rect width="24" height="24" fill="#9c3d62"/><circle cx="36" cy="14" r="12" fill="#1a1210"/><circle cx="36" cy="14" r="4" fill="#e8b52a"/><rect x="54" width="24" height="24" fill="#2f6a4b"/></g>
+    <rect x="144" y="124" width="46" height="66" fill="#3e2414"/><rect x="148" y="128" width="38" height="28" fill="#f2a33a" opacity=".35"/><circle cx="180" cy="160" r="2.5" fill="#e8b52a"/></g>
+   ${hPalm(330,184,.9)}${hPalm(380,190,.7)}</svg>`;
+  const caixa=`<g transform="translate(150 150)"><g class="hbox ${in_(1)}"><g class="hrec r1"><circle cx="24" cy="0" r="20" fill="#1a1210" stroke="#3a2a22"/><circle cx="24" cy="0" r="6" fill="#e8433a"/></g><g class="hrec r2"><circle cx="50" cy="-6" r="20" fill="#141010" stroke="#3a2a22"/><circle cx="50" cy="-6" r="6" fill="#e8b52a"/></g><g class="hrec r3"><circle cx="76" cy="0" r="20" fill="#1a1210" stroke="#3a2a22"/><circle cx="76" cy="0" r="6" fill="#2f7d55"/></g>
+    <rect y="8" width="100" height="46" rx="2" fill="url(#hMad)"/><rect y="22" width="100" height="2" fill="#4a2a14" opacity=".6"/><rect y="38" width="100" height="2" fill="#4a2a14" opacity=".6"/><text x="50" y="36" text-anchor="middle" font-family="Kalam,cursive" font-size="12" fill="#2a1a10">Lídia</text>
+    <rect class="hlid" x="-2" y="2" width="104" height="8" rx="2" fill="#7a4a24" style="transform-origin:0px 8px"/></g></g>`;
+  const bil=`<g transform="translate(200 92)"><g class="hbil ${in_(2)}"><g class="hbil2"><rect x="-78" y="-40" width="156" height="80" rx="2" fill="#e9d8b4"/>${[0,1,2,3].map(i=>`<line x1="-66" x2="66" y1="${-18+i*16}" y2="${-18+i*16}" stroke="#c9a77a" stroke-width=".6"/>`).join('')}
+    <text font-family="Kalam,cursive" font-size="12.5" fill="#3a2414" text-anchor="middle"><tspan x="0" y="-21">Faltam dez álbuns.</tspan><tspan x="0" y="-5">Quando os acabares,</tspan><tspan x="0" y="11">vais perceber porquê.</tspan></text><text x="62" y="31" text-anchor="end" font-family="Kalam,cursive" font-size="11" fill="#7a3a2a">— Lídia</text></g></g></g>`;
+  const ze=`<g transform="translate(${k>=5?64:74} 108)"><g class="hze ${k===3?'hin':''}">${hBody('Seu Zé',k===3)}</g></g>`;
+  const rival=k===4?`<g transform="translate(330 108)"><g class="hzr hin hsil">${hBody('Tonico')}</g></g><text class="hq2" x="286" y="96" font-size="26" fill="#f2a33a">?</text>`:'';
+  const mapa=k>=5?`<g class="hmini" transform="translate(246 30)"><rect class="hmstar" x="-8" y="30" width="104" height="146" rx="4" fill="#1a1210" stroke="#7a4a24" stroke-width="3" style="animation-delay:0s"/>${[[20,130],[70,92],[26,48]].map(([x,y],i)=>`<circle class="hmd" cx="${x}" cy="${y}" r="15" fill="#1a1210" style="--k:${i}"/><circle class="hmd" cx="${x}" cy="${y}" r="5" fill="${NIVEIS[i]?NIVEIS[i].cor:'#e8433a'}" style="--k:${i}"/>`).join('')}
+    ${[[30,123],[42,113],[54,103],[60,82],[50,70],[38,60]].map(([x,y],i)=>`<circle class="hmdot" cx="${x}" cy="${y}" r="2.6" fill="#f2a33a" style="--k:${i}"/>`).join('')}<text class="hmstar" x="20" y="160" text-anchor="middle" font-size="14" fill="#ffc93c">★★★</text></g>`:'';
+  return `<svg class="hstage" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${hDefs}<rect width="${W}" height="${H}" fill="#24170e"/>
+   ${hShelf(8,96,[70,130],11)}${hShelf(316,396,[70,130],5)}<rect y="196" width="${W}" height="34" fill="#3a2212"/><rect y="194" width="${W}" height="4" fill="#5e3a20"/>${hLamp(200,10,H)}${hDust(12,120,280,30,200,9)}
+   ${caixa.replace('transform="translate(150 150)"',`transform="translate(150 ${k===2?156:144})"`)}${k===2?bil:''}${k===3||k===5?ze:''}${rival}${mapa}</svg>`}
+/* palco da cena antes de cada nível: a loja com o Seu Zé e, se for o caso, o adversário a entrar */
+function hStageNivel(v,k){const W=400,H=230,tonico=v.adv==='Tonico';
+  return `<svg class="hstage" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${hDefs}<rect width="${W}" height="${H}" fill="#24170e"/>
+   ${hShelf(8,96,[70,130],11+v.id)}${hShelf(316,396,[70,130],5+v.id)}<rect y="196" width="${W}" height="34" fill="#3a2212"/><rect y="194" width="${W}" height="4" fill="#5e3a20"/>${hLamp(200,10,H)}${hDust(12,120,280,30,200,9+v.id)}
+   ${hCrate(158,170,84)}<g transform="translate(${tonico?96:120} 108)"><g class="hze ${k===0?'hin':''}">${hBody('Seu Zé',k===0&&!tonico)}</g></g>${tonico?`<g transform="translate(306 108)"><g class="hzr ${k===0?'hin':''}">${hBody('Tonico')}</g></g>`:''}
+   ${v.id===2?`<g transform="translate(300 70)"><rect width="60" height="126" fill="#3e2414"/><rect x="6" y="6" width="48" height="50" fill="#f2a33a" opacity=".35"/><circle cx="50" cy="72" r="3" fill="#e8b52a"/><g class="hbell" style="transform-origin:30px -6px"><line x1="30" y1="-6" x2="30" y2="4" stroke="#1a1210"/><path d="M24 12 Q24 4 30 4 Q36 4 36 12Z" fill="#e8b52a"/></g></g>`:''}</svg>`}
+function hDialog(stage,top,q,t,k,n,next,skip,lastLbl,bil){let w=0;const ult=k===n-1;
+  const words=histTxt(t).split(' ').map(x=>`<span class="hw" style="--k:${w++}">${x}</span>`).join(' ');
+  return `<div class="hcena">${top}<div class="hstagebox">${stage}<div class="hstep mono">${k+1} / ${n}</div></div>
+   <div class="panel hdlg ${bil?'bil':''}" key="${k}">${HPERS[q]?hFace(q):''}<div><div class="hq mono">${esc(q)}</div><p>${words}</p></div></div>
+   <div class="hbtns"><button class="btn ghost" onclick="${skip}">Saltar</button><button class="btn" onclick="${ult?skip:next}">${ult?lastLbl:'Seguinte ▶'}</button></div></div>`}
+function histCenaHtml(){const k=L.histCena,c=HCENA[k];
+  return hDialog(hStage(k),`<div class="hhead sm"><div class="mono" style="color:var(--muted)">modo história · prólogo</div><h2>A caixa da avó</h2></div>`,c.q,c.t,k,HCENA.length,'L.histCena++;render()','histCenaFim()','Ver o mapa ▶',c.bil)}
+function histPreHtml(){const v=NIVEIS.find(x=>x.id===L.histPre.id),k=L.histPre.k,c=v.cena[k];
+  return hDialog(hStageNivel(v,k),`<div class="hhead sm"><div class="mono" style="color:var(--muted)">nível ${v.id} · contra ${esc(v.adv)}</div><h2>${esc(v.t)}</h2></div>`,c[0],c[1],k,v.cena.length,'L.histPre.k++;render()',`L.histPre=null;histPlay(${v.id})`,'🎵 Começar o álbum',0)}
+function histCenaFim(){const h=histGet();if(!h.v.intro){h.v.intro=1;histPut(h);histSave()}L.histCena=null;render();scrollTo(0,0)}
+
 function histScreen(){if(L.histLoaded!==myPid()){L.histLoaded=myPid();histLoad()}
+  if(L.histCena==null&&!histGet().v.intro&&!L.histIntroVista){L.histIntroVista=1;L.histCena=0}
+  if(L.histCena!=null)return histCenaHtml();
+  if(L.histPre&&NIVEIS.some(x=>x.id===L.histPre.id))return histPreHtml();
   const now=histNow(),sel=NIVEIS.find(v=>v.id===(L.histSel||now))||NIVEIS[0],n=NIVEIS.length;
-  const pos=i=>({x:i%2?68:32,y:78-i*(58/Math.max(1,n-1))});
+  const pos=i=>({x:i%2?32:64,y:76-i*(54/Math.max(1,n-1))});
   let dots='',k=0;for(let i=0;i<n-1;i++){const a=pos(i),b=pos(i+1),lit=histStars(NIVEIS[i].id)>0;
     for(let j=1;j<=6;j++){const t=j/7,cx=(a.x+b.x)/2,cy=(a.y+b.y)/2+4,x=(1-t)*(1-t)*a.x+2*(1-t)*t*cx+t*t*b.x,y=(1-t)*(1-t)*a.y+2*(1-t)*t*cy+t*t*b.y;dots+=`<i class="hdot ${lit?'on':''}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--k:${lit?k++:0}"></i>`}}
-  const nodes=NIVEIS.map((v,i)=>{const p=pos(i),op=histOpen(v.id),st=histStars(v.id);let q=0;
-    return `<button class="hnode ${op?'':'lock'} ${v.id===now&&op?'now':''} ${v.id===sel.id?'sel':''}" style="left:${p.x}%;top:${p.y}%;--hc:${v.cor}" aria-label="Nível ${v.id}${op?'':' (fechado)'}, ${st} estrelas" onclick="${op?`L.histSel=${v.id};render()`:`toast('🔒 Passa o nível anterior para abrir este')`}"><span class="hdisc"></span><span class="hn">${op?v.id:'🔒'}</span><span class="hstars">${[1,2,3].map(z=>`<i class="${z<=st?'on':''}" style="--k:${z<=st?q++:0}">★</i>`).join('')}</span></button>`}).join('');
-  const st=histStars(sel.id);
-  return `<div class="hhead"><div class="mono" style="color:var(--muted)">modo história · capítulo 1</div><h2>A caixa da avó</h2><div class="sub">${histTxt('{nome}, a Dona Lídia deixou-te uma caixa de vinis.')}</div></div>
-  <div class="hmap">${dots}${nodes}</div>
-  <div class="panel hcard"><div class="mono">nível ${sel.id} · contra ${esc(sel.adv)} · ${({facil:'Fácil',normal:'Normal',dificil:'Difícil'})[sel.lvl]} · ${sel.per} músicas</div><h3>${esc(sel.t)}</h3><p>${histTxt(sel.txt)}</p>
-   <div class="hobj">★ Ganha · ★★ com folga · ★★★ e ganha ${sel.duelos} duelos ou mais</div>${st?`<div class="hobj" style="color:var(--yellow)">O teu melhor: ${'★'.repeat(st)}</div>`:''}
-   <div class="hbtns"><button class="btn ghost" aria-label="Voltar" onclick="L.screen='cpuModes';render();scrollTo(0,0)">← Voltar</button><button class="btn" onclick="histPlay(${sel.id})">▶ ${st?'Jogar outra vez':'Jogar'}</button></div></div>`}
+  const nodes=NIVEIS.map((v,i)=>{const p=pos(i),op=histOpen(v.id),st=histStars(v.id),cur=v.id===now&&op;let q=0;
+    return `<button class="hnode ${op?'':'lock'} ${cur?'now':''} ${v.id===sel.id?'sel':''}" style="left:${p.x}%;top:${p.y}%;--hc:${v.cor}" aria-label="Nível ${v.id}${op?'':' (fechado)'}, ${st} estrelas" onclick="${op?`L.histSel=${v.id};render()`:`toast('🔒 Passa o nível anterior para abrir este')`}"><span class="hdisc"></span><span class="hn">${op?v.id:'🔒'}</span>${cur?'<span class="hnote" style="--k:0">♪</span><span class="hnote" style="--k:1">♫</span><span class="hnote" style="--k:2">♪</span>':''}<span class="hstars">${[1,2,3].map(z=>`<i class="${z<=st?'on':''}" style="--k:${z<=st?q++:0}">★</i>`).join('')}</span></button>`}).join('');
+  const st=histStars(sel.id),tot=NIVEIS.reduce((a,v)=>a+histStars(v.id),0);
+  return `<div class="hhead"><div class="mono" style="color:var(--muted)">capítulo 1 · bossa nova</div><h2>A caixa da avó</h2><div class="sub">${histTxt('{nome}, a Dona Lídia deixou-te uma caixa de vinis.')} <button class="linkbtn" onclick="L.histCena=0;render()">📜 Ver a história</button></div></div>
+  <div class="hmap">${hMapDecor()}<div class="hsign2"><span>Discos Lídia</span><b>${tot}/${n*3} ★</b></div>${dots}${nodes}</div>
+  <div class="panel hcard">${hFace(sel.adv)}<div class="hcbody"><div class="mono">nível ${sel.id} · contra ${esc(sel.adv)} · ${({facil:'Fácil',normal:'Normal',dificil:'Difícil'})[sel.lvl]} · ${sel.per} músicas</div><h3>${esc(sel.t)}</h3><p>${histTxt(sel.txt)}</p>
+   <div class="hobj">★ Ganha · ★★ com folga · ★★★ e ganha ${sel.duelos} duelos ou mais</div>${st?`<div class="hobj" style="color:#ffc93c">O teu melhor: ${'★'.repeat(st)}</div>`:''}</div>
+   <div class="hbtns"><button class="btn ghost" onclick="L.screen='cpuModes';render();scrollTo(0,0)">← Voltar</button><button class="btn" onclick="L.histPre={id:${sel.id},k:0};render();scrollTo(0,0)">▶ ${st?'Jogar outra vez':'Jogar'}</button></div></div>`}
 function histPlay(id){const v=NIVEIS.find(x=>x.id===id);if(!v||!histOpen(id))return;clearTimeout(cpuTimer);MODE='cpu';lsSet({mode:'cpu'});L.err='';L.screen=null;L.status='ok';L.level=v.lvl;L.per=v.per;L.histLv=id;G=null;startGame();scrollTo(0,0)}
 /* fim de um nível: estrelas (guardam só o melhor) */
 function histEndBox(){const v=NIVEIS.find(x=>x.id===G.hist);if(!v)return '';const sc=score(),won=winnerIdx()===WHO,n=G.per+(bonusDone()?1:0);let dw=0;for(let d=0;d<n;d++)if(judge(d).w===WHO)dw++;
   const folga=sc[WHO]-sc[1-WHO]>=G.per,st=!won?0:!folga?1:dw>=v.duelos?3:2;
   if(L.histDone!==G.seed){L.histDone=G.seed;const h=histGet();if(st>(+h.s[v.id]||0)){h.s[v.id]=st;histPut(h);histSave()}}
   const nx=NIVEIS.find(x=>x.id===v.id+1);
-  return `<div class="panel mt spbox" style="text-align:center"><b>📦 Modo história · Nível ${v.id}: ${esc(v.t)}</b><div class="hres">${[1,2,3].map(z=>`<i class="${z<=st?'on':''}" style="--k:${z-1}">★</i>`).join('')}</div>
+  return `<div class="panel mt spbox hend" style="text-align:center">${hFace(v.adv)}<b>📦 Modo história · Nível ${v.id}: ${esc(v.t)}</b><div class="hres">${[1,2,3].map(z=>`<i class="${z<=st?'on':''}" style="--k:${z-1}">★</i>`).join('')}</div>
    <span>${won?histTxt(st===3?'Perfeito, {nome}! A avó ia gostar deste álbum.':st===2?'Muito bem, {nome}! Ganhaste com folga.':'Passaste, {nome}! Tenta ganhar com mais folga.'):histTxt('Quase, {nome}. Tenta outra vez.')}</span>
-   <div class="actions">${won&&nx?`<button class="btn sm" onclick="histPlay(${nx.id})">▶ Nível ${nx.id}</button>`:''}<button class="btn sm ghost" onclick="clearTimeout(cpuTimer);G=null;saveLocal();MODE=null;lsSet({mode:null});L.histSel=null;L.screen='historia';render();scrollTo(0,0)">🗺️ Ver o mapa</button></div></div>`}
+   <div class="actions">${won&&nx?`<button class="btn sm" onclick="clearTimeout(cpuTimer);G=null;saveLocal();MODE=null;lsSet({mode:null});L.histPre={id:${nx.id},k:0};L.screen='historia';render();scrollTo(0,0)">▶ Nível ${nx.id}</button>`:''}<button class="btn sm ghost" onclick="clearTimeout(cpuTimer);G=null;saveLocal();MODE=null;lsSet({mode:null});L.histSel=null;L.histPre=null;L.screen='historia';render();scrollTo(0,0)">🗺️ Ver o mapa</button></div></div>`}
 /* uma aba por jogo */
 const AMG=[['album','🎵','Álbum'],['gar','🎨','Desenha'],['dj','🎧','DJ'],['bk','💰','Banca'],['qm','👂','Que música?'],['cv','🔎','Caça ao vinil'],['vz','📈','Visualizações'],['rs','🥁','Roda de samba']];
 function amgVai(k){L.amg=k;render()}
@@ -9890,7 +10059,7 @@ setInterval(bnFlut,600);
 </script>
 <script>/* aviso de versão nova: compara com o index.html publicado e oferece atualizar */
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;try{if(L.djm)djmPoll();if(L.bkm)bkmPoll();if(L.gar)garPoll();if(AR.on)arPoll();if(FAG.on)faPoll()}catch(e){}});
-const BUILD='1796660287';
+const BUILD='1796660813';
 (function(){let shown=0;async function chk(){if(shown||document.hidden)return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text(),m=t.match(/const BUILD='(\d+)'/);
  if(m&&m[1]!==BUILD){shown=1;const d=document.createElement('button');d.className='newver';d.textContent='✨ Há uma versão nova do jogo · tocar para atualizar';d.onclick=()=>location.reload();document.body.appendChild(d)}}catch(e){}}
  setTimeout(chk,4000);setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
