@@ -2285,6 +2285,8 @@ body .view:has(.rs){padding-top:6px;padding-bottom:6px;margin-bottom:0}body:has(
 .bng{display:flex;flex-wrap:wrap;gap:8px}
 .bnc{width:38px;height:38px;border-radius:50%;border:2px solid rgba(246,227,191,.3);cursor:pointer;color:#f6e3bf;padding:0}
 .bnc.on{border-color:#ffd23f;box-shadow:0 0 0 3px #ffd23f}
+.bnc.on{position:relative}.bnc.on::after{content:'✓';position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-size:14px;color:#fff6e0;text-shadow:0 0 3px #1a0d06,0 0 2px #1a0d06}
+.bxcores .bnc{width:30px;height:30px}.bxfam{display:flex;align-items:center;gap:8px;margin:5px 0}.bxfam>span{flex:0 0 84px;font-size:11px;line-height:1.15;color:#e9c99a;text-align:right}.bxfam .bng{gap:6px}.bxsel{color:#ffd23f;font-weight:800}.bxnota{font-size:12px;color:#e9c99a;margin:6px 2px}.bxac{border-radius:14px;padding:4px 6px;margin:4px 0}.bxac.on{background:rgba(232,181,42,.1)}
 .bnb{padding:9px 13px;border-radius:99px;border:1px solid rgba(232,181,42,.4);background:rgba(40,22,12,.85);color:#f6e3bf;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer}
 .bnb.on{background:#e8b52a;color:#2a160a}
 .bnok{flex:none}
@@ -3325,7 +3327,7 @@ async function profFlush(w){if(!(db&&db.cloud)||!w)return;const pd=pend(w);if(!O
   const q=pend(w);for(const k in pd.add)q.add[k]=(q.add[k]||0)+pd.add[k];Object.assign(q.set,pd.set);Object.assign(q.u,pd.u);if(pd.q&&!q.q)q.q=pd.q}
 async function profLoad(w){if(!w)return;let mudou=false;const cur=await profFetch(w);if(cur){const bnAntes=((profGet(w).st||{}).boneco)||'',m2Antes=((profGet(w).st||{}).m2)||'',c2Antes=((profGet(w).st||{}).c2)||'',j0=JSON.stringify(PROF[w]||null);PROF[w]=profMerge(cur.d,pend(w));mudou=JSON.stringify(PROF[w])!==j0;
   /* o boneco vem da conta: se mudou (por exemplo, num telemóvel novo), redesenha-o logo */
-  if(w===myPid()&&(bnAntes!==(PROF[w].st.boneco||'')||m2Antes!==(PROF[w].st.m2||'')||c2Antes!==(PROF[w].st.c2||''))){if(L.screen==='boneco'&&((L.bn&&!L.bn.mud)||(L.m2&&!L.m2.mud)||(L.c2&&!L.c2.mud)))setTimeout(bnOpen,0);else if(!L.screen&&!MODE)setTimeout(render,0)}PROF_OK.add(w);profSaveLocal(w);
+  if(w===myPid()&&(bnAntes!==(PROF[w].st.boneco||'')||m2Antes!==(PROF[w].st.m2||'')||c2Antes!==(PROF[w].st.c2||''))){if(L.screen==='boneco'&&((L.bn&&!L.bn.mud)||(L.m2&&!L.m2.mud)||(L.c2&&!L.c2.mud)||(L.bx&&!L.bx.mud)))setTimeout(bnOpen,0);else if(!L.screen&&!MODE)setTimeout(render,0)}PROF_OK.add(w);profSaveLocal(w);
   /* se este telemóvel tinha progresso que nunca chegou ao servidor, envia-o */
   if(w===myPid()){const loc=profLocal(w);if(!cur.ut&&Object.keys(loc.st||{}).length){PEND[w].add={...loc.st};delete PEND[w].add['#artistas'];delete PEND[w].add.streak;delete PEND[w].add.bestStreak;PEND[w].set={streak:+loc.st.streak||0,bestStreak:+loc.st.bestStreak||0};PEND[w].u={...loc.u};if(loc.q)PEND[w].q=loc.q;profFlush(w)}}}
   {const mb=document.getElementById('mbpm');if(mb&&roomReady())mb.textContent=roomCoins()}if(mudou&&(L.screen==='missoes'||L.screen==='quarto'))render()}
@@ -7496,7 +7498,7 @@ function modeScreen(){
   return `<div class="hero"><div class="kick">um jogo de música brasileira</div><h1 class="herot">Meu <em>Álbum</em></h1><div class="turntable"><div class="record"></div></div>${heroVs()}<p>Olá, ${esc(ME?ME.e+' '+ME.n:'')}! O que vamos fazer?</p><div id="bnotice">${bdNotice()}</div></div>
   <div class="modes one mt"><button class="modebtn play" onclick="L.screen='jogar';render();scrollTo(0,0)"><span class="ic">▶️</span><b>Jogar</b><span>Contra o computador ou com um amigo, cada um no seu telemóvel. Com um amigo também podem jogar em equipa.</span></button></div>
   <div class="modes one mt"><button class="modebtn room" onclick="openRoom()"><span class="ic">🛋️</span><b>Quarto</b><span>${myInvite()?`💌 ${esc(plOf(myInvite().de).n)} convidou-te para partilhar o quarto!`:QID?`♩ <span id="mbpm">${roomReady()?roomCoins():'…'}</span> BPM para decorar ${esc(roomTitle().replace(/^O /,'o '))}. ${strResumo()?strResumo()+'. ':''}Música de hoje: ${musWho()}. O quadro de recados está lá dentro${bdFresh()?' — e há um recado novo! 💌':'.'}`:'Cria o teu quarto e decora-o com os BPM das missões.'}</span></button></div>
-  <div class="modes one mt"><button class="modebtn bnmenu" onclick="bnOpen()"><span class="bnmini">${ME?(myPid()==='p0'?m2Mini(0):personSvg(meLook(),3)):''}</span><b>O meu boneco</b><span>Pele, cabelo, olhos, roupa, sapatos e acessórios. É assim que apareces nos jogos.</span></button></div>
+  <div class="modes one mt"><button class="modebtn bnmenu" onclick="bnOpen()"><span class="bnmini">${ME?(myPid()==='p0'?m2Mini(0):myPid()==='p1'?c2Mini(0):personSvg(meLook(),3)):''}</span><b>O meu boneco</b><span>Pele, cabelo, olhos, roupa, sapatos e acessórios. É assim que apareces nos jogos.</span></button></div>
   <div class="modes mt">
    <button class="modebtn" onclick="openMissions()"><span class="ic">💿</span><b>Missões e vinis</b><span>${ME?`${nv} de ${MISSOES.length} vinis conquistados. Completa missões e ganha mais.`:'Completa missões e ganha vinis personalizados.'}</span></button>
    <button class="modebtn" onclick="openRanking()"><span class="ic">🏆</span><b>Top 5</b><span>As melhores pontuações de sempre em todos os jogos.</span></button>
@@ -7771,7 +7773,7 @@ function body(){
   if(L.screen==='cpuModes')return cpuModesScreen();
   if(L.screen==='amigoModes')return amigoModes();
   if(L.screen==='vz')return vzScreen();
-  if(L.screen==='boneco')return L.c2?c2Screen():L.m2?m2Screen():bnScreen();
+  if(L.screen==='boneco')return L.bx?bxScreen():L.c2?c2Screen():L.m2?m2Screen():bnScreen();
   if(L.screen==='ar'){setTimeout(arDraw,0);return '<div id="arl"></div>'}
   if(L.screen==='gar'){setTimeout(()=>garDraw(1),0);return '<div id="gar"></div>'}
   if(L.screen==='carreira')return careerScreen();
@@ -8199,7 +8201,7 @@ function bnAbas(g){const O=BN_G[g]||BN_G.h;return [['gen','🧑','Quem',[]],['pe
  ['calcas','👖','Calças',[['Modelo',bnOp('leg',O.leg)],['Cor',bnCor('pants',BN_ROUPA)]]],
  ['sapatos','👟','Sapatos',[['Modelo',bnOp('sapt',O.sapt)],['Cor',bnCor('shoe',BN_ROUPA)]]],
  ['extras','🕶️','Acessórios',[['Toca para pôr ou tirar',{tipo:'acc',l:O.ac}],...Object.entries(BN_CORAC).map(([a,[k,n]])=>[n,{k,acc:a,tipo:'cor',l:BN_ROUPA}])]]]}
-function bnOpen(){if(!ME)return;if(myPid()==='p0')return m2Open();if(myPid()==='p1')return c2Open();try{bnLivres()}catch(e){}
+function bnOpen(){if(!ME)return;if(myPid()==='p0'||myPid()==='p1')return bxOpen();try{bnLivres()}catch(e){}
   /* antes de mexer, confirma o que está guardado na conta, para não o substituir por um boneco antigo deste aparelho */
   if(db&&db.cloud&&!PROF_OK.has(myPid())&&!bnOpen.espera){bnOpen.espera=1;toast('A carregar o teu boneco…');Promise.race([profLoad(myPid()),new Promise(r=>setTimeout(r,5000))]).then(()=>{bnOpen();bnOpen.espera=0});return}const p=meLook(),escolheu=!!bonecoGuardado().gen,g=p.gen||(myPid()==='p1'?'m':'h');
   L.bn={aba:escolheu?'pele':'gen',falta:!escolheu,p:{...p,gen:g,leg:p.leg||(p.sk?'saia':p.wide?'largas':'calcas'),sapt:p.sapt||'sapatilhas',shoe:p.shoe||'#1c1c1e',eye:p.eye||'#2a170c',pat:p.pat||'',top:p.top||'',acc:p.acc||''},mud:0};L.screen='boneco';render();scrollTo(0,0)}
@@ -8249,7 +8251,7 @@ function bnDraw(pula){const f=document.getElementById('bnfig'),o=document.getEle
 
 /* o boneco em pequeno (corpo inteiro) ou só a cara; o de outra pessoa é pedido à nuvem e atualiza-se sozinho */
 const BN_T={};
-function bnSvg(w,mood,cls){if(w==='p0')return m2Mini(cls==='cara');const svg=personSvg(lookDe(w),mood);return cls==='cara'?svg.replace('viewBox="0 0 60 124"','viewBox="5 9 50 50"'):svg}
+function bnSvg(w,mood,cls){if(w==='p0')return m2Mini(cls==='cara');if(w==='p1')return c2Mini(cls==='cara');const svg=personSvg(lookDe(w),mood);return cls==='cara'?svg.replace('viewBox="0 0 60 124"','viewBox="5 9 50 50"'):svg}
 function bnPede(w){if(!w||w===myPid()||w==='cpu'||Date.now()-(BN_T[w]||0)<60000)return;BN_T[w]=Date.now();
   Promise.resolve(profLoad(w)).then(()=>document.querySelectorAll('[data-bn]').forEach(e=>{if(e.dataset.bn===w)e.innerHTML=e.dataset.c==='dentro'?bnDentro(w,+e.dataset.m):bnSvg(w,+e.dataset.m,e.dataset.c)})).catch(()=>{})}
 function bnAv(w,mood,cls){if(!w)return '';mood=mood==null?2:mood;bnPede(w);return `<span class="bnav ${cls||''}" data-bn="${esc(w)}" data-m="${mood}" data-c="${cls||''}">${bnSvg(w,mood,cls)}</span>`}
@@ -8498,7 +8500,7 @@ const gvPvP=a=>a.pose==='de'||a.pose==='lado'||a.pose==='costas';/* poses feitas
 const RSP={"clara-front":[256,480,0,0,128,464,1],"clara-left":[256,480,0,0,128,464,1],"clara-back":[256,480,0,0,128,464,1],"clara-right":[256,480,0,0,128,464,1],"clara-bed":[284,492,142,480,0,0,0.6911],"clara-bed-left":[207,369,120,354,0,0,0.9],"clara-bed-right":[206,370,87,355,0,0,0.9],"clara-sofa":[254,577,127,417,127,577,0.6898],"clara-sofa-left":[205,398,158,310,51,398,0.9],"clara-sofa-right":[204,398,47,310,153,398,0.9],"clara-type-left-01":[320,480,160,374,160,464,1],"clara-type-left-02":[320,480,160,374,160,464,1],"clara-type-left-03":[320,480,160,374,160,464,1],"clara-type-back-01":[320,480,160,366,160,464,1],"clara-type-back-02":[320,480,160,366,160,464,1],"clara-type-back-03":[320,480,160,366,160,464,1],"clara-record-back-01":[320,480,0,0,160,464,1],"clara-record-back-02":[320,480,0,0,160,464,1],"clara-record-back-03":[320,480,0,0,160,464,1],"clara-dance-front-01":[320,480,0,0,160,464,1],"clara-dance-front-02":[320,480,0,0,160,464,1],"clara-dance-front-03":[320,480,0,0,160,464,1]};
 const RANI={"type-left":[1,[[1,220],[2,160],[1,220],[3,160]]],"type-back":[1,[[1,220],[2,160],[1,220],[3,160]]],"record-back":[0,[[1,350],[2,450],[3,450]]],"dance-front":[1,[[1,240],[2,260],[1,240],[3,260]]]};
 /* versão dos desenhos em pé: mudar este valor faz o telemóvel descarregar as imagens novas (não mexe no progresso nem nas preferências) */
-const RSV='12',RSU=n=>'avatares/'+n+'.png?v='+RSV;
+const RSV='14',RSU=n=>'avatares/'+n+'.png?v='+RSV;
 const RSC=.2385,RBED_DY=6,RPID={p0:'miguel',p1:'clara'};
 Object.keys(RSP).filter(n=>!/^(clara|miguel)-/.test(n)).forEach(n=>{const i=new Image();i.src=RSU(n)});
 const RAS_NO=['aceno','cena','relax'];/* só os gestos de braços ficam com o desenho animado */
@@ -8511,7 +8513,7 @@ const gvSuave=sp=>!!sp&&(sp.t==='sofa'||sp.t==='pufe');
 const gvSit=a=>{if(!RPID[a.pid])return null;if(a.pose==='cruz')return 'bed';if(!(a.sit>(gvSuave(a.sp)?.02:.3))||a.gest==='tecla'||a.pose==='costas')return null;const sf=gvSuave(a.sp)?(n=>{const m=RPID[a.pid]+'-'+n;pzUrl(m);return RSP[m]?n:null}):null;if(a.pose==='borda')return (sf&&sf(a.sp.t==='pufe'?'pufe2':'sofa2'))||'sofa';if(a.pose==='lado'){const n=a.dir==='r'?'sofa-right':'sofa-left';return (sf&&sf(n.replace('sofa','sofa2')))||n}return null};
 /* o Miguel: vista em pé (ou braços a mexer) mesmo quando a pose ainda não tem desenho próprio */
 const gvKeyM=a=>{const G=a.gest;
-  if(a.pose==='de'&&!(a.sit>0)&&!(a.cz>0)){if(gvV(a)==='f'&&(G==='aceno'||G==='cena'||G==='danca'||(!G&&GE.musica&&!a.walk)))return 'Bp0f';if(gvLado(a)&&(G==='aceno'||G==='cena'))return 'Qp0'+a.dir}
+  if(a.pose==='de'&&!(a.sit>0)&&!(a.cz>0)){if(gvV(a)==='f'&&(G==='aceno'||G==='cena'||G==='danca'||(!G&&GE.musica&&!a.walk)))return 'Bp0f';if(gvLado(a)&&(G==='aceno'||G==='cena')&&gvMRig('LcLrLn'))return 'Qp0'+a.dir}
   let v=gvV(a);if(a.pose==='costas'||G==='disco')v='b';else if(a.pose==='cruz')v='f';return 'Rp0'+v};
 const gvKeyC=a=>{if(a.pid!=='p1'||a.pose!=='de'||a.sit>0||a.cz>0||a.walk)return null;const G=a.gest;if(G!=='aceno'&&G!=='cena')return null;
   if(gvV(a)==='f')return gvRigOk(a.pid)?'Bp1f':null;if(gvLado(a)&&wkGet('c',a.dir,wkCfg('c'),'qc'))return 'Qp1'+a.dir;return null};
@@ -8523,8 +8525,10 @@ const RARM=['front-corpo','front-braco-e','front-braco-d'];
 /* boneco de frente com braços articulados (dança, aceno): corpo, braço esquerdo, braço direito e, na Clara, o cabelo da frente por cima.
    Tudo em coordenadas do desenho (256 ou 320 de largura). Cada braço roda na articulação do ombro (não no canto da manga),
    e a axila é tapada com o tecido da camisola, para não abrir um «V» nem aparecer uma linha clara entre a manga e o tronco */
-const gvRigImgs=pid=>{if(pid==='p0')return {W:256,cx:128,im:[m2Url('Fc'),m2Url('Fe'),m2Url('Fd'),'','']};const n=RPID[pid];return {W:320,cx:160,im:['corpo','be','bd','cab','ct'].map(p=>RSX(n+'-rig-'+p))}};
-const gvRigOk=pid=>{if(pid==='p0')return true;const n=RPID[pid];if(!n)return false;let ok=true;for(const p of ['corpo','be','bd','cab','ct']){const m=n+'-rig-'+p;pzUrl(m);if(!RSP[m]||!RSX(m))ok=false}return ok};
+/* o Miguel usa sempre os braços articulados afinados (com a roupa que escolheu); enquanto não estão prontos usa os da Clara */
+const gvMRig=(l='FcFeFd')=>bxSimples('m')||l.match(/../g).map(k=>m2Url(k)).every(Boolean);
+const gvRigImgs=pid=>{if(pid==='p0'&&gvMRig())return {W:256,cx:128,im:[m2Url('Fc'),m2Url('Fe'),m2Url('Fd'),'','']};const n=RPID[pid];return {W:320,cx:160,im:['corpo','be','bd','cab','ct'].map(p=>RSX(n+'-rig-'+p))}};
+const gvRigOk=pid=>{if(pid==='p0'&&gvMRig())return true;const n=RPID[pid];if(!n)return false;let ok=true;for(const p of ['corpo','be','bd','cab','ct']){const m=n+'-rig-'+p;pzUrl(m);if(!RSP[m]||!RSX(m))ok=false}return ok};
 /* medida de cada braço (uma vez por imagem): largura, topo, comprimento e cor da manga */
 const GV_RIGM={};
 function gvRigMede(url){if(!url)return null;const m=GV_RIGM[url];if(m)return m.ok?m:null;GV_RIGM[url]={};const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.drawImage(im,0,0);const W=im.width,H=im.height,d=x.getImageData(0,0,W,H).data;
@@ -8536,11 +8540,14 @@ function gvRigMede(url){if(!url)return null;const m=GV_RIGM[url];if(m)return m.o
   GV_RIGM[url]={ok:1,x0,x1,top,len:bot-top,col:`rgb(${av(0)},${av(1)},${av(2)})`}};im.src=url;return null}
 /* linha de cima dos ombros no desenho do corpo (para cada coluna, a primeira linha com a cor da camisola) */
 const GV_OMB={};
-function gvOmbro(url,col){if(!url||!col)return null;const k=url+'|'+col,m=GV_OMB[k];if(m)return m.ok?m.y:null;GV_OMB[k]={};const c0=col.match(/\d+/g).map(Number),im=new Image();
+/* y0: só procura a partir da altura do ombro (numa manga cor de pele, com cavas, não pode apanhar o pescoço nem a cara) */
+function gvOmbro(url,col,y0=120){if(!url||!col)return null;const k=url+'|'+col+'|'+y0,m=GV_OMB[k];if(m)return m.ok?m.y:null;GV_OMB[k]={};const c0=col.match(/\d+/g).map(Number),im=new Image();
   im.onload=()=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.drawImage(im,0,0);const W=im.width,d=x.getImageData(0,0,W,im.height).data,y=[];
-    for(let X=0;X<W;X++){y[X]=null;for(let Y=120;Y<280;Y++){const i=(Y*W+X)*4;if(d[i+3]>150&&Math.abs(d[i]-c0[0])+Math.abs(d[i+1]-c0[1])+Math.abs(d[i+2]-c0[2])<70){y[X]=Y;break}}}GV_OMB[k]={ok:1,y}};im.src=url;return null}
+    for(let X=0;X<W;X++){y[X]=null;for(let Y=y0;Y<280;Y++){const i=(Y*W+X)*4;if(d[i+3]>150&&Math.abs(d[i]-c0[0])+Math.abs(d[i+1]-c0[1])+Math.abs(d[i+2]-c0[2])<70){y[X]=Y;break}}}GV_OMB[k]={ok:1,y}};im.src=url;return null}
 const gvSprArm=key=>{const pid=key.slice(1,3),R=gvRigImgs(pid),ox=(30-R.cx*RSC).toFixed(2),oy=(118.2-464*RSC).toFixed(2),im=(u,c)=>u?`<image ${c?`class="${c}" `:''}href="${u}" width="${R.W}" height="480"/>`:'';
-  return `<g class="bb"><g transform="translate(${ox} ${oy}) scale(${RSC})">${im(R.im[4])}<path class="osl"/><path class="osr"/>${im(R.im[0],'gcorpo')}<path class="axl"/><path class="axr"/><g class="bl">${im(R.im[1],'bli')}</g><g class="br">${im(R.im[2],'bri')}</g>${im(R.im[3])}</g></g><clipPath id="gvcap-${pid}-bl"><rect/><ellipse/></clipPath><clipPath id="gvcap-${pid}-br"><rect/><ellipse/></clipPath>`};
+  /* sem mangas (cavas): a pele da axila fica por baixo da camisola, para não pintar a borda da cava */
+  const nu=RPID[pid]&&bxCfg(pid==='p0'?'m':'c').top==='cava',ax='<path class="axl"/><path class="axr"/>';
+  return `<g class="bb"${nu?' data-nu="1"':''}><g transform="translate(${ox} ${oy}) scale(${RSC})">${im(R.im[4])}<path class="osl"/><path class="osr"/>${nu?ax:''}${im(R.im[0],'gcorpo')}${nu?'':ax}<g class="bl">${im(R.im[1],'bli')}</g><g class="br">${im(R.im[2],'bri')}</g>${im(R.im[3])}</g></g><clipPath id="gvcap-${pid}-bl"><rect/><ellipse/></clipPath><clipPath id="gvcap-${pid}-br"><rect/><ellipse/></clipPath>`};
 /* de perfil com os braços a mexer: braço de trás, corpo e braço da frente (o perfil direito é o esquerdo espelhado) */
 const gvSprArmL=key=>{const V=key[3];if(key.slice(1,3)==='p1'){const c=wkCfg('c'),R=WK_RIG['c'+V][0],x0=30-128*RSC,y0=118.2-464*RSC,im=n=>`<image href="${wkGet('c',V,c,n)}" x="${x0.toFixed(2)}" y="${y0.toFixed(2)}" width="${(256*RSC).toFixed(2)}" height="${(480*RSC).toFixed(2)}"/>`;
     return `<g class="bm" data-px="${(x0+((R[4]+R[5])/2)*RSC).toFixed(2)}" data-py="${(y0+(R[1]+8)*RSC).toFixed(2)}" data-sg="${V==='r'?-1:1}"><g class="bb"><g class="bt">${im('qf')}</g>${im('qc')}<g class="bf">${im('qa')}</g>${im('qt')}</g></g>`}
@@ -8588,7 +8595,7 @@ const M2={ver:0,raw:null,set:null,c:null,img:{},lay:{},cache:{},pend:{},asked:0,
      Lr:[['la-pele','pele'],['la-polo','polo'],['la-relogio','relogio']],Ln:[['la-pele','pele'],['la-polo','polo']]}};
 /* lê o conjunto guardado; o que já não existe (cor fora da lista, campo em falta) volta ao conjunto novo por defeito */
 function m2Set(raw){let o={};try{o=raw?JSON.parse(raw)||{}:{}}catch(e){}const s={};
-  for(const k in M2.DEF){const v=String(o[k]||'').toLowerCase();s[k]=v===M2.DEF[k]||M2.PAL[k].some(c=>c.toLowerCase()===v)?v:M2.DEF[k]}
+  for(const k in M2.DEF){const v=String(o[k]||'').toLowerCase();s[k]=/^#[0-9a-f]{6}$/.test(v)?v:M2.DEF[k]}
   s.watch=o.watch===undefined?true:!!o.watch;return s}
 /* conjunto → pintura (só o que difere do desenho de origem) */
 function m2CfgOf(set){const c={};for(const k in M2.P)if(set[k]!==M2.DEF[k])c[M2.P[k]]=set[k];c.relogio=!!set.watch;return c}
@@ -8612,7 +8619,38 @@ async function m2Make(kind,c){const esp=kind==='r',cv=document.createElement('ca
   for(const [n,peca] of M2.K[esp?'l':kind]){if(peca==='relogio'&&(esp||!c.relogio))continue;x.drawImage(await m2Layer(n,peca,c[peca]),0,0)}
   if(!esp)return cv.toDataURL();const e=document.createElement('canvas');e.width=256;e.height=480;const y=e.getContext('2d');y.translate(256,0);y.scale(-1,1);y.drawImage(cv,0,0);return e.toDataURL()}
 /* imagem de uma vista com o conjunto (o guardado, ou o que se está a experimentar); enquanto a pintura não está pronta fica vazia, nunca um desenho antigo */
-function m2Url(kind,c){if(c===undefined){if(!M2.c)m2Poll();c=M2.c}const key=kind+JSON.stringify(c);if(M2.cache[key])return M2.cache[key];
+/* braços articulados do Miguel (Fc corpo, Fe e Fd braços de frente; Lc corpo, Lr e Ln braço de perfil com e sem relógio) feitos com a roupa escolhida:
+   a manga de cada braço é cortada da camisola com o recorte do desenho original */
+const BXR={cache:{},pend:{}};
+async function bxRigMake(kind,c){const v=kind[0]==='F'?'f':'l',o=await wkSet('m',v,kind==='Ln'?{...c,relogio:false}:c);
+  const mk=()=>{const k=document.createElement('canvas');k.width=256;k.height=480;return k};
+  const masc=async n=>{const im=await m2Load(n),k=mk(),x=k.getContext('2d'),r=1;for(let dx=-r;dx<=r;dx++)for(let dy=-r;dy<=r;dy++)x.drawImage(im,dx,dy);return k};
+  const corta=(img,m,dentro)=>{const k=mk();if(!img)return k;const x=k.getContext('2d');x.drawImage(img,0,0);x.globalCompositeOperation=dentro?'destination-in':'destination-out';x.drawImage(m,0,0);return k};
+  const ms=v==='f'?[await masc('fe-polo'),await masc('fd-polo')]:[await masc('la-polo')],cava=c.top==='cava',inteira=c.top==='';
+  /* as cavas não têm manga: o tronco fica inteiro e o braço é só pele */
+  /* cavas de perfil: o ombro (pele por baixo do sítio da manga) vai com o braço, para o braço sair do ombro e não do queixo;
+     no tronco, o lado tapado pelo braço fica com o tecido da cava */
+  if(cava&&v==='l'){const m=ms[0];
+    if(kind==='Lc'){const p=mk(),px=p.getContext('2d');px.drawImage(await m2Layer('lc-polo','polo',c.shirt||M2.DEF.shirt),0,0);px.drawImage(o.polo,0,0);
+      return wkQuadro({...o,bra:[],skin:corta(o.skin,m,false),polo:p},0,0).toDataURL()}
+    /* o ombro é o topo do próprio braço esticado para cima (mesma pele e mesmo contorno), cortado pela forma da manga e sem o que a cava tapa */
+    const R=WK_RIG['m'+v][0],t0=R[2],sh=mk(),sx=sh.getContext('2d');sx.drawImage(o.bra[0],0,t0+4,256,6,0,186,256,t0+8-186);
+    const k=mk(),x=k.getContext('2d');x.drawImage(corta(corta(sh,m,true),o.polo,false),0,0);x.drawImage(o.bra[0],0,0);return k.toDataURL()}
+  /* cavas de frente: o mesmo, o ombro nu (o corpo por baixo do sítio da manga) passa para o braço, para o braço levantado não deixar meio braço para baixo */
+  if(cava&&v==='f'){if(kind==='Fc'){let sk=o.skin,q=o.polo;for(const m of ms){sk=corta(sk,m,false);q=corta(q,m,false)}return wkQuadro({...o,bra:[],skin:sk,polo:q},0,0).toDataURL()}
+    /* o ombro é o topo do próprio braço prolongado para cima, com a forma redonda da manga */
+    const i=kind==='Fd'?1:0,t0=WK_RIG['m'+v][i][2],sh=mk(),sx=sh.getContext('2d');sx.drawImage(o.bra[i],0,t0+4,256,6,0,196,256,t0+8-196);
+    const k=mk(),x=k.getContext('2d');x.drawImage(corta(corta(sh,ms[i],true),o.polo,false),0,0);x.drawImage(o.bra[i],0,0);return k.toDataURL()}
+  if(kind==='Fc'||kind==='Lc'){if(cava)return wkQuadro({...o,bra:[]},0,0).toDataURL();
+    /* por baixo da manga que sai fica o tronco da camisola do desenho original, na cor escolhida */
+    const p=mk(),px=p.getContext('2d');px.drawImage(await m2Layer(v==='f'?'fc-polo':'lc-polo','polo',c.shirt||(c.top==='vasco'?'#211c1c':M2.DEF.shirt)),0,0);
+    /* o ombro nu do corpo, que a manga tapava, também sai (se não, aparece pele na axila com o braço levantado) */
+    let q=o.polo,cp=o.cap,sk=o.skin;for(const m of ms){q=corta(q,m,false);if(cp)cp=corta(cp,m,false);sk=corta(sk,m,false)}px.drawImage(q,0,0);
+    return wkQuadro({...o,bra:[],skin:sk,polo:p,cap:cp},0,0).toDataURL()}
+  const i=kind==='Fd'?1:0,m=ms[v==='f'?i:0],k=mk(),x=k.getContext('2d');if(inteira)x.drawImage(corta(o.polo,m,true),0,0);x.drawImage(o.bra[i],0,0);if(!cava&&!inteira){x.drawImage(corta(o.polo,m,true),0,0);if(o.cap)x.drawImage(corta(o.cap,m,true),0,0)}return k.toDataURL()}
+function bxRigUrl(kind){const c=bxCfg('m'),key=kind+JSON.stringify(c);if(BXR.cache[key])return BXR.cache[key];
+  if(!BXR.pend[key]){BXR.pend[key]=1;bxRigMake(kind,c).then(u=>{for(const k in BXR.cache)if(k.startsWith(kind+'{'))delete BXR.cache[k];BXR.cache[key]=u;M2.ver++;m2Refresh();if(M2.onb)M2.onb()}).catch(()=>{BXR.pend[key]=0})}return ''}
+function m2Url(kind,c){if(c===undefined&&/^[flbr]$/.test(kind))return bxUrl('m',kind);if(c===undefined&&/^(Fc|Fe|Fd|Lc|Lr|Ln)$/.test(kind)&&!bxSimples('m'))return bxRigUrl(kind);if(c===undefined){if(!M2.c)m2Poll();c=M2.c}const key=kind+JSON.stringify(c);if(M2.cache[key])return M2.cache[key];
   if(!M2.pend[key]){M2.pend[key]=1;m2Make(kind,c).then(u=>{M2.cache[key]=u;M2.ver++;m2Refresh();if(M2.onb)M2.onb()}).catch(()=>{M2.pend[key]=0})}return ''}
 /* o Miguel pequeno (menus, listas): corpo inteiro ou só a cara */
 function m2Mini(cara){const u=m2Url('f');return `<svg xmlns="http://www.w3.org/2000/svg" class="psvg m2mini" viewBox="${cara?'66 18 124 124':'40 14 176 456'}" aria-label="O Miguel">${u?`<image href="${u}" width="256" height="480"/>`:''}</svg>`}
@@ -8630,7 +8668,7 @@ function c2Load(n){return C2.img[n]||(C2.img[n]=new Promise((ok,no)=>{const i=ne
 async function c2Make(kind,top,hair){const cv=document.createElement('canvas');cv.width=256;cv.height=480;const x=cv.getContext('2d');
   for(const p of ['cabtras','corpo','calcas','sapatos',top,'cabfrente'])x.drawImage(hair&&p.startsWith('cab')?await wkLay('c2/'+kind+'-'+p,hair,null):await c2Load(kind+'-'+p),0,0);return cv.toDataURL()}
 /* imagem de uma vista; enquanto não está pronta fica vazia, nunca um desenho antigo */
-function c2Url(kind,top,hair){if(top===undefined){if(C2.raw===null)c2Poll();top=C2.top;hair=C2.hair}hair=hair||'';const key=kind+top+'|'+hair;if(C2.cache[key])return C2.cache[key];
+function c2Url(kind,top,hair){if(top===undefined)return bxUrl('c',kind);if(top===undefined){if(C2.raw===null)c2Poll();top=C2.top;hair=C2.hair}hair=hair||'';const key=kind+top+'|'+hair;if(C2.cache[key])return C2.cache[key];
   if(!C2.pend[key]){C2.pend[key]=1;c2Make(kind,top,hair).then(u=>{C2.cache[key]=u;C2.ver++;if(C2.onb)C2.onb()}).catch(()=>{C2.pend[key]=0})}return ''}
 function c2Mini(cara){const u=c2Url('f');return `<svg xmlns="http://www.w3.org/2000/svg" class="psvg m2mini" viewBox="${cara?'66 18 124 124':'40 14 176 456'}" aria-label="A Clara">${u?`<image href="${u}" width="256" height="480"/>`:''}</svg>`}
 /* ecrã «O meu boneco» da Clara */
@@ -8666,14 +8704,7 @@ async function wkLay(p,cor,base){const k=p+'|'+(cor||'');if(WK.lay[k])return WK.
     for(let i=0;i<a.length;i+=4){if(!a[i+3])continue;const s=(.299*a[i]+.587*a[i+1]+.114*a[i+2])/lb;for(let c=0;c<3;c++){let v=T[c]*s;if(s>1)v=T[c]+(255-T[c])*Math.min(.3,(s-1)*.2);a[i+c]=v<0?0:v>255?255:v}}x.putImageData(d,0,0)}
   return WK.lay[k]=cv}
 /* conjunto de peças de uma vista */
-async function wkSet(ch,v,c){const T=(p,peca,base)=>wkLay(p,peca?c[peca]:null,base),rig=WK_RIG[ch+v],o={ch,v,n:rig.length};
-  if(ch==='m'){o.skin=await T(`w/m${v}-pele-sb`,'pele',M2.cor.pele);o.bra=await Promise.all(rig.map((_,i)=>T(`w/m${v}-braco${i}`,'pele',M2.cor.pele)));
-    o.rosto=v==='b'?null:await T(`m2/${v}-rosto`);o.sapatos=await T(`m2/${v}-sapatos`,'sapatos',M2.cor.sapatos);o.calcas=await T(`w/m${v}-calcas`,'calcas',M2.cor.calcas);
-    o.polo=await T(`w/m${v}-polo`,'polo',M2.cor.polo);o.cap=await T(`w/m${v}-polo-cap`,'polo',M2.cor.polo);o.relogio=c.relogio?await T(`m2/${v}-relogio`):null;o.hair=await T(`m2/${v}-cabelo`,'cabelo',M2.cor.cabelo)}
-  else{o.skin=await T(`w/c${v}-corpo-sb`);o.bra=await Promise.all(rig.map((_,i)=>T(`w/c${v}-braco${i}`)));o.sapatos=await T(`c2/${v}-sapatos`);o.calcas=await T(`w/c${v}-calcas`);
-    o.polo=await T(`w/c${v}-${c.top}`);o.cap=await T(`w/c${v}-${c.top}-cap`);o.hairB=await wkLay(`c2/${v}-cabtras`,c.hair||'',null);o.hair=await wkLay(`c2/${v}-cabfrente`,c.hair||'',null)}
-  /* pivô da anca: o meio das calças à altura da anca */
-  const sy=WK.SY[ch],d=o.calcas.getContext('2d').getImageData(0,sy,256,1).data;let a=-1,b=-1;for(let i=0;i<256;i++)if(d[i*4+3]>127){if(a<0)a=i;b=i}o.hx=a<0?128:(a+b)/2;return o}
+/* wkSet: ver o bloco «O meu boneco» mais abaixo */
 /* um quadro: fase ph (0..1) e amplitude k (0 = em pé, 1 = a andar) */
 function wkQuadro(o,ph,k){const ch=o.ch,v=o.v,SY=WK.SY[ch],PE=WK.PE,rig=WK_RIG[ch+v],cv=document.createElement('canvas');cv.width=256;cv.height=480;const x=cv.getContext('2d');
   const prof=v==='l'||v==='r',dir=v==='l'?-1:1;
@@ -8690,12 +8721,12 @@ function wkQuadro(o,ph,k){const ch=o.ch,v=o.v,SY=WK.SY[ch],PE=WK.PE,rig=WK_RIG[c
     if(prof){const L=PE-SY,th=Math.asin(Math.max(-.95,Math.min(.95,px/L))),rot=-dir*th,hx=o.hx,dy=PE-SY,y2=SY+0*Math.sin(rot)+dy*Math.cos(rot),ty=PE-lift-y2;
       c.beginPath();c.rect(0,SY-14,256,480-SY+14);c.clip();c.translate(0,ty);c.translate(hx,SY);c.rotate(rot);c.translate(-hx,-SY)}
     else{const y0=lift-(v==='f'?1:-1)*3*(px/WK.STEP);c.beginPath();if(lado_<0)c.rect(0,SY-14,o.hx,480-SY+14);else c.rect(o.hx,SY-14,256-o.hx,480-SY+14);c.clip();c.translate(0,-y0)}
-    c.save();c.beginPath();c.rect(0,SY-14,256,480);c.clip();if(o.skin)c.drawImage(o.skin,0,0);c.restore();if(ch==='m'){c.drawImage(o.sapatos,0,0);c.drawImage(o.calcas,0,0)}else{c.drawImage(o.calcas,0,0);c.drawImage(o.sapatos,0,0)}c.restore();
+    c.save();c.beginPath();c.rect(0,SY-14,256,480);c.clip();if(o.skin)c.drawImage(o.skin,0,0);c.restore();const cw=o.saia?null:o.calcas;if(ch==='m'){c.drawImage(o.sapatos,0,0);if(cw)c.drawImage(cw,0,0)}else{if(cw)c.drawImage(cw,0,0);c.drawImage(o.sapatos,0,0)}c.restore();
     if(far){c.globalCompositeOperation='source-atop';c.fillStyle='rgba(110,70,40,.12)';c.fillRect(0,0,256,480);x.drawImage(tmp,0,0)}};
   if(prof){x.save();x.translate(0,bob);clip(()=>dr(o.calcas),0,SY-10,256,SY+34);x.restore();perna(pB,1,true);perna(pA,1,false)}else{perna(pA,-1,false);perna(pB,1,false)}
   /* tronco */
   x.save();x.translate(0,bob);
-  clip(()=>{dr(o.skin);dr(o.rosto);dr(o.calcas)},0,0,256,prof?SY:SY+12);
+  clip(()=>{dr(o.skin);dr(o.rosto);if(!o.saia)dr(o.calcas)},0,0,256,prof?SY:SY+12);if(o.saia)dr(o.calcas);
   dr(o.polo);
   /* braços */
   o.bra.forEach((b,i)=>{const [px,py,top,bot,x0,x1]=rig[i];let rot=0,sy=1;
@@ -8725,12 +8756,190 @@ function wkGet(ch,v,c,name){const key=ch+v+JSON.stringify(c);const r=WK.cache[ke
 /* prepara as quatro vistas dos dois, uma vez por conjunto de cores */
 function wkWarm(){const t=M2.ver+'.'+C2.ver;if(WK.w===t)return;WK.w=t;for(const ch of ['m','c'])for(const v of ['f','l','b','r'])wkGet(ch,v,wkCfg(ch),'s')}
 /* a configuração de cada personagem, pronta a usar */
-function wkCfg(ch){if(ch==='m'){if(!M2.c)m2Poll();return M2.c}return {top:C2.top,hair:C2.hair}}
+function wkCfg(ch){return bxCfg(ch)}
 /* quadro a mostrar no quarto: devolve o endereço da imagem, ou '' se ainda não está pronto */
 function wkFrame(a){const ch=a.pid==='p0'?'m':'c',v=(a.key||'')[3];if(!v)return '';const S=a._wk||(a._wk={k:0,t:0,ph:0}),now=performance.now(),tgt=a.walk?1:0;
   if(a.walk)S.ph=a.ph;if(now-S.t>75){S.t=now;if(S.k<tgt)S.k=Math.min(tgt,S.k+.5);else if(S.k>tgt)S.k=Math.max(tgt,S.k-.5)}
   const c=wkCfg(ch),li=S.k===0?0:S.k===.5?1:2,fi=Math.floor((((S.ph%1)+1)%1)*WK.N)%WK.N;
   return wkGet(ch,v,c,li===0?'s':li+'.'+fi)}
+
+/* ---------- «O meu boneco» do Miguel e da Clara: peças, cores e o conjunto guardado ----------
+   As peças novas estão em avatares/p/ (feitas por prototipo-2d/pecas/*.py), na mesma tela (256×480) e com as mesmas âncoras das vistas atuais.
+   O mesmo conjunto serve a pré-visualização, as vistas em pé, a caminhada, as poses e a secretária: tudo passa por wkSet.
+   Guarda-se nas chaves de sempre (Miguel: «m2», Clara: «c2»), com os campos antigos, para as escolhas anteriores continuarem a valer. */
+const BX={raw:{},cfg:{},cache:{},pend:{},ord:[],ver:0,onb:null};
+/* cor média de cada peça de origem (a pintura segue a luz de cada píxel em relação a esta cor) */
+const BX_BASE={m:{pele:[218,143,88],cab:[58,31,15],polo:[76,46,29],calcas:[237,221,204],sapatos:[230,219,207]},
+  c:{pele:[209,137,91],cab:[63,36,21],polo:[129,124,88],tshirt:[64,111,115],calcas:[233,217,201],sapatos:[226,214,200]}};
+/* catálogo: nomes e identificadores do boneco antigo (para as peças com cadeado e as escolhas guardadas continuarem a bater certo) */
+const BX_CAT={
+  m:{hs:[[5,'Caracóis'],[10,'Rapado'],[3,'Afro'],[1,'Comprido'],[13,'Ondulado']],
+     top:[['polo','Polo'],['','Camisola'],['cava','Cavas'],['vasco','✠ Vasco da Gama']],
+     leg:[['calcas','Direitas'],['calcoes','Calções'],['bermuda','Bermudas']],
+     sapt:[['sapatilhas','Sapatilhas'],['botas','Botas'],['chinelos','Chinelos']],
+     cara:[['stache','Bigode'],['beard','Barba'],['blush','Bochechas']],
+     ac:[['watch','⌚ Relógio'],['pulseira','📿 Pulseiras'],['glasses','👓 Óculos'],['sun','🕶️ Óculos de sol'],['necklace','📿 Fio'],['gorro','🧶 Gorro'],['boina','🎨 Boina'],['hat','👒 Chapéu de palha'],['phones','🎧 Auscultadores']]},
+  c:{hs:[[6,'Caracóis longos'],[12,'Chanel'],[3,'Afro'],[0,'Curto']],
+     top:[['polo','Polo'],['tshirt','T-shirt'],['','Camisola'],['cava','Alças'],['vasco','✠ Vasco da Gama']],
+     leg:[['calcas','Direitas'],['calcoes','Calções'],['bermuda','Bermudas']],
+     sapt:[['sapatilhas','Sapatilhas'],['botas','Botas'],['chinelos','Chinelos']],
+     cara:[],
+     ac:[['argolas','⭕ Argolas'],['earr','✨ Brincos'],['tiara','🎀 Bandolete'],['watch','⌚ Relógio'],['pulseira','📿 Pulseiras'],['glasses','👓 Óculos'],['sun','🕶️ Óculos de sol'],['necklace','📿 Colar'],['pearls','🦪 Colar de pérolas'],['gorro','🧶 Gorro'],['boina','🎨 Boina'],['hat','👒 Chapéu de palha'],['phones','🎧 Auscultadores']]}};
+/* onde cada acessório se desenha: r = cara, t = por cima da camisola, p = pulsos, h = cabeça (por cima do cabelo) */
+const BX_SLOT={glasses:'r',sun:'r',necklace:'t',pearls:'t',watch:'p',pulseira:'p',earr:'h',argolas:'h',phones:'h',tiara:'h',gorro:'h',boina:'h',hat:'h'};
+const BX_ACDEF={watch:'#3a2418',pulseira:'#d6aa50',glasses:'#3a3836',sun:'#1c1c1e',necklace:'#d6aa50',pearls:'#eddccc',earr:'#d6aa50',argolas:'#d6aa50',tiara:'#7a1f2b',gorro:'#c0392b',boina:'#24476b',hat:'#d8b06a',phones:'#22313f'};
+const BX_JOIA=['watch','pulseira','necklace','pearls','earr','argolas','glasses','sun'];
+/* de que desenho vem cada penteado (para a cor média) */
+const BX_CABSRC={5:'m',10:'m',3:'m',0:'m',1:'c',13:'c',12:'c',6:'c'};
+/* paletas: por família, cada cor com nome; dentro de cada família vão das mais claras para as mais escuras */
+const BX_PELE=[['Tons de pele',[['#f6dcc6','Porcelana'],['#f1cfae','Marfim'],['#e8b48f','Areia'],['#d9a27a','Mel'],['#da8f58','Caramelo'],['#c98e62','Canela'],['#a8714a','Avelã'],['#7a4a2c','Castanho'],['#5a3520','Cacau'],['#3d2416','Ébano']]]];
+const BX_CAB=[['Pretos e castanhos',[['#1c1410','Preto'],['#3a1e0f','Castanho-escuro'],['#6b3f1f','Castanho'],['#a8692e','Castanho-claro']]],
+  ['Loiros',[['#c58a4a','Loiro-escuro'],['#d8b06a','Loiro'],['#efd79a','Loiro-claro'],['#f2e6c4','Platinado']]],
+  ['Ruivos',[['#d9542a','Acobreado'],['#b5322e','Ruivo'],['#8a2c2c','Vinho']]],
+  ['Grisalhos',[['#c9c2b8','Prateado'],['#9a9a9a','Cinzento']]],
+  ['Fantasia',[['#f08aa8','Rosa'],['#b43a8a','Magenta'],['#b8a0e8','Lilás'],['#7a46b0','Roxo'],['#3a6ab0','Azul'],['#2fa8c8','Turquesa'],['#7cc47a','Verde-claro'],['#2f7d55','Verde']]]];
+const BX_OLHO=[['Castanhos',[['#2a170c','Castanho-escuro'],['#5a3418','Castanho'],['#8a5a24','Avelã'],['#b88a2c','Âmbar']]],['Verdes',[['#3f7a3a','Verde'],['#2f7a74','Verde-azulado']]],
+  ['Azuis',[['#2f6ab8','Azul'],['#6aa6d8','Azul-claro']]],['Outros',[['#7a828a','Cinzento'],['#7a46b0','Violeta']]]];
+const BX_ROUPA=[['Neutros',[['#eddccc','Creme'],['#b8aa94','Areia'],['#7a7068','Pedra'],['#3a3836','Grafite'],['#1c1c1e','Preto']]],
+  ['Castanhos',[['#d8b06a','Palha'],['#b89a6a','Camelo'],['#c47a5a','Terracota'],['#6b4a32','Chocolate'],['#4c2e1c','Castanho'],['#3a2418','Café']]],
+  ['Vermelhos e rosas',[['#f4c6cc','Rosa-claro'],['#e58a8a','Rosa-velho'],['#f06aa8','Rosa'],['#d93a6a','Framboesa'],['#c0392b','Vermelho'],['#8a1f4a','Ameixa'],['#7a1f2b','Bordô']]],
+  ['Laranjas e amarelos',[['#f7e3a0','Baunilha'],['#ffd23f','Amarelo'],['#f2a93b','Âmbar'],['#e9b8a0','Pêssego'],['#e8742c','Laranja'],['#e94e3c','Coral'],['#c9962c','Mostarda']]],
+  ['Verdes',[['#d8e8c8','Verde-água'],['#8fb8a8','Sálvia'],['#7ac0a0','Menta'],['#59c97e','Verde'],['#817c58','Oliva'],['#8a8a2c','Azeitona'],['#2f7d55','Verde-garrafa'],['#3b5a3a','Musgo'],['#1f5c4a','Verde-escuro']]],
+  ['Azuis',[['#cfe3f1','Azul-céu'],['#9fc4d8','Azul-claro'],['#2ec4b6','Turquesa'],['#3fa7d6','Azul'],['#5a7a9a','Azul-aço'],['#406f73','Petróleo'],['#24476b','Azul-marinho'],['#22313f','Azul-noite']]],
+  ['Roxos',[['#c8b6e2','Lavanda'],['#b05bd6','Lilás'],['#a86a7a','Malva'],['#6b4a8a','Roxo'],['#5a3a6a','Beringela']]]];
+const BX_METAIS=[['Metais',[['#e8d9a8','Ouro-claro'],['#d6aa50','Ouro'],['#c9c6c0','Prata'],['#d9a08a','Ouro-rosa'],['#b07a48','Bronze']]]];
+const bxHex=v=>{v=String(v||'').toLowerCase();return /^#[0-9a-f]{6}$/.test(v)?v:''};
+const bxRgbHex=c=>'#'+c.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');
+/* lê um conjunto guardado: o que não existe volta ao de origem; as cores aceitam qualquer valor (também as das paletas antigas) */
+function bxNorm(ch,raw){let o={};try{o=raw?JSON.parse(raw)||{}:{}}catch(e){}if(!o||typeof o!=='object')o={};const C=BX_CAT[ch],tem=(l,v)=>l.some(x=>x[0]===v),s={};
+  for(const k of ['skin','hair','eye','shirt','pants','shoe'])s[k]=bxHex(o[k]);
+  if(ch==='m')for(const k of ['skin','hair','shirt','pants','shoe'])if(s[k]===M2.DEF[k])s[k]='';
+  s.hs=o.hs!=null&&o.hs!==''&&tem(C.hs,+o.hs)?+o.hs:C.hs[0][0];
+  s.top=typeof o.top==='string'&&tem(C.top,o.top)?o.top:'polo';
+  s.leg=tem(C.leg,o.leg)?o.leg:'calcas';s.sapt=tem(C.sapt,o.sapt)?o.sapt:'sapatilhas';
+  let acc=Array.isArray(o.acc)?o.acc.slice():String(o.acc||'').split(' ');acc=acc.filter(a=>tem(C.ac,a));
+  /* o relógio do Miguel vinha no campo «watch» (com relógio por defeito) */
+  if(ch==='m'&&!Array.isArray(o.acc)&&o.watch!==false&&!acc.includes('watch'))acc.unshift('watch');
+  s.acc=[...new Set(acc)];s.ac={};const ac=o.ac&&typeof o.ac==='object'?o.ac:{};for(const a of s.acc)if(bxHex(ac[a]))s.ac[a]=bxHex(ac[a]);
+  s.cara=(Array.isArray(o.cara)?o.cara:[]).filter(a=>tem(C.cara,a));return s}
+function bxCfg(ch){if(ch==='m'&&!M2.asked)m2Poll();if(ch==='c'&&!C2.asked)c2Poll();const pid=ch==='m'?'p0':'p1';let r='';try{r=((profGet(pid).st||{})[ch==='m'?'m2':'c2'])||''}catch(e){}
+  if(BX.raw[ch]!==r||!BX.cfg[ch]){BX.raw[ch]=r;BX.cfg[ch]=bxNorm(ch,r)}return BX.cfg[ch]}
+/* só cores e o relógio de origem: o Miguel pode usar os braços articulados antigos */
+function bxSimples(ch){const c=bxCfg(ch);return c.hs===5&&c.top==='polo'&&c.leg==='calcas'&&c.sapt==='sapatilhas'&&!c.eye&&!c.cara.length&&c.acc.every(a=>a==='watch')&&!c.ac.watch}
+const bxCv=()=>{const c=document.createElement('canvas');c.width=256;c.height=480;return c};
+function bxJunta(...l){const c=bxCv(),x=c.getContext('2d');for(const i of l)if(i)x.drawImage(i,0,0);return c}
+/* pinta só onde a máscara tem desenho (nos olhos: só a íris; a pupila e o brilho ficam iguais) */
+async function bxMasc(p,mk,cor){const k=p+'|m|'+mk+'|'+cor;if(WK.lay[k])return WK.lay[k];const im=await wkLay(p,null,null),m=await wkImg(mk),c=bxCv(),x=c.getContext('2d');x.drawImage(im,0,0);
+  const mc=bxCv(),mx=mc.getContext('2d');mx.drawImage(m,0,0);const d=x.getImageData(0,0,256,480),a=d.data,md=mx.getImageData(0,0,256,480).data;let s=0,n=0;
+  for(let i=0;i<a.length;i+=4)if(md[i+3]>100&&a[i+3]){s+=.299*a[i]+.587*a[i+1]+.114*a[i+2];n++}const lb=n?s/n:100,T=m2Rgb(cor);
+  for(let i=0;i<a.length;i+=4){if(md[i+3]<=100||!a[i+3])continue;const q=(.299*a[i]+.587*a[i+1]+.114*a[i+2])/lb;for(let j=0;j<3;j++){let v=T[j]*q;if(q>1)v=T[j]+(255-T[j])*Math.min(.3,(q-1)*.2);a[i+j]=v<0?0:v>255?255:v}}
+  x.putImageData(d,0,0);return WK.lay[k]=c}
+/* conjunto de peças de uma vista, já pintadas: pele, braços, cara, calças, sapatos, camisola, manga, cabelo e acessórios */
+async function wkSet(ch,v,c){if(!c||c.hs===undefined)c=bxCfg(ch);
+  const B=BX_BASE[ch],P=ch+v,T=(p,cor,base)=>wkLay(p,cor||null,cor?base:null),rig=WK_RIG[P],o={ch,v,n:rig.length},CIN=[128,128,128],acc=c.acc||[],AC=c.ac||{},cara=c.cara||[];
+  /* o corpo inteiro (pernas, tronco, pés, crânio) só é preciso quando se veem: calções, cavas, chinelos, botas, outro penteado */
+  const full=ch==='m'&&(c.leg!=='calcas'||c.top==='cava'||c.sapt!=='sapatilhas'||c.hs!==5);
+  o.skin=await T(ch==='m'?(full?`p/m${v}-corpo-sb`:`w/m${v}-pele-sb`):`w/c${v}-corpo-sb`,c.skin,B.pele);
+  let bra=await Promise.all(rig.map((_,i)=>T(`w/${P}-braco${i}`,c.skin,B.pele)));
+  /* cara: olhos (só a íris muda), bigode, barba, bochechas e óculos */
+  if(v!=='b'){const src=ch==='m'?`m2/${v}-rosto`:`p/c${v}-rosto`,l=[c.eye?await bxMasc(src,`p/${P}-iris`,c.eye):await T(src)];
+    if(ch==='m'){if(cara.includes('blush'))l.push(await T(`p/m${v}-bochechas`));if(cara.includes('beard'))l.push(await T(`p/m${v}-barba`,c.hair,[58,31,15]));if(cara.includes('stache'))l.push(await T(`p/m${v}-bigode`,c.hair,[58,31,15]))}
+    for(const a of acc)if(BX_SLOT[a]==='r')l.push(await T(`p/${P}-${a}-c`,AC[a]||BX_ACDEF[a],CIN),await T(`p/${P}-${a}-x`));
+    o.rosto=bxJunta(...l)}else o.rosto=null;
+  /* calças, calções ou saia; sapatilhas, botas ou chinelos */
+  const saia=c.leg==='saia'||c.leg==='minissaia',legB=saia?[237,221,204]:B.calcas;
+  o.calcas=await T(c.leg==='calcas'?`w/${P}-calcas`:`p/${P}-${c.leg}`,c.pants,legB);o.saia=saia;
+  o.sapatos=await T(c.sapt==='sapatilhas'?`${ch==='m'?'m2':'c2'}/${v}-sapatos`:`p/${P}-${c.sapt}`,c.shoe,c.sapt==='sapatilhas'?B.sapatos:[230,219,207]);
+  /* as botas ficam por baixo das calças compridas e por cima dos calções e da pele (a ordem das pernas é diferente no Miguel e na Clara) */
+  if(c.sapt==='botas'){const sob=c.leg!=='calcas';if(ch==='m'&&sob){o.calcas=bxJunta(o.calcas,o.sapatos);o.sapatos=bxCv()}else if(ch==='c'&&!sob){o.calcas=bxJunta(o.sapatos,o.calcas);o.sapatos=bxCv()}}
+  /* camisola */
+  const tb=ch==='m'?'polo':(c.top==='polo'?'polo':'tshirt'),tB=ch==='m'?B.polo:B[tb],limpo=ch==='c'&&v==='b'&&c.hs!==6;let top,cap;
+  if(c.top==='vasco'){top=await T(`p/${P}-vasco`);cap=await T(`p/${P}-vasco-cap`)}
+  else if(c.top==='cava'){top=await T(`p/${P}-cava`,c.shirt,tB);cap=bxCv()}
+  else{top=await T(limpo?`p/cb-${tb}-limpo`:`w/${P}-${tb}`,c.shirt,tB);cap=await T(limpo?`p/cb-${tb}-cap-limpo`:`w/${P}-${tb}-cap`,c.shirt,tB)}
+  /* camisola de manga comprida: a manga inteira vai no braço e tapa a manga curta, sem tampa por cima (sem bainha a meio do braço) */
+  if(c.top===''&&cap){cap=bxCv();o.inteira=true}
+  const tl=[top];for(const a of acc)if(BX_SLOT[a]==='t')tl.push(await T(`p/${P}-${a}-c`,AC[a]||BX_ACDEF[a],CIN),await T(`p/${P}-${a}-x`));
+  o.polo=tl.length>1?bxJunta(...tl):top;o.cap=cap;
+  /* braços: manga comprida (camisola) e o que vai nos pulsos; o relógio de origem do Miguel fica igual */
+  const corM=c.shirt||bxRgbHex(tB),rel=c.relogio!==false;
+  o.bra=await Promise.all(bra.map(async(b,i)=>{const l=[b];if(c.top==='')l.push(await T(`p/${P}-manga${i}`,corM,CIN));
+    for(const a of acc){if(BX_SLOT[a]!=='p')continue;if(a==='watch'){if(!rel)continue;
+        if(ch==='m'&&!AC.watch){const [px,py,t0,bot,x0,x1]=rig[i],r=await T(`m2/${v}-relogio`),k=bxCv(),q=k.getContext('2d');q.beginPath();q.rect(x0-4,t0-2,x1-x0+9,bot-t0+9);q.clip();q.drawImage(r,0,0);l.push(k);continue}}
+      l.push(await T(`p/${P}-${a}${i}-c`,AC[a]||BX_ACDEF[a],CIN),await T(`p/${P}-${a}${i}-x`))}
+    return l.length>1?bxJunta(...l):b}));o.relogio=null;
+  /* cabelo e o que se põe na cabeça */
+  const dh=ch==='m'?5:6;
+  if(c.hs===dh){if(ch==='m'){o.hairB=null;o.hair=await T(`m2/${v}-cabelo`,c.hair,B.cab)}else{o.hairB=await T(`c2/${v}-cabtras`,c.hair,B.cab);o.hair=await T(`c2/${v}-cabfrente`,c.hair,B.cab)}}
+  else{const hb=BX_BASE[BX_CABSRC[c.hs]].cab;o.hairB=await T(`p/${P}-cab${c.hs}-t`,c.hair,hb);o.hair=await T(`p/${P}-cab${c.hs}-f`,c.hair,hb)}
+  const hl=[o.hair];for(const a of ['earr','argolas','phones','tiara','gorro','boina','hat'])if(acc.includes(a))hl.push(await T(`p/${P}-${a}-c`,AC[a]||BX_ACDEF[a],CIN),await T(`p/${P}-${a}-x`));
+  if(hl.length>1)o.hair=bxJunta(...hl);
+  /* pivô da anca: o meio das calças à altura da anca */
+  const sy=WK.SY[ch],d=o.calcas.getContext('2d').getImageData(0,sy,256,1).data;let a=-1,b=-1;for(let i=0;i<256;i++)if(d[i*4+3]>127){if(a<0)a=i;b=i}o.hx=a<0?128:(a+b)/2;return o}
+/* imagem de uma vista em pé com um conjunto (o guardado, ou o que se está a experimentar); o perfil direito do Miguel é o esquerdo ao espelho, sem o relógio */
+function bxUrl(ch,v,c){c=c||bxCfg(ch);const key=ch+v+JSON.stringify(c);if(BX.cache[key])return BX.cache[key];
+  if(!BX.pend[key]){BX.pend[key]=1;(async()=>{const mir=ch==='m'&&v==='r',o=await wkSet(ch,mir?'l':v,mir?{...c,relogio:false}:c),cv=wkQuadro(o,0,0);
+      if(!mir)return cv.toDataURL();const e=bxCv(),y=e.getContext('2d');y.translate(256,0);y.scale(-1,1);y.drawImage(cv,0,0);return e.toDataURL()})()
+    .then(u=>{BX.cache[key]=u;BX.ord.push(key);while(BX.ord.length>80){const k=BX.ord.shift();delete BX.cache[k];delete BX.pend[k]}BX.ver++;if(ch==='m'){M2.ver++;m2Refresh();if(M2.onb)M2.onb()}else{C2.ver++;if(C2.onb)C2.onb();try{document.querySelectorAll('[data-bn="p1"]').forEach(e=>{e.innerHTML=bnSvg('p1',+e.dataset.m,e.dataset.c)});if(myPid()==='p1')document.querySelectorAll('.bnmini').forEach(e=>{e.innerHTML=c2Mini(0)})}catch(x){}}if(BX.onb)BX.onb()})
+    .catch(e=>{console.warn(e);BX.pend[key]=0})}return ''}
+
+/* ---------- ecrã «O meu boneco» (Miguel e Clara) ---------- */
+const BX_ABAS=[['pele','✋','Pele'],['cabelo','💇','Cabelo'],['rosto','👀','Rosto'],['top','👕','Camisola'],['leg','👖','Calças'],['sapt','👟','Calçado'],['ac','🕶️','Acessórios']];
+function bxOpen(){if(!ME)return;const ch=myPid()==='p0'?'m':'c';if(ch==='m')m2Poll();else c2Poll();
+  L.bx={ch,p:JSON.parse(JSON.stringify(bxCfg(ch))),aba:'pele',v:'f',mud:0,last:''};L.bn=null;L.m2=null;L.c2=null;L.screen='boneco';render();scrollTo(0,0)}
+const bxFig=()=>{const B=L.bx,u=bxUrl(B.ch,B.v,B.p);if(u)B.last=u;BX.onb=()=>{const f=document.getElementById('bnfig');if(f&&L.bx)f.innerHTML=bxFig()};const s=u||B.last;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 480" aria-label="${B.ch==='m'?'O Miguel':'A Clara'}"${u?'':' style="opacity:.55"'}>${s?`<image href="${s}" width="256" height="480"/>`:''}</svg>`};
+const bxVistas=()=>[['f','Frente'],['l','Esquerda'],['b','Costas'],['r','Direita']].map(([v,n])=>`<button class="bnb ${L.bx.v===v?'on':''}" onclick="bxVista('${v}')">${n}</button>`).join('');
+const bxAbas=()=>BX_ABAS.map(([k,e,n])=>`<button class="${L.bx.aba===k?'on':''}" onclick="bxAba('${k}')"><b>${e}</b><span>${n}</span></button>`).join('');
+function bxNome(h){for(const P of [BX_PELE,BX_CAB,BX_OLHO,BX_METAIS,BX_ROUPA])for(const [,l] of P)for(const [x,n] of l)if(x===h)return n;return ''}
+const bxLum=h=>{const c=m2Rgb(h);return .299*c[0]+.587*c[1]+.114*c[2]};
+const bxPerto=(a,b)=>{const A=m2Rgb(a),Z=m2Rgb(b);return Math.abs(A[0]-Z[0])+Math.abs(A[1]-Z[1])+Math.abs(A[2]-Z[2])<30};
+/* cores de origem de cada peça (a amostra «Original») */
+function bxOrig(ch,p){if(ch==='m')return {skin:'#da8f58',hair:'#3a1e0f',eye:'#5a3418',shirt:'#4c2e1c',pants:'#eddccc',shoe:p.sapt==='sapatilhas'?'#e6dace':'#e6dbcf'};
+  return {skin:'#d1895b',hair:'#3f2415',eye:'#5a3418',shirt:p.top==='polo'?'#817c58':'#406f73',pants:p.leg==='saia'||p.leg==='minissaia'?'#eddccc':'#e9d9c9',shoe:p.sapt==='sapatilhas'?'#e2d6c8':'#e6dbcf'}}
+/* amostras agrupadas por família, das mais claras para as mais escuras; a escolhida fica marcada e o nome aparece no título */
+function bxCores(tit,fams,cur,orig,fn){const nome=cur?(bxNome(cur)||'Cor guardada'):'Original';
+  const sw=(hex,n,on,val)=>`<button class="bnc${on?' on':''}" style="background:${hex}" title="${n}" aria-label="${n}${on?' (escolhida)':''}" onclick="${fn}'${val}')"></button>`;
+  let h=`<div class="bnt">${tit}: <span class="bxsel">${nome}</span></div><div class="bxcores">`;const ex=[];
+  if(orig)ex.push(sw(orig,'Original',!cur,''));const todas=fams.flatMap(f=>f[1].map(x=>x[0]));if(cur&&!todas.includes(cur))ex.push(sw(cur,'Cor guardada',true,cur));
+  if(ex.length)h+=`<div class="bxfam"><span>${orig?'Original':'Atual'}</span><div class="bng cor">${ex.join('')}</div></div>`;
+  for(const [f,l] of fams){const q=l.filter(([x])=>!(orig&&bxPerto(x,orig))).sort((a,b)=>bxLum(b[0])-bxLum(a[0]));if(q.length)h+=`<div class="bxfam"><span>${f}</span><div class="bng cor">${q.map(([x,n])=>sw(x,n,cur===x,x)).join('')}</div></div>`}
+  return h+'</div>'}
+function bxModelos(tit,k,l){const p=L.bx.p;return `<div class="bnt">${tit}</div><div class="bng op">${l.map(([v,n])=>{const ab=pecaAberta(k+':'+v),on=String(p[k])===String(v);return `<button class="bnb ${on?'on':''}${ab?'':' tranca'}" onclick="bxSet('${k}','${v}')">${ab?'':'🔒 '}${n}</button>`}).join('')}</div>`}
+function bxOps(){const B=L.bx,p=B.p,ch=B.ch,C=BX_CAT[ch],O=bxOrig(ch,p);
+  if(B.aba==='pele')return bxCores('Cor da pele',BX_PELE,p.skin,O.skin,"bxCor('skin',");
+  if(B.aba==='cabelo')return bxModelos('Penteado','hs',C.hs)+bxCores('Cor do cabelo',BX_CAB,p.hair,O.hair,"bxCor('hair',");
+  if(B.aba==='rosto')return bxCores('Cor dos olhos',BX_OLHO,p.eye,O.eye,"bxCor('eye',")+(C.cara.length?`<div class="bnt">Pormenores</div><div class="bng op">${C.cara.map(([k,n])=>`<button class="bnb ${p.cara.includes(k)?'on':''}" onclick="bxCara('${k}')">${n}</button>`).join('')}</div>`+(p.cara.some(k=>k!=='blush')?'<p class="bxnota">A barba e o bigode têm a cor do cabelo.</p>':''):'<p class="bxnota">As pestanas e as bochechas já fazem parte do desenho da Clara.</p>');
+  if(B.aba==='top')return bxModelos('Modelo','top',C.top)+(p.top==='vasco'?'<p class="bxnota">A camisola do Vasco mantém as cores do clube: preta, com a faixa branca e a cruz vermelha.</p>':bxCores('Cor da camisola',BX_ROUPA,p.shirt,O.shirt,"bxCor('shirt',"));
+  if(B.aba==='leg')return bxModelos('Modelo','leg',C.leg)+bxCores(p.leg==='saia'||p.leg==='minissaia'?'Cor da saia':p.leg==='calcas'?'Cor das calças':'Cor dos calções',BX_ROUPA,p.pants,O.pants,"bxCor('pants',");
+  if(B.aba==='sapt')return bxModelos('Modelo','sapt',C.sapt)+bxCores('Cor do calçado',BX_ROUPA,p.shoe,O.shoe,"bxCor('shoe',");
+  return `<div class="bnt">Toca para pôr ou tirar</div>`+C.ac.map(([a,n])=>{const on=p.acc.includes(a),ab=pecaAberta('acc:'+a);
+    return `<div class="bxac${on?' on':''}"><button class="bnb ${on?'on':''}${ab?'':' tranca'}" onclick="bxAcc('${a}')">${ab?'':'🔒 '}${n}</button>${on?bxCores('Cor',BX_JOIA.includes(a)?[...BX_METAIS,...BX_ROUPA]:BX_ROUPA,p.ac[a]||'',ch==='m'&&a==='watch'?'#3a2418':BX_ACDEF[a],`bxAcCor('${a}',`):''}</div>`}).join('')}
+function bxScreen(){return `<div class="bn m2"><div class="bnpal"><button class="btn ghost sm" onclick="bxSair()">← Voltar</button>${BN_PRAIA}<div class="bnfig" id="bnfig">${bxFig()}</div><button class="btn ghost sm" onclick="bxRepor()">↺ Conjunto original</button></div>
+  <div class="m2vistas" id="m2vistas">${bxVistas()}</div><div class="bnabas" id="bnabas">${bxAbas()}</div><div class="bnops" id="bnops">${bxOps()}</div><button class="btn bnok" onclick="bxGuardar()">✓ Guardar o meu boneco</button></div>`}
+function bxDraw(topo){const f=document.getElementById('bnfig'),o=document.getElementById('bnops'),a=document.getElementById('bnabas'),v=document.getElementById('m2vistas');if(!f||!o||!a||!v)return render();const y=o.scrollTop;f.innerHTML=bxFig();o.innerHTML=bxOps();o.scrollTop=topo?0:y;a.innerHTML=bxAbas();v.innerHTML=bxVistas()}
+function bxAba(a){L.bx.aba=a;bxDraw(1)}
+function bxVista(v){L.bx.v=v;bxDraw()}
+/* peça com cadeado: fica a experimentar (diz como se abre); ao guardar volta ao que estava */
+function bxAviso(k){if(pecaAberta(k))return;const m=MISSOES.find(x=>x.id===MTRANCA[k]);toast(`🔒 Só a experimentar${m?`: ${m.d}`:''}`)}
+function bxSet(k,v){const p=L.bx.p;p[k]=k==='hs'?+v:v;bxAviso(k+':'+v);L.bx.mud=1;bxDraw()}
+function bxCor(k,v){L.bx.p[k]=v;L.bx.mud=1;bxDraw()}
+function bxCara(k){const p=L.bx.p;p.cara=p.cara.includes(k)?p.cara.filter(x=>x!==k):[...p.cara,k];L.bx.mud=1;bxDraw()}
+function bxAcc(a){const p=L.bx.p;if(p.acc.includes(a)){p.acc=p.acc.filter(x=>x!==a);delete p.ac[a]}
+  else{BN_NAO.filter(g=>g.includes(a)).forEach(g=>{p.acc=p.acc.filter(x=>x===a||!g.includes(x))});p.acc.push(a);bxAviso('acc:'+a)}
+  for(const k in p.ac)if(!p.acc.includes(k))delete p.ac[k];L.bx.mud=1;bxDraw()}
+function bxAcCor(a,v){const p=L.bx.p;if(v)p.ac[a]=v;else delete p.ac[a];L.bx.mud=1;bxDraw()}
+function bxRepor(){const B=L.bx;B.p=bxNorm(B.ch,'');B.mud=1;bxDraw()}
+/* cancelar mantém o que estava guardado */
+function bxSair(){L.bx=null;BX.onb=null;L.screen=null;render();scrollTo(0,0)}
+async function bxGuardar(){const B=L.bx;if(!B)return;const ch=B.ch,sv=bxCfg(ch),p=JSON.parse(JSON.stringify(B.p));let tr=0;
+  for(const k of ['hs','top','leg','sapt'])if(!pecaAberta(k+':'+p[k])&&String(p[k])!==String(sv[k])){p[k]=sv[k];tr=1}
+  const ac=p.acc.filter(a=>pecaAberta('acc:'+a)||sv.acc.includes(a));if(ac.length!==p.acc.length)tr=1;p.acc=ac;for(const a in p.ac)if(!ac.includes(a))delete p.ac[a];
+  const o={...p};if(ch==='m'){for(const k of ['skin','hair','shirt','pants','shoe'])o[k]=p[k]||M2.DEF[k];o.watch=p.acc.includes('watch')}
+  const key=ch==='m'?'m2':'c2';profSet(key,JSON.stringify(o));if(ch==='m')m2Poll();else c2Poll();B.mud=0;confetti(24);const w=myPid();L.bx=null;BX.onb=null;L.screen=null;render();scrollTo(0,0);
+  if(tr)toast('🔒 As peças com cadeado ficaram só na prova.');
+  if(!(db&&db.cloud)){toast('✨ Boneco guardado neste aparelho');return}clearTimeout(profAfter.t);try{await profFlush(w)}catch(e){}
+  if(pend(w).set[key]){toast('Sem ligação: o boneco ainda não ficou na tua conta. Vou tentar outra vez.');setTimeout(()=>profFlush(w),8000)}else toast('✨ Boneco guardado na tua conta!')}
 
 /* ---------- poses da Clara (sentada, cama, sofá, escrever, discos, dança) feitas com as camadas novas, com as cores do «Meu Boneco» ---------- */
 const PZ={SY:270,KY:368,PE:464,OX:32,cache:{},pend:{},ver:0,q:Promise.resolve()};
@@ -8796,7 +9005,7 @@ function pzTronco(x,o,{dy=0,lean=0,arms=[],noArms=false,semMangas=false,skinTo,c
   if(alto(0)||alto(1)){const t=document.createElement('canvas');t.width=256;t.height=480;const c=t.getContext('2d');c.drawImage(o.polo,0,0);c.globalCompositeOperation='destination-out';
     if(semMangas){c.drawImage(pzMascBraco(o,0),0,0);c.drawImage(pzMascBraco(o,1),0,0)}else o.bra.forEach((b,i)=>{if(alto(i)){const r=pzMangaR(o,i);c.fillRect(r[0],r[1],r[2],r[3])}});x.drawImage(t,0,0)}else x.drawImage(o.polo,0,0);
   if(!noArms&&!semMangas)o.bra.forEach((b,i)=>{const a=arms[i]||[0,0];pzBracoDobra(x,o,i,a[0],a[1]);
-    if(alto(i)){const r=pzMangaR(o,i),E=pzElbow(o,i);x.save();pzRot(E.px,E.py,a[0])(x);x.beginPath();x.rect(r[0],r[1],r[2],r[3]);x.clip();x.drawImage(o.polo,0,0);x.drawImage(o.cap,0,0);x.restore()}});
+    if(alto(i)){const r=pzMangaR(o,i),E=pzElbow(o,i);x.save();pzRot(E.px,E.py,a[0])(x);x.beginPath();x.rect(r[0],r[1],r[2],r[3]);x.clip();if(!o.inteira)x.drawImage(o.polo,0,0);x.drawImage(o.cap,0,0);x.restore()}});
   if(semMangas){if(o.cap)x.drawImage(pzCorta(o,pzCorta(o,o.cap,0,true),1,true),0,0)}else{x.save();if(!noArms){const rs=o.bra.map((b,i)=>alto(i)?pzMangaR(o,i):null).filter(Boolean);if(rs.length){x.beginPath();x.rect(0,0,256,480);rs.forEach(r=>x.rect(r[0],r[1],r[2],r[3]));x.clip('evenodd')}}x.drawImage(o.cap,0,0);x.restore()}
   x.restore()}
 function pzCabelo(x,o,dy,lean,which){const im=o[which];if(!im)return;x.save();x.translate(0,dy);if(lean)pzRot(o.hx,pzD(o).SY,lean)(x);x.drawImage(im,0,0);x.restore()}
@@ -8869,7 +9078,7 @@ PZ_POSES.rig=(o,P)=>{const {SY,PE}=pzD(o),cv=pzCv(),x=cv.getContext('2d');x.tran
   if(P.p==='ct')pzCabelo(x,o,0,0,'hairB');
   else if(P.p==='corpo'){for(const [x0,x1] of [[0,o.hx],[o.hx,256]])pzPerna(x,o,[x0,SY-14,x1,PE+12],()=>{});pzTronco(x,o,{semMangas:true})}
   else if(P.p==='cab')pzCabelo(x,o,0,0,'hair');
-  else{const i=P.p==='be'?0:1;x.drawImage(o.bra[i],0,0);x.drawImage(pzCorta(o,o.polo,i,false),0,0);if(o.cap)x.drawImage(pzCorta(o,o.cap,i,false),0,0)}
+  else{const i=P.p==='be'?0:1;x.drawImage(o.bra[i],0,0);if(!o.inteira){x.drawImage(pzCorta(o,o.polo,i,false),0,0);if(o.cap)x.drawImage(pzCorta(o,o.cap,i,false),0,0)}}
   return {cv,sx:0,sy:0}};
 PZ_POSES.disco=(o,P)=>{const r=PZ_POSES.em_pe(o,P);if(P.maoDisco){const [i,a,f]=P.maoDisco,p=pzMao(o,i,a,f),x=r.cv.getContext('2d');x.save();x.translate(PZ.OX,0);x.translate(p[0],p[1]);x.fillStyle='#17110d';x.beginPath();x.arc(0,-6,17,0,7);x.fill();x.fillStyle='#d8c9a8';x.beginPath();x.arc(0,-6,6,0,7);x.fill();x.fillStyle='#17110d';x.beginPath();x.arc(0,-6,2,0,7);x.fill();x.restore()}return r};
 
@@ -9457,22 +9666,24 @@ function gvDrawArm(a,g,o,u,lift){
     const esq=cl==='bl',w=M.x1-M.x0,xin=esq?M.x1:M.x0,k0=Math.min(1,Math.max(0,(Math.abs(ang)-60)/50)),kk=k0*k0*(3-2*k0),px0=(esq?M.x0:M.x1)+(esq?1:-1)*w*.35,px=px0+(xin-(esq?1:-1)*w*.3-px0)*kk,py=M.top+w*.3,r=ang*Math.PI/180,cs=Math.cos(r),sn=Math.sin(r);
     G.setAttribute('transform',`rotate(${ang.toFixed(1)} ${px.toFixed(1)} ${py.toFixed(1)})`);
     /* braço levantado: o topo da manga fica redondo (sem o canto de fora a espetar acima do ombro) */
-    {const alto=(esq?ang:-ang)>3,id='gvcap-'+g.dataset.k+'-'+cl;let cp=g.querySelector('clipPath[id^="gvcap-"][id$="-'+cl+'"]');
+    {const alto=(esq?ang:-ang)>3&&!g.querySelector('.bb[data-nu]'),id='gvcap-'+g.dataset.k+'-'+cl;let cp=g.querySelector('clipPath[id^="gvcap-"][id$="-'+cl+'"]');
       if(alto&&cp){if(cp.id!==id)cp.id=id;const yc=M.top+w*.4,[re,el]=cp.children;re.setAttribute('x',-50);re.setAttribute('y',yc);re.setAttribute('width',400);re.setAttribute('height',480);
         el.setAttribute('cx',(M.x0+M.x1)/2);el.setAttribute('cy',yc);el.setAttribute('rx',w/2+1);el.setAttribute('ry',w*.4+1);im.setAttribute('clip-path',`url(#${id})`)}else im.removeAttribute('clip-path')}
+    /* sem manga (cavas): não há tecido para redesenhar no ombro nem na axila */
+    if(g.querySelector('.bb[data-nu]')){P.setAttribute('d','');PO&&PO.setAttribute('d','');continue}
     /* axila: tecido entre o lado do tronco e o lado de dentro da manga, com uma curva funda por baixo */
     const R=(x,y)=>[px+(x-px)*cs-(y-py)*sn,py+(x-px)*sn+(y-py)*cs],sg=esq?1:-1,T=[xin+sg*3,M.top+3],Q=[xin+sg*3,M.top+M.len*.28],T2=R(xin-sg*5,M.top+3),Q2=R(xin-sg*5,M.top+M.len*.28),C=[(Q[0]+Q2[0])/2*.45+px*.55,(Q[1]+Q2[1])/2*.45+py*.55],f=v=>v.toFixed(1);
     /* braço levantado: a manga é redesenhada no ombro, com a curva do ombro por cima e a axila por baixo, para o braço sair do ombro sem fresta nem ponta */
     if((esq?ang:-ang)>95){const xo=esq?M.x0:M.x1,yS=M.top-1,E1=R(xo,M.top+w),E2=R(xo,M.top+2*w),dyE=E2[1]-E1[1],tt=Math.abs(dyE)>.01?(yS-E1[1])/dyE:0,X=[E1[0]+(E2[0]-E1[0])*tt,yS],
         dX=Math.hypot(X[0]-E1[0],X[1]-E1[1]),A=[xin+sg*14,yS+3],B=[xin+sg*2,M.top+w*1.05],D=E1,E=R(xin-sg*1,M.top+w*.95),K=dX<30?X:[(xin+E1[0])/2,Math.min(yS,E1[1])],Cb=[(E[0]+B[0])/2*.5+px*.5,(E[1]+B[1])/2*.5+py*.5];
-      const Y=gvOmbro(g.querySelector('.bb image.gcorpo').getAttribute('href'),M.col),ys=X0=>{const v=Y&&Y[Math.round(X0)];return v==null?yS+4:v},
+      const Y=gvOmbro(g.querySelector('.bb image.gcorpo').getAttribute('href'),M.col,Math.max(120,M.top-40)),ys=X0=>{const v=Y&&Y[Math.round(X0)];return v==null?yS+4:v},
         Cc=[xin+sg*1,ys(xin+sg*1)],A2=[xin+sg*12,ys(xin+sg*12)],Gp=R(xo,M.top+w*.4),dx0=Cc[0]-A2[0],dy0=Cc[1]-A2[1],nl=Math.hypot(dx0,dy0)||1,L2=Math.hypot(Gp[0]-Cc[0],Gp[1]-Cc[1])*.5,Cm=[Cc[0]+dx0/nl*L2,Cc[1]+dy0/nl*L2];if(!PO){P.setAttribute('d','');continue}const Ef=R(xo,M.top+w*1.4),Er=R(xo,M.top),ux=Cc[0]-A2[0],uy=Cc[1]-A2[1],vx=Er[0]-Ef[0],vy=Er[1]-Ef[1],den=ux*vy-uy*vx,tq=Math.abs(den)>1e-6?((Ef[0]-Cc[0])*vy-(Ef[1]-Cc[1])*vx)/den:-1,
         Kx=tq>0&&tq*Math.hypot(ux,uy)<40?[Cc[0]+ux*tq,Cc[1]+uy*tq]:[(Cc[0]+Ef[0])/2,Math.min(Cc[1],Ef[1])],Ei=R(xin-sg*1,M.top+w*1.4);
       PO.setAttribute('d',`M${f(A2[0])} ${f(A2[1]+3)}L${f(A2[0])} ${f(A2[1])}L${f(Cc[0])} ${f(Cc[1])}Q${f(Kx[0])} ${f(Kx[1])} ${f(Ef[0])} ${f(Ef[1])}L${f(Ei[0])} ${f(Ei[1])}L${f(E[0])} ${f(E[1])}Q${f(Cb[0])} ${f(Cb[1])} ${f(B[0])} ${f(B[1])}Z`);
       PO.setAttribute('fill',M.col);PO.setAttribute('stroke',M.col);PO.setAttribute('stroke-width','1.6');PO.setAttribute('stroke-linejoin','round');P.setAttribute('d','');continue}
     PO&&PO.setAttribute('d','');if((esq?ang:-ang)<0||Math.abs(ang)>95){P.setAttribute('d','');continue}
     /* braço aberto (dança): o ombro da camisola desce em curva até à manga, sem degrau entre o tronco e o braço */
-    let om='';if((esq?ang:-ang)>3){const Y=gvOmbro(g.querySelector('.bb image.gcorpo').getAttribute('href'),M.col),ys=X0=>{const v=Y&&Y[Math.round(X0)];return v==null?M.top:v},xo=esq?M.x0:M.x1,
+    let om='';if((esq?ang:-ang)>3){const Y=gvOmbro(g.querySelector('.bb image.gcorpo').getAttribute('href'),M.col,Math.max(120,M.top-40)),ys=X0=>{const v=Y&&Y[Math.round(X0)];return v==null?M.top:v},xo=esq?M.x0:M.x1,
         Cc=[xin+sg*1,ys(xin+sg*1)],A2=[xin+sg*10,ys(xin+sg*10)],K0=R(xo,M.top+w*.25),K=[K0[0],Math.max(K0[1],Cc[1]+1)],Eo=R(xo,M.top+w*.9),Ii=R(xin,M.top+w*.9);
       om=`M${f(A2[0])} ${f(A2[1]+1.5)}L${f(Cc[0])} ${f(Cc[1]+.5)}Q${f(K[0])} ${f(K[1])} ${f(Eo[0])} ${f(Eo[1])}L${f(Ii[0])} ${f(Ii[1])}L${f(T2[0])} ${f(T2[1])}L${f(T[0])} ${f(T[1])}Z`}
     P.setAttribute('d',`M${f(T[0])} ${f(T[1])}L${f(Q[0])} ${f(Q[1])}Q${f(C[0])} ${f(C[1])} ${f(Q2[0])} ${f(Q2[1])}L${f(T2[0])} ${f(T2[1])}Z`+om);
@@ -9603,7 +9814,7 @@ setInterval(bnFlut,600);
 </script>
 <script>/* aviso de versão nova: compara com o index.html publicado e oferece atualizar */
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;try{if(L.djm)djmPoll();if(L.bkm)bkmPoll();if(L.gar)garPoll();if(AR.on)arPoll();if(FAG.on)faPoll()}catch(e){}});
-const BUILD='1796649776';
+const BUILD='1796653473';
 (function(){let shown=0;async function chk(){if(shown||document.hidden)return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text(),m=t.match(/const BUILD='(\d+)'/);
  if(m&&m[1]!==BUILD){shown=1;const d=document.createElement('button');d.className='newver';d.textContent='✨ Há uma versão nova do jogo · tocar para atualizar';d.onclick=()=>location.reload();document.body.appendChild(d)}}catch(e){}}
  setTimeout(chk,4000);setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
