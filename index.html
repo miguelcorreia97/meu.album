@@ -5008,7 +5008,7 @@ function r3bed(id,c){const L0=id==='cm-dourada'?{sheet:'#fbf6ea',blk:'#f1e2b8',b
 RVM['a-sofa']=()=>{const C='#9b9891',D='#7f7c76',H='#b3b0a9',P=[];
   [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>P.push(R3R([a*78,10,b*34],[a*82,0,b*38],1.7,'#3a2a1a')));
   P.push(R3B(0,10,2,166,26,84,D,{soft:7,ao:1}),R3B(0,10,-34,166,76,18,D,{soft:9}));
-  [-1,1].forEach(a=>P.push(R3B(a*35,34,9,67,12,64,H,{soft:7,hl:.3,L:1}),R3B(a*35,38,-20,68,42,14,C,{soft:9,rx:-9,hl:.25,L:1}),R3B(a*82,10,2,22,52,86,C,{soft:9,fc:{top:H},L:2})));
+  [-1,1].forEach(a=>P.push(R3B(a*35,34,9,67,12,64,H,{soft:7,hl:.3,L:1,tag:'assento'}),R3B(a*35,38,-20,68,42,14,C,{soft:9,rx:-9,hl:.25,L:1}),R3B(a*82,10,2,22,52,86,C,{soft:9,fc:{top:H},L:2,grp:'braco'})));
   const chk=`<rect width="32" height="30" rx="7" fill="#efe6d6"/>`+[[2,8.5],[2,21.5],[9,2],[9,15],[16,8.5],[16,21.5],[23,2],[23,15]].map(([x,y])=>`<rect x="${x}" y="${y}" width="7" height="6.5" fill="#2f7d55"/>`).join('');
   [-1,1].forEach(a=>P.push(R3B(a*47,45,-12,31,30,9,'#efe6d6',{soft:7,rx:-14,rz:-a*8,L:3,dec:{front:{svg:chk,sw:32,sh:30},back:{svg:chk,sw:32,sh:30}}})));
   P.push(R3S(0,61,-10,16,16,7,'#141210',{rx:-14,L:4,gloss:.12,spot:{th:0,ph:.1,w:15,h:15,sw:16,sh:16,svg:`<circle cx="8" cy="8" r="7.6" fill="#fbf8f2"/><text x="8" y="11.6" text-anchor="middle" font-family="Anton,Impact" font-size="10" fill="#141210">8</text>`}}));
@@ -8506,7 +8506,7 @@ const RAS_NO=['aceno','cena','relax'];/* só os gestos de braços ficam com o de
 const gvAnim=a=>{if(!RPID[a.pid])return null;const s=a.sit||0,G=a.gest;if(s>.3&&a.pose==='lado'&&G==='tecla')return 'type-left|'+(a.dir==='r'?1:0);if(s>.3&&a.pose==='costas')return 'type-back|0';if(a.pose==='de'&&!(a.sit>0)&&!(a.cz>0)){if(G==='disco')return 'record-back|0';if(G==='danca'||(!G&&GE.musica&&!a.walk&&gvV(a)==='f'))return 'dance-front|0'}return null};
 const gvRas=a=>RPID[a.pid]&&(a.pose==='de'||((a.pose==='lado'||a.pose==='borda'||a.pose==='costas')&&!(a.sit>.3)))&&!RAS_NO.includes(a.gest);
 /* pose sentada com ilustração: nome do ficheiro ou null */
-const gvSit=a=>{if(!RPID[a.pid])return null;if(a.pose==='cruz')return 'bed';if(!(a.sit>.3)||a.gest==='tecla'||a.pose==='costas')return null;if(a.pose==='borda')return 'sofa';if(a.pose==='lado')return a.dir==='r'?'sofa-right':'sofa-left';return null};
+const gvSit=a=>{if(!RPID[a.pid])return null;if(a.pose==='cruz')return 'bed';if(!(a.sit>(a.sp&&a.sp.t==='sofa'?.02:.3))||a.gest==='tecla'||a.pose==='costas')return null;const sf=a.sp&&a.sp.t==='sofa'?(n=>{const m=RPID[a.pid]+'-'+n;pzUrl(m);return RSP[m]?n:null}):null;if(a.pose==='borda')return (sf&&sf('sofa2'))||'sofa';if(a.pose==='lado'){const n=a.dir==='r'?'sofa-right':'sofa-left';return (sf&&sf(n.replace('sofa','sofa2')))||n}return null};
 /* o Miguel: vista em pé (ou braços a mexer) mesmo quando a pose ainda não tem desenho próprio */
 const gvKeyM=a=>{const G=a.gest;
   if(a.pose==='de'&&!(a.sit>0)&&!(a.cz>0)){if(gvV(a)==='f'&&(G==='aceno'||G==='cena'||G==='danca'||(!G&&GE.musica&&!a.walk)))return 'Bp0f';if(gvLado(a)&&(G==='aceno'||G==='cena'))return 'Qp0'+a.dir}
@@ -8762,7 +8762,7 @@ const PZ_POSES={};
 const pzCv=()=>{const c=document.createElement('canvas');c.width=320;c.height=480;return c};
 const pzLayer=(x,fn)=>{x.save();fn();x.restore()};
 /* sentada de lado: coxa na horizontal, canela na vertical */
-PZ_POSES.lado=(o,P={})=>{const {SY,KY,PE}=pzD(o),th=KY-SY,dir=o.v==='l'?-1:1,cv=pzCv(),x=cv.getContext('2d'),A=pzAlarga(o,62,PE-(SY+th+34)),DY=th-A.add;
+PZ_POSES.lado=(o,P={})=>{const {SY,KY,PE}=pzD(o),th=KY-SY,dir=o.v==='l'?-1:1,cv=pzCv(),x=cv.getContext('2d'),A=pzAlarga(o,P.gh||62,PE-(SY+th+34)),DY=th-A.add;
   x.translate(PZ.OX,DY);pzCabelo(x,o,0,0,'hairB');
   const perna=far=>{const t=pzCv(),c=t.getContext('2d');c.translate(PZ.OX,DY);const a0=-dir*88,r=pzRad(a0);
     pzPernaDobra(c,o,0,256,{cx:o.hx,a0,a1:0,zona:13,al:A.al,pv:dir*20,r0:SY-10,hip:[o.hx+(far?dir*8:0),SY-10+(far?3:0)]});
@@ -8770,9 +8770,11 @@ PZ_POSES.lado=(o,P={})=>{const {SY,KY,PE}=pzD(o),th=KY-SY,dir=o.v==='l'?-1:1,cv=
     x.save();x.setTransform(1,0,0,1,0,0);x.drawImage(t,0,0);x.restore()};
   perna(true);perna(false);
   pzTronco(x,o,{arms:[[-dir*(P.a||20),-dir*(P.f||60)]]});pzCabelo(x,o,0,0,'hair');
-  return {cv,sx:o.hx+PZ.OX,sy:SY+DY+34,gy:464}};
+  /* no sofá o assento é o fundo real do rabo (medido no desenho), para a anca pousar na almofada sem flutuar */
+  let sy=SY+DY+34;if(P.gh){const sx=o.hx+PZ.OX,px=x.getImageData(0,0,cv.width,cv.height).data,W=cv.width;let lo=-1;for(const dx of [6,10,14])for(let y=sy-70;y<sy+20;y++)if(px[(y*W+Math.round(sx-dir*dx))*4+3]>60)lo=Math.max(lo,y);if(lo>0)sy=lo-2}
+  return {cv,sx:o.hx+PZ.OX,sy,gy:P.gh?dkFundo(cv):464,h0:(464-(sy-DY))*RSC}};
 /* sentada de frente (sofá): coxas encurtadas a vir para a câmara, canelas na vertical, joelho dobrado sem corte */
-PZ_POSES.frente=(o,P={})=>{const {SY,KY,PE}=pzD(o),k=.4,cv=pzCv(),x=cv.getContext('2d'),kn=SY+k*(KY-SY),A=pzAlarga(o,121,PE-(SY+(PE-(kn+(PE-KY)))+14)),DY=PE-(kn+(PE-KY))-A.add;
+PZ_POSES.frente=(o,P={})=>{const {SY,KY,PE}=pzD(o),k=.4,cv=pzCv(),x=cv.getContext('2d'),kn=SY+k*(KY-SY),A=pzAlarga(o,P.gh||121,PE-(SY+(PE-(kn+(PE-KY)))+14)),DY=PE-(kn+(PE-KY))-A.add;
   x.translate(PZ.OX,DY);pzCabelo(x,o,0,0,'hairB');
   for(const s of [-1,1]){const x0=s<0?0:o.hx,x1=s<0?o.hx:256,cx=o.hx+s*24;
     pzPernaDobra(x,o,x0,x1,{cx,a0:-s*9,a1:s*6,fc:k,fs:1,zona:10,al:A.al,hip:[cx,SY-14]});
@@ -8780,7 +8782,7 @@ PZ_POSES.frente=(o,P={})=>{const {SY,KY,PE}=pzD(o),k=.4,cv=pzCv(),x=cv.getContex
     const ky=SY-14+k*(KY-SY+14)+2;x.save();x.strokeStyle='rgba(110,82,58,.42)';x.lineWidth=2.4;x.lineCap='round';x.beginPath();x.moveTo(cx-17,ky-1);x.quadraticCurveTo(cx,ky+7,cx+17,ky-1);x.stroke();
     x.fillStyle='rgba(255,250,240,.16)';x.beginPath();x.ellipse(cx,ky-9,13,7,0,0,7);x.fill();x.restore()}
   pzTronco(x,o,{arms:[[P.a0||4,P.f0===undefined?-58:P.f0],[-(P.a1||4),P.f1===undefined?58:P.f1]]});pzCabelo(x,o,0,0,'hair');
-  return {cv,sx:o.hx+PZ.OX,sy:SY+DY+14,gy:464}};
+  return {cv,sx:o.hx+PZ.OX,sy:SY+DY+14,gy:P.gh?dkFundo(cv):464,h0:(464-(SY+14))*RSC}};
 /* sentada de costas (escrever): só se vê o rabo e as canelas por baixo */
 PZ_POSES.costas=(o,P={})=>{const {SY,KY,PE}=pzD(o),seat=SY+34,cv=pzCv(),x=cv.getContext('2d'),A=pzAlarga(o,96,PE-(seat+PE-(seat+(PE-KY)))-0),DY=PE-(seat+(PE-KY))-A.add;
   x.translate(PZ.OX,DY);pzCabelo(x,o,0,0,'hairB');
@@ -8828,7 +8830,9 @@ const PZN={
  'clara-type-left-01':['lado','l',{a:50,f:14}],'clara-type-left-02':['lado','l',{a:56,f:10}],'clara-type-left-03':['lado','l',{a:44,f:16}],
   'clara-type-back-01':['costas','b',{a0:-12,f0:-45,a1:12,f1:50}],'clara-type-back-02':['costas','b',{a0:-16,f0:-52,a1:10,f1:44}],'clara-type-back-03':['costas','b',{a0:-10,f0:-42,a1:16,f1:54}],
   'clara-bed':['cama','f',{}],'clara-bed-left':['cama','l',{}],'clara-bed-right':['cama','r',{}],
- 'clara-sofa':['frente','f',{}],'clara-sofa-left':['lado','l',{a:12,f:70}],'clara-sofa-right':['lado','r',{a:12,f:70}]};
+ 'clara-sofa':['frente','f',{}],'clara-sofa-left':['lado','l',{a:12,f:70}],'clara-sofa-right':['lado','r',{a:12,f:70}],
+  /* sofá: as mesmas poses, feitas à altura das almofadas (canelas do tamanho certo e a sola no chão) */
+  'clara-sofa2':['frente','f',{gh:154}],'clara-sofa2-left':['lado','l',{a:12,f:70,gh:115}],'clara-sofa2-right':['lado','r',{a:12,f:70,gh:115}]};
 /* o Miguel usa as mesmas poses (e as mesmas sequências) que a Clara */
 for(const n of Object.keys(PZN)){const m='miguel-'+n.slice(6);PZN[m]=PZN[n];RSP[m]=RSP[n]}
 async function pzBuild(n,c){const [pose,v0,P]=PZN[n],ch=n.startsWith('miguel')?'m':'c',mir=ch==='m'&&v0==='r',v=mir?'l':v0,cc=mir?{...c,relogio:false}:c,o0=await wkSet(ch,v,cc),o={...o0};
@@ -8839,7 +8843,7 @@ async function pzBuild(n,c){const [pose,v0,P]=PZN[n],ch=n.startsWith('miguel')?'
 /* imagem da pose; enquanto não está pronta fica vazia, nunca o desenho antigo */
 function pzUrl(n){const c=wkCfg(n.startsWith('miguel')?'m':'c');if(!c)return '';const key=n+JSON.stringify(c),r=PZ.cache[key];if(r)return r;
   if(!PZ.pend[key]){PZ.pend[key]=1;PZ.q=PZ.q.then(()=>pzBuild(n,c)).then(r=>{const m=r.meta;
-      RSP[n]=m.cama?[320,480,m.sx,m.sy,0,0,1]:m.gy?[320,480,m.sx,m.sy,m.sx,m.gy,1]:[320,480,0,0,160,464,1];
+      RSP[n]=m.cama?[320,480,m.sx,m.sy,0,0,1]:m.gy?[320,480,m.sx,m.sy,m.sx,m.gy,1,m.h0||0]:[320,480,0,0,160,464,1];
       for(const k in PZ.cache)if(k.startsWith(n+'{')&&k!==key)delete PZ.cache[k];PZ.cache[key]=r.url;PZ.ver++}).catch(()=>{PZ.pend[key]=0})}return ''}
 const RSX=n=>PZN[n]?pzUrl(n):RSU(n);
 function pzWarm(){const t=C2.ver+'.'+C2.raw+'.'+M2.ver;if(PZ.w===t)return;PZ.w=t;Object.keys(PZN).forEach(n=>pzUrl(n))}
@@ -9010,7 +9014,16 @@ function gvDrawDk(a,g,key,u,lift,now){const B=dkB(key),sp=a.sp,P=sp&&sp.dkp;
   a._rato=pl.fase==='rato'?rd:null;
   a._dkdbg={tg,res,lean:st.lean,mi,pl}}
 /* cadeira puxada para a secretária e rato a mexer: aplicados depois de medir o quarto (a medição usa sempre o sítio original) */
-function dkMoveis(svg){const A=GV.anc;if(!svg||!A)return;const want={};let rato=null;dkDiscoCena(svg);
+/* sofá de lado: o braço do sofá que fica entre quem vê e quem está sentado tapa-lhe as pernas (cópia só desse braço, por cima da pessoa) */
+function gvSofaTapa(svg){GV.A.forEach((a,k)=>{const g=svg.querySelector(':scope>.rgente[data-k="'+k+'"]');let o=svg.querySelector(':scope>.gvsofa[data-k="'+k+'"]');const sp=a.sp;
+  const on=g&&sp&&sp.t==='sofa'&&sp.pose==='lado'&&(a.sit||0)>0&&sp.el&&sp.el.isConnected;if(!on){if(o)o.remove();return}
+  if(!o||o._src!==sp.el||o._y!==sp.y){if(o)o.remove();const cp=sp.el.cloneNode(true);cp.removeAttribute('class');cp.removeAttribute('id');cp.removeAttribute('onclick');
+    const oa=[...sp.el.querySelectorAll('*')],ca=[...cp.querySelectorAll('*')],keep=new Set();
+    sp.el.querySelectorAll('g[data-grp="braco"]').forEach(b=>{if(gvBB(svg,b).y1>sp.y+2){keep.add(b);b.querySelectorAll('*').forEach(e=>keep.add(e));let p=b.parentNode;while(p&&p!==sp.el){keep.add(p);p=p.parentNode}}});
+    oa.forEach((e,i)=>{if(!keep.has(e)&&ca[i].parentNode)ca[i].remove()});
+    o=document.createElementNS('http://www.w3.org/2000/svg','g');o.setAttribute('class','gvsofa');o.setAttribute('data-k',k);o.setAttribute('pointer-events','none');o.appendChild(cp);o._src=sp.el;o._y=sp.y}
+  if(o.previousSibling!==g)svg.insertBefore(o,g.nextSibling)})}
+function dkMoveis(svg){const A=GV.anc;if(!svg||!A)return;const want={};let rato=null;dkDiscoCena(svg);gvSofaTapa(svg);
   GV.A.forEach(a=>{const sp=a.sp,P=sp&&sp.dkp;if(!P||!(a.sit>0)||!(a.pose==='lado'||a.pose==='costas'))return;const dx=a.x-sp.x,dy=a.y-sp.y;if(Math.abs(dx)+Math.abs(dy)>.05)want[sp.item]=[dx,dy];if(a._rato&&(a.dkp||0)>.99)rato=a._rato});
   svg.querySelectorAll(':scope>.ract-assento').forEach(el=>{const id=el.dataset.id,w=want[id];if(!el.hasAttribute('data-dkt0')&&!w)return;
     if(!el.hasAttribute('data-dkt0'))el.setAttribute('data-dkt0',el.getAttribute('transform')||'');const t0=el.getAttribute('data-dkt0');
@@ -9141,7 +9154,7 @@ function gvMeasure(svg,now){dkRepor(svg);const O=[],it=[],X={cama:null,seats:[],
     else if(k==='secretaria'&&fb){const rq=roomQ(),rk=((+(rq.rot||{})[id]||0)%4+4)%4,fl=!!(rq.flip||{})[id];{const tp=g.querySelector('polygon[data-tag="tampo"]'),kt=g.querySelector('polygon[data-tag="teclado"]'),rt=g.querySelector('polygon[data-tag="rato"]');X.desk={id,x0:fp.x0+6,x1:fp.x1-4,y1:fr,yc:fb.cy,top:bb.y0,el:g,use:gvUso(rk,fl),rot:rk,fl,q:tp&&gvQuad(svg,tp),kq:kt&&gvQuad(svg,kt),mq:rt&&gvQuad(svg,rt)};const Q=X.desk.q;if(Q)X.desk.H=fb.cy-(Q.nl[1]+Q.nr[1]+Q.fl[1]+Q.fr[1])/4}O.push({k,id,x0:fp.x0+4,x1:fp.x1-2,y0:wall,y1:fr+2})}
     else if((k==='movel'||k==='cabeceira')&&fb){if(k==='movel')X.movel={x0:bb.x0,x1:bb.x1,y1:fr};O.push({k,id,x0:bb.x0+4,x1:bb.x1-4,y0:wall-6,y1:fr+3})}
     else if(k==='assento'&&fb){const pufe=GV_PUFE.has(id),sofa=id==='a-sofa',r=((RIT[id]&&rotOk(id))?+((roomQ().rot||{})[id])||0:0)%4;
-      {const at=g.querySelector('polygon[data-tag="assento"]');X.seats.push({id,k:pufe?'pufe':sofa?'sofa':id==='a-azulejo'?'mesa':'cadeira',x0:bb.x0,x1:bb.x1,cx:fb.cx,cy:fb.cy+fb.ry*.35,rx:fb.rx,rot:r,el:g,fy:fb.cy,sq:at&&gvQuad(svg,at)})}
+      {const at=g.querySelector('polygon[data-tag="assento"]');X.seats.push({id,k:pufe?'pufe':sofa?'sofa':id==='a-azulejo'?'mesa':'cadeira',x0:bb.x0,x1:bb.x1,cx:fb.cx,cy:fb.cy+fb.ry*.35,rx:fb.rx,rot:r,el:g,fy:fb.cy,sq:at&&gvQuad(svg,at),sqs:sofa?[...g.querySelectorAll('polygon[data-tag="assento"]')].map(p=>gvQuad(svg,p)).filter(Boolean):null})}
       O.push({k,id,x0:fb.cx-fb.rx*.62,x1:fb.cx+fb.rx*.62,y0:fb.cy-fb.ry*.55,y1:fb.cy+fb.ry*.55,seat:id})}
     else if((k==='planta'||k==='extra'||k==='pet')&&k!=='pet'){const w=Math.min(bb.x1-bb.x0,40)/2,cx=(bb.x0+bb.x1)/2,y=fp?fr:bb.y1;if(bb.y1>372&&(bb.x1-bb.x0)<150)O.push({k,id,x0:cx-w*.8,x1:cx+w*.8,y0:y-14,y1:y})}
     else if(k==='leitor'){const r=svg.querySelector('#rleitor'),b=r?gvBB(svg,r):bb;X.leitor={x:(b.x0+b.x1)/2,y:b.y1}}});
@@ -9180,8 +9193,19 @@ function gvSpots(){const A=GV.anc,S=[];if(!A)return S;
       const kb=desk?gvTeclado(D,d):null,pcOk=!!kb&&(d==='l'||d==='r'?Math.abs(kb[0]-s.cx)<=36*GV_U*gvS(s.cy):true);
       const dkp=desk?gvDkSitio(D,s,d):null,base=dkp?[dkp.S[0],s.fy]:[s.cx,s.cy];
       S.push({key:'cad:'+id,t:'cadeira',x:base[0],y:base[1],ap,pose:d==='f'?'borda':d==='b'?'costas':'lado',dir:d,hh:d==='f'?30:33,pc:pcOk||!!dkp,dk:desk,kb,dkp,ent:d==='l'?'l':d==='r'?'r':d==='b'?'b':'l',item:id,el:s.el})}
-    else if(s.k==='sofa'){const w=s.x1-s.x0;for(let i=0;i<2;i++){const x=s.x0+w*(i?.68:.32);S.push({key:'sofa:'+i,t:'sofa',x,y:s.cy,ap:[x,Math.min(GV_Y1,s.cy+30)],pose:'borda',dir:'f',hh:28,ent:'b',item:id,el:s.el})}}});
+    else if(s.k==='sofa'){const L=gvSofaLugares(s);if(L){L.forEach((l,i)=>S.push({key:'sofa:'+i,t:'sofa',...l,item:id,el:s.el}));return}
+      const w=s.x1-s.x0;for(let i=0;i<2;i++){const x=s.x0+w*(i?.68:.32);S.push({key:'sofa:'+i,t:'sofa',x,y:s.cy,ap:[x,Math.min(GV_Y1,s.cy+30)],pose:'borda',dir:'f',hh:28,ent:'b',item:id,el:s.el})}}});
   return S}
+/* sofá: um lugar por almofada. A anca fica em cima da almofada (a altura vem do desenho do sofá) e os pés no chão à frente.
+   De frente: pés à frente do sofá. Rodado de lado: a pessoa fica de perfil, virada para a frente do sofá */
+function gvSofaLugares(s){const Q=(s.sqs||[]).filter((q,i,a)=>a.findIndex(r=>Math.abs(r.nl[0]-q.nl[0])+Math.abs(r.nl[1]-q.nl[1])<1)===i);if(!Q.length)return null;
+  const fl=!!((roomQ().flip||{})[s.id]),d0=['f','r','b','l'][s.rot%4],d=fl&&(d0==='l'||d0==='r')?(d0==='l'?'r':'l'):d0;if(d==='b')return null;
+  const C=q=>[(q.nl[0]+q.nr[0]+q.fl[0]+q.fr[0])/4,(q.nl[1]+q.nr[1]+q.fl[1]+q.fr[1])/4],my=Q.reduce((t,q)=>t+C(q)[1],0)/Q.length,hhOf=(y,top)=>Math.max(14,Math.min(44,(y-top)/(GV_U*gvS(y))));
+  if(d==='f')return Q.map(C).sort((a,b)=>a[0]-b[0]).map((c,i)=>{const q=Q.find(q=>C(q)[0]===c[0]),near=(q.nl[1]+q.nr[1])/2,far=(q.fl[1]+q.fr[1])/2,hip=near+(far-near)*.4,y=s.cy;
+    return {x:c[0],y,ap:[c[0],Math.min(GV_Y1,y+30)],pose:'borda',dir:'f',hh:hhOf(y,hip),ent:'b'}});
+  const sg=d==='l'?-1:1;return Q.map(C).sort((a,b)=>b[1]-a[1]).map(c=>{const q=Q.find(q=>C(q)[1]===c[1]),xs=[q.nl[0],q.nr[0],q.fl[0],q.fr[0]],hw=(Math.max(...xs)-Math.min(...xs))/2,x=c[0]+sg*hw*.25,y=s.fy+(c[1]-my);
+    const cs=[[x+sg*(hw+40),y+4],[x+sg*(hw+40),Math.min(GV_Y1,y+26)],[x,Math.min(GV_Y1,y+40)]],ap=cs.find(p=>gvLivre(p[0],p[1],s.id))||cs[0];
+    return {x,y,ap,st:[x+sg*hw*1.05,y],pose:'lado',dir:d,hh:hhOf(y,c[1]),ent:d}})}
 const gvR=(a,b)=>a+Math.random()*(b-a);
 const gvOcc=()=>{const o={};GV.A.forEach((a,k)=>{if(a.sp)o[a.sp.key]=k});return o};
 function gvLivreAlvo(a){for(let n=0;n<40;n++){const x=gvR(gvXL(430)+10,1030),y=gvR(392,488);if(gvLivre(x,y)&&Math.hypot(x-a.x,y-a.y)>140)return [x,y]}return null}
@@ -9192,6 +9216,7 @@ function gvSentar(a,k,sp,ms,extra){const o={...(extra||{})};
   /* regra da cama: ninguém anda nem fica de pé no colchão. Chega pelo chão, senta-se na beira com os pés no chão e só depois as pernas sobem (e descem antes de se levantar) */
   if(sp.t==='cama'&&sp.pose==='cruz'){const E=gvBorda(sp),pre=[{w:sp.ap},{w:sp.ed,direct:1},{turn:'f',ms:380},{sit:E,ms:900}];
     return [...pre,{hold:500,g:'sent',sp:E},{pernas:sp,sobe:1,ms:900},{hold:ms,g:'sent',sp,...o},{pernas:sp,sobe:0,ms:900},{up:800},{w:gvSaida(sp),direct:1}]}
+  if(sp.st)return [{w:sp.ap},{w:sp.st,direct:1},{turn:sp.dir,ms:380},{sit:sp,ms:800},{hold:ms,g:'sent',sp,...o},{up:700},{w:gvSaida(sp),direct:1}];
   if(sp.dkp)return [{w:sp.ap},{w:[sp.x,sp.y],direct:1},{turn:sp.dir,ms:380},{sit:sp,ms:800},{puxa:1,ms:1100},{hold:ms,g:'tecla',sp,...o},{puxa:0,ms:900},{up:700},{w:gvSaida(sp),direct:1}];
   return [{w:sp.ap},{w:[sp.x,sp.y],direct:1},{turn:sp.dir,ms:380},{sit:sp,ms:800},{hold:ms,g:sp.pc?'tecla':sp.t==='pufe'?'relax':'sent',sp,...o},{up:700},{w:gvSaida(sp),direct:1}]}
 function gvNext(a,k,now){const A=GV.anc;if(!A||L.edit||GV.pausa)return;const B=GV.A[1-k],dois=GV.A.length>1,oc=gvOcc(),sp=gvSpots().filter(s=>!(s.key in oc)||oc[s.key]===k);
@@ -9280,7 +9305,7 @@ function gvStep(a,k,now,dt){a.walk=0;a.gest=null;
   if(S.sit){const sp=S.sit,e=gvEase(Math.min(1,t/S.ms)),pvp=sp.pose==='lado'||sp.pose==='costas',cruz=sp.pose==='cruz';if(!a.s0)a.s0=[a.x,a.y,a.lift||0];a.sit=e;a.x=a.s0[0]+(sp.x-a.s0[0])*e;a.y=a.s0[1]+(sp.y-a.s0[1])*e;a.lift=a.s0[2]+((sp.lift||0)-a.s0[2])*e;
     if(pvp){a.pose=sp.pose;a.hh=sp.hh;a.pdir=sp.dir==='r'?1:-1;a.dropF=0;a.drop=0;a.leanF=sp.lean||0;a.lean=e*a.leanF}
     else if(cruz){a.cz=e;if(e>.5&&a.pose==='de'){a.pose='cruz';a.hh=0}a.dropF=0;a.drop=0;a.leanF=0;a.lean=0}
-    else{if(e>.45&&a.pose==='de'){a.pose=sp.pose;a.hh=sp.hh;a.pdir=sp.dir==='r'?1:-1}
+    else{if(e>(sp.t==='sofa'?.02:.45)&&a.pose==='de'){a.pose=sp.pose;a.hh=sp.hh;a.pdir=sp.dir==='r'?1:-1}
       a.dropF=(118-sp.hh)-82;a.leanF=-(sp.dir==='r'?1:-1)*(sp.lean||0);a.drop=e*a.dropF;a.lean=e*a.leanF}
     if(t>=S.ms){a.s0=null;a.sit=1;a.drop=a.dropF;a.lean=a.leanF;gvAvanca(a)}return}
   if(S.pernas){const sp=S.pernas,E=gvBorda(sp),e=gvEase(Math.min(1,t/S.ms)),f=S.sobe?e:1-e;
@@ -9290,7 +9315,7 @@ function gvStep(a,k,now,dt){a.walk=0;a.gest=null;
     if(t>=S.ms){a.sp=S.sobe?sp:E;gvAvanca(a)}return}
   /* puxar a cadeira para a secretária (ou afastá-la): a pessoa e a cadeira andam juntas e as mãos vão das coxas ao teclado */
   if(S.puxa!=null){const sp=a.sp,P=sp&&sp.dkp;if(!P){a.dkp=0;gvAvanca(a);return}const e=gvEase(Math.min(1,t/S.ms)),f=S.puxa?e:1-e;a.dkp=f;a.x=sp.x+(P.F[0]-sp.x)*f;a.y=sp.y+(P.F[1]-sp.y)*f;if(t>=S.ms)gvAvanca(a);return}
-  if(S.up){const e=1-gvEase(Math.min(1,t/S.up)),pvp=a.pose==='lado'||a.pose==='costas';a.sit=e;a.drop=e*(a.dropF||0);a.lean=e*(a.leanF||0);if(a.pose==='cruz')a.cz=e;if(e<.45&&a.pose!=='de'&&!pvp){a.pose='de';a.pdir=0;a.hh=0}
+  if(S.up){const e=1-gvEase(Math.min(1,t/S.up)),pvp=a.pose==='lado'||a.pose==='costas';if(a.sp&&a.sp.st){const P=a.sp,f=1-e;a.x=P.x+(P.st[0]-P.x)*f;a.y=P.y+(P.st[1]-P.y)*f}a.sit=e;a.drop=e*(a.dropF||0);a.lean=e*(a.leanF||0);if(a.pose==='cruz')a.cz=e;if(e<(a.sp&&a.sp.t==='sofa'?.02:.45)&&a.pose!=='de'&&!pvp){a.pose='de';a.pdir=0;a.hh=0}
     if(t>=S.up){a.sit=0;a.drop=0;a.lean=0;a.cz=0;if(a.pose!=='de'){a.pose='de';a.pdir=0;a.hh=0}if(!S.keep)a.sp=null;a.dir=S.dir||'f';a.trT=now;gvAvanca(a)}return}
   /* sobe para a cama (ou desce): o pé passa a estar à altura do colchão (lift) enquanto avança */
   if(S.climb){if(!a.c0)a.c0=[a.x,a.y,a.lift||0];const C=S.climb,e=gvEase(Math.min(1,t/S.ms));a.x=a.c0[0]+(C.x-a.c0[0])*e;a.y=a.c0[1]+(C.y-a.c0[1])*e;a.lift=a.c0[2]+(C.l-a.c0[2])*e;a.hop=Math.sin(Math.PI*e)*(C.hop||0);if(C.dir&&C.dir!==a.dir){a.dir=C.dir;a.trT=now}a.walk=1;a.ph+=dt*.85;a.zr=1;if(t>=S.ms){a.c0=null;a.hop=0;gvAvanca(a)}return}
@@ -9363,7 +9388,7 @@ function gvDraw(a,k,g,now){if(!g)return;
   if(r.fx!==0){r.fx=0;r.faces.forEach(f=>f.setAttribute('transform','translate(0 0)'))}
   if(r.cos!==false){r.cos=false;if(r.pb)r.pb.style.display='none';if(r.pbh)r.pbh.style.display='none'}}
 /* ilustração: ao andar sobe e desce um pouco e balança; os pés ficam sempre na linha do chão */
-function gvDrawSit(a,g,key,u,lift){const bed=key.endsWith('bed'),e=Math.min(1,Math.max(0,((a.sit||0)-.3)/.7)),ee=e*e*(3-2*e),hh=40+((a.hh||30)-40)*ee;
+function gvDrawSit(a,g,key,u,lift){const bed=key.endsWith('bed'),so=!!(a.sp&&a.sp.t==='sofa'),s0=so?.02:.3,e=Math.min(1,Math.max(0,((a.sit||0)-s0)/(1-s0))),ee=e*e*(3-2*e),d7=RSP[RPID[key.slice(1,3)]+'-'+key.slice(4)],h0=so&&d7&&d7[7]?d7[7]:40,hh=h0+((a.hh||30)-h0)*ee;
   g.setAttribute('transform',`translate(${a.x.toFixed(1)} ${(a.y-lift).toFixed(1)})`);
   g.querySelector('.gesc').setAttribute('transform',`scale(${u.toFixed(3)} ${u.toFixed(3)})`);g.querySelector('.gspr').setAttribute('transform','translate(-30 -118)');
   {const n=RPID[key.slice(1,3)]+'-'+key.slice(4),u2=RSX(n);if(u2)g.querySelectorAll('.gsl image').forEach(im=>{if(im.getAttribute('href')!==u2)im.setAttribute('href',u2)})}
@@ -9499,7 +9524,7 @@ setInterval(bnFlut,600);
 </script>
 <script>/* aviso de versão nova: compara com o index.html publicado e oferece atualizar */
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;try{if(L.djm)djmPoll();if(L.bkm)bkmPoll();if(L.gar)garPoll();if(AR.on)arPoll();if(FAG.on)faPoll()}catch(e){}});
-const BUILD='1796643610';
+const BUILD='1796644717';
 (function(){let shown=0;async function chk(){if(shown||document.hidden)return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text(),m=t.match(/const BUILD='(\d+)'/);
  if(m&&m[1]!==BUILD){shown=1;const d=document.createElement('button');d.className='newver';d.textContent='✨ Há uma versão nova do jogo · tocar para atualizar';d.onclick=()=>location.reload();document.body.appendChild(d)}}catch(e){}}
  setTimeout(chk,4000);setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
