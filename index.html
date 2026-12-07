@@ -2487,8 +2487,13 @@ body.rfull>#bnDefs#bnDefs{visibility:visible!important}
 .hmstar{opacity:0;animation:hcardIn .4s 1.8s ease-out forwards}
 .hmd,.hmdot,.hdust,.hblink,.hrec,.hlid,.hbil,.hbox,.hze,.hzr{transform-box:fill-box}
 .hlid{transform-box:view-box}
+.hdlg p{position:relative}.hghost{visibility:hidden}.hlive{position:absolute;inset:0}.htype{white-space:pre-wrap}.hcaret{display:inline-block;width:2px;height:1.05em;margin-left:2px;vertical-align:-2px;background:#f2a33a;animation:hcaret .8s steps(1) infinite}@keyframes hcaret{50%{opacity:0}}
+.hdlg.bil .hcaret{background:#f6e7c9}
+.talk-ze .hp-ze .hmouth,.talk-tonico .hp-tonico .hmouth{animation:htalk .17s ease-in-out infinite alternate}@keyframes htalk{from{transform:scaleY(.45)}to{transform:scaleY(1.5)}}
+.hwaving .hbr{animation:hwavearm2 .55s ease-in-out 6 alternate both}@keyframes hwavearm2{from{transform:rotate(-128deg)}to{transform:rotate(-158deg)}}
+.hch{transform-box:view-box}
 @media (max-height:720px){.hcard .hobj{display:none}.hcard p{margin:2px 0}.hmap{height:clamp(150px,calc(100svh - 515px),380px)}}
-@media (prefers-reduced-motion:reduce){.hcena *,.hmap *,.hcard,.hcard *,.hend *{animation:none!important}.hdot.on,.hstars i.on,.hres i.on,.hcard,.hface,.hw,.hmd,.hmdot,.hmstar,.hin,.hbil,.hbox{opacity:1!important;transform:none!important}.hnote,.hdust{opacity:0!important}.hbox .hrec{transform:none!important}.hbox .hlid{transform:rotate(-70deg)!important}.hnode.now::before{opacity:.8}.hbil2{transform:rotate(-3deg)!important}}
+@media (prefers-reduced-motion:reduce){.hcena *,.hmap *,.hcard,.hcard *,.hend *{animation:none!important}.hdot.on,.hstars i.on,.hres i.on,.hcard,.hface,.hw,.hmd,.hmdot,.hmstar,.hin,.hbil,.hbox{opacity:1!important;transform:none!important}.hnote,.hdust{opacity:0!important}.hcaret{display:none}.hbox .hrec{transform:none!important}.hbox .hlid{transform:rotate(-70deg)!important}.hnode.now::before{opacity:.8}.hbil2{transform:rotate(-3deg)!important}}
 </style>
 </head>
 <body>
@@ -7665,26 +7670,48 @@ const hCrate=(x,y,w)=>`<g transform="translate(${x} ${y})">${[0,1,2,3,4].map(i=>
 /* planta num vaso */
 const hPlant=(x,y)=>`<g transform="translate(${x} ${y})"><g class="hleaf" style="transform-origin:0px -14px">${[-60,-30,-8,15,40,65].map((a,i)=>`<path d="M0 -14 q-6 -26 0 -44 q6 18 0 44Z" fill="${i%2?'#2f6a4b':'#3a7d55'}" transform="rotate(${a} 0 -14)"/>`).join('')}</g><path d="M-14 -14 L14 -14 L10 12 L-10 12Z" fill="#a0522d"/><rect x="-16" y="-17" width="32" height="5" rx="1" fill="#b5632f"/></g>`;
 
-/* personagens: corpo inteiro (para as cenas) e só a cara (para o cartão do nível) */
-const HPERS={
- 'Seu Zé':{pele:'#b97a4f',cab:'#d8cbb4',roupa:'#9a6a2a',calca:'#3e2a1c',chapeu:'#4a3020'},
- 'Tonico':{pele:'#d29b74',cab:'#1e1410',roupa:'#6b1f2e',calca:'#1e1a22',chapeu:null}
+/* personagens da história no estilo dos bonecos do Miguel e da Clara (256×480, pés em 128,464) */
+const HCOR={
+ 'Seu Zé':{pele:'#b9784c',peleE:'#8f5634',cab:'#d6cdbf',cabE:'#a79c8c',top:'#b8862a',topE:'#87611c',cam:'#e4d2ad',camE:'#b9a47c',calca:'#5e4632',calcaE:'#3f2e20',sap:'#3a2414',sapE:'#22140a',bone:'#5a3a22',boneE:'#3a2414'},
+ 'Tonico':{pele:'#d49a70',peleE:'#a8704a',cab:'#22160f',cabE:'#0f0905',top:'#6b1f2e',topE:'#46121d',cam:'#1f1a1e',camE:'#0d0b0d',calca:'#2a2430',calcaE:'#16121a',sap:'#1a1410',sapE:'#0a0705',bone:null}
 };
-function hHead(n){const p=HPERS[n]||HPERS['Seu Zé'];
-  if(n==='Tonico')return `<g><rect x="-6" y="14" width="12" height="10" fill="${p.pele}"/><ellipse cx="0" cy="0" rx="17" ry="20" fill="${p.pele}"/><path d="M-18 -4 Q-19 -26 0 -25 Q20 -26 18 -4 Q14 -16 4 -17 Q-10 -18 -18 -4Z" fill="${p.cab}"/><path d="M-4 -24 Q8 -30 16 -18" stroke="#3a2a20" stroke-width="2" fill="none"/>
-   <rect x="-14" y="-4" width="12" height="7" rx="3" fill="#1a1210"/><rect x="2" y="-4" width="12" height="7" rx="3" fill="#1a1210"/><line x1="-2" y1="-1" x2="2" y2="-1" stroke="#1a1210" stroke-width="1.5"/><path d="M-5 10 Q2 13 7 9" stroke="#7a3a2a" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="-17" cy="2" r="3" fill="${p.pele}"/><circle cx="17" cy="2" r="3" fill="${p.pele}"/></g>`;
-  return `<g><rect x="-6" y="14" width="12" height="10" fill="${p.pele}"/><ellipse cx="0" cy="0" rx="17" ry="20" fill="${p.pele}"/><circle cx="-17" cy="2" r="3.4" fill="${p.pele}"/><circle cx="17" cy="2" r="3.4" fill="${p.pele}"/><path d="M-17 -2 Q-18 8 -14 12" stroke="${p.cab}" stroke-width="3" fill="none"/><path d="M17 -2 Q18 8 14 12" stroke="${p.cab}" stroke-width="3" fill="none"/>
-   <circle cx="-7" cy="-2" r="5.5" fill="none" stroke="#2a1a10" stroke-width="1.6"/><circle cx="7" cy="-2" r="5.5" fill="none" stroke="#2a1a10" stroke-width="1.6"/><line x1="-1.5" y1="-2" x2="1.5" y2="-2" stroke="#2a1a10" stroke-width="1.4"/><circle class="hblink" cx="-7" cy="-2" r="1.6" fill="#2a1a10"/><circle class="hblink" cx="7" cy="-2" r="1.6" fill="#2a1a10"/>
-   <path d="M-11 -10 L-3 -9 M3 -9 L11 -10" stroke="${p.cab}" stroke-width="2.2" stroke-linecap="round"/><path d="M-10 8 Q-5 4 0 6 Q5 4 10 8 Q5 11 0 9 Q-5 11 -10 8Z" fill="${p.cab}"/><path d="M-4 13 Q0 15 4 13" stroke="#7a3a2a" stroke-width="1.4" fill="none"/>
-   <path d="M-19 -9 Q-18 -27 0 -27 Q18 -27 19 -9Z" fill="${p.chapeu}"/><path d="M-21 -9 Q0 -4 26 -11 L24 -8 Q0 -1 -20 -6Z" fill="#3a2414"/></g>`}
-function hBody(n,wave){const p=HPERS[n]||HPERS['Seu Zé'];
-  return `<g><rect x="-13" y="58" width="10" height="44" rx="3" fill="${p.calca}"/><rect x="3" y="58" width="10" height="44" rx="3" fill="${p.calca}"/><ellipse cx="-8" cy="103" rx="9" ry="4" fill="#1a1210"/><ellipse cx="9" cy="103" rx="9" ry="4" fill="#1a1210"/>
-   <path d="M-20 4 Q-22 30 -17 62 L17 62 Q22 30 20 4 Q10 -2 0 -2 Q-10 -2 -20 4Z" fill="${p.roupa}"/><path d="M0 -2 L-5 10 L0 60 L5 10Z" fill="#e2cfa6" opacity=".75"/>${n==='Tonico'?'<path d="M-6 0 Q0 14 6 0" stroke="#e8b52a" stroke-width="1.6" fill="none"/>':'<circle cx="0" cy="22" r="1.6" fill="#3a2414"/><circle cx="0" cy="34" r="1.6" fill="#3a2414"/><circle cx="0" cy="46" r="1.6" fill="#3a2414"/>'}
-   <path d="M-19 6 Q-28 30 -22 52" stroke="${p.roupa}" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="-22" cy="54" r="4.5" fill="${p.pele}"/>
-   <g class="${wave?'hwavearm':''}" style="transform-origin:19px 6px"><path d="M19 6 Q30 -6 34 -24" stroke="${p.roupa}" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="35" cy="-27" r="4.5" fill="${p.pele}"/></g>
-   <g transform="translate(0 -24)">${hHead(n)}</g></g>`}
-const hFace=n=>`<svg class="hface" viewBox="-30 -34 60 64" aria-hidden="true"><circle cx="0" cy="-2" r="30" fill="#3e2414"/><g transform="translate(0 2)">${hHead(n)}</g><path d="M-22 30 Q-20 20 0 20 Q20 20 22 30Z" fill="${(HPERS[n]||HPERS['Seu Zé']).roupa}"/></svg>`;
-
+function hChar(n,o){o=o||{};const c=HCOR[n]||HCOR['Seu Zé'],ze=n!=='Tonico',sw='stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"';
+ const braco=(lado)=>{const x=lado<0?62:194;return `<path d="M${x} 192 Q${x+lado*16} 250 ${x+lado*10} 312" stroke="${c.peleE}" stroke-width="29" fill="none" stroke-linecap="round"/><path d="M${x} 192 Q${x+lado*16} 250 ${x+lado*10} 312" stroke="${c.pele}" stroke-width="23" fill="none" stroke-linecap="round"/>
+   <ellipse cx="${x+lado*10}" cy="318" rx="15" ry="17" fill="${c.pele}" stroke="${c.peleE}" ${sw}/>${!ze&&lado>0?`<circle cx="${x+lado*10-6}" cy="322" r="4" fill="#e8b52a" stroke="#a07818" stroke-width="1.5"/>`:''}
+   <path d="M${x-lado*4} 178 Q${x+lado*22} 186 ${x+lado*26} ${ze?262:250} L${x+lado*6} ${ze?268:254} Q${x} 220 ${x-lado*14} 200Z" fill="${c.top}" stroke="${c.topE}" ${sw}/>`};
+ const olho=x=>`<ellipse cx="${x}" cy="110" rx="13" ry="14.5" fill="#f4ebdd" stroke="${c.peleE}" stroke-width="1.5"/><circle cx="${x+1}" cy="112" r="10" fill="#4a2414"/><circle cx="${x+1}" cy="112" r="5.2" fill="#170a04"/><circle class="hhl" cx="${x+5}" cy="107" r="3.6" fill="#fbf3e6"/><circle cx="${x-3}" cy="117" r="1.6" fill="#fbf3e6" opacity=".8"/>
+   <path d="M${x-14} 105 Q${x} 92 ${x+14} 105" stroke="#2a140a" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+ return `<g class="hch">
+  <ellipse cx="128" cy="462" rx="70" ry="9" fill="#000" opacity=".28"/>
+  <path d="M78 318 L74 446 L124 446 L128 350 L132 446 L182 446 L178 318Z" fill="${c.calca}" stroke="${c.calcaE}" ${sw}/><path d="M101 340 L99 440 M155 340 L157 440" stroke="${c.calcaE}" stroke-width="2" opacity=".5"/>
+  <path d="M70 452 Q70 432 100 434 Q126 436 126 452 Q126 462 100 462 Q72 462 70 452Z" fill="${c.sap}" stroke="${c.sapE}" ${sw}/><path d="M186 452 Q186 432 156 434 Q130 436 130 452 Q130 462 156 462 Q184 462 186 452Z" fill="${c.sap}" stroke="${c.sapE}" ${sw}/>
+  ${!ze?'<path d="M80 444 Q96 438 112 442 M144 442 Q160 438 176 444" stroke="#5a4a40" stroke-width="2.5" fill="none" opacity=".7"/>':''}
+  <g class="hbl">${braco(-1)}</g>
+  <path d="M66 190 Q74 176 106 172 L150 172 Q182 176 190 190 L${ze?188:182} 326 Q128 ${ze?336:330} ${ze?68:74} 326Z" fill="${c.top}" stroke="${c.topE}" ${sw}/>
+  ${ze?`<path d="M112 174 L128 236 L144 174Z" fill="${c.cam}" stroke="${c.camE}" stroke-width="2.5" stroke-linejoin="round"/><path d="M106 174 L128 250 L128 326 M150 174 L128 250" stroke="${c.topE}" stroke-width="3" fill="none"/>${[262,290,314].map(y=>`<circle cx="134" cy="${y}" r="3.6" fill="#e4d2ad" stroke="${c.topE}" stroke-width="1.5"/>`).join('')}<path d="M86 270 h22 v18 h-22Z" fill="none" stroke="${c.topE}" stroke-width="2.5" opacity=".7"/>`
+   :`<path d="M110 174 L128 250 L146 174Z" fill="${c.cam}" stroke="${c.camE}" stroke-width="2.5" stroke-linejoin="round"/><path d="M110 184 Q128 222 146 184" stroke="#e8b52a" stroke-width="3" fill="none"/><circle cx="128" cy="222" r="5" fill="#e8b52a" stroke="#a07818" stroke-width="1.5"/>
+     <path d="M104 172 L122 236 L98 214 L108 200 L94 190Z" fill="${c.topE}" stroke="${c.topE}" stroke-width="2" stroke-linejoin="round"/><path d="M152 172 L134 236 L158 214 L148 200 L162 190Z" fill="${c.topE}" stroke="${c.topE}" stroke-width="2" stroke-linejoin="round"/><circle cx="128" cy="272" r="4" fill="#1a1210"/><path d="M154 222 h18" stroke="#e9d8b4" stroke-width="4" opacity=".8"/>`}
+  <g class="hbr" style="transform-origin:194px 192px">${braco(1)}</g>
+  <path d="M112 146 L112 180 Q128 188 144 180 L144 146Z" fill="${c.pele}" stroke="${c.peleE}" ${sw}/>
+  <ellipse cx="62" cy="112" rx="11" ry="15" fill="${c.pele}" stroke="${c.peleE}" ${sw}/><ellipse cx="194" cy="112" rx="11" ry="15" fill="${c.pele}" stroke="${c.peleE}" ${sw}/>
+  <ellipse cx="128" cy="100" rx="66" ry="64" fill="${c.pele}" stroke="${c.peleE}" ${sw}/>
+  <ellipse cx="92" cy="134" rx="11" ry="6" fill="#d8604a" opacity=".22"/><ellipse cx="164" cy="134" rx="11" ry="6" fill="#d8604a" opacity=".22"/>
+  ${ze?`<path d="M62 98 Q56 70 70 60 Q66 84 74 100Z M194 98 Q200 70 186 60 Q190 84 182 100Z" fill="${c.cab}" stroke="${c.cabE}" stroke-width="2.5" stroke-linejoin="round"/>
+     <path d="M60 64 Q62 24 128 22 Q194 24 196 64 Q164 52 128 52 Q92 52 60 64Z" fill="${c.bone}" stroke="${c.boneE}" ${sw}/><path d="M56 66 Q128 44 214 70 Q216 80 204 80 Q130 60 60 76 Q50 74 56 66Z" fill="${c.boneE}"/><path d="M90 30 Q128 24 166 30" stroke="${c.boneE}" stroke-width="2" fill="none" opacity=".6"/>`
+   :`<path d="M60 96 Q50 30 120 26 Q182 20 198 70 Q200 90 194 98 Q186 70 160 62 Q130 56 104 64 Q76 72 66 100Z" fill="${c.cab}" stroke="${c.cabE}" ${sw}/><path d="M92 44 Q124 30 168 46 M100 56 Q130 44 170 58" stroke="#4a3426" stroke-width="2.5" fill="none" opacity=".8"/>`}
+  ${olho(104)}${olho(152)}
+  ${ze?`<path d="M88 92 Q102 86 116 92 M140 92 Q154 86 168 92" stroke="${c.cab}" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="104" cy="112" r="19" fill="none" stroke="#3a2414" stroke-width="4"/><circle cx="152" cy="112" r="19" fill="none" stroke="#3a2414" stroke-width="4"/><path d="M123 110 Q128 106 133 110" stroke="#3a2414" stroke-width="3.5" fill="none"/>
+     <path d="M80 118 l-6 3 M176 118 l6 3" stroke="${c.peleE}" stroke-width="2" stroke-linecap="round"/>`
+   :`<path d="M86 90 Q102 84 118 90" stroke="${c.cab}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M138 86 Q154 76 170 86" stroke="${c.cab}" stroke-width="7" fill="none" stroke-linecap="round"/>
+     <path d="M84 100 Q84 96 90 96 L118 96 Q124 96 122 104 L120 116 Q118 124 106 124 Q90 124 86 116Z M132 104 Q130 96 136 96 L166 96 Q172 96 172 100 L170 116 Q166 124 150 124 Q138 124 136 116Z" fill="#1a1416" stroke="#0a0708" stroke-width="2.5"/><path d="M122 102 Q128 98 134 102" stroke="#0a0708" stroke-width="3" fill="none"/><path d="M92 102 l10 -3 M140 102 l10 -3" stroke="#6a5a66" stroke-width="3" stroke-linecap="round" opacity=".8"/>`}
+  <path d="M124 128 Q128 134 133 129" stroke="${c.peleE}" stroke-width="3" fill="none" stroke-linecap="round"/>
+  ${ze?`<path d="M100 142 Q108 132 128 136 Q148 132 156 142 Q150 150 140 146 Q128 142 116 146 Q106 150 100 142Z" fill="${c.cab}" stroke="${c.cabE}" stroke-width="2.5" stroke-linejoin="round"/><g class="hmouth" style="transform-origin:128px 152px"><path d="M116 151 Q128 160 140 151 Q128 156 116 151Z" fill="#a8423a" stroke="#7a2a22" stroke-width="2"/></g>`
+   :`<path d="M112 141 Q128 136 146 141" stroke="${c.cab}" stroke-width="3.5" fill="none" stroke-linecap="round"/><g class="hmouth" style="transform-origin:130px 150px"><path d="M112 149 Q132 158 150 144 Q132 152 112 149Z" fill="#b2443a" stroke="#7a2a22" stroke-width="2"/></g>`}
+ </g>`}
+/* uma personagem no palco: x,y = sítio dos pés; h = altura */
+const hPut=(n,x,y,h,cls,o)=>`<g transform="translate(${x} ${y}) scale(${(h/440).toFixed(3)}) translate(-128 -464)"><g class="${cls||''}">${hChar(n,o)}</g></g>`;
+const hFace=n=>`<svg class="hface" viewBox="44 14 168 176" aria-hidden="true"><circle cx="128" cy="104" r="86" fill="#3e2414"/><g>${hChar(n)}</g></svg>`;
+const HPERS=HCOR;
 /* fundo do mapa: a loja da avó por dentro */
 function hMapDecor(){const W=400,H=360;
   return `<svg class="hdeco" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${hDefs}
@@ -7722,8 +7749,8 @@ function hStage(k){const W=400,H=230,in_=n=>k===n?'hin':'';
     <rect class="hlid" x="-2" y="2" width="104" height="8" rx="2" fill="#7a4a24" style="transform-origin:0px 8px"/></g></g>`;
   const bil=`<g transform="translate(200 92)"><g class="hbil ${in_(2)}"><g class="hbil2"><rect x="-78" y="-40" width="156" height="80" rx="2" fill="#e9d8b4"/>${[0,1,2,3].map(i=>`<line x1="-66" x2="66" y1="${-18+i*16}" y2="${-18+i*16}" stroke="#c9a77a" stroke-width=".6"/>`).join('')}
     <text font-family="Kalam,cursive" font-size="12.5" fill="#3a2414" text-anchor="middle"><tspan x="0" y="-21">Faltam dez álbuns.</tspan><tspan x="0" y="-5">Quando os acabares,</tspan><tspan x="0" y="11">vais perceber porquê.</tspan></text><text x="62" y="31" text-anchor="end" font-family="Kalam,cursive" font-size="11" fill="#7a3a2a">— Lídia</text></g></g></g>`;
-  const ze=`<g transform="translate(${k>=5?64:74} 108)"><g class="hze ${k===3?'hin':''}">${hBody('Seu Zé',k===3)}</g></g>`;
-  const rival=k===4?`<g transform="translate(330 108)"><g class="hzr hin hsil">${hBody('Tonico')}</g></g><text class="hq2" x="286" y="96" font-size="26" fill="#f2a33a">?</text>`:'';
+  const ze=hPut('Seu Zé',k>=5?70:82,216,150,'hze hp-ze '+(k===3?'hin hwaving':''));
+  const rival=k===4?`${hPut('Tonico',330,216,150,'hzr hin hsil')}<text class="hq2" x="286" y="96" font-size="26" fill="#f2a33a">?</text>`:'';
   const mapa=k>=5?`<g class="hmini" transform="translate(246 30)"><rect class="hmstar" x="-8" y="30" width="104" height="146" rx="4" fill="#1a1210" stroke="#7a4a24" stroke-width="3" style="animation-delay:0s"/>${[[20,130],[70,92],[26,48]].map(([x,y],i)=>`<circle class="hmd" cx="${x}" cy="${y}" r="15" fill="#1a1210" style="--k:${i}"/><circle class="hmd" cx="${x}" cy="${y}" r="5" fill="${NIVEIS[i]?NIVEIS[i].cor:'#e8433a'}" style="--k:${i}"/>`).join('')}
     ${[[30,123],[42,113],[54,103],[60,82],[50,70],[38,60]].map(([x,y],i)=>`<circle class="hmdot" cx="${x}" cy="${y}" r="2.6" fill="#f2a33a" style="--k:${i}"/>`).join('')}<text class="hmstar" x="20" y="160" text-anchor="middle" font-size="14" fill="#ffc93c">★★★</text></g>`:'';
   return `<svg class="hstage" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${hDefs}<rect width="${W}" height="${H}" fill="#24170e"/>
@@ -7733,17 +7760,25 @@ function hStage(k){const W=400,H=230,in_=n=>k===n?'hin':'';
 function hStageNivel(v,k){const W=400,H=230,tonico=v.adv==='Tonico';
   return `<svg class="hstage" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${hDefs}<rect width="${W}" height="${H}" fill="#24170e"/>
    ${hShelf(8,96,[70,130],11+v.id)}${hShelf(316,396,[70,130],5+v.id)}<rect y="196" width="${W}" height="34" fill="#3a2212"/><rect y="194" width="${W}" height="4" fill="#5e3a20"/>${hLamp(200,10,H)}${hDust(12,120,280,30,200,9+v.id)}
-   ${hCrate(158,170,84)}<g transform="translate(${tonico?96:120} 108)"><g class="hze ${k===0?'hin':''}">${hBody('Seu Zé',k===0&&!tonico)}</g></g>${tonico?`<g transform="translate(306 108)"><g class="hzr ${k===0?'hin':''}">${hBody('Tonico')}</g></g>`:''}
+   ${hCrate(158,170,84)}${hPut('Seu Zé',tonico?96:118,216,150,'hze hp-ze '+(k===0?'hin':'')+(k===0&&!tonico?' hwaving':''))}${tonico?hPut('Tonico',306,216,154,'hzr hp-tonico '+(k===0?'hin':'')):''}
    ${v.id===2?`<g transform="translate(300 70)"><rect width="60" height="126" fill="#3e2414"/><rect x="6" y="6" width="48" height="50" fill="#f2a33a" opacity=".35"/><circle cx="50" cy="72" r="3" fill="#e8b52a"/><g class="hbell" style="transform-origin:30px -6px"><line x1="30" y1="-6" x2="30" y2="4" stroke="#1a1210"/><path d="M24 12 Q24 4 30 4 Q36 4 36 12Z" fill="#e8b52a"/></g></g>`:''}</svg>`}
-function hDialog(stage,top,q,t,k,n,next,skip,lastLbl,bil){let w=0;const ult=k===n-1;
-  const words=histTxt(t).split(' ').map(x=>`<span class="hw" style="--k:${w++}">${x}</span>`).join(' ');
+/* texto a aparecer letra a letra, como se alguém o estivesse a escrever; a boca de quem fala mexe-se */
+function hTypeGo(){clearTimeout(L.hTypeT);const el=document.querySelector('.htype'),T=L.hType;if(!el||!T)return;const box=document.querySelector('.hcena'),cls='talk-'+T.who;
+  if(T.done||matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=T.t;T.done=1;box&&box.classList.remove(cls);return}
+  box&&box.classList.add(cls);
+  const step=()=>{if(!el.isConnected||L.hType!==T)return;T.i++;el.textContent=T.t.slice(0,T.i);if(T.i>=T.t.length){T.done=1;box&&box.classList.remove(cls);return}
+    const ch=T.t[T.i-1];L.hTypeT=setTimeout(step,/[.!?…»]/.test(ch)?280:ch===','?150:ch===' '?24:34)};step()}
+function hTypeSkip(){const T=L.hType;if(T&&!T.done){clearTimeout(L.hTypeT);T.done=1;const el=document.querySelector('.htype');if(el)el.textContent=T.t;document.querySelector('.hcena')?.classList.remove('talk-'+T.who);return true}return false}
+function hDialog(stage,top,q,t,k,n,next,skip,lastLbl,bil,key){const ult=k===n-1,full=String(t).replace(/\{nome\}/g,histNome());
+  if(!L.hType||L.hType.key!==key)L.hType={key,t:full,who:q==='Seu Zé'?'ze':q==='Tonico'?'tonico':'nar',i:0,done:0};setTimeout(hTypeGo,0);
+  const words=`<span class="hghost" aria-hidden="true">${esc(full)}</span><span class="hlive"><span class="htype">${L.hType.done?esc(full):''}</span><span class="hcaret" aria-hidden="true"></span></span>`;
   return `<div class="hcena">${top}<div class="hstagebox">${stage}<div class="hstep mono">${k+1} / ${n}</div></div>
-   <div class="panel hdlg ${bil?'bil':''}" key="${k}">${HPERS[q]?hFace(q):''}<div><div class="hq mono">${esc(q)}</div><p>${words}</p></div></div>
-   <div class="hbtns"><button class="btn ghost" onclick="${skip}">Saltar</button><button class="btn" onclick="${ult?skip:next}">${ult?lastLbl:'Seguinte ▶'}</button></div></div>`}
+   <div class="panel hdlg ${bil?'bil':''} ${q==='Seu Zé'?'hp-ze':q==='Tonico'?'hp-tonico':''}">${HPERS[q]?hFace(q):''}<div><div class="hq mono">${esc(q)}</div><p aria-label="${esc(full)}">${words}</p></div></div>
+   <div class="hbtns"><button class="btn ghost" onclick="${skip}">Saltar</button><button class="btn" onclick="if(!hTypeSkip()){${ult?skip:next}}">${ult?lastLbl:'Seguinte ▶'}</button></div></div>`}
 function histCenaHtml(){const k=L.histCena,c=HCENA[k];
-  return hDialog(hStage(k),`<div class="hhead sm"><div class="mono" style="color:var(--muted)">modo história · prólogo</div><h2>A caixa da avó</h2></div>`,c.q,c.t,k,HCENA.length,'L.histCena++;render()','histCenaFim()','Ver o mapa ▶',c.bil)}
+  return hDialog(hStage(k),`<div class="hhead sm"><div class="mono" style="color:var(--muted)">modo história · prólogo</div><h2>A caixa da avó</h2></div>`,c.q,c.t,k,HCENA.length,'L.histCena++;render()','histCenaFim()','Ver o mapa ▶',c.bil,'p'+k)}
 function histPreHtml(){const v=NIVEIS.find(x=>x.id===L.histPre.id),k=L.histPre.k,c=v.cena[k];
-  return hDialog(hStageNivel(v,k),`<div class="hhead sm"><div class="mono" style="color:var(--muted)">nível ${v.id} · contra ${esc(v.adv)}</div><h2>${esc(v.t)}</h2></div>`,c[0],c[1],k,v.cena.length,'L.histPre.k++;render()',`L.histPre=null;histPlay(${v.id})`,'🎵 Começar o álbum',0)}
+  return hDialog(hStageNivel(v,k),`<div class="hhead sm"><div class="mono" style="color:var(--muted)">nível ${v.id} · contra ${esc(v.adv)}</div><h2>${esc(v.t)}</h2></div>`,c[0],c[1],k,v.cena.length,'L.histPre.k++;render()',`L.histPre=null;histPlay(${v.id})`,'🎵 Começar o álbum',0,'n'+v.id+'-'+k)}
 function histCenaFim(){const h=histGet();if(!h.v.intro){h.v.intro=1;histPut(h);histSave()}L.histCena=null;render();scrollTo(0,0)}
 
 function histScreen(){if(L.histLoaded!==myPid()){L.histLoaded=myPid();histLoad()}
@@ -10059,7 +10094,7 @@ setInterval(bnFlut,600);
 </script>
 <script>/* aviso de versão nova: compara com o index.html publicado e oferece atualizar */
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;try{if(L.djm)djmPoll();if(L.bkm)bkmPoll();if(L.gar)garPoll();if(AR.on)arPoll();if(FAG.on)faPoll()}catch(e){}});
-const BUILD='1796660813';
+const BUILD='1796660977';
 (function(){let shown=0;async function chk(){if(shown||document.hidden)return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text(),m=t.match(/const BUILD='(\d+)'/);
  if(m&&m[1]!==BUILD){shown=1;const d=document.createElement('button');d.className='newver';d.textContent='✨ Há uma versão nova do jogo · tocar para atualizar';d.onclick=()=>location.reload();document.body.appendChild(d)}}catch(e){}}
  setTimeout(chk,4000);setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
