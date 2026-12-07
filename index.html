@@ -2411,6 +2411,35 @@ body.rfull>#bnDefs#bnDefs{visibility:visible!important}
 @keyframes desbVinil{from{transform:translateX(90px) rotate(-340deg) scale(.4);opacity:0}}
 @keyframes desbPisca{50%{opacity:.4}}
 @media (prefers-reduced-motion:reduce){.desb *,.desb{animation:none!important}}
+
+/* ======== Modo História: mapa de níveis ======== */
+.hhead{text-align:center;margin:0 0 6px}.hhead h2{margin:0;font-size:clamp(21px,5.5vw,30px);line-height:1.2}.hhead .sub{color:var(--cream2);font-size:14px}
+.hmap{position:relative;height:clamp(150px,calc(100svh - 550px),360px);margin:0 auto;max-width:520px;border-radius:18px;overflow:hidden;
+ background:radial-gradient(ellipse 60% 50% at 50% 100%,rgba(242,163,58,.18),transparent 70%),linear-gradient(#2a1a10,#1f140c);box-shadow:inset 0 0 0 1px rgba(246,231,201,.08)}
+.hdot{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:rgba(246,231,201,.14)}
+.hdot.on{background:#f2a33a;box-shadow:0 0 8px rgba(242,163,58,.7);opacity:0;transform:scale(.3);animation:hdotOn .35s ease-out forwards;animation-delay:calc(var(--k)*70ms + .15s)}
+@keyframes hdotOn{to{opacity:1;transform:scale(1)}}
+.hnode{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border:0;padding:0;background:none;cursor:pointer;color:var(--cream);font:inherit;-webkit-tap-highlight-color:transparent}
+.hnode .hdisc{position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,#1a1210 0 2px,#2b201b 2px 4px);box-shadow:0 4px 10px rgba(0,0,0,.5),inset 0 0 0 2px rgba(246,231,201,.12)}
+.hnode .hdisc::after{content:"";position:absolute;inset:34%;border-radius:50%;background:var(--hc,var(--terra));box-shadow:inset 0 0 0 2px rgba(0,0,0,.25)}
+.hnode .hn{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:15px;color:#2a1a10;z-index:1}
+.hnode.lock{cursor:default}.hnode.lock .hdisc{filter:grayscale(1) brightness(.55)}.hnode.lock .hn{color:var(--cream2)}
+.hnode.sel .hdisc{box-shadow:0 0 0 3px #f2a33a,0 4px 12px rgba(0,0,0,.5)}
+.hnode.now .hdisc{animation:hspin 3.2s linear infinite}
+.hnode.now::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid #f2a33a;opacity:0;animation:hpulse 1.6s ease-out infinite}
+@keyframes hspin{to{transform:rotate(360deg)}}
+@keyframes hpulse{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+.hstars{position:absolute;left:50%;top:100%;transform:translate(-50%,2px);display:flex;gap:1px;font-size:14px;line-height:1;white-space:nowrap}
+.hstars i{font-style:normal;color:rgba(246,231,201,.2)}
+.hstars i.on{color:#ffc93c;opacity:0;transform:scale(.2) rotate(-40deg);animation:hstarIn .45s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:calc(.5s + var(--k)*160ms)}
+@keyframes hstarIn{to{opacity:1;transform:scale(1) rotate(0)}}
+.hcard{max-width:520px;margin:10px auto 0;padding:12px 14px;opacity:0;transform:translateY(8px);animation:hcardIn .35s ease-out forwards}
+@keyframes hcardIn{to{opacity:1;transform:none}}
+.hcard h3{margin:0 0 2px;font-size:18px}.hcard .mono{color:var(--muted);font-size:12px}.hcard p{margin:6px 0;font-size:14px;color:var(--cream2)}
+.hcard .hobj{font-size:13px;color:var(--cream);margin:2px 0}.hcard .hbtns{display:flex;gap:8px;margin-top:8px}.hcard .hbtns .btn{flex:1}.hcard .hbtns .ghost{flex:0 0 auto}
+.hres{display:flex;justify-content:center;gap:6px;font-size:34px;margin:4px 0}
+.hres i{font-style:normal;color:rgba(246,231,201,.18)}.hres i.on{color:#ffc93c;opacity:0;transform:scale(.2) rotate(-40deg);animation:hstarIn .5s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:calc(.4s + var(--k)*220ms)}
+@media (prefers-reduced-motion:reduce){.hdot.on,.hstars i.on,.hres i.on,.hcard{animation:none!important;opacity:1;transform:none}.hstars i.on{transform:none}.hnode.now .hdisc,.hnode.now::before{animation:none!important}.hnode.now::before{opacity:.8}}
 </style>
 </head>
 <body>
@@ -3320,7 +3349,7 @@ function profMerge(base,pd){const d={st:{...(base.st||{})},u:{...(base.u||{})}};
 async function profFlush(w){if(!(db&&db.cloud)||!w)return;const pd=pend(w);if(!Object.keys(pd.add).length&&!Object.keys(pd.set).length&&!Object.keys(pd.u).length&&!pd.q)return;
   PEND[w]={add:{},set:{},u:{},q:null};
   for(let k=0;k<6;k++){const cur=await profFetch(w);if(!cur)break;const d=profMerge(cur.d,pd);
-    try{const r=await fetch(PROF_URL(w)+(cur.ut?'&currentDocument.updateTime='+encodeURIComponent(cur.ut):'&currentDocument.exists=false'),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{d:{stringValue:JSON.stringify(d)},at:{stringValue:new Date().toISOString()}}})});
+    try{const r=await fetch(PROF_URL(w)+'&updateMask.fieldPaths=d&updateMask.fieldPaths=at'+(cur.ut?'&currentDocument.updateTime='+encodeURIComponent(cur.ut):'&currentDocument.exists=false'),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{d:{stringValue:JSON.stringify(d)},at:{stringValue:new Date().toISOString()}}})});
       if(r.ok){PROF[w]=profMerge(d,pend(w));profSaveLocal(w);return}}catch(e){}
     await new Promise(z=>setTimeout(z,300+Math.random()*500))}
   /* falhou: volta a pôr na fila */
@@ -5551,6 +5580,7 @@ function specialEnd(won){if(!G)return;
   if(G.daily){ddSave(won);L.ddRank=null}
   if(G.car!=null){const i=G.car,c=CAR[i];if(won&&i>=carDone()){profSet('carN',i+1);const b=CAR_BPM[i]||5;if(CASAL.includes(myPid()))profAdd('vbpm',b);setTimeout(()=>{bigFx(`<div class="carwin"><span>${c.e}</span><b>Noite conquistada!</b><small>${esc(c.lugar)} é teu. +${b} BPM${i+1<CAR.length?` · próxima: ${esc(CAR[i+1].lugar)}`:' · és o rei do samba! 👑'}</small><i class="carstamp big">✓</i></div>`,4200,'carwinfx');confetti(50)},2600)}}}
 function specialEndBox(){if(!G)return '';
+  if(G.hist)return histEndBox();
   if(G.daily)return `<div class="panel mt spbox"><b>📅 Desafio do dia</b><span>A tua pontuação ficou no top de hoje.</span><button class="btn sm" onclick="clearTimeout(cpuTimer);G=null;saveLocal();L.screen='desafio';render();scrollTo(0,0)">🏆 Ver o top do dia</button></div>`;
   if(G.car!=null){const c=CAR[G.car],nx=CAR[G.car+1],done=carDone();return `<div class="panel mt spbox" style="--cc:${c.cor}"><b>🎧 Carreira · Noite ${G.car+1}: ${esc(c.lugar)}</b><span>${done>G.car?(nx?`Desbloqueaste ${esc(nx.lugar)}!`:'Carreira completa!'):'Ainda não ganhaste esta noite.'}</span><button class="btn sm" onclick="clearTimeout(cpuTimer);G=null;saveLocal();L.screen='carreira';render();scrollTo(0,0)">🗺️ Ver a carreira</button></div>`}
   return ''}
@@ -7377,13 +7407,13 @@ function newSeed(){return Math.random().toString(36).slice(2,10)}
 const CPU_ALB=['Tropical Total','Sol de Madrugada','Brisa Digital','Bossa Binária','Groove de Silício','Saudade.exe','Algoritmo do Amor','Circuito Tropical'];
 function startGame(){
   if(MODE==='cpu'){const lvl=L.level||'normal';
-    W({v:3,mode:'cpu',level:lvl,round:(G?.round||0)+1,seed:newSeed(),per:L.per,starter:G?.seed?1-G.starter:(Math.random()<.5?0:1),createdAt:new Date().toISOString(),ts:Date.now(),reveal:0,
-      picks:[],orders:{},names:{...(G?.names||{}),[P(1-WHO)]:CPU_ALB[Math.floor(Math.random()*CPU_ALB.length)]},bonus:{}},true);return}
+    W({v:3,mode:'cpu',level:lvl,round:(G?.round||0)+1,seed:newSeed(),per:L.per,hist:L.histLv||null,starter:G?.seed?1-G.starter:(Math.random()<.5?0:1),createdAt:new Date().toISOString(),ts:Date.now(),reveal:0,
+      picks:[],orders:{},names:{...(G?.names||{}),[P(1-WHO)]:CPU_ALB[Math.floor(Math.random()*CPU_ALB.length)]},bonus:{}},true);L.histLv=null;return}
   W({v:3,code:CODE,joined:G.joined,players:G.players||{},round:(G.round||0)+1,seed:newSeed(),per:L.per,starter:G.seed?1-G.starter:(Math.random()<.5?0:1),
     createdAt:new Date().toISOString(),ts:Date.now(),reveal:0,picks:[],orders:{},names:G.names||{},bonus:{}},true);
 }
 /* revanche: mesmo número de músicas (e mesma dificuldade contra o computador) */
-function rematch(){if(MODE==='cpu'&&G&&G.daily){clearTimeout(cpuTimer);G=null;saveLocal();L.screen='desafio';render();scrollTo(0,0);return}if(MODE==='cpu'&&G&&G.car!=null){clearTimeout(cpuTimer);const i=Math.min(G.car,carDone());G=null;saveLocal();careerIntro(i);return}profAdd('rematch');if(MODE==='online'){castVote(G.per);return}L.per=G.per||L.per;if(MODE==='cpu')L.level=G.level||L.level||'normal';startGame()}
+function rematch(){if(MODE==='cpu'&&G&&G.hist){histPlay(G.hist);return}if(MODE==='cpu'&&G&&G.daily){clearTimeout(cpuTimer);G=null;saveLocal();L.screen='desafio';render();scrollTo(0,0);return}if(MODE==='cpu'&&G&&G.car!=null){clearTimeout(cpuTimer);const i=Math.min(G.car,carDone());G=null;saveLocal();careerIntro(i);return}profAdd('rematch');if(MODE==='online'){castVote(G.per);return}L.per=G.per||L.per;if(MODE==='cpu')L.level=G.level||L.level||'normal';startGame()}
 /* outro modo: volta ao ecrã de escolha, com as opções do último jogo já marcadas */
 function otherMode(){L.per=G.per||L.per;if(MODE==='cpu')L.level=G.level||L.level;L.confirmNew=false;
   if(MODE==='cpu'){G=null;saveLocal();L.round=null;render();scrollTo(0,0);return}
@@ -7518,6 +7548,7 @@ function spModesHtml(){return `  <div class="mono" style="color:var(--muted);mar
 function rulesDet(g){return `<details class="panel mt rgdet" open><summary>📖 Regras: ${RG.find(x=>x[0]===g)[2]}</summary><div class="rgbody">${rulesGame(g)}</div></details>`}
 function cpuModesScreen(){return `<div class="tot-head"><div class="mono" style="color:var(--muted)">contra o computador</div><h2>Que jogo queres?</h2><div class="sub">Escolhe o jogo. Lá dentro tens as regras de cada um.</div></div>
   <div class="modes spmodes">
+   <button class="modebtn sp2" onclick="L.histSel=null;L.screen='historia';render();scrollTo(0,0)"><span class="ic">📦</span><b>Modo história</b><span>A caixa de vinis da avó. Passa os níveis e ganha estrelas.</span><em class="spprog">${NIVEIS.reduce((a,v)=>a+histStars(v.id),0)}/${NIVEIS.length*3} ★</em></button>
    <button class="modebtn" onclick="L.screen=null;setMode('cpu')"><span class="ic">🎵</span><b>Jogo do álbum</b><span>Monta o melhor álbum contra o computador. Escolhes o nível e o número de músicas.</span></button>
    <button class="modebtn sp3" onclick="rsOpen()"><span class="ic">🥁</span><b>Roda de samba</b><span>Toca os instrumentos ao ritmo do samba. Tens 3 vidas.</span>${rsRec()?`<em class="spprog">🏅 ${rsRec()}</em>`:'<em class="spprog new">novo</em>'}</button>
    <button class="modebtn sp1" onclick="vzOpen()"><span class="ic">📈</span><b>Qual tem mais visualizações?</b><span>Duas músicas: qual foi mais vista no YouTube? Tens 3 vidas.</span>${vzRec()?`<em class="spprog">🏅 ${vzRec()}</em>`:'<em class="spprog new">novo</em>'}</button>
@@ -7527,6 +7558,50 @@ function cpuModesScreen(){return `<div class="tot-head"><div class="mono" style=
    <button class="modebtn sp2" onclick="L.screen='desafio';render();scrollTo(0,0)"><span class="ic">📅</span><b>Desafio do dia</b><span>O mesmo jogo para toda a gente, uma tentativa. Top do dia.</span>${ddPlayed(ddToday().ymd)?'<em class="spprog">✓ feito</em>':'<em class="spprog new">novo</em>'}</button>
    <button class="modebtn sp3" onclick="L.screen='bancaMenu';render();scrollTo(0,0)"><span class="ic">💰</span><b>Banca de vinis</b><span>2 minutos a vender discos na feira. Negoceia com cada cliente.</span></button>
   </div><div class="actions"><button class="btn" onclick="L.screen='jogar';render();scrollTo(0,0)">← Voltar</button></div>`}
+
+/* ======== Modo História ("A caixa da avó"): níveis, estrelas e mapa ======== */
+/* cada nível é uma linha; {nome} é trocado pelo nome do jogador */
+const NIVEIS=[
+ {id:1,t:'A loja da avó',adv:'Seu Zé',lvl:'facil',per:5,cor:'#e8b52a',txt:'{nome}, a loja da Dona Lídia ainda cheira a vinil. O Seu Zé quer ver se sabes montar um álbum.',duelos:4},
+ {id:2,t:'O primeiro cliente',adv:'Seu Zé',lvl:'normal',per:5,cor:'#2f7d55',txt:'Entra um cliente à procura de bossa nova. Mostra-lhe, {nome}, o melhor da caixa da avó.',duelos:4},
+ {id:3,t:'O Tonico aparece',adv:'Tonico',lvl:'normal',per:8,cor:'#c2477a',txt:'Um colecionador rico quer comprar a caixa. {nome}, prova-lhe que estes discos têm dona.',duelos:6}
+];
+const histNome=()=>(ME&&ME.n)||'Jogador';
+const histTxt=t=>esc(String(t).replace(/\{nome\}/g,histNome()));
+const HIST_KEY=w=>'hist-'+w;
+function histGet(){const w=myPid();if(!w)return {s:{}};try{return JSON.parse(localStorage.getItem(HIST_KEY(w))||'null')||{s:{}}}catch(e){return {s:{}}}}
+function histMerge(a,b){const s={...((a&&a.s)||{})};for(const k in ((b&&b.s)||{}))s[k]=Math.max(+s[k]||0,+b.s[k]||0);return {s}}
+function histPut(h){const w=myPid();if(!w)return;try{localStorage.setItem(HIST_KEY(w),JSON.stringify(h))}catch(e){}}
+const histStars=id=>+(histGet().s[id]||0);
+const histOpen=id=>id<=1||histStars(id-1)>0;
+const histNow=()=>{const n=NIVEIS.find(v=>histOpen(v.id)&&!histStars(v.id));return n?n.id:NIVEIS[NIVEIS.length-1].id};
+/* o progresso fica no perfil, num campo próprio (hist), escrito só com updateMask */
+async function histCloud(){const w=myPid();if(!w||!(db&&db.cloud))return null;const r=await fetch(PROF_URL(w),{cache:'no-store'});if(r.status===404)return {none:1};if(!r.ok)return null;const f=(await r.json()).fields||{};return {h:f.hist?JSON.parse(f.hist.stringValue):{s:{}}}}
+async function histLoad(){try{const c=await histCloud();if(!c||c.none)return;const loc=histGet(),m=histMerge(loc,c.h);if(JSON.stringify(m)!==JSON.stringify(loc)){histPut(m);if(L.screen==='historia')render()}if(JSON.stringify(m)!==JSON.stringify(histMerge({s:{}},c.h)))histSave()}catch(e){}}
+async function histSave(){const w=myPid();try{const c=await histCloud();if(!c||c.none)return;const m=histMerge(c.h,histGet());
+  await fetch(PROF_URL(w)+'&updateMask.fieldPaths=hist',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{hist:{stringValue:JSON.stringify(m)}}})})}catch(e){}}
+function histScreen(){if(L.histLoaded!==myPid()){L.histLoaded=myPid();histLoad()}
+  const now=histNow(),sel=NIVEIS.find(v=>v.id===(L.histSel||now))||NIVEIS[0],n=NIVEIS.length;
+  const pos=i=>({x:i%2?68:32,y:78-i*(58/Math.max(1,n-1))});
+  let dots='',k=0;for(let i=0;i<n-1;i++){const a=pos(i),b=pos(i+1),lit=histStars(NIVEIS[i].id)>0;
+    for(let j=1;j<=6;j++){const t=j/7,cx=(a.x+b.x)/2,cy=(a.y+b.y)/2+4,x=(1-t)*(1-t)*a.x+2*(1-t)*t*cx+t*t*b.x,y=(1-t)*(1-t)*a.y+2*(1-t)*t*cy+t*t*b.y;dots+=`<i class="hdot ${lit?'on':''}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--k:${lit?k++:0}"></i>`}}
+  const nodes=NIVEIS.map((v,i)=>{const p=pos(i),op=histOpen(v.id),st=histStars(v.id);let q=0;
+    return `<button class="hnode ${op?'':'lock'} ${v.id===now&&op?'now':''} ${v.id===sel.id?'sel':''}" style="left:${p.x}%;top:${p.y}%;--hc:${v.cor}" aria-label="Nível ${v.id}${op?'':' (fechado)'}, ${st} estrelas" onclick="${op?`L.histSel=${v.id};render()`:`toast('🔒 Passa o nível anterior para abrir este')`}"><span class="hdisc"></span><span class="hn">${op?v.id:'🔒'}</span><span class="hstars">${[1,2,3].map(z=>`<i class="${z<=st?'on':''}" style="--k:${z<=st?q++:0}">★</i>`).join('')}</span></button>`}).join('');
+  const st=histStars(sel.id);
+  return `<div class="hhead"><div class="mono" style="color:var(--muted)">modo história · capítulo 1</div><h2>A caixa da avó</h2><div class="sub">${histTxt('{nome}, a Dona Lídia deixou-te uma caixa de vinis.')}</div></div>
+  <div class="hmap">${dots}${nodes}</div>
+  <div class="panel hcard"><div class="mono">nível ${sel.id} · contra ${esc(sel.adv)} · ${({facil:'Fácil',normal:'Normal',dificil:'Difícil'})[sel.lvl]} · ${sel.per} músicas</div><h3>${esc(sel.t)}</h3><p>${histTxt(sel.txt)}</p>
+   <div class="hobj">★ Ganha · ★★ com folga · ★★★ e ganha ${sel.duelos} duelos ou mais</div>${st?`<div class="hobj" style="color:var(--yellow)">O teu melhor: ${'★'.repeat(st)}</div>`:''}
+   <div class="hbtns"><button class="btn ghost" aria-label="Voltar" onclick="L.screen='cpuModes';render();scrollTo(0,0)">← Voltar</button><button class="btn" onclick="histPlay(${sel.id})">▶ ${st?'Jogar outra vez':'Jogar'}</button></div></div>`}
+function histPlay(id){const v=NIVEIS.find(x=>x.id===id);if(!v||!histOpen(id))return;clearTimeout(cpuTimer);MODE='cpu';lsSet({mode:'cpu'});L.err='';L.screen=null;L.status='ok';L.level=v.lvl;L.per=v.per;L.histLv=id;G=null;startGame();scrollTo(0,0)}
+/* fim de um nível: estrelas (guardam só o melhor) */
+function histEndBox(){const v=NIVEIS.find(x=>x.id===G.hist);if(!v)return '';const sc=score(),won=winnerIdx()===WHO,n=G.per+(bonusDone()?1:0);let dw=0;for(let d=0;d<n;d++)if(judge(d).w===WHO)dw++;
+  const folga=sc[WHO]-sc[1-WHO]>=G.per,st=!won?0:!folga?1:dw>=v.duelos?3:2;
+  if(L.histDone!==G.seed){L.histDone=G.seed;const h=histGet();if(st>(+h.s[v.id]||0)){h.s[v.id]=st;histPut(h);histSave()}}
+  const nx=NIVEIS.find(x=>x.id===v.id+1);
+  return `<div class="panel mt spbox" style="text-align:center"><b>📦 Modo história · Nível ${v.id}: ${esc(v.t)}</b><div class="hres">${[1,2,3].map(z=>`<i class="${z<=st?'on':''}" style="--k:${z-1}">★</i>`).join('')}</div>
+   <span>${won?histTxt(st===3?'Perfeito, {nome}! A avó ia gostar deste álbum.':st===2?'Muito bem, {nome}! Ganhaste com folga.':'Passaste, {nome}! Tenta ganhar com mais folga.'):histTxt('Quase, {nome}. Tenta outra vez.')}</span>
+   <div class="actions">${won&&nx?`<button class="btn sm" onclick="histPlay(${nx.id})">▶ Nível ${nx.id}</button>`:''}<button class="btn sm ghost" onclick="clearTimeout(cpuTimer);G=null;saveLocal();MODE=null;lsSet({mode:null});L.histSel=null;L.screen='historia';render();scrollTo(0,0)">🗺️ Ver o mapa</button></div></div>`}
 /* uma aba por jogo */
 const AMG=[['album','🎵','Álbum'],['gar','🎨','Desenha'],['dj','🎧','DJ'],['bk','💰','Banca'],['qm','👂','Que música?'],['cv','🔎','Caça ao vinil'],['vz','📈','Visualizações'],['rs','🥁','Roda de samba']];
 function amgVai(k){L.amg=k;render()}
@@ -7771,6 +7846,7 @@ function body(){
   if(L.screen==='jogar')return playScreen();
   if(L.screen==='regras')return rulesScreen();
   if(L.screen==='cpuModes')return cpuModesScreen();
+  if(L.screen==='historia')return histScreen();
   if(L.screen==='amigoModes')return amigoModes();
   if(L.screen==='vz')return vzScreen();
   if(L.screen==='boneco')return L.bx?bxScreen():L.c2?c2Screen():L.m2?m2Screen():bnScreen();
@@ -9814,7 +9890,7 @@ setInterval(bnFlut,600);
 </script>
 <script>/* aviso de versão nova: compara com o index.html publicado e oferece atualizar */
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;try{if(L.djm)djmPoll();if(L.bkm)bkmPoll();if(L.gar)garPoll();if(AR.on)arPoll();if(FAG.on)faPoll()}catch(e){}});
-const BUILD='1796653473';
+const BUILD='1796660287';
 (function(){let shown=0;async function chk(){if(shown||document.hidden)return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text(),m=t.match(/const BUILD='(\d+)'/);
  if(m&&m[1]!==BUILD){shown=1;const d=document.createElement('button');d.className='newver';d.textContent='✨ Há uma versão nova do jogo · tocar para atualizar';d.onclick=()=>location.reload();document.body.appendChild(d)}}catch(e){}}
  setTimeout(chk,4000);setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
