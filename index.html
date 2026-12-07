@@ -8513,7 +8513,9 @@ const gvSit=a=>{if(!RPID[a.pid])return null;if(a.pose==='cruz')return 'bed';if(!
 const gvKeyM=a=>{const G=a.gest;
   if(a.pose==='de'&&!(a.sit>0)&&!(a.cz>0)){if(gvV(a)==='f'&&(G==='aceno'||G==='cena'||G==='danca'||(!G&&GE.musica&&!a.walk)))return 'Bp0f';if(gvLado(a)&&(G==='aceno'||G==='cena'))return 'Qp0'+a.dir}
   let v=gvV(a);if(a.pose==='costas'||G==='disco')v='b';else if(a.pose==='cruz')v='f';return 'Rp0'+v};
-const gvKey=a=>{const dk=gvDkKey(a);if(dk)return dk;if(a.pid!=='p0'){const an=gvAnim(a);if(an&&/^dance/.test(an)&&gvRigOk(a.pid))return 'B'+a.pid+'f'}if(a.pid==='p0'){const an=gvAnim(a);if(an&&!/^(dance|record)/.test(an))return 'A'+a.pid+'|'+an;const s=gvSit(a);return s?'T'+a.pid+'|'+s:gvKeyM(a)}const an=gvAnim(a);if(an)return 'A'+a.pid+'|'+an;const t=gvSit(a);return t?'T'+a.pid+'|'+t:gvKey2(a)};
+const gvKeyC=a=>{if(a.pid!=='p1'||a.pose!=='de'||a.sit>0||a.cz>0||a.walk)return null;const G=a.gest;if(G!=='aceno'&&G!=='cena')return null;
+  if(gvV(a)==='f')return gvRigOk(a.pid)?'Bp1f':null;if(gvLado(a)&&wkGet('c',a.dir,wkCfg('c'),'qc'))return 'Qp1'+a.dir;return null};
+const gvKey=a=>{const dk=gvDkKey(a);if(dk)return dk;if(a.pid!=='p0'){const an=gvAnim(a);if(an&&/^dance/.test(an)&&gvRigOk(a.pid))return 'B'+a.pid+'f';const q=gvKeyC(a);if(q)return q}if(a.pid==='p0'){const an=gvAnim(a);if(an&&!/^(dance|record)/.test(an))return 'A'+a.pid+'|'+an;const s=gvSit(a);return s?'T'+a.pid+'|'+s:gvKeyM(a)}const an=gvAnim(a);if(an)return 'A'+a.pid+'|'+an;const t=gvSit(a);return t?'T'+a.pid+'|'+t:gvKey2(a)};
 const gvKey2=a=>a.pose==='cruz'?'cruz':gvRas(a)?'R'+a.pid+gvV(a):(gvPvP(a)&&gvV(a)!=='f')?'p'+gvV(a):'f|'+a.pose+'|'+(a.pdir||0);
 /* de pé: o ponto de apoio dos pés [128,464] fica no sítio do avatar */
 /* de frente com os braços a mexer: corpo sem braços + braço esquerdo + braço direito (rodam à volta dos ombros) */
@@ -8521,8 +8523,8 @@ const RARM=['front-corpo','front-braco-e','front-braco-d'];
 /* boneco de frente com braços articulados (dança, aceno): corpo, braço esquerdo, braço direito e, na Clara, o cabelo da frente por cima.
    Tudo em coordenadas do desenho (256 ou 320 de largura). Cada braço roda na articulação do ombro (não no canto da manga),
    e a axila é tapada com o tecido da camisola, para não abrir um «V» nem aparecer uma linha clara entre a manga e o tronco */
-const gvRigImgs=pid=>{if(pid==='p0')return {W:256,cx:128,im:[m2Url('Fc'),m2Url('Fe'),m2Url('Fd'),'']};const n=RPID[pid];return {W:320,cx:160,im:['corpo','be','bd','cab'].map(p=>RSX(n+'-rig-'+p))}};
-const gvRigOk=pid=>{if(pid==='p0')return true;const n=RPID[pid];if(!n)return false;let ok=true;for(const p of ['corpo','be','bd','cab']){const m=n+'-rig-'+p;pzUrl(m);if(!RSP[m]||!RSX(m))ok=false}return ok};
+const gvRigImgs=pid=>{if(pid==='p0')return {W:256,cx:128,im:[m2Url('Fc'),m2Url('Fe'),m2Url('Fd'),'','']};const n=RPID[pid];return {W:320,cx:160,im:['corpo','be','bd','cab','ct'].map(p=>RSX(n+'-rig-'+p))}};
+const gvRigOk=pid=>{if(pid==='p0')return true;const n=RPID[pid];if(!n)return false;let ok=true;for(const p of ['corpo','be','bd','cab','ct']){const m=n+'-rig-'+p;pzUrl(m);if(!RSP[m]||!RSX(m))ok=false}return ok};
 /* medida de cada braço (uma vez por imagem): largura, topo, comprimento e cor da manga */
 const GV_RIGM={};
 function gvRigMede(url){if(!url)return null;const m=GV_RIGM[url];if(m)return m.ok?m:null;GV_RIGM[url]={};const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.drawImage(im,0,0);const W=im.width,H=im.height,d=x.getImageData(0,0,W,H).data;
@@ -8538,9 +8540,11 @@ function gvOmbro(url,col){if(!url||!col)return null;const k=url+'|'+col,m=GV_OMB
   im.onload=()=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.drawImage(im,0,0);const W=im.width,d=x.getImageData(0,0,W,im.height).data,y=[];
     for(let X=0;X<W;X++){y[X]=null;for(let Y=120;Y<280;Y++){const i=(Y*W+X)*4;if(d[i+3]>150&&Math.abs(d[i]-c0[0])+Math.abs(d[i+1]-c0[1])+Math.abs(d[i+2]-c0[2])<70){y[X]=Y;break}}}GV_OMB[k]={ok:1,y}};im.src=url;return null}
 const gvSprArm=key=>{const pid=key.slice(1,3),R=gvRigImgs(pid),ox=(30-R.cx*RSC).toFixed(2),oy=(118.2-464*RSC).toFixed(2),im=(u,c)=>u?`<image ${c?`class="${c}" `:''}href="${u}" width="${R.W}" height="480"/>`:'';
-  return `<g class="bb"><g transform="translate(${ox} ${oy}) scale(${RSC})"><path class="osl"/><path class="osr"/>${im(R.im[0])}<path class="axl"/><path class="axr"/><g class="bl">${im(R.im[1],'bli')}</g><g class="br">${im(R.im[2],'bri')}</g>${im(R.im[3])}</g></g><clipPath id="gvcap-${pid}-bl"><rect/><ellipse/></clipPath><clipPath id="gvcap-${pid}-br"><rect/><ellipse/></clipPath>`};
+  return `<g class="bb"><g transform="translate(${ox} ${oy}) scale(${RSC})">${im(R.im[4])}<path class="osl"/><path class="osr"/>${im(R.im[0],'gcorpo')}<path class="axl"/><path class="axr"/><g class="bl">${im(R.im[1],'bli')}</g><g class="br">${im(R.im[2],'bri')}</g>${im(R.im[3])}</g></g><clipPath id="gvcap-${pid}-bl"><rect/><ellipse/></clipPath><clipPath id="gvcap-${pid}-br"><rect/><ellipse/></clipPath>`};
 /* de perfil com os braços a mexer: braço de trás, corpo e braço da frente (o perfil direito é o esquerdo espelhado) */
-const gvSprArmL=key=>{const V=key[3],im=f=>`<image href="${m2Url({'lado-corpo':'Lc','lado-braco-r':'Lr','lado-braco-n':'Ln'}[f])}" x="${(30-128*RSC).toFixed(2)}" y="${(118.2-464*RSC).toFixed(2)}" width="${(256*RSC).toFixed(2)}" height="${(480*RSC).toFixed(2)}"/>`;
+const gvSprArmL=key=>{const V=key[3];if(key.slice(1,3)==='p1'){const c=wkCfg('c'),R=WK_RIG['c'+V][0],x0=30-128*RSC,y0=118.2-464*RSC,im=n=>`<image href="${wkGet('c',V,c,n)}" x="${x0.toFixed(2)}" y="${y0.toFixed(2)}" width="${(256*RSC).toFixed(2)}" height="${(480*RSC).toFixed(2)}"/>`;
+    return `<g class="bm" data-px="${(x0+((R[4]+R[5])/2)*RSC).toFixed(2)}" data-py="${(y0+(R[1]+8)*RSC).toFixed(2)}" data-sg="${V==='r'?-1:1}"><g class="bb"><g class="bt">${im('qf')}</g>${im('qc')}<g class="bf">${im('qa')}</g>${im('qt')}</g></g>`}
+  const im=f=>`<image href="${m2Url({'lado-corpo':'Lc','lado-braco-r':'Lr','lado-braco-n':'Ln'}[f])}" x="${(30-128*RSC).toFixed(2)}" y="${(118.2-464*RSC).toFixed(2)}" width="${(256*RSC).toFixed(2)}" height="${(480*RSC).toFixed(2)}"/>`;
   /* com o relógio no braço esquerdo: no perfil esquerdo vê-se à frente, no direito fica atrás */
   const fr=V==='l'?'lado-braco-r':'lado-braco-n',tr=V==='l'?'lado-braco-n':'lado-braco-r';
   return `<g class="bm"${V==='r'?' transform="translate(60 0) scale(-1 1)"':''}><g class="bb"><g class="bt">${im(tr)}</g>${im('lado-corpo')}<g class="bf">${im(fr)}</g></g></g>`};
@@ -8704,10 +8708,18 @@ function wkQuadro(o,ph,k){const ch=o.ch,v=o.v,SY=WK.SY[ch],PE=WK.PE,rig=WK_RIG[c
   x.restore();
   if(o.hair)hairD(o.hair);
   return cv}
+/* Clara de perfil com o braço solto (cenas e aceno): corpo sem braço, braço de perto, braço de trás (mais escuro) e por cima o ombro da manga e o cabelo */
+function wkRigL(o){const R=WK_RIG['c'+o.v][0],cx=(R[4]+R[5])/2,cy=R[1]+8,rx=(R[5]-R[4])/2+3,
+    mk=f=>{const cv=document.createElement('canvas');cv.width=256;cv.height=480;f(cv.getContext('2d'));return cv.toDataURL()},
+    /* braço com a manga: o topo fica redondo à volta do ombro, para rodar como uma articulação sem fresta nem ponta */
+    braco=x=>{x.save();x.beginPath();x.ellipse(cx,cy,rx,cy-R[1]+8,0,Math.PI,0);x.rect(cx-rx-4,cy,2*rx+8,480);x.clip();x.drawImage(o.bra[0],0,0);if(o.cap)x.drawImage(o.cap,0,0);x.restore()};
+  return {qc:wkQuadro({...o,bra:[],cap:null,hair:null},0,0).toDataURL(),qa:mk(braco),
+    qf:mk(x=>{braco(x);x.globalCompositeOperation='source-atop';x.fillStyle='rgba(70,40,20,.22)';x.fillRect(0,0,256,480)}),
+    qt:mk(x=>{if(o.hair)x.drawImage(o.hair,0,0)}),qp:[cx,cy]}}
 /* todos os quadros de uma vista: em pé, meia amplitude e amplitude total (8 fases cada) */
 async function wkBuild(ch,v,c){const mir=ch==='m'&&v==='r',cc=mir?{...c,relogio:false}:c,o=await wkSet(ch,mir?'l':v,cc),out={};
   const enc=cv=>{if(!mir)return cv.toDataURL();const e=document.createElement('canvas');e.width=256;e.height=480;const y=e.getContext('2d');y.translate(256,0);y.scale(-1,1);y.drawImage(cv,0,0);return e.toDataURL()};
-  out.s=enc(wkQuadro(o,0,0));let n=0;for(const [li,k] of [[1,.5],[2,1]])for(let i=0;i<WK.N;i++){out[li+'.'+i]=enc(wkQuadro(o,i/WK.N,k));if(++n%4===0)await new Promise(r=>setTimeout(r,0))}return out}
+  out.s=enc(wkQuadro(o,0,0));if(ch==='c'&&(v==='l'||v==='r'))Object.assign(out,wkRigL(o));let n=0;for(const [li,k] of [[1,.5],[2,1]])for(let i=0;i<WK.N;i++){out[li+'.'+i]=enc(wkQuadro(o,i/WK.N,k));if(++n%4===0)await new Promise(r=>setTimeout(r,0))}return out}
 WK.q=Promise.resolve();/* um conjunto de cada vez, para o telemóvel não travar */
 function wkGet(ch,v,c,name){const key=ch+v+JSON.stringify(c);const r=WK.cache[key];if(r)return r[name]||'';if(!WK.pend[key]){WK.pend[key]=1;WK.q=WK.q.then(()=>wkBuild(ch,v,c)).then(o=>{for(const k in WK.cache)if(k.startsWith(ch+v+'{')&&k!==key)delete WK.cache[k];WK.cache[key]=o;WK.ver++}).catch(()=>{WK.pend[key]=0})}return ''}
 /* prepara as quatro vistas dos dois, uma vez por conjunto de cores */
@@ -8854,7 +8866,8 @@ PZ_POSES.cama=(o,P={})=>{const {SY,KY,PE}=pzD(o),th=KY-SY,cv=pzCv(),x=cv.getCont
 PZ_POSES.danca=(o,P)=>PZ_POSES.em_pe(o,P);
 /* peças do boneco articulado da dança (como o do Miguel): corpo sem mangas, cada braço com a sua manga, e o cabelo da frente */
 PZ_POSES.rig=(o,P)=>{const {SY,PE}=pzD(o),cv=pzCv(),x=cv.getContext('2d');x.translate(PZ.OX,0);
-  if(P.p==='corpo'){pzCabelo(x,o,0,0,'hairB');for(const [x0,x1] of [[0,o.hx],[o.hx,256]])pzPerna(x,o,[x0,SY-14,x1,PE+12],()=>{});pzTronco(x,o,{semMangas:true})}
+  if(P.p==='ct')pzCabelo(x,o,0,0,'hairB');
+  else if(P.p==='corpo'){for(const [x0,x1] of [[0,o.hx],[o.hx,256]])pzPerna(x,o,[x0,SY-14,x1,PE+12],()=>{});pzTronco(x,o,{semMangas:true})}
   else if(P.p==='cab')pzCabelo(x,o,0,0,'hair');
   else{const i=P.p==='be'?0:1;x.drawImage(o.bra[i],0,0);x.drawImage(pzCorta(o,o.polo,i,false),0,0);if(o.cap)x.drawImage(pzCorta(o,o.cap,i,false),0,0)}
   return {cv,sx:0,sy:0}};
@@ -8872,7 +8885,7 @@ const PZN={
   'clara-sofa2':['frente','f',{gh:154}],'clara-sofa2-left':['lado','l',{a:12,f:70,gh:115}],'clara-sofa2-right':['lado','r',{a:12,f:70,gh:115}],
   /* pufes: de frente, com as canelas à medida de um assento mais baixo */
   'clara-pufe2':['frente','f',{gh:107}],
-  'clara-rig-corpo':['rig','f',{p:'corpo'}],'clara-rig-be':['rig','f',{p:'be'}],'clara-rig-bd':['rig','f',{p:'bd'}],'clara-rig-cab':['rig','f',{p:'cab'}]};
+  'clara-rig-corpo':['rig','f',{p:'corpo'}],'clara-rig-ct':['rig','f',{p:'ct'}],'clara-rig-be':['rig','f',{p:'be'}],'clara-rig-bd':['rig','f',{p:'bd'}],'clara-rig-cab':['rig','f',{p:'cab'}]};
 /* o Miguel usa as mesmas poses (e as mesmas sequências) que a Clara */
 for(const n of Object.keys(PZN)){const m='miguel-'+n.slice(6);PZN[m]=PZN[n];RSP[m]=RSP[n]}
 async function pzBuild(n,c){const [pose,v0,P]=PZN[n],ch=n.startsWith('miguel')?'m':'c',mir=ch==='m'&&v0==='r',v=mir?'l':v0,cc=mir?{...c,relogio:false}:c,o0=await wkSet(ch,v,cc),o={...o0};
@@ -9452,14 +9465,14 @@ function gvDrawArm(a,g,o,u,lift){
     /* braço levantado: a manga é redesenhada no ombro, com a curva do ombro por cima e a axila por baixo, para o braço sair do ombro sem fresta nem ponta */
     if((esq?ang:-ang)>95){const xo=esq?M.x0:M.x1,yS=M.top-1,E1=R(xo,M.top+w),E2=R(xo,M.top+2*w),dyE=E2[1]-E1[1],tt=Math.abs(dyE)>.01?(yS-E1[1])/dyE:0,X=[E1[0]+(E2[0]-E1[0])*tt,yS],
         dX=Math.hypot(X[0]-E1[0],X[1]-E1[1]),A=[xin+sg*14,yS+3],B=[xin+sg*2,M.top+w*1.05],D=E1,E=R(xin-sg*1,M.top+w*.95),K=dX<30?X:[(xin+E1[0])/2,Math.min(yS,E1[1])],Cb=[(E[0]+B[0])/2*.5+px*.5,(E[1]+B[1])/2*.5+py*.5];
-      const Y=gvOmbro(g.querySelector('.bb image').getAttribute('href'),M.col),ys=X0=>{const v=Y&&Y[Math.round(X0)];return v==null?yS+4:v},
+      const Y=gvOmbro(g.querySelector('.bb image.gcorpo').getAttribute('href'),M.col),ys=X0=>{const v=Y&&Y[Math.round(X0)];return v==null?yS+4:v},
         Cc=[xin+sg*1,ys(xin+sg*1)],A2=[xin+sg*12,ys(xin+sg*12)],Gp=R(xo,M.top+w*.4),dx0=Cc[0]-A2[0],dy0=Cc[1]-A2[1],nl=Math.hypot(dx0,dy0)||1,L2=Math.hypot(Gp[0]-Cc[0],Gp[1]-Cc[1])*.5,Cm=[Cc[0]+dx0/nl*L2,Cc[1]+dy0/nl*L2];if(!PO){P.setAttribute('d','');continue}const Ef=R(xo,M.top+w*1.4),Er=R(xo,M.top),ux=Cc[0]-A2[0],uy=Cc[1]-A2[1],vx=Er[0]-Ef[0],vy=Er[1]-Ef[1],den=ux*vy-uy*vx,tq=Math.abs(den)>1e-6?((Ef[0]-Cc[0])*vy-(Ef[1]-Cc[1])*vx)/den:-1,
         Kx=tq>0&&tq*Math.hypot(ux,uy)<40?[Cc[0]+ux*tq,Cc[1]+uy*tq]:[(Cc[0]+Ef[0])/2,Math.min(Cc[1],Ef[1])],Ei=R(xin-sg*1,M.top+w*1.4);
       PO.setAttribute('d',`M${f(A2[0])} ${f(A2[1]+3)}L${f(A2[0])} ${f(A2[1])}L${f(Cc[0])} ${f(Cc[1])}Q${f(Kx[0])} ${f(Kx[1])} ${f(Ef[0])} ${f(Ef[1])}L${f(Ei[0])} ${f(Ei[1])}L${f(E[0])} ${f(E[1])}Q${f(Cb[0])} ${f(Cb[1])} ${f(B[0])} ${f(B[1])}Z`);
       PO.setAttribute('fill',M.col);PO.setAttribute('stroke',M.col);PO.setAttribute('stroke-width','1.6');PO.setAttribute('stroke-linejoin','round');P.setAttribute('d','');continue}
     PO&&PO.setAttribute('d','');if((esq?ang:-ang)<0||Math.abs(ang)>95){P.setAttribute('d','');continue}
     /* braço aberto (dança): o ombro da camisola desce em curva até à manga, sem degrau entre o tronco e o braço */
-    let om='';if((esq?ang:-ang)>3){const Y=gvOmbro(g.querySelector('.bb image').getAttribute('href'),M.col),ys=X0=>{const v=Y&&Y[Math.round(X0)];return v==null?M.top:v},xo=esq?M.x0:M.x1,
+    let om='';if((esq?ang:-ang)>3){const Y=gvOmbro(g.querySelector('.bb image.gcorpo').getAttribute('href'),M.col),ys=X0=>{const v=Y&&Y[Math.round(X0)];return v==null?M.top:v},xo=esq?M.x0:M.x1,
         Cc=[xin+sg*1,ys(xin+sg*1)],A2=[xin+sg*10,ys(xin+sg*10)],K0=R(xo,M.top+w*.25),K=[K0[0],Math.max(K0[1],Cc[1]+1)],Eo=R(xo,M.top+w*.9),Ii=R(xin,M.top+w*.9);
       om=`M${f(A2[0])} ${f(A2[1]+1.5)}L${f(Cc[0])} ${f(Cc[1]+.5)}Q${f(K[0])} ${f(K[1])} ${f(Eo[0])} ${f(Eo[1])}L${f(Ii[0])} ${f(Ii[1])}L${f(T2[0])} ${f(T2[1])}L${f(T[0])} ${f(T[1])}Z`}
     P.setAttribute('d',`M${f(T[0])} ${f(T[1])}L${f(Q[0])} ${f(Q[1])}Q${f(C[0])} ${f(C[1])} ${f(Q2[0])} ${f(Q2[1])}L${f(T2[0])} ${f(T2[1])}Z`+om);
@@ -9469,8 +9482,9 @@ function gvDrawArmL(a,g,o,u,lift){
   g.setAttribute('transform',`translate(${(a.x+(o.dx||0)).toFixed(1)} ${(a.y-lift).toFixed(1)})`);
   g.querySelector('.gesc').setAttribute('transform',`scale(${u.toFixed(3)} ${u.toFixed(3)})`);g.querySelector('.gspr').setAttribute('transform','translate(-30 -118)');
   const sg=a.dir==='r'?-1:1,mx=Math.max(Math.abs(o.l||0),Math.abs(o.r||0)),mn=Math.min(Math.abs(o.l||0),Math.abs(o.r||0)),ang=v=>Math.min(125,Math.max(0,v-8)*.88);
-  g.querySelector('.bb').setAttribute('transform',`translate(0 ${(o.dy||0).toFixed(2)}) rotate(${(sg*((a.lean||0)+(o.incl||0))).toFixed(2)} 30 82)`);
-  g.querySelector('.bf').setAttribute('transform',`rotate(${ang(mx).toFixed(1)} 34.05 55.2)`);g.querySelector('.bt').setAttribute('transform',`rotate(${(ang(mn)*.8).toFixed(1)} 34.05 55.2)`);
+  g.querySelector('.bb').setAttribute('transform',`translate(0 ${(o.dy||0).toFixed(2)}) rotate(${((g.querySelector('.bm[data-px]')?1:sg)*((a.lean||0)+(o.incl||0))).toFixed(2)} 30 82)`);
+  const bm=g.querySelector('.bm'),D=bm&&bm.dataset.px?bm.dataset:null,PX=D?D.px:34.05,PY=D?D.py:55.2,S=D?+D.sg:1;
+  g.querySelector('.bf').setAttribute('transform',`rotate(${(S*ang(mx)).toFixed(1)} ${PX} ${PY})`);g.querySelector('.bt').setAttribute('transform',`rotate(${(S*ang(mn)*.8).toFixed(1)} ${PX} ${PY})`);
   const som=g.querySelector('.gsom');som.setAttribute('rx',(19*u).toFixed(1));som.setAttribute('ry',(3.6*u).toFixed(1));som.setAttribute('cx',0)}
 function gvDrawRas(a,g,o,u,lift){const fr=wkFrame(a),im=g.querySelector('.gspr image');if(fr&&im&&im._h!==fr){im._h=fr;im.setAttribute('href',fr)}
   const w=fr?0:a.walk?Math.sin(a.ph*Math.PI*2):0,bob=fr?0:a.walk?-Math.abs(w)*1.5:Math.sin(performance.now()/700)*.25;
@@ -9589,7 +9603,7 @@ setInterval(bnFlut,600);
 </script>
 <script>/* aviso de versão nova: compara com o index.html publicado e oferece atualizar */
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;try{if(L.djm)djmPoll();if(L.bkm)bkmPoll();if(L.gar)garPoll();if(AR.on)arPoll();if(FAG.on)faPoll()}catch(e){}});
-const BUILD='1796649180';
+const BUILD='1796649776';
 (function(){let shown=0;async function chk(){if(shown||document.hidden)return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text(),m=t.match(/const BUILD='(\d+)'/);
  if(m&&m[1]!==BUILD){shown=1;const d=document.createElement('button');d.className='newver';d.textContent='✨ Há uma versão nova do jogo · tocar para atualizar';d.onclick=()=>location.reload();document.body.appendChild(d)}}catch(e){}}
  setTimeout(chk,4000);setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
