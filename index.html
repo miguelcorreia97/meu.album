@@ -8780,7 +8780,7 @@ const gvPvP=a=>a.pose==='de'||a.pose==='lado'||a.pose==='costas';/* poses feitas
 const RSP={"clara-front":[256,480,0,0,128,464,1],"clara-left":[256,480,0,0,128,464,1],"clara-back":[256,480,0,0,128,464,1],"clara-right":[256,480,0,0,128,464,1],"clara-bed":[284,492,142,480,0,0,0.6911],"clara-bed-left":[207,369,120,354,0,0,0.9],"clara-bed-right":[206,370,87,355,0,0,0.9],"clara-sofa":[254,577,127,417,127,577,0.6898],"clara-sofa-left":[205,398,158,310,51,398,0.9],"clara-sofa-right":[204,398,47,310,153,398,0.9],"clara-type-left-01":[320,480,160,374,160,464,1],"clara-type-left-02":[320,480,160,374,160,464,1],"clara-type-left-03":[320,480,160,374,160,464,1],"clara-type-back-01":[320,480,160,366,160,464,1],"clara-type-back-02":[320,480,160,366,160,464,1],"clara-type-back-03":[320,480,160,366,160,464,1],"clara-record-back-01":[320,480,0,0,160,464,1],"clara-record-back-02":[320,480,0,0,160,464,1],"clara-record-back-03":[320,480,0,0,160,464,1],"clara-dance-front-01":[320,480,0,0,160,464,1],"clara-dance-front-02":[320,480,0,0,160,464,1],"clara-dance-front-03":[320,480,0,0,160,464,1]};
 const RANI={"type-left":[1,[[1,220],[2,160],[1,220],[3,160]]],"type-back":[1,[[1,220],[2,160],[1,220],[3,160]]],"record-back":[0,[[1,350],[2,450],[3,450]]],"dance-front":[1,[[1,240],[2,260],[1,240],[3,260]]]};
 /* versão dos desenhos em pé: mudar este valor faz o telemóvel descarregar as imagens novas (não mexe no progresso nem nas preferências) */
-const RSV='14',RSU=n=>'avatares/'+n+'.png?v='+RSV;
+const RSV='16',RSU=n=>'avatares/'+n+'.png?v='+RSV;
 const RSC=.2385,RBED_DY=6,RPID={p0:'miguel',p1:'clara'};
 Object.keys(RSP).filter(n=>!/^(clara|miguel)-/.test(n)).forEach(n=>{const i=new Image();i.src=RSU(n)});
 const RAS_NO=['aceno','cena','relax'];/* só os gestos de braços ficam com o desenho animado */
@@ -8797,7 +8797,7 @@ const gvKeyM=a=>{const G=a.gest;
   let v=gvV(a);if(a.pose==='costas'||G==='disco')v='b';else if(a.pose==='cruz')v='f';return 'Rp0'+v};
 const gvKeyC=a=>{if(a.pid!=='p1'||a.pose!=='de'||a.sit>0||a.cz>0||a.walk)return null;const G=a.gest;if(G!=='aceno'&&G!=='cena')return null;
   if(gvV(a)==='f')return gvRigOk(a.pid)?'Bp1f':null;if(gvLado(a)&&wkGet('c',a.dir,wkCfg('c'),'qc'))return 'Qp1'+a.dir;return null};
-const gvKey=a=>{const dk=gvDkKey(a);if(dk)return dk;if(a.pid!=='p0'){const an=gvAnim(a);if(an&&/^dance/.test(an)&&gvRigOk(a.pid))return 'B'+a.pid+'f';const q=gvKeyC(a);if(q)return q}if(a.pid==='p0'){const an=gvAnim(a);if(an&&!/^(dance|record)/.test(an))return 'A'+a.pid+'|'+an;const s=gvSit(a);return s?'T'+a.pid+'|'+s:gvKeyM(a)}const an=gvAnim(a);if(an)return 'A'+a.pid+'|'+an;const t=gvSit(a);return t?'T'+a.pid+'|'+t:gvKey2(a)};
+const gvKey=a=>{const dk=gvDkKey(a);if(dk)return dk;if(a.pid!=='p0'){const an=gvAnim(a);if(an&&/^dance/.test(an))return gvRigOk(a.pid)?'B'+a.pid+'f':'R'+a.pid+'f';const q=gvKeyC(a);if(q)return q}if(a.pid==='p0'){const an=gvAnim(a);if(an&&!/^(dance|record)/.test(an))return 'A'+a.pid+'|'+an;const s=gvSit(a);return s?'T'+a.pid+'|'+s:gvKeyM(a)}const an=gvAnim(a);if(an)return 'A'+a.pid+'|'+an;const t=gvSit(a);return t?'T'+a.pid+'|'+t:gvKey2(a)};
 const gvKey2=a=>a.pose==='cruz'?'cruz':gvRas(a)?'R'+a.pid+gvV(a):(gvPvP(a)&&gvV(a)!=='f')?'p'+gvV(a):'f|'+a.pose+'|'+(a.pdir||0);
 /* de pé: o ponto de apoio dos pés [128,464] fica no sítio do avatar */
 /* de frente com os braços a mexer: corpo sem braços + braço esquerdo + braço direito (rodam à volta dos ombros) */
@@ -8807,8 +8807,19 @@ const RARM=['front-corpo','front-braco-e','front-braco-d'];
    e a axila é tapada com o tecido da camisola, para não abrir um «V» nem aparecer uma linha clara entre a manga e o tronco */
 /* o Miguel usa sempre os braços articulados afinados (com a roupa que escolheu); enquanto não estão prontos usa os da Clara */
 const gvMRig=(l='FcFeFd')=>bxSimples('m')||l.match(/../g).map(k=>m2Url(k)).every(Boolean);
-const gvRigImgs=pid=>{if(pid==='p0'&&gvMRig())return {W:256,cx:128,im:[m2Url('Fc'),m2Url('Fe'),m2Url('Fd'),'','']};const n=RPID[pid];return {W:320,cx:160,im:['corpo','be','bd','cab','ct'].map(p=>RSX(n+'-rig-'+p))}};
-const gvRigOk=pid=>{if(pid==='p0'&&gvMRig())return true;const n=RPID[pid];if(!n)return false;let ok=true;for(const p of ['corpo','be','bd','cab','ct']){const m=n+'-rig-'+p;pzUrl(m);if(!RSP[m]||!RSX(m))ok=false}return ok};
+/* a Clara de frente com braços articulados: corpo sem mangas, cada braço com a sua manga e o cabelo da frente por cima, feitos com as cores escolhidas */
+const CRR={cache:{},pend:{}};
+function crRig(){const c=bxCfg('c'),key=JSON.stringify(c);if(CRR.cache[key])return CRR.cache[key];
+  if(!CRR.pend[key]){CRR.pend[key]=1;crRigMake(c).then(o=>{for(const k in CRR.cache)delete CRR.cache[k];CRR.cache[key]=o;C2.ver++;if(C2.onb)C2.onb()}).catch(e=>{console.warn(e);CRR.pend[key]=0})}return null}
+async function crRigMake(c){const o=await wkSet('c','f',c),
+    masc=async n=>{const im=await wkImg(n),k=bxCv(),x=k.getContext('2d');for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++)x.drawImage(im,dx,dy);return k},
+    corta=(img,m,dentro)=>{const k=bxCv();if(!img)return k;const x=k.getContext('2d');x.drawImage(img,0,0);x.globalCompositeOperation=dentro?'destination-in':'destination-out';x.drawImage(m,0,0);return k},
+    ms=[await masc('c2/fe-polo'),await masc('c2/fd-polo')];
+  let q=o.polo,cp=o.cap,sk=o.skin;for(const m of ms){q=corta(q,m,false);if(cp)cp=corta(cp,m,false)}
+  const braco=i=>{const k=bxCv(),x=k.getContext('2d');x.drawImage(o.bra[i],0,0);x.drawImage(corta(o.polo,ms[i],true),0,0);if(o.cap)x.drawImage(corta(o.cap,ms[i],true),0,0);return k.toDataURL()};
+  return {im:[wkQuadro({...o,bra:[],polo:q,cap:cp,skin:sk,hair:null},0,0).toDataURL(),braco(0),braco(1),o.hair?o.hair.toDataURL():'','']}}
+const gvRigImgs=pid=>{if(pid==='p0'&&gvMRig())return {W:256,cx:128,im:[m2Url('Fc'),m2Url('Fe'),m2Url('Fd'),'','']};if(pid==='p1'){const r=crRig();return {W:256,cx:128,im:r?r.im:['','','','','']}}const n=RPID[pid];return {W:320,cx:160,im:['corpo','be','bd','cab','ct'].map(p=>RSX(n+'-rig-'+p))}};
+const gvRigOk=pid=>{if(pid==='p0'&&gvMRig())return true;if(pid==='p1')return !!crRig();const n=RPID[pid];if(!n)return false;let ok=true;for(const p of ['corpo','be','bd','cab','ct']){const m=n+'-rig-'+p;pzUrl(m);if(!RSP[m]||!RSX(m))ok=false}return ok};
 /* medida de cada braço (uma vez por imagem): largura, topo, comprimento e cor da manga */
 const GV_RIGM={};
 function gvRigMede(url){if(!url)return null;const m=GV_RIGM[url];if(m)return m.ok?m:null;GV_RIGM[url]={};const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.drawImage(im,0,0);const W=im.width,H=im.height,d=x.getImageData(0,0,W,H).data;
@@ -9034,7 +9045,7 @@ async function wkBuild(ch,v,c){const mir=ch==='m'&&v==='r',cc=mir?{...c,relogio:
 WK.q=Promise.resolve();/* um conjunto de cada vez, para o telemóvel não travar */
 function wkGet(ch,v,c,name){const key=ch+v+JSON.stringify(c);const r=WK.cache[key];if(r)return r[name]||'';if(!WK.pend[key]){WK.pend[key]=1;WK.q=WK.q.then(()=>wkBuild(ch,v,c)).then(o=>{for(const k in WK.cache)if(k.startsWith(ch+v+'{')&&k!==key)delete WK.cache[k];WK.cache[key]=o;WK.ver++}).catch(()=>{WK.pend[key]=0})}return ''}
 /* prepara as quatro vistas dos dois, uma vez por conjunto de cores */
-function wkWarm(){const t=M2.ver+'.'+C2.ver;if(WK.w===t)return;WK.w=t;for(const ch of ['m','c'])for(const v of ['f','l','b','r'])wkGet(ch,v,wkCfg(ch),'s')}
+function wkWarm(){const t=M2.ver+'.'+C2.ver;if(WK.w===t)return;WK.w=t;crRig();for(const ch of ['m','c'])for(const v of ['f','l','b','r'])wkGet(ch,v,wkCfg(ch),'s')}
 /* a configuração de cada personagem, pronta a usar */
 function wkCfg(ch){return bxCfg(ch)}
 /* quadro a mostrar no quarto: devolve o endereço da imagem, ou '' se ainda não está pronto */
@@ -9136,14 +9147,14 @@ async function wkSet(ch,v,c){if(!c||c.hs===undefined)c=bxCfg(ch);
   const tb=ch==='m'?'polo':(c.top==='polo'?'polo':'tshirt'),tB=ch==='m'?B.polo:B[tb],limpo=ch==='c'&&v==='b'&&c.hs!==6;let top,cap;
   if(c.top==='vasco'){top=await T(`p/${P}-vasco`);cap=await T(`p/${P}-vasco-cap`)}
   else if(c.top==='cava'){top=await T(`p/${P}-cava`,c.shirt,tB);cap=bxCv()}
+  /* camisola de manga comprida: tronco próprio com gola redonda; a manga inteira (do ombro ao pulso) vai no braço, sem tampa por cima */
+  else if(c.top===''){top=await T(`p/${P}-camisola`,c.shirt,tB);cap=bxCv();o.inteira=true}
   else{top=await T(limpo?`p/cb-${tb}-limpo`:`w/${P}-${tb}`,c.shirt,tB);cap=await T(limpo?`p/cb-${tb}-cap-limpo`:`w/${P}-${tb}-cap`,c.shirt,tB)}
-  /* camisola de manga comprida: a manga inteira vai no braço e tapa a manga curta, sem tampa por cima (sem bainha a meio do braço) */
-  if(c.top===''&&cap){cap=bxCv();o.inteira=true}
   const tl=[top];for(const a of acc)if(BX_SLOT[a]==='t')tl.push(await T(`p/${P}-${a}-c`,AC[a]||BX_ACDEF[a],CIN),await T(`p/${P}-${a}-x`));
   o.polo=tl.length>1?bxJunta(...tl):top;o.cap=cap;
   /* braços: manga comprida (camisola) e o que vai nos pulsos; o relógio de origem do Miguel fica igual */
-  const corM=c.shirt||bxRgbHex(tB),rel=c.relogio!==false;
-  o.bra=await Promise.all(bra.map(async(b,i)=>{const l=[b];if(c.top==='')l.push(await T(`p/${P}-manga${i}`,corM,CIN));
+  const rel=c.relogio!==false;
+  o.bra=await Promise.all(bra.map(async(b,i)=>{const l=[b];if(c.top==='')l.push(await T(`p/${P}-manga${i}`,c.shirt,tB));
     for(const a of acc){if(BX_SLOT[a]!=='p')continue;if(a==='watch'){if(!rel)continue;
         if(ch==='m'&&!AC.watch){const [px,py,t0,bot,x0,x1]=rig[i],r=await T(`m2/${v}-relogio`),k=bxCv(),q=k.getContext('2d');q.beginPath();q.rect(x0-4,t0-2,x1-x0+9,bot-t0+9);q.clip();q.drawImage(r,0,0);l.push(k);continue}}
       l.push(await T(`p/${P}-${a}${i}-c`,AC[a]||BX_ACDEF[a],CIN),await T(`p/${P}-${a}${i}-x`))}
@@ -9289,6 +9300,39 @@ function pzTronco(x,o,{dy=0,lean=0,arms=[],noArms=false,semMangas=false,skinTo,c
   if(semMangas){if(o.cap)x.drawImage(pzCorta(o,pzCorta(o,o.cap,0,true),1,true),0,0)}else{x.save();if(!noArms){const rs=o.bra.map((b,i)=>alto(i)?pzMangaR(o,i):null).filter(Boolean);if(rs.length){x.beginPath();x.rect(0,0,256,480);rs.forEach(r=>x.rect(r[0],r[1],r[2],r[3]));x.clip('evenodd')}}x.drawImage(o.cap,0,0);x.restore()}
   x.restore()}
 function pzCabelo(x,o,dy,lean,which){const im=o[which];if(!im)return;x.save();x.translate(0,dy);if(lean)pzRot(o.hx,pzD(o).SY,lean)(x);x.drawImage(im,0,0);x.restore()}
+/* tom médio e contorno das calças (já com a cor escolhida) */
+function pzCorCalcas(o){const SY=pzD(o).SY,cd=o.calcas.getContext('2d').getImageData(0,SY+10,256,40).data,ls=[];for(let i=0;i<cd.length;i+=4)if(cd[i+3]>240)ls.push([.299*cd[i]+.587*cd[i+1]+.114*cd[i+2],cd[i],cd[i+1],cd[i+2]]);if(!ls.length)return null;
+  ls.sort((u,v)=>u[0]-v[0]);return {m:ls[ls.length>>1],e:ls[Math.floor(ls.length*.03)],rgb:(c,f)=>`rgb(${Math.round(Math.min(255,c[1]*f))},${Math.round(Math.min(255,c[2]*f))},${Math.round(Math.min(255,c[3]*f))})`}}
+/* sentado de frente: o colo (bacia e as duas coxas juntas a vir para a câmara) até aos joelhos */
+function pzColo(x,o,DY,ky){const {SY}=pzD(o),K=pzCorCalcas(o);if(!K)return;const {m,e,rgb}=K,cv=x.canvas,W=cv.width,d=x.getImageData(0,0,W,cv.height).data;
+  const ext=y=>{y=Math.round(y+DY);let a=-1,b=-1;for(let i=0;i<W;i++)if(d[(y*W+i)*4+3]>128){if(a<0)a=i;b=i}return a<0?null:[a-PZ.OX,b-PZ.OX]};
+  const h=ext(SY-6),k=ext(ky-6);if(!h||!k)return;const top=SY-18,mid=o.hx,L0=Math.min(h[0],k[0]+2)-1,R0=Math.max(h[1],k[1]-2)+1,L1=k[0]-.5,R1=k[1]+.5,cL=(L1+mid)/2,cR=(R1+mid)/2;
+  const forma=()=>{x.beginPath();x.moveTo(L0,top);x.lineTo(R0,top);x.bezierCurveTo(R0+1.5,top+(ky-top)*.5,R1+1,ky-10,R1,ky-2);x.quadraticCurveTo(R1-1,ky+7,cR,ky+8);x.quadraticCurveTo(mid+5,ky+8,mid,ky+4);
+    x.quadraticCurveTo(mid-5,ky+8,cL,ky+8);x.quadraticCurveTo(L1+1,ky+7,L1,ky-2);x.bezierCurveTo(L1-1,ky-10,L0-1.5,top+(ky-top)*.5,L0,top);x.closePath()};
+  x.save();const g=x.createLinearGradient(L1,0,R1,0);g.addColorStop(0,rgb(m,.88));g.addColorStop(.3,rgb(m,1.03));g.addColorStop(.5,rgb(m,.97));g.addColorStop(.72,rgb(m,1.02));g.addColorStop(1,rgb(m,.86));
+  forma();x.fillStyle=g;x.fill();x.strokeStyle=rgb(e,1);x.lineWidth=1.2;x.lineJoin='round';x.stroke();
+  forma();x.clip();
+  /* as coxas encostadas: vinco ao meio; joelhos com brilho e sombra por baixo */
+  x.strokeStyle=rgb(e,1);x.globalAlpha=.45;x.lineWidth=1.3;x.beginPath();x.moveTo(mid,top+14);x.quadraticCurveTo(mid-.6,(top+ky)/2+6,mid,ky+4);x.stroke();
+  x.globalAlpha=.3;x.beginPath();x.moveTo(mid-14,top+8);x.quadraticCurveTo(mid,top+16,mid+14,top+8);x.stroke();
+  x.globalAlpha=1;x.fillStyle='rgba(255,250,240,.18)';for(const c of [cL,cR]){x.beginPath();x.ellipse(c,ky-4,(R1-L1)/5,6,0,0,7);x.fill()}
+  x.restore();
+  /* sombra do colo nas canelas, logo abaixo dos joelhos */
+  x.save();x.globalCompositeOperation='source-atop';const sg=x.createLinearGradient(0,ky+7,0,ky+22);sg.addColorStop(0,'rgba(70,40,22,.26)');sg.addColorStop(1,'rgba(70,40,22,0)');x.fillStyle=sg;x.fillRect(L1-4,ky+7,R1-L1+8,15);x.restore()}
+/* sentado de perfil: bacia e rabo nas calças, das costas (debaixo da camisola) até à parte de baixo da coxa, para o tronco assentar */
+function pzBacia(x,o,t,DY,dir){const {SY}=pzD(o),W=t.width,d=t.getContext('2d').getImageData(0,0,W,480).data,col=Math.round(o.hx+PZ.OX+dir*10);
+  let s=-1;for(let y=Math.max(0,SY-30+DY);y<Math.min(480,SY+90+DY);y++)if(d[(y*W+col)*4+3]>128)s=y;if(s<0)return;s=Math.max(s-DY,SY+8);
+  const q=o.polo.getContext('2d').getImageData(0,SY-10,256,1).data;let b=-1;for(let i=0;i<256;i++)if(q[i*4+3]>128){if(dir<0||b<0)b=i;if(dir>0)break}if(b<0)return;
+  /* cores das próprias calças: tom médio e contorno */
+  const K=pzCorCalcas(o);if(!K)return;const {m,e,rgb}=K;
+  const top=SY-20,fx=o.hx+dir*30,bb=b+dir*1.5,r=Math.min(14,(s-top)*.4),cy=s-r-8;
+  const costas=()=>{x.lineTo(bb,cy);x.bezierCurveTo(bb-dir*4,cy+6,bb-dir*3.5,s,bb+dir*r,s+1)};
+  const forma=()=>{x.beginPath();x.moveTo(fx,top);x.lineTo(bb,top);costas();x.lineTo(fx,s+1);x.closePath()};
+  x.save();const g=x.createLinearGradient(bb,0,fx,0);g.addColorStop(0,rgb(m,.86));g.addColorStop(.45,rgb(m,1));g.addColorStop(1,rgb(m,1.02));
+  forma();x.fillStyle=g;x.fill();
+  /* contorno só por trás e por baixo do rabo; vinco onde a coxa assenta */
+  x.strokeStyle=rgb(e,1);x.lineWidth=1.2;x.lineJoin='round';x.beginPath();x.moveTo(bb,top);costas();x.lineTo(bb+dir*(r+8),s+1);x.stroke();
+  x.globalAlpha=.35;x.lineWidth=1.4;x.beginPath();x.moveTo(bb+dir*(r+2),s-7);x.quadraticCurveTo(bb+dir*(r+10),s-3,fx,s-8);x.stroke();x.restore()}
 /* ---- poses: cada uma devolve a imagem 320×480 e onde fica o assento ---- */
 const PZ_POSES={};
 const pzCv=()=>{const c=document.createElement('canvas');c.width=320;c.height=480;return c};
@@ -9299,8 +9343,8 @@ PZ_POSES.lado=(o,P={})=>{const {SY,KY,PE}=pzD(o),th=KY-SY,dir=o.v==='l'?-1:1,cv=
   const perna=far=>{const t=pzCv(),c=t.getContext('2d');c.translate(PZ.OX,DY);const a0=-dir*88,r=pzRad(a0);
     pzPernaDobra(c,o,0,256,{cx:o.hx,a0,a1:0,zona:13,al:A.al,pv:dir*20,r0:SY-10,hip:[o.hx+(far?dir*8:0),SY-10+(far?3:0)]});
     if(far){c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-atop';c.fillStyle='rgba(110,70,40,.16)';c.fillRect(0,0,320,480)}
-    x.save();x.setTransform(1,0,0,1,0,0);x.drawImage(t,0,0);x.restore()};
-  perna(true);perna(false);
+    x.save();x.setTransform(1,0,0,1,0,0);x.drawImage(t,0,0);x.restore();return t};
+  perna(true);pzBacia(x,o,perna(false),DY,dir);
   pzTronco(x,o,{arms:[[-dir*(P.a||20),-dir*(P.f||60)]]});pzCabelo(x,o,0,0,'hair');
   /* no sofá o assento é o fundo real do rabo (medido no desenho), para a anca pousar na almofada sem flutuar */
   let sy=SY+DY+34;if(P.gh){const sx=o.hx+PZ.OX,px=x.getImageData(0,0,cv.width,cv.height).data,W=cv.width;let lo=-1;for(const dx of [6,10,14])for(let y=sy-70;y<sy+20;y++)if(px[(y*W+Math.round(sx-dir*dx))*4+3]>60)lo=Math.max(lo,y);if(lo>0)sy=lo-2}
@@ -9313,6 +9357,7 @@ PZ_POSES.frente=(o,P={})=>{const {SY,KY,PE}=pzD(o),k=.4,cv=pzCv(),x=cv.getContex
     /* joelho: prega curva e brilho na rótula, para as coxas se lerem em perspetiva */
     const ky=SY-14+k*(KY-SY+14)+2;x.save();x.strokeStyle='rgba(110,82,58,.42)';x.lineWidth=2.4;x.lineCap='round';x.beginPath();x.moveTo(cx-17,ky-1);x.quadraticCurveTo(cx,ky+7,cx+17,ky-1);x.stroke();
     x.fillStyle='rgba(255,250,240,.16)';x.beginPath();x.ellipse(cx,ky-9,13,7,0,0,7);x.fill();x.restore()}
+  pzColo(x,o,DY,SY-14+k*(KY-SY+14)+2);
   pzTronco(x,o,{arms:[[P.a0||4,P.f0===undefined?-58:P.f0],[-(P.a1||4),P.f1===undefined?58:P.f1]]});pzCabelo(x,o,0,0,'hair');
   return {cv,sx:o.hx+PZ.OX,sy:SY+DY+14,gy:P.gh?dkFundo(cv):464,h0:(464-(SY+14))*RSC}};
 /* sentada de costas (escrever): só se vê o rabo e as canelas por baixo */
@@ -10094,7 +10139,7 @@ setInterval(bnFlut,600);
 </script>
 <script>/* aviso de versão nova: compara com o index.html publicado e oferece atualizar */
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;try{if(L.djm)djmPoll();if(L.bkm)bkmPoll();if(L.gar)garPoll();if(AR.on)arPoll();if(FAG.on)faPoll()}catch(e){}});
-const BUILD='1796660977';
+const BUILD='1796770000';
 (function(){let shown=0;async function chk(){if(shown||document.hidden)return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text(),m=t.match(/const BUILD='(\d+)'/);
  if(m&&m[1]!==BUILD){shown=1;const d=document.createElement('button');d.className='newver';d.textContent='✨ Há uma versão nova do jogo · tocar para atualizar';d.onclick=()=>location.reload();document.body.appendChild(d)}}catch(e){}}
  setTimeout(chk,4000);setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
