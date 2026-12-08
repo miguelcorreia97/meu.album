@@ -7232,7 +7232,7 @@ function musFade(to,sec){to=Math.max(0,to);if(MUS.vt===false)return;if(MUS.g){co
 function musLevel(v){if(MUS.vt===false)return;if(MUS.g){try{MUS.g.gain.cancelScheduledValues(SND.ctx.currentTime);MUS.g.gain.value=v}catch(e){}}else if(MUS.el)try{MUS.el.volume=v}catch(e){}}
 function musicNext(skip){if(!MUS.el)return;if(skip===true&&!MUS.el.paused&&!MUS.switching){MUS.switching=1;musFade(0,.7);setTimeout(()=>{MUS.switching=0;musicNext()},750);return}
   if(!MUS.queue.length)musicShuffle();MUS.cur=MUS.queue.shift();MUS.last=MUS.cur.src;MUS.out=0;musLevel(0);MUS.el.src=MUS.cur.src;MUS.el.play().then(()=>musFade(MUS_VOL,MUS_FIN)).catch(()=>{});musSession();const h=document.getElementById('hdr');if(h)h.outerHTML=header()}
-function musicStart(){if(L.screen==='qm'||L.screen==='rs')return;if(L.screen==='festa'&&L.fe&&L.fe.ph!=='end')return;ambSet(true);try{if(!MUS.el){MUS.el=new Audio();MUS.el.preload='auto';MUS.el.volume=MUS_VOL;MUS.el.setAttribute('playsinline','');musGraph();
+function musicStart(){if(L.screen==='qm'||L.screen==='rs')return;if(typeof hsAtivo==='function'&&hsAtivo())return;if(L.screen==='festa'&&L.fe&&L.fe.ph!=='end')return;ambSet(true);try{if(!MUS.el){MUS.el=new Audio();MUS.el.preload='auto';MUS.el.volume=MUS_VOL;MUS.el.setAttribute('playsinline','');musGraph();
     MUS.el.addEventListener('ended',()=>musicNext());MUS.el.addEventListener('error',()=>setTimeout(()=>musicNext(),500));
     MUS.el.addEventListener('timeupdate',()=>{const e=MUS.el;if(!MUS.out&&e.duration&&isFinite(e.duration)&&e.duration-e.currentTime<MUS_FOUT){MUS.out=1;musFade(0,Math.max(.3,e.duration-e.currentTime-.1))}});
     musicShuffle();musicNext()}else{musGraph();musLevel(0);MUS.el.play().then(()=>musFade(MUS_VOL,MUS_FIN)).catch(()=>{})}}catch(e){}}
@@ -7582,7 +7582,7 @@ function modeScreen(){
   return `<div class="hero"><div class="kick">um jogo de música brasileira</div><h1 class="herot">Meu <em>Álbum</em></h1><div class="turntable"><div class="record"></div></div>${heroVs()}<p>Olá, ${esc(ME?ME.e+' '+ME.n:'')}! O que vamos fazer?</p><div id="bnotice">${bdNotice()}</div></div>
   <div class="modes one mt"><button class="modebtn play" onclick="L.screen='jogar';render();scrollTo(0,0)"><span class="ic">▶️</span><b>Jogar</b><span>Contra o computador ou com um amigo, cada um no seu telemóvel. Com um amigo também podem jogar em equipa.</span></button></div>
   <div class="modes one mt"><button class="modebtn room" onclick="openRoom()"><span class="ic">🛋️</span><b>Quarto</b><span>${myInvite()?`💌 ${esc(plOf(myInvite().de).n)} convidou-te para partilhar o quarto!`:QID?`♩ <span id="mbpm">${roomReady()?roomCoins():'…'}</span> BPM para decorar ${esc(roomTitle().replace(/^O /,'o '))}. ${strResumo()?strResumo()+'. ':''}Música de hoje: ${musWho()}. O quadro de recados está lá dentro${bdFresh()?' — e há um recado novo! 💌':'.'}`:'Cria o teu quarto e decora-o com os BPM das missões.'}</span></button></div>
-  <div class="modes one mt"><button class="modebtn bnmenu" onclick="bnOpen()"><span class="bnmini">${ME?(myPid()==='p0'?m2Mini(0):myPid()==='p1'?c2Mini(0):personSvg(meLook(),3)):''}</span><b>O meu boneco</b><span>Pele, cabelo, olhos, roupa, sapatos e acessórios. É assim que apareces nos jogos.</span></button></div>
+  <div class="modes one mt"><button class="modebtn bnmenu" onclick="bnOpen()"><span class="bnmini">${ME?(myPid()==='p0'?m2Mini(0):myPid()==='p1'?c2Mini(0):gstMini(myPid(),0)):''}</span><b>O meu boneco</b><span>Pele, cabelo, olhos, roupa, sapatos e acessórios. É assim que apareces nos jogos.</span></button></div>
   <div class="modes mt">
    <button class="modebtn" onclick="openMissions()"><span class="ic">💿</span><b>Missões e vinis</b><span>${ME?`${nv} de ${MISSOES.length} vinis conquistados. Completa missões e ganha mais.`:'Completa missões e ganha vinis personalizados.'}</span></button>
    <button class="modebtn" onclick="openRanking()"><span class="ic">🏆</span><b>Top 5</b><span>As melhores pontuações de sempre em todos os jogos.</span></button>
@@ -7766,11 +7766,11 @@ function hStageNivel(v,k){const W=400,H=230,tonico=v.adv==='Tonico';
 function hTypeGo(){clearTimeout(L.hTypeT);const el=document.querySelector('.htype'),T=L.hType;if(!el||!T)return;const box=document.querySelector('.hcena'),cls='talk-'+T.who;
   if(T.done||matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=T.t;T.done=1;box&&box.classList.remove(cls);return}
   box&&box.classList.add(cls);
-  const step=()=>{if(!el.isConnected||L.hType!==T)return;T.i++;el.textContent=T.t.slice(0,T.i);if(T.i>=T.t.length){T.done=1;box&&box.classList.remove(cls);return}
+  const step=()=>{if(!el.isConnected||L.hType!==T)return;T.i++;el.textContent=T.t.slice(0,T.i);{const c0=T.t[T.i-1];if(c0&&/\S/.test(c0)&&T.i%2)try{hsVoz(T.who,c0)}catch(e){}}if(T.i>=T.t.length){T.done=1;box&&box.classList.remove(cls);return}
     const ch=T.t[T.i-1];L.hTypeT=setTimeout(step,/[.!?…»]/.test(ch)?280:ch===','?150:ch===' '?24:34)};step()}
 function hTypeSkip(){const T=L.hType;if(T&&!T.done){clearTimeout(L.hTypeT);T.done=1;const el=document.querySelector('.htype');if(el)el.textContent=T.t;document.querySelector('.hcena')?.classList.remove('talk-'+T.who);return true}return false}
 function hDialog(stage,top,q,t,k,n,next,skip,lastLbl,bil,key){const ult=k===n-1,full=String(t).replace(/\{nome\}/g,histNome());
-  if(!L.hType||L.hType.key!==key)L.hType={key,t:full,who:q==='Seu Zé'?'ze':q==='Tonico'?'tonico':'nar',i:0,done:0};setTimeout(hTypeGo,0);
+  if(!L.hType||L.hType.key!==key)L.hType={key,t:full,who:q==='Seu Zé'?'ze':q==='Tonico'?'tonico':bil?'bil':'nar',i:0,done:0};setTimeout(()=>{try{hsCena(key)}catch(e){}hTypeGo()},0);
   const words=`<span class="hghost" aria-hidden="true">${esc(full)}</span><span class="hlive"><span class="htype">${L.hType.done?esc(full):''}</span><span class="hcaret" aria-hidden="true"></span></span>`;
   return `<div class="hcena">${top}<div class="hstagebox">${stage}<div class="hstep mono">${k+1} / ${n}</div></div>
    <div class="panel hdlg ${bil?'bil':''} ${q==='Seu Zé'?'hp-ze':q==='Tonico'?'hp-tonico':''}">${HPERS[q]?hFace(q):''}<div><div class="hq mono">${esc(q)}</div><p aria-label="${esc(full)}">${words}</p></div></div>
@@ -7779,6 +7779,58 @@ function histCenaHtml(){const k=L.histCena,c=HCENA[k];
   return hDialog(hStage(k),`<div class="hhead sm"><div class="mono" style="color:var(--muted)">modo história · prólogo</div><h2>A caixa da avó</h2></div>`,c.q,c.t,k,HCENA.length,'L.histCena++;render()','histCenaFim()','Ver o mapa ▶',c.bil,'p'+k)}
 function histPreHtml(){const v=NIVEIS.find(x=>x.id===L.histPre.id),k=L.histPre.k,c=v.cena[k];
   return hDialog(hStageNivel(v,k),`<div class="hhead sm"><div class="mono" style="color:var(--muted)">nível ${v.id} · contra ${esc(v.adv)}</div><h2>${esc(v.t)}</h2></div>`,c[0],c[1],k,v.cena.length,'L.histPre.k++;render()',`L.histPre=null;histPlay(${v.id})`,'🎵 Começar o álbum',0,'n'+v.id+'-'+k)}
+
+/* ---- sons do modo história: enquanto se conta a história a música do site pára e ouve-se o sítio (rua, loja, vinil a tocar),
+   passos, a porta, a caixa, o papel e as vozes de quem fala (só com o som ligado) ---- */
+const HSX={on:0,g:null,amb:null,nodes:[],t:[],key:null,mus:null,bar:0};
+const hsAtivo=()=>L.screen==='historia'&&(L.histCena!=null||!!L.histPre);
+function hsCtx(){if(!SND.on)return null;const c=fsCtx();if(!c)return null;if(!HSX.g){HSX.g=c.createGain();HSX.g.gain.value=.9;HSX.g.connect(c.destination)}return c}
+function hsTone(t,type,f0,f1,dur,gain,dest,filt,q){const c=FSX.ctx,o=c.createOscillator();o.type=type;o.frequency.setValueAtTime(f0,t);if(f1)o.frequency.exponentialRampToValueAtTime(f1,t+dur);const g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(gain,t+Math.min(.012,dur/3));g.gain.exponentialRampToValueAtTime(.0001,t+dur);let n=o;if(filt){const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=filt;f.Q.value=q||2;o.connect(f);n=f}n.connect(g);g.connect(dest||HSX.g);o.start(t);o.stop(t+dur+.05)}
+function hsNoise(t,dur,type,freq,q,gain,dest){const c=FSX.ctx,s=c.createBufferSource();s.buffer=FSX.wb||(FSX.wb=fsBuf('white',1));const f=c.createBiquadFilter();f.type=type;f.frequency.value=freq;f.Q.value=q||1;const g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(gain,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f);f.connect(g);g.connect(dest||HSX.g);s.start(t,Math.random()*.5);s.stop(t+dur+.05)}
+function hsLoop(kind,type,freq,q,gain){const c=FSX.ctx,s=c.createBufferSource();s.buffer=fsBuf(kind,3);s.loop=true;const f=c.createBiquadFilter();f.type=type;f.frequency.value=freq;f.Q.value=q||.7;const g=c.createGain();g.gain.value=gain;s.connect(f);f.connect(g);g.connect(HSX.amb);s.start();HSX.nodes.push(s);return g}
+const hsCada=(ms,fn)=>{const id=setInterval(()=>{try{if(FSX.ctx&&HSX.on)fn(FSX.ctx.currentTime+.03)}catch(e){}},ms);HSX.t.push(id)};
+/* ambientes: rua do Rio (pássaros e cidade ao longe) ou dentro da loja (sala, vinil a estalar e um disco de bossa a tocar baixinho) */
+function hsAmb(tipo){const c=hsCtx();if(!c)return;if(HSX.ambT===tipo&&HSX.on)return;hsParaAmb(true);HSX.on=1;HSX.ambT=tipo;
+  HSX.amb=c.createGain();HSX.amb.gain.value=0;HSX.amb.connect(HSX.g);HSX.amb.gain.setTargetAtTime(1,c.currentTime,.8);
+  if(tipo==='rua'){hsLoop('brown','bandpass',420,.6,.05);hsLoop('white','highpass',5200,.5,.0025);
+    hsCada(900,t=>{if(Math.random()<.45){const f=3200+Math.random()*1600,n=2+(Math.random()*4|0);for(let k=0;k<n;k++)hsTone(t+k*.11,'sine',f*(1+Math.random()*.15),f*.82,.09,.018,HSX.amb)}});
+    hsCada(4300,t=>{if(Math.random()<.3)hsNoise(t,1.6,'bandpass',300+Math.random()*200,.7,.02,HSX.amb)})}
+  else{hsLoop('brown','lowpass',260,.7,.06);hsLoop('white','bandpass',3800,.4,.0012);
+    /* o vinil a estalar */
+    hsCada(70,t=>{if(Math.random()<.22)hsNoise(t+Math.random()*.06,.006+Math.random()*.01,'highpass',2500+Math.random()*3000,.8,.012+Math.random()*.03,HSX.amb)});
+    /* bossa nova baixinha no gira-discos da loja: acordes com sétima, baixo e um dedilhado */
+    const mus=c.createGain();mus.gain.value=.55;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2300;mus.connect(lp);lp.connect(HSX.amb);HSX.mus=mus;HSX.bar=0;
+    const AC=[[57,60,64,67],[50,54,57,60],[55,59,62,66],[48,52,55,59]],hz=m=>440*Math.pow(2,(m-69)/12),B=2.2;
+    const barra=t=>{const ch=AC[HSX.bar++%AC.length];hsTone(t,'triangle',hz(ch[0]-12),0,1.1,.05,mus);hsTone(t+B*.5,'triangle',hz(ch[0]-5),0,.9,.04,mus);
+      [0,.375,.75,1.25,1.5].forEach((d,k)=>{const nt=k%2?ch.slice(1):ch.slice(1,3);nt.forEach(m=>hsTone(t+d*B/2+.03,'sine',hz(m+12),0,.55,.016,mus))})};
+    barra(c.currentTime+.1);hsCada(B*1000,barra)}}
+function hsParaAmb(ja){HSX.t.forEach(clearInterval);HSX.t=[];const a=HSX.amb,ns=HSX.nodes.splice(0);HSX.amb=null;HSX.mus=null;HSX.ambT=null;HSX.on=0;
+  try{if(a&&FSX.ctx)a.gain.setTargetAtTime(0,FSX.ctx.currentTime,ja?.05:.5)}catch(e){}setTimeout(()=>ns.forEach(n=>{try{n.stop()}catch(e){}}),ja?150:1800)}
+/* efeitos */
+const HSE={
+  passos(t,n,peso){for(let k=0;k<(n||6);k++){const tt=t+k*.42+Math.random()*.04,p=peso||1;hsNoise(tt,.09,'lowpass',380*p,1,.11,HSX.g);hsTone(tt,'sine',95/p,60/p,.09,.05,HSX.g);hsNoise(tt+.03,.05,'bandpass',1800,2,.02,HSX.g)}},
+  sino(t){[1568,2093,2637].forEach((f,k)=>{hsTone(t+k*.03,'sine',f,0,1.6,.05,HSX.g);hsTone(t+k*.03,'sine',f*2.76,0,.5,.012,HSX.g)});hsTone(t+.35,'sine',1568,0,1.3,.03,HSX.g)},
+  porta(t){hsNoise(t,.7,'bandpass',520,3,.05,HSX.g);hsTone(t+.05,'sawtooth',180,140,.6,.012,HSX.g,600,6);hsNoise(t+.75,.12,'lowpass',300,1,.12,HSX.g)},
+  caixa(t){hsNoise(t,.16,'lowpass',240,1,.25,HSX.g);hsTone(t,'sine',80,50,.25,.14,HSX.g);for(let k=0;k<5;k++)hsNoise(t+.35+k*.09,.07,'bandpass',1400+k*120,1.5,.04,HSX.g);hsTone(t+.8,'sawtooth',300,220,.5,.01,HSX.g,900,5)},
+  papel(t){for(let k=0;k<6;k++)hsNoise(t+k*.07+Math.random()*.03,.08,'highpass',3000+Math.random()*2500,.7,.05,HSX.g)},
+  suspense(t){[49,52,55.5].forEach(m=>hsTone(t,'sawtooth',440*Math.pow(2,(m-69)/12),0,3.2,.018,HSX.g,500,1));hsTone(t,'sine',55,52,3.4,.07,HSX.g)},
+  moedas(t){for(let k=0;k<7;k++){const f=3000+Math.random()*2500,tt=t+k*.06+Math.random()*.05;hsTone(tt,'sine',f,0,.35,.03,HSX.g);hsTone(tt,'sine',f*1.41,0,.25,.015,HSX.g)}},
+  caneta(t,d){hsNoise(t,d||.12,'bandpass',4200+Math.random()*1500,4,.012,HSX.g)}};
+/* o que se ouve em cada cena (prólogo p0…p5 e cenas antes de cada nível nV-k) */
+const HS_CENA={p0:['rua'],p1:['loja','caixa'],p2:['loja','papel'],p3:['loja','passos','porta'],p4:['loja','suspense','passosLonge'],p5:['loja'],
+  'n1-0':['loja','passos'],'n1-1':['loja'],'n2-0':['loja','sino','passos'],'n2-1':['loja'],'n3-0':['loja','passosPesados','moedas'],'n3-1':['loja'],'n3-2':['loja','suspense']};
+function hsCena(key){if(HSX.key===key)return;HSX.key=key;const c=hsCtx();if(!c)return;const l=HS_CENA[key]||['loja'],t=c.currentTime+.15;hsAmb(l[0]);
+  for(const e of l.slice(1)){if(e==='passosLonge'){HSE.passos(t+.4,5,.7);continue}if(e==='passosPesados'){HSE.passos(t+.1,6,1.35);continue}if(e==='moedas'){HSE.moedas(t+2.8);continue}if(e==='porta'){HSE.porta(t+2.6);continue}if(HSE[e])HSE[e](t)}}
+/* vozes: um murmúrio com a altura e o timbre de cada pessoa, ao ritmo das letras */
+const HS_VOZ={ze:{f:112,v:.9},tonico:{f:150,v:1.15},nar:{f:190,v:.8},bil:null};
+function hsVoz(who,ch){const c=hsCtx();if(!c||!HSX.on)return;const t=c.currentTime+.01;if(who==='bil'){HSE.caneta(t,.05+Math.random()*.06);return}
+  const V=HS_VOZ[who]||HS_VOZ.nar,vog=/[aáàâã]/i.test(ch)?[800,1200]:/[eéê]/i.test(ch)?[500,1800]:/[ií]/i.test(ch)?[320,2300]:/[oóôõ]/i.test(ch)?[500,900]:/[uú]/i.test(ch)?[350,800]:[600,1400],
+    f=V.f*(1+(Math.random()-.5)*.18),g=who==='nar'?.05:.075;
+  hsTone(t,'sawtooth',f,f*.94,.09,g,HSX.g,vog[0],5);hsTone(t,'sawtooth',f,f*.94,.09,g*.55,HSX.g,vog[1]*V.v,7)}
+function hsFim(){if(!HSX.on&&!HSX.key)return;HSX.key=null;hsParaAmb(false)}
+/* enquanto a história está no ecrã a música do site e o mar ficam calados; quando acaba voltam */
+setInterval(()=>{if(hsAtivo()){if(SND.on)try{ambSet(false);if(MUS.el&&!MUS.el.paused){musFade(0,.5);const el=MUS.el;setTimeout(()=>{try{if(hsAtivo())el.pause()}catch(e){}},550)}}catch(e){}HSX.ativa=1}
+  else if(HSX.ativa){HSX.ativa=0;hsFim();if(SND.on)try{musicStart()}catch(e){}}},250);
 function histCenaFim(){const h=histGet();if(!h.v.intro){h.v.intro=1;histPut(h);histSave()}L.histCena=null;render();scrollTo(0,0)}
 
 function histScreen(){if(L.histLoaded!==myPid()){L.histLoaded=myPid();histLoad()}
@@ -7881,14 +7933,15 @@ function whoScreen(){
 function newScreen(){
   if(MODE==='online')return `<div class="tot-head"><div class="mono" style="color:var(--muted)">com amigos</div><h2>Jogo do álbum</h2><div class="sub">${esc(nm(0))} &amp; ${esc(nm(1))} · escolham o tipo de jogo nos separadores.</div></div>
   ${abTiposBox()}${L.err?`<div class="err">${esc(L.err)}</div>`:''}<div class="actions"><button class="btn ghost" onclick="toMenu()">🏠 Menu principal</button></div>`;
-  return `<div class="hero"><div class="kick">um jogo de música brasileira</div><h1 class="herot">Meu <em>Álbum</em></h1><div class="turntable"><div class="record"></div></div>${heroVs()}
-  <p>Só músicas das vossas playlists. Eu dou-vos duas de cada vez e vocês ficam com uma. No fim, sou eu que julgo: as faixas duelam entre si, mas o que mais pesa é a forma como combinaste o teu álbum.</p></div>
-  <div class="panel"><div class="modeline mono">a jogar ${MODE==='cpu'?'🤖 contra o computador':'👥 com mais uma pessoa'} · <button class="linkbtn" onclick="toMenu()">trocar para ${MODE==='cpu'?'👥 com mais uma pessoa':'🤖 contra o computador'}</button></div>${MODE==='cpu'?'':'<div class="mono" style="color:var(--muted)">Músicas por álbum</div>'}
-  ${MODE==='cpu'?`<div class="mono" style="color:var(--muted)">nível do computador</div><div class="chips" style="margin:10px 0 16px">${[['facil','Fácil'],['normal','Normal'],['dificil','Difícil']].map(([k,n])=>`<button class="chip ${(L.level||'normal')===k?'on':''}" onclick="L.level='${k}';render()">${n}</button>`).join('')}</div><div class="mono" style="color:var(--muted)">Músicas por álbum</div>`:''}<div class="chips" style="margin-top:10px">${[5,8,10].map(n=>{const vs=MODE==='online'?votersFor(n):'';return `<button class="chip vchip ${(MODE==='online'?myVote()===n:L.per===n)?'on':''} ${vs?'voted':''}" onclick="${MODE==='online'?`castVote(${n})`:`L.per=${n};render()`}">${n} cada · ${n*2} no total${vs?`<span class="vwho">${vs}</span>`:''}</button>`}).join('')}</div>${MODE==='online'?voteHint():''}
-  ${coModesBox()}
-  ${rulesBox(1)}
-  ${L.err?`<div class="err">${esc(L.err)}</div>`:''}
-  ${MODE==='online'?'':`<button class="btn full mt" ${L.busy?'disabled':''} onclick="startGame()">🪙 Atirar a moeda e começar</button>`}</div>`;
+  /* página de entrada simples, como a dos outros jogos: título, escolhas num só painel e as regras só quando se pedem */
+  const cpu=MODE==='cpu',lab=t=>`<div class="mono" style="color:var(--muted)">${t}</div>`;
+  if(L.albRegras)return `<div class="tot-head"><div class="mono" style="color:var(--muted)">como se joga</div><h2>Jogo do álbum</h2></div>${rulesBox(1)}<div class="actions"><button class="btn" onclick="L.albRegras=0;render();scrollTo(0,0)">← Voltar</button></div>`;
+  return `<div class="tot-head"><div class="mono" style="color:var(--muted)">${cpu?'🤖 contra o computador':'👥 com mais uma pessoa'}</div><h2>Jogo do álbum</h2><div class="sub">Recebes duas músicas de cada vez e ficas com uma. No fim ganha o álbum mais bem montado.</div></div>
+  <div class="panel albintro">${cpu?`${lab('nível do computador')}<div class="chips" style="margin:8px 0 14px">${[['facil','Fácil'],['normal','Normal'],['dificil','Difícil']].map(([k,n])=>`<button class="chip ${(L.level||'normal')===k?'on':''}" onclick="L.level='${k}';render()">${n}</button>`).join('')}</div>`:''}
+   ${lab('músicas por álbum')}<div class="chips" style="margin-top:8px">${[5,8,10].map(n=>`<button class="chip ${L.per===n?'on':''}" onclick="L.per=${n};render()">${n} cada</button>`).join('')}</div>
+   ${L.err?`<div class="err">${esc(L.err)}</div>`:''}
+   <button class="btn full mt" ${L.busy?'disabled':''} onclick="startGame()">🪙 Atirar a moeda e começar</button></div>
+  <div class="actions"><button class="btn ghost" onclick="toMenu()">← Voltar</button><button class="btn ghost" onclick="L.albRegras=1;render();scrollTo(0,0)">📖 Como se joga</button></div>`;
 }
 function shelf(i){
   const tr=rawTracks(i),slots=Array.from({length:G.per},(_,k)=>tr[k]?mini(tr[k]):'<div class="slot"></div>');
@@ -8482,7 +8535,7 @@ function bnAbas(g){const O=BN_G[g]||BN_G.h;return [['gen','🧑','Quem',[]],['pe
  ['calcas','👖','Calças',[['Modelo',bnOp('leg',O.leg)],['Cor',bnCor('pants',BN_ROUPA)]]],
  ['sapatos','👟','Sapatos',[['Modelo',bnOp('sapt',O.sapt)],['Cor',bnCor('shoe',BN_ROUPA)]]],
  ['extras','🕶️','Acessórios',[['Toca para pôr ou tirar',{tipo:'acc',l:O.ac}],...Object.entries(BN_CORAC).map(([a,[k,n]])=>[n,{k,acc:a,tipo:'cor',l:BN_ROUPA}])]]]}
-function bnOpen(){if(!ME)return;if(myPid()==='p0'||myPid()==='p1')return bxOpen();try{bnLivres()}catch(e){}
+function bnOpen(){if(!ME)return;return bxOpen();try{bnLivres()}catch(e){}
   /* antes de mexer, confirma o que está guardado na conta, para não o substituir por um boneco antigo deste aparelho */
   if(db&&db.cloud&&!PROF_OK.has(myPid())&&!bnOpen.espera){bnOpen.espera=1;toast('A carregar o teu boneco…');Promise.race([profLoad(myPid()),new Promise(r=>setTimeout(r,5000))]).then(()=>{bnOpen();bnOpen.espera=0});return}const p=meLook(),escolheu=!!bonecoGuardado().gen,g=p.gen||(myPid()==='p1'?'m':'h');
   L.bn={aba:escolheu?'pele':'gen',falta:!escolheu,p:{...p,gen:g,leg:p.leg||(p.sk?'saia':p.wide?'largas':'calcas'),sapt:p.sapt||'sapatilhas',shoe:p.shoe||'#1c1c1e',eye:p.eye||'#2a170c',pat:p.pat||'',top:p.top||'',acc:p.acc||''},mud:0};L.screen='boneco';render();scrollTo(0,0)}
@@ -8532,7 +8585,18 @@ function bnDraw(pula){const f=document.getElementById('bnfig'),o=document.getEle
 
 /* o boneco em pequeno (corpo inteiro) ou só a cara; o de outra pessoa é pedido à nuvem e atualiza-se sozinho */
 const BN_T={};
-function bnSvg(w,mood,cls){if(w==='p0')return m2Mini(cls==='cara');if(w==='p1')return c2Mini(cls==='cara');const svg=personSvg(lookDe(w),mood);return cls==='cara'?svg.replace('viewBox="0 0 60 124"','viewBox="5 9 50 50"'):svg}
+/* quem entra como «outra pessoa» também tem o boneco novo: o corpo do Miguel ou da Clara, com tudo o resto escolhido ao acaso (até a pessoa o mudar) */
+function gstCfg(w){const st=(profGet(w)||{}).st||{};let o=null;try{o=st.bx2?JSON.parse(st.bx2):null}catch(e){}
+  const k=w+'|'+(st.bx2||''),cc=gstCfg.c||(gstCfg.c={}),GST_OK=gstOk();if(cc[k])return cc[k];
+  if(!o){const r=rng(hash('gst'+w)),pk=a=>a[(r()*a.length)|0],pl=PLAYERS[w]||{},bg=bonecoGuardado(w).gen,ch=pl.g==='a'||bg==='m'?'c':pl.g==='o'||bg==='h'?'m':r()<.5?'m':'c',C=BX_CAT[ch],cores=l=>l.flatMap(f=>f[1].map(x=>x[0]));
+    const roupa=['#7a1f2b','#c9962c','#1f5c4a','#5a3a6a','#c47a5a','#3a2418','#c0392b','#e8742c','#2f7d55','#24476b','#22313f','#8a5a8a','#3f7a7a'];
+    o={ch,skin:pk(cores(BX_PELE)),hair:pk(['#1c1410','#3a1e0f','#6b3f1f','#a8692e','#c58a4a','#d8b06a','#8a2c2c','#d9542a']),eye:pk(['#2a170c','#5a3418','#3f7a3a','#2f6ab8','#7a828a']),
+      hs:pk(GST_OK[ch].hs),top:pk(GST_OK[ch].top),shirt:pk(roupa),leg:pk(GST_OK[ch].leg),pants:pk(['#2b3a55','#3a2a20','#1e1e1e','#4b5d3a','#eddccc','#24476b','#7a6a58']),sapt:pk(GST_OK[ch].sapt),shoe:pk(['#e6dace','#1c1c1e','#7a4a2c','#c0392b']),acc:r()<.55?[pk(GST_OK[ch].ac)]:[],cara:[]}}
+  const ch=o.ch==='c'?'c':'m',c=bxNorm(ch,JSON.stringify(o));for(const k2 of ['skin','hair','shirt','pants','shoe'])if(!c[k2]&&o[k2])c[k2]=bxHex(o[k2]);c.relogio=c.acc.includes('watch');return cc[k]={ch,c}}
+/* peças que o sorteio pode usar (as que já estão desenhadas para os corpos novos) */
+function gstOk(){return {m:{hs:[5,10,3,1,13],top:['polo',''],leg:['calcas'],sapt:['sapatilhas'],ac:['watch','glasses','sun','necklace','pulseira']},c:{hs:[6,12,3,0],top:['polo','tshirt',''],leg:['calcas'],sapt:['sapatilhas'],ac:['earr','argolas','necklace','pearls','glasses','pulseira','watch']}}}
+function gstMini(w,cara){let g;try{g=gstCfg(w)}catch(e){if(!gstMini.t)gstMini.t=setTimeout(()=>{gstMini.t=0;try{render()}catch(x){}},0);return ''}const u=bxUrl(g.ch,'f',g.c);return `<svg xmlns="http://www.w3.org/2000/svg" class="psvg m2mini" viewBox="${cara?'66 18 124 124':'40 14 176 456'}" aria-label="${esc((PLAYERS[w]||{}).n||'boneco')}">${u?`<image href="${u}" width="256" height="480"/>`:''}</svg>`}
+function bnSvg(w,mood,cls){if(w==='p0')return m2Mini(cls==='cara');if(w==='p1')return c2Mini(cls==='cara');if(w&&w!=='cpu'&&PLAYERS[w])return gstMini(w,cls==='cara');const svg=personSvg(lookDe(w),mood);return cls==='cara'?svg.replace('viewBox="0 0 60 124"','viewBox="5 9 50 50"'):svg}
 function bnPede(w){if(!w||w===myPid()||w==='cpu'||Date.now()-(BN_T[w]||0)<60000)return;BN_T[w]=Date.now();
   Promise.resolve(profLoad(w)).then(()=>document.querySelectorAll('[data-bn]').forEach(e=>{if(e.dataset.bn===w)e.innerHTML=e.dataset.c==='dentro'?bnDentro(w,+e.dataset.m):bnSvg(w,+e.dataset.m,e.dataset.c)})).catch(()=>{})}
 function bnAv(w,mood,cls){if(!w)return '';mood=mood==null?2:mood;bnPede(w);return `<span class="bnav ${cls||''}" data-bn="${esc(w)}" data-m="${mood}" data-c="${cls||''}">${bnSvg(w,mood,cls)}</span>`}
@@ -8781,7 +8845,7 @@ const gvPvP=a=>a.pose==='de'||a.pose==='lado'||a.pose==='costas';/* poses feitas
 const RSP={"clara-front":[256,480,0,0,128,464,1],"clara-left":[256,480,0,0,128,464,1],"clara-back":[256,480,0,0,128,464,1],"clara-right":[256,480,0,0,128,464,1],"clara-bed":[284,492,142,480,0,0,0.6911],"clara-bed-left":[207,369,120,354,0,0,0.9],"clara-bed-right":[206,370,87,355,0,0,0.9],"clara-sofa":[254,577,127,417,127,577,0.6898],"clara-sofa-left":[205,398,158,310,51,398,0.9],"clara-sofa-right":[204,398,47,310,153,398,0.9],"clara-type-left-01":[320,480,160,374,160,464,1],"clara-type-left-02":[320,480,160,374,160,464,1],"clara-type-left-03":[320,480,160,374,160,464,1],"clara-type-back-01":[320,480,160,366,160,464,1],"clara-type-back-02":[320,480,160,366,160,464,1],"clara-type-back-03":[320,480,160,366,160,464,1],"clara-record-back-01":[320,480,0,0,160,464,1],"clara-record-back-02":[320,480,0,0,160,464,1],"clara-record-back-03":[320,480,0,0,160,464,1],"clara-dance-front-01":[320,480,0,0,160,464,1],"clara-dance-front-02":[320,480,0,0,160,464,1],"clara-dance-front-03":[320,480,0,0,160,464,1]};
 const RANI={"type-left":[1,[[1,220],[2,160],[1,220],[3,160]]],"type-back":[1,[[1,220],[2,160],[1,220],[3,160]]],"record-back":[0,[[1,350],[2,450],[3,450]]],"dance-front":[1,[[1,240],[2,260],[1,240],[3,260]]]};
 /* versão dos desenhos em pé: mudar este valor faz o telemóvel descarregar as imagens novas (não mexe no progresso nem nas preferências) */
-const RSV='16',RSU=n=>'avatares/'+n+'.png?v='+RSV;
+const RSV='28',RSU=n=>'avatares/'+n+'.png?v='+RSV;
 const RSC=.2385,RBED_DY=6,RPID={p0:'miguel',p1:'clara'};
 Object.keys(RSP).filter(n=>!/^(clara|miguel)-/.test(n)).forEach(n=>{const i=new Image();i.src=RSU(n)});
 const RAS_NO=['aceno','cena','relax'];/* só os gestos de braços ficam com o desenho animado */
@@ -8817,6 +8881,7 @@ async function crRigMake(c){const o=await wkSet('c','f',c),
     corta=(img,m,dentro)=>{const k=bxCv();if(!img)return k;const x=k.getContext('2d');x.drawImage(img,0,0);x.globalCompositeOperation=dentro?'destination-in':'destination-out';x.drawImage(m,0,0);return k},
     ms=[await masc('c2/fe-polo'),await masc('c2/fd-polo')];
   let q=o.polo,cp=o.cap,sk=o.skin;for(const m of ms){q=corta(q,m,false);if(cp)cp=corta(cp,m,false)}
+  if(c.top===''){q=await wkLay('p/cf-camisola-rig',c.shirt||null,c.shirt?BX_BASE.c.tshirt:null);cp=null}
   const braco=i=>{const k=bxCv(),x=k.getContext('2d');x.drawImage(o.bra[i],0,0);x.drawImage(corta(o.polo,ms[i],true),0,0);if(o.cap)x.drawImage(corta(o.cap,ms[i],true),0,0);return k.toDataURL()};
   return {im:[wkQuadro({...o,bra:[],polo:q,cap:cp,skin:sk,hair:null},0,0).toDataURL(),braco(0),braco(1),o.hair?o.hair.toDataURL():'','']}}
 const gvRigImgs=pid=>{if(pid==='p0'&&gvMRig())return {W:256,cx:128,im:[m2Url('Fc'),m2Url('Fe'),m2Url('Fd'),'','']};if(pid==='p1'){const r=crRig();return {W:256,cx:128,im:r?r.im:['','','','','']}}const n=RPID[pid];return {W:320,cx:160,im:['corpo','be','bd','cab','ct'].map(p=>RSX(n+'-rig-'+p))}};
@@ -8933,6 +8998,8 @@ async function bxRigMake(kind,c){const v=kind[0]==='F'?'f':'l',o=await wkSet('m'
     /* o ombro é o topo do próprio braço prolongado para cima, com a forma redonda da manga */
     const i=kind==='Fd'?1:0,t0=WK_RIG['m'+v][i][2],sh=mk(),sx=sh.getContext('2d');sx.drawImage(o.bra[i],0,t0+4,256,6,0,196,256,t0+8-196);
     const k=mk(),x=k.getContext('2d');x.drawImage(corta(corta(sh,ms[i],true),o.polo,false),0,0);x.drawImage(o.bra[i],0,0);return k.toDataURL()}
+  /* camisola de manga comprida: tronco próprio sem mangas, com o ombro e o lado cheios de tecido (sem buracos quando o braço sobe) */
+  if(inteira&&(kind==='Fc'||kind==='Lc')){const rg=await wkLay(`p/m${v}-camisola-rig`,c.shirt||null,c.shirt?BX_BASE.m.polo:null);return wkQuadro({...o,bra:[],polo:rg,cap:null},0,0).toDataURL()}
   if(kind==='Fc'||kind==='Lc'){if(cava)return wkQuadro({...o,bra:[]},0,0).toDataURL();
     /* por baixo da manga que sai fica o tronco da camisola do desenho original, na cor escolhida */
     const p=mk(),px=p.getContext('2d');px.drawImage(await m2Layer(v==='f'?'fc-polo':'lc-polo','polo',c.shirt||(c.top==='vasco'?'#211c1c':M2.DEF.shirt)),0,0);
@@ -9172,15 +9239,15 @@ async function wkSet(ch,v,c){if(!c||c.hs===undefined)c=bxCfg(ch);
 function bxUrl(ch,v,c){c=c||bxCfg(ch);const key=ch+v+JSON.stringify(c);if(BX.cache[key])return BX.cache[key];
   if(!BX.pend[key]){BX.pend[key]=1;(async()=>{const mir=ch==='m'&&v==='r',o=await wkSet(ch,mir?'l':v,mir?{...c,relogio:false}:c),cv=wkQuadro(o,0,0);
       if(!mir)return cv.toDataURL();const e=bxCv(),y=e.getContext('2d');y.translate(256,0);y.scale(-1,1);y.drawImage(cv,0,0);return e.toDataURL()})()
-    .then(u=>{BX.cache[key]=u;BX.ord.push(key);while(BX.ord.length>80){const k=BX.ord.shift();delete BX.cache[k];delete BX.pend[k]}BX.ver++;if(ch==='m'){M2.ver++;m2Refresh();if(M2.onb)M2.onb()}else{C2.ver++;if(C2.onb)C2.onb();try{document.querySelectorAll('[data-bn="p1"]').forEach(e=>{e.innerHTML=bnSvg('p1',+e.dataset.m,e.dataset.c)});if(myPid()==='p1')document.querySelectorAll('.bnmini').forEach(e=>{e.innerHTML=c2Mini(0)})}catch(x){}}if(BX.onb)BX.onb()})
+    .then(u=>{BX.cache[key]=u;BX.ord.push(key);while(BX.ord.length>80){const k=BX.ord.shift();delete BX.cache[k];delete BX.pend[k]}BX.ver++;try{document.querySelectorAll('[data-bn]').forEach(e=>{const w=e.dataset.bn;if(w&&!/^p[01]$/.test(w)&&PLAYERS[w]&&e.dataset.c!=='dentro'&&!e.querySelector('image[href^="data"]'))e.innerHTML=bnSvg(w,+e.dataset.m,e.dataset.c)});if(myPid()&&!/^p[01]$/.test(myPid()))document.querySelectorAll('.bnmini').forEach(e=>{if(!e.querySelector('image[href^="data"]'))e.innerHTML=gstMini(myPid(),0)})}catch(x){}if(ch==='m'){M2.ver++;m2Refresh();if(M2.onb)M2.onb()}else{C2.ver++;if(C2.onb)C2.onb();try{document.querySelectorAll('[data-bn="p1"]').forEach(e=>{e.innerHTML=bnSvg('p1',+e.dataset.m,e.dataset.c)});if(myPid()==='p1')document.querySelectorAll('.bnmini').forEach(e=>{e.innerHTML=c2Mini(0)})}catch(x){}}if(BX.onb)BX.onb()})
     .catch(e=>{console.warn(e);BX.pend[key]=0})}return ''}
 
 /* ---------- ecrã «O meu boneco» (Miguel e Clara) ---------- */
 const BX_ABAS=[['pele','✋','Pele'],['cabelo','💇','Cabelo'],['rosto','👀','Rosto'],['top','👕','Camisola'],['leg','👖','Calças'],['sapt','👟','Calçado'],['ac','🕶️','Acessórios']];
-function bxOpen(){if(!ME)return;const ch=myPid()==='p0'?'m':'c';if(ch==='m')m2Poll();else c2Poll();
-  L.bx={ch,p:JSON.parse(JSON.stringify(bxCfg(ch))),aba:'pele',v:'f',mud:0,last:''};L.bn=null;L.m2=null;L.c2=null;L.screen='boneco';render();scrollTo(0,0)}
+function bxOpen(){if(!ME)return;const w=myPid(),gst=w!=='p0'&&w!=='p1',g=gst?gstCfg(w):null,ch=gst?g.ch:w==='p0'?'m':'c';if(!gst){if(ch==='m')m2Poll();else c2Poll()}
+  L.bx={ch,w:gst?w:null,p:JSON.parse(JSON.stringify(gst?g.c:bxCfg(ch))),aba:'pele',v:'f',mud:0,last:''};L.bn=null;L.m2=null;L.c2=null;L.screen='boneco';render();scrollTo(0,0)}
 const bxFig=()=>{const B=L.bx,u=bxUrl(B.ch,B.v,B.p);if(u)B.last=u;BX.onb=()=>{const f=document.getElementById('bnfig');if(f&&L.bx)f.innerHTML=bxFig()};const s=u||B.last;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 480" aria-label="${B.ch==='m'?'O Miguel':'A Clara'}"${u?'':' style="opacity:.55"'}>${s?`<image href="${s}" width="256" height="480"/>`:''}</svg>`};
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 480" aria-label="${B.w?esc((PLAYERS[B.w]||{}).n||'O meu boneco'):B.ch==='m'?'O Miguel':'A Clara'}"${u?'':' style="opacity:.55"'}>${s?`<image href="${s}" width="256" height="480"/>`:''}</svg>`};
 const bxVistas=()=>[['f','Frente'],['l','Esquerda'],['b','Costas'],['r','Direita']].map(([v,n])=>`<button class="bnb ${L.bx.v===v?'on':''}" onclick="bxVista('${v}')">${n}</button>`).join('');
 const bxAbas=()=>BX_ABAS.map(([k,e,n])=>`<button class="${L.bx.aba===k?'on':''}" onclick="bxAba('${k}')"><b>${e}</b><span>${n}</span></button>`).join('');
 function bxNome(h){for(const P of [BX_PELE,BX_CAB,BX_OLHO,BX_METAIS,BX_ROUPA])for(const [,l] of P)for(const [x,n] of l)if(x===h)return n;return ''}
@@ -9224,11 +9291,11 @@ function bxAcCor(a,v){const p=L.bx.p;if(v)p.ac[a]=v;else delete p.ac[a];L.bx.mud
 function bxRepor(){const B=L.bx;B.p=bxNorm(B.ch,'');B.mud=1;bxDraw()}
 /* cancelar mantém o que estava guardado */
 function bxSair(){L.bx=null;BX.onb=null;L.screen=null;render();scrollTo(0,0)}
-async function bxGuardar(){const B=L.bx;if(!B)return;const ch=B.ch,sv=bxCfg(ch),p=JSON.parse(JSON.stringify(B.p));let tr=0;
+async function bxGuardar(){const B=L.bx;if(!B)return;const ch=B.ch,sv=B.w?gstCfg(B.w).c:bxCfg(ch),p=JSON.parse(JSON.stringify(B.p));let tr=0;
   for(const k of ['hs','top','leg','sapt'])if(!pecaAberta(k+':'+p[k])&&String(p[k])!==String(sv[k])){p[k]=sv[k];tr=1}
   const ac=p.acc.filter(a=>pecaAberta('acc:'+a)||sv.acc.includes(a));if(ac.length!==p.acc.length)tr=1;p.acc=ac;for(const a in p.ac)if(!ac.includes(a))delete p.ac[a];
   const o={...p};if(ch==='m'){for(const k of ['skin','hair','shirt','pants','shoe'])o[k]=p[k]||M2.DEF[k];o.watch=p.acc.includes('watch')}
-  const key=ch==='m'?'m2':'c2';profSet(key,JSON.stringify(o));if(ch==='m')m2Poll();else c2Poll();B.mud=0;confetti(24);const w=myPid();L.bx=null;BX.onb=null;L.screen=null;render();scrollTo(0,0);
+  const key=B.w?'bx2':ch==='m'?'m2':'c2';if(B.w){delete o.relogio;profSet(key,JSON.stringify({...o,ch}))}else{profSet(key,JSON.stringify(o));if(ch==='m')m2Poll();else c2Poll()}B.mud=0;confetti(24);const w=myPid();L.bx=null;BX.onb=null;L.screen=null;render();scrollTo(0,0);
   if(tr)toast('🔒 As peças com cadeado ficaram só na prova.');
   if(!(db&&db.cloud)){toast('✨ Boneco guardado neste aparelho');return}clearTimeout(profAfter.t);try{await profFlush(w)}catch(e){}
   if(pend(w).set[key]){toast('Sem ligação: o boneco ainda não ficou na tua conta. Vou tentar outra vez.');setTimeout(()=>profFlush(w),8000)}else toast('✨ Boneco guardado na tua conta!')}
@@ -9938,14 +10005,15 @@ function gvPose(a,k,now,o){/* devolve ângulos dos braços e balanço; ângulo p
   else if(G==='janela'){l=8;r=-8;dx=Math.sin(ac*.8)*2}
   else if(G==='olhar'){l=6;r=-6}
   else if(G==='aceno'){l=8;r=-(130+Math.sin(now/80)*25)}
-  else if(G==='danca'||(!G&&GE.musica)){const b=25+Math.sin(now/190+k*3)*25;l=b;r=-(25+Math.sin(now/190+k*3+3)*25);dy=-Math.abs(Math.sin(now/190+k*1.5))*3;incl=Math.sin(now/380+k*3)*5}
+  /* dançar: os braços ficam junto ao corpo e só balançam um pouco; quem dança é o corpo (sobe e desce no tempo, inclina e dá um passo para cada lado) */
+  else if(G==='danca'||(!G&&GE.musica)){const ph=now/300+k*2.2,sw=Math.sin(ph);l=7+sw*5;r=-(7-sw*5);dy=-Math.abs(Math.sin(ph))*2.6;incl=sw*3.2;dx=Math.sin(ph/2)*2.4}
   else if(G==='cena'){const S=a.steps[a.i],id=S&&S.cena,v=t-300,A0=a.kk===0,dentro=A0?1:-1;let bi=0,bf=0,kk=a.kk;const a_=t/1000,tt=v;
     if(id==='cinco'){bi=145*Math.min(1,tt/450);if(tt>450&&tt<800)dx=dentro*4}
     else if(id==='susto'){if(tt<1100){if(kk===0){dy=4.5;incl=dentro*6;bi=bf=30}}else if(tt<2900){if(kk===0){bi=bf=135;dy=-3}else{dy=-Math.abs(Math.sin(Math.min(1,(tt-1100)/700)*Math.PI))*13;bi=bf=150;dx=3+Math.sin(a_*40)*2}}else dy=-Math.abs(Math.sin(a_*14))*1.5}
     else if(id==='ombro'){if(kk===0){bi=tt<1000?95+Math.sin(a_*22)*8:tt<2600?0:60+Math.sin(a_*16)*20;if(tt>2600)dy=-Math.abs(Math.sin(a_*14))*2}else if(tt>800&&tt<2600){incl=Math.sin(a_*5)*9;bf=35}}
     else if(id==='jogo'){if(tt<1800){bi=55+Math.abs(Math.sin(a_*8))*35}else if(kk===1){bi=bf=140;dy=-Math.abs(Math.sin(a_*10))*4.5}else{incl=-4;bi=bf=8}}
     else if(id==='piada'){if(tt<2600){if(kk===0){bf=30+Math.sin(a_*7)*25;bi=20}else incl=dentro*3}else{dy=-Math.abs(Math.sin(a_*13+kk))*3;incl=Math.sin(a_*9+kk*2)*7;bi=bf=35}}
-    else if(id==='danca'){const vez=Math.floor(Math.max(0,tt)/1500)%2;if(kk===vez){bi=80+Math.sin(a_*9)*60;bf=80+Math.sin(a_*9+3)*60;dy=-Math.abs(Math.sin(a_*9))*6;incl=Math.sin(a_*4.5)*9}else{bi=bf=15;dy=-Math.abs(Math.sin(a_*4.5))*1.5}}
+    else if(id==='danca'){const vez=Math.floor(Math.max(0,tt)/1500)%2,sw=Math.sin(a_*4.6);if(kk===vez){bi=8+sw*6;bf=8-sw*6;dy=-Math.abs(Math.sin(a_*4.6))*4;incl=sw*4.5;dx=Math.sin(a_*2.3)*3}else{bi=bf=6;dy=-Math.abs(Math.sin(a_*4.6))*1.5;incl=sw*1.5}}
     else if(id==='cocegas'){if(kk===0){bi=75+Math.sin(a_*26)*18}else{dx=Math.sin(a_*30)*3;dy=-Math.abs(Math.sin(a_*12))*3;bi=40;bf=110}}
     else if(id==='conversa'){const vez=tt<2500?0:1;if(kk===vez){bf=25+Math.sin(a_*7)*20;dy=-Math.abs(Math.sin(a_*7))*.8}incl=dentro*2}
     if(!dois){r=-bf;l=bi}else if(kk===0){r=-bi;l=bf}else{l=bi;r=-bf}}
@@ -10140,7 +10208,7 @@ setInterval(bnFlut,600);
 </script>
 <script>/* aviso de versão nova: compara com o index.html publicado e oferece atualizar */
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;try{if(L.djm)djmPoll();if(L.bkm)bkmPoll();if(L.gar)garPoll();if(AR.on)arPoll();if(FAG.on)faPoll()}catch(e){}});
-const BUILD='1796780000';
+const BUILD='1796800000';
 (function(){let shown=0;async function chk(){if(shown||document.hidden)return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text(),m=t.match(/const BUILD='(\d+)'/);
  if(m&&m[1]!==BUILD){shown=1;const d=document.createElement('button');d.className='newver';d.textContent='✨ Há uma versão nova do jogo · tocar para atualizar';d.onclick=()=>location.reload();document.body.appendChild(d)}}catch(e){}}
  setTimeout(chk,4000);setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
