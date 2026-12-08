@@ -8162,7 +8162,8 @@ const _alive=()=>{if(!document.hidden)lsSet({alive:Date.now()})};_alive();setInt
 addEventListener('pagehide',()=>lsSet({alive:Date.now()}));
 /* o iPhone guarda a página aberta em segundo plano: passados 2 minutos fora (e sem jogo a meio), volta a pedir quem é */
 {let fora=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){fora=Date.now();return}if(fora&&Date.now()-fora>120000&&WHO!=null&&!MODE){try{zoomClose()}catch(e){}WHO=null;ME=null;L.pin=null;L.screen=null;L.visit=null;L.edit=false;useRoom(null);render();scrollTo(0,0)}fora=0})}document.addEventListener('visibilitychange',()=>{if(document.hidden)lsSet({alive:Date.now()})});
-render();
+/* se algum dado ainda não estiver pronto (o boneco é definido mais abaixo), desenha outra vez quando o ficheiro acabar de carregar */
+try{render()}catch(e){setTimeout(render,0)}
 try{fxInit()}catch(e){}
 (async()=>{
   const c=window.claude;
@@ -8944,7 +8945,7 @@ function bxRigUrl(kind){const c=bxCfg('m'),key=kind+JSON.stringify(c);if(BXR.cac
 function m2Url(kind,c){if(c===undefined&&/^[flbr]$/.test(kind))return bxUrl('m',kind);if(c===undefined&&/^(Fc|Fe|Fd|Lc|Lr|Ln)$/.test(kind)&&!bxSimples('m'))return bxRigUrl(kind);if(c===undefined){if(!M2.c)m2Poll();c=M2.c}const key=kind+JSON.stringify(c);if(M2.cache[key])return M2.cache[key];
   if(!M2.pend[key]){M2.pend[key]=1;m2Make(kind,c).then(u=>{M2.cache[key]=u;M2.ver++;m2Refresh();if(M2.onb)M2.onb()}).catch(()=>{M2.pend[key]=0})}return ''}
 /* o Miguel pequeno (menus, listas): corpo inteiro ou só a cara */
-function m2Mini(cara){const u=m2Url('f');return `<svg xmlns="http://www.w3.org/2000/svg" class="psvg m2mini" viewBox="${cara?'66 18 124 124':'40 14 176 456'}" aria-label="O Miguel">${u?`<image href="${u}" width="256" height="480"/>`:''}</svg>`}
+function m2Mini(cara){let u='';try{u=m2Url('f')}catch(e){}return `<svg xmlns="http://www.w3.org/2000/svg" class="psvg m2mini" viewBox="${cara?'66 18 124 124':'40 14 176 456'}" aria-label="O Miguel">${u?`<image href="${u}" width="256" height="480"/>`:''}</svg>`}
 
 /* ---------- Clara 2D em camadas: cabelo atrás, corpo, calças, sapatilhas, camisola (polo ou T-shirt), cabelo à frente ---------- */
 const C2={ver:0,raw:null,top:'polo',hair:'',img:{},cache:{},pend:{},asked:0,onb:null,TOPS:[['polo','Polo'],['tshirt','T-shirt']]};
@@ -10139,7 +10140,7 @@ setInterval(bnFlut,600);
 </script>
 <script>/* aviso de versão nova: compara com o index.html publicado e oferece atualizar */
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;try{if(L.djm)djmPoll();if(L.bkm)bkmPoll();if(L.gar)garPoll();if(AR.on)arPoll();if(FAG.on)faPoll()}catch(e){}});
-const BUILD='1796770000';
+const BUILD='1796780000';
 (function(){let shown=0;async function chk(){if(shown||document.hidden)return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text(),m=t.match(/const BUILD='(\d+)'/);
  if(m&&m[1]!==BUILD){shown=1;const d=document.createElement('button');d.className='newver';d.textContent='✨ Há uma versão nova do jogo · tocar para atualizar';d.onclick=()=>location.reload();document.body.appendChild(d)}}catch(e){}}
  setTimeout(chk,4000);setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
