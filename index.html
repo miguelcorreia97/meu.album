@@ -2532,6 +2532,12 @@ body.rfull>#bnDefs#bnDefs{visibility:visible!important}
 .hverso{margin:10px auto 4px;max-width:420px;padding:10px 14px;background:#e4cfa4;color:#3a2414;border-radius:3px;font-family:Kalam,cursive;font-size:19px;line-height:1.3;box-shadow:0 6px 14px rgba(0,0,0,.4);opacity:0;animation:hversoIn .9s 1.2s cubic-bezier(.2,.8,.3,1) forwards}
 .hverso small{display:block;font-family:"Space Mono",monospace;font-size:11px;color:#7a3a2a;margin-bottom:2px}
 @keyframes hversoIn{from{opacity:0;transform:translateY(40px) rotate(-8deg) scale(.7)}to{opacity:1;transform:rotate(-1.2deg)}}
+.hrank{max-width:560px;margin:8px auto;padding:8px;display:flex;flex-direction:column;gap:6px}
+.hrk{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:rgba(242,163,58,.08);border:1px solid rgba(242,163,58,.2)}
+.hrk.eu{background:rgba(242,163,58,.2);border-color:#f2a33a}.hrk.hzz{opacity:.55}
+.hrp{width:26px;text-align:center;font-family:"Space Mono",monospace;font-size:15px;color:var(--muted)}.hre{font-size:26px}
+.hrn{flex:1;min-width:0;display:flex;flex-direction:column}.hrn b{color:var(--cream);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hrn span{font-size:12px;color:var(--muted)}
+.hrs{font-family:"Space Mono",monospace;font-size:14px;color:#ffc93c;white-space:nowrap}
 .hletra{max-width:560px;margin:8px auto;padding:12px 16px;text-align:left;font-family:Kalam,cursive;font-size:19px;line-height:1.5;background:#e4cfa4;color:#3a2414;border-radius:4px}
 .hletra p{margin:1px 0;padding:0}.hletra p:not(.on){opacity:.5}.hlk{font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.03em}
 .hletra.cantando p.on{animation:hcantar 1.9s calc(var(--k)*1.9s + .4s) both}@keyframes hcantar{0%{color:#3a2414;transform:translateX(0)}20%{color:#b8321f;transform:translateX(4px)}100%{color:#3a2414;transform:none}}
@@ -7653,7 +7659,7 @@ function spModesHtml(){return `  <div class="mono" style="color:var(--muted);mar
 function rulesDet(g){return `<details class="panel mt rgdet" open><summary>📖 Regras: ${RG.find(x=>x[0]===g)[2]}</summary><div class="rgbody">${rulesGame(g)}</div></details>`}
 function cpuModesScreen(){return `<div class="tot-head"><div class="mono" style="color:var(--muted)">contra o computador</div><h2>Que jogo queres?</h2><div class="sub">Escolhe o jogo. Lá dentro tens as regras de cada um.</div></div>
   <div class="modes spmodes">
-   <button class="modebtn sp2" onclick="L.histSel=null;L.histPre=null;L.histCena=null;L.histFim=null;L.histLetra=0;L.screen='historia';render();scrollTo(0,0)"><span class="ic">📦</span><b>Modo história</b><span>A avó Lídia deixou-te uma caixa de vinis e um mistério. Monta os álbuns que faltam.</span><em class="spprog">${NIVEIS.reduce((a,v)=>a+histStars(v.id),0)}/${NIVEIS.length*3} ★</em></button>
+   <button class="modebtn sp2" onclick="L.histSel=null;L.histPre=null;L.histCena=null;L.histFim=null;L.histLetra=0;L.histRank=0;L.screen='historia';render();scrollTo(0,0)"><span class="ic">📦</span><b>Modo história</b><span>A avó Lídia deixou-te uma caixa de vinis e um mistério. Monta os álbuns que faltam.</span><em class="spprog">${NIVEIS.reduce((a,v)=>a+histStars(v.id),0)}/${NIVEIS.length*3} ★</em></button>
    <button class="modebtn" onclick="L.screen=null;setMode('cpu')"><span class="ic">🎵</span><b>Jogo do álbum</b><span>Monta o melhor álbum contra o computador. Escolhes o nível e o número de músicas.</span></button>
    <button class="modebtn sp3" onclick="rsOpen()"><span class="ic">🥁</span><b>Roda de samba</b><span>Toca os instrumentos ao ritmo do samba. Tens 3 vidas.</span>${rsRec()?`<em class="spprog">🏅 ${rsRec()}</em>`:'<em class="spprog new">novo</em>'}</button>
    <button class="modebtn sp1" onclick="vzOpen()"><span class="ic">📈</span><b>Qual tem mais visualizações?</b><span>Duas músicas: qual foi mais vista no YouTube? Tens 3 vidas.</span>${vzRec()?`<em class="spprog">🏅 ${vzRec()}</em>`:'<em class="spprog new">novo</em>'}</button>
@@ -8191,6 +8197,7 @@ function histScreen(){if(L.histLoaded!==myPid()){L.histLoaded=myPid();histLoad()
   if(L.histFim&&NIVEIS.some(x=>x.id===L.histFim.id))return histFimHtml();
   if(L.histPre&&NIVEIS.some(x=>x.id===L.histPre.id))return histPreHtml();
   if(L.histLetra)return histLetraHtml();
+  if(L.histRank)return histRankHtml();
   const now=histNow(),sel0=NIVEIS.find(v=>v.id===(L.histSel||now))||NIVEIS[0],cap=HCAP.find(c=>c.n===(L.histCap||capOf(sel0.id).n))||HCAP[0],lv=cap.ids.map(id=>NIVEIS.find(v=>v.id===id)),n=lv.length;
   const sel=cap.ids.includes(sel0.id)?sel0:(lv.find(v=>histOpen(v.id)&&!histStars(v.id))||lv[0]);
   const pos=i=>({x:i%2?32:64,y:n<2?50:76-i*(54/Math.max(1,n-1))});
@@ -8200,11 +8207,28 @@ function histScreen(){if(L.histLoaded!==myPid()){L.histLoaded=myPid();histLoad()
     return `<button class="hnode ${op?'':'lock'} ${cur?'now':''} ${v.id===sel.id?'sel':''}" style="left:${p.x}%;top:${p.y}%;--hc:${v.cor}" aria-label="Nível ${v.id}${op?'':' (fechado)'}, ${st} estrelas" onclick="${op?`hsUI('clique');L.histSel=${v.id};render()`:`toast('🔒 Passa o nível anterior para abrir este')`}"><span class="hdisc"></span><span class="hn">${op?v.id:'🔒'}</span>${cur?'<span class="hnote" style="--k:0">♪</span><span class="hnote" style="--k:1">♫</span><span class="hnote" style="--k:2">♪</span>':''}<span class="hstars">${[1,2,3].map(z=>`<i class="${z<=st?'on':''}" style="--k:${z<=st?q++:0}">★</i>`).join('')}</span></button>`}).join('');
   const st=histStars(sel.id),tot=NIVEIS.reduce((a,v)=>a+histStars(v.id),0),versos=NIVEIS.filter(v=>histStars(v.id)>0).length;
   const tabs=`<div class="hcaps">${HCAP.map(c=>{const op=histOpen(c.ids[0]),s=c.ids.reduce((a,id)=>a+histStars(id),0);return `<button class="${c.n===cap.n?'on':''} ${op?'':'lock'}" onclick="${op?`hsUI('clique');L.histCap=${c.n};L.histSel=null;render()`:`toast('🔒 Termina o capítulo anterior para abrir este')`}"><b>${op?c.n:'🔒'}</b><span>${esc(c.t)}</span><em>${s}/${c.ids.length*3} ★</em></button>`}).join('')}</div>`;
-  return `<div class="hhead"><div class="mono" style="color:var(--muted)">capítulo ${cap.n} · ${esc(cap.s)}</div><h2>A caixa da avó</h2><div class="sub">${histTxt('{nome}, a Dona Lídia deixou-te uma caixa de vinis.')} <button class="linkbtn" onclick="L.histCena=0;L.histCenaC=0;render()">📜 Ver a história</button> <button class="linkbtn" onclick="L.histLetra=1;render();scrollTo(0,0)">🎼 A letra (${versos}/${NIVEIS.length})</button></div></div>
+  return `<div class="hhead"><div class="mono" style="color:var(--muted)">capítulo ${cap.n} · ${esc(cap.s)}</div><h2>A caixa da avó</h2><div class="sub">${histTxt('{nome}, a Dona Lídia deixou-te uma caixa de vinis.')} <button class="linkbtn" onclick="L.histCena=0;L.histCenaC=0;render()">📜 Ver a história</button> <button class="linkbtn" onclick="L.histLetra=1;render();scrollTo(0,0)">🎼 A letra (${versos}/${NIVEIS.length})</button> <button class="linkbtn" onclick="histRankOpen()">🏆 Jogadores</button></div></div>
   ${tabs}<div class="hmap">${cap.n===1?hMapDecor():hMapDecor2(cap.n)}<div class="hsign2"><span>Discos Lídia</span><b>${tot}/${NIVEIS.length*3} ★</b></div>${dots}${nodes}</div>
   <div class="panel hcard">${hFace(sel.adv)}<div class="hcbody"><div class="mono">nível ${sel.id} · contra ${esc(sel.adv)} · ${({facil:'Fácil',normal:'Normal',dificil:'Difícil'})[sel.lvl]} · ${sel.per} músicas</div><h3>${esc(sel.t)}</h3><p>${histTxt(sel.txt)}</p>
    <div class="hobj">★ Ganha · ★★ com folga · ★★★ e ganha ${sel.duelos} duelos ou mais</div>${st?`<div class="hobj" style="color:#ffc93c">O teu melhor: ${'★'.repeat(st)}</div>`:''}</div>
    <div class="hbtns"><button class="btn ghost" onclick="L.screen='cpuModes';render();scrollTo(0,0)">← Voltar</button><button class="btn" onclick="L.histPre={id:${sel.id},k:0};render();scrollTo(0,0)">▶ ${st?'Jogar outra vez':'Jogar'}</button></div></div>`}
+/* quadro dos jogadores: nível e estrelas de cada um (só lê o campo hist de cada perfil) */
+async function histRankLoad(){L.histRankSt='a carregar';render();
+  try{await plLoad();const out={};
+    await Promise.all(plList().map(async p=>{const id=pidOf(p);try{const r=await fetch(PROF_URL(id),{cache:'no-store'});if(!r.ok)return;const f=(await r.json()).fields||{};if(f.hist)out[id]=JSON.parse(f.hist.stringValue)}catch(e){}}));
+    const me=myPid();if(me)out[me]=histMerge(out[me]||{s:{}},histGet());
+    L.histRankD=out;L.histRankSt='ok'}catch(e){L.histRankSt='erro'}
+  if(L.histRank)render()}
+function histRankOpen(){L.histRank=1;L.histRankSt=null;render();scrollTo(0,0);histRankLoad()}
+function histRankHtml(){
+  const D=L.histRankD||{},rows=plList().map(p=>{const id=pidOf(p),h=D[id],s=(h&&h.s)||{},tot=NIVEIS.reduce((a,v)=>a+(+s[v.id]||0),0),won=NIVEIS.filter(v=>+s[v.id]>0).length;return {p,id,tot,won,tem:!!h&&won>0}}).sort((a,b)=>b.tem-a.tem||b.tot-a.tot||b.won-a.won||a.p.n.localeCompare(b.p.n));
+  const me=myPid(),max=NIVEIS.length*3;
+  const lista=rows.map((r,i)=>{const nivel=r.won>=NIVEIS.length?'História completa 🎼':r.tem?`Nível ${Math.min(r.won+1,NIVEIS.length)}`:'Ainda não começou';
+    return `<div class="hrk ${r.id===me?'eu':''} ${r.tem?'':'hzz'}"><span class="hrp">${r.tem?(i<3?['🥇','🥈','🥉'][i]:i+1):'·'}</span><span class="hre">${esc(r.p.e||'🙂')}</span><div class="hrn"><b>${esc(r.p.n)}${r.id===me?' (tu)':''}</b><span>${nivel}${r.tem?` · ${r.won}/${NIVEIS.length} níveis`:''}</span></div><span class="hrs">${r.tem?r.tot+'/'+max+' ★':''}</span></div>`}).join('');
+  const est=L.histRankSt==='a carregar'?'<div class="hint" style="text-align:center">a carregar…</div>':L.histRankSt==='erro'?'<div class="hint" style="text-align:center">Não consegui ligar. Tenta outra vez mais tarde.</div>':'';
+  return `<div class="hhead"><div class="mono" style="color:var(--muted)">modo história</div><h2>🏆 Jogadores</h2><div class="sub">em que nível vai cada um e quantas estrelas tem</div></div>
+  <div class="panel hrank">${est}${lista}</div>
+  <div class="hbtns" style="max-width:560px;margin:8px auto 0"><button class="btn ghost" onclick="L.histRank=0;render();scrollTo(0,0)">← Voltar</button><button class="btn" onclick="histRankLoad()">↻ Atualizar</button></div>`}
 function histPlay(id){const v=NIVEIS.find(x=>x.id===id);if(!v||!histOpen(id))return;clearTimeout(cpuTimer);MODE='cpu';lsSet({mode:'cpu'});L.err='';L.screen=null;L.status='ok';L.level=v.lvl;L.per=v.per;L.histLv=id;G=null;startGame();scrollTo(0,0)}
 /* durante o jogo: o adversário reage a cada duelo e há sons (só no modo história) */
 function histReac(d,j){const v=NIVEIS.find(x=>x.id===G.hist);if(!v)return '';const P=HREAC[v.adv]||HREAC['Seu Zé'],tp=j.w===-1?'e':j.w===WHO?'g':'p',ls=P[tp],i=(d*3+(parseInt(String(G.seed).replace(/\D/g,'').slice(-3))||0))%ls.length;
@@ -10577,7 +10601,7 @@ setInterval(bnFlut,600);
 </script>
 <script>/* aviso de versão nova: compara com o index.html publicado e oferece atualizar */
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;try{if(L.djm)djmPoll();if(L.bkm)bkmPoll();if(L.gar)garPoll();if(AR.on)arPoll();if(FAG.on)faPoll()}catch(e){}});
-const BUILD='1796900000';
+const BUILD='1797000000';
 (function(){let shown=0;async function chk(){if(shown||document.hidden)return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text(),m=t.match(/const BUILD='(\d+)'/);
  if(m&&m[1]!==BUILD){shown=1;const d=document.createElement('button');d.className='newver';d.textContent='✨ Há uma versão nova do jogo · tocar para atualizar';d.onclick=()=>location.reload();document.body.appendChild(d)}}catch(e){}}
  setTimeout(chk,4000);setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
