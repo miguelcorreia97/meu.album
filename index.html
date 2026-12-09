@@ -2485,13 +2485,64 @@ body.rfull>#bnDefs#bnDefs{visibility:visible!important}
 .hmd{opacity:0;animation:hdotOn .35s ease-out forwards;animation-delay:calc(.3s + var(--k)*.5s);transform-box:fill-box;transform-origin:center}
 .hmdot{opacity:0;animation:hdotOn .3s ease-out forwards;animation-delay:calc(.5s + var(--k)*.15s);transform-box:fill-box;transform-origin:center}
 .hmstar{opacity:0;animation:hcardIn .4s 1.8s ease-out forwards}
-.hmd,.hmdot,.hdust,.hblink,.hrec,.hlid,.hbil,.hbox,.hze,.hzr{transform-box:fill-box}
+.hmd,.hmdot,.hdust,.hblink,.hrec,.hlid,.hbil,.hbox,.hze,.hzr,.hpc{transform-box:fill-box}
 .hlid{transform-box:view-box}
 .hdlg p{position:relative}.hghost{visibility:hidden}.hlive{position:absolute;inset:0}.htype{white-space:pre-wrap}.hcaret{display:inline-block;width:2px;height:1.05em;margin-left:2px;vertical-align:-2px;background:#f2a33a;animation:hcaret .8s steps(1) infinite}@keyframes hcaret{50%{opacity:0}}
 .hdlg.bil .hcaret{background:#f6e7c9}
 .talk-ze .hp-ze .hmouth,.talk-tonico .hp-tonico .hmouth{animation:htalk .17s ease-in-out infinite alternate}@keyframes htalk{from{transform:scaleY(.45)}to{transform:scaleY(1.5)}}
 .hwaving .hbr{animation:hwavearm2 .55s ease-in-out 6 alternate both}@keyframes hwavearm2{from{transform:rotate(-128deg)}to{transform:rotate(-158deg)}}
 .hch{transform-box:view-box}
+/* --- novidades do modo história: capítulos, sítios, escolhas, animações de fim de nível --- */
+.hcaps{display:flex;gap:6px;max-width:560px;margin:0 auto 8px}
+.hcaps button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:0;padding:6px 4px;border-radius:12px;border:1px solid rgba(246,231,201,.14);background:rgba(26,18,16,.55);color:var(--cream2);font:inherit;font-size:12px;line-height:1.25;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hcaps button b{font-size:14px;color:var(--cream)}.hcaps button span{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hcaps button.on{background:rgba(242,163,58,.16);border-color:#f2a33a;color:var(--cream)}.hcaps button.lock{opacity:.5}.hcaps em{font-style:normal;font-size:11px;color:#ffc93c}
+.hopts{display:flex;flex-direction:column;gap:8px;margin-top:10px;transition:opacity .35s}.hopts .btn{width:100%}
+.hcena:not(.tdone) .hopts{opacity:0;pointer-events:none}
+.hcena.hasopt .hstagebox{max-height:max(150px,calc(100svh - 540px))}
+.hstagebox.hsm{max-height:max(120px,calc(100svh - 600px))}
+.hpc{transform-box:fill-box}.hpc>g{animation:hbreath 3s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.hjump{animation:hjump 1.1s ease-in-out infinite}@keyframes hjump{0%,100%{transform:translateY(0)}35%{transform:translateY(-64px)}65%{transform:translateY(0)}}
+.hdance{animation:hdance .8s ease-in-out infinite alternate;transform-origin:50% 100%}@keyframes hdance{0%{transform:translateY(0) rotate(-5deg)}100%{transform:translateY(-34px) rotate(5deg)}}
+.hrun{animation:hrun 1.7s .7s ease-in forwards}@keyframes hrun{to{transform:translateX(640px) rotate(8deg);opacity:0}}
+.hslide{animation:hslide 3.4s ease-in-out infinite alternate}@keyframes hslide{0%{transform:translateX(-520px) rotate(-4deg)}100%{transform:translateX(0) rotate(0)}}
+.hsmug{animation:hsmug .45s ease-in-out infinite alternate}@keyframes hsmug{to{transform:translateY(-14px) rotate(2deg)}}
+.hdrop{animation:hdrop 3s ease-in-out infinite alternate}@keyframes hdrop{from{transform:translateY(8px) rotate(-1.5deg)}to{transform:translateY(16px) rotate(1.5deg)}}
+.hdimin{animation:hdimin .8s ease-out both}@keyframes hdimin{from{opacity:0}}
+.hnuv{animation:hnuv 3s ease-in-out infinite alternate}@keyframes hnuv{to{transform:translateX(14px)}}
+.hrain{stroke:#9fb4d0;stroke-width:1;opacity:0;animation:hrain var(--t) linear infinite;animation-delay:var(--d)}@keyframes hrain{0%{transform:translateY(0);opacity:0}15%{opacity:.6}100%{transform:translateY(var(--h));opacity:0}}
+.hflash{opacity:0;pointer-events:none}.hflash.go{animation:hflash .9s ease-out}@keyframes hflash{0%{opacity:.8}8%{opacity:.05}16%{opacity:.65}100%{opacity:0}}
+.hflick{animation:hflick .5s steps(2) infinite}@keyframes hflick{50%{opacity:.35}}
+.hflag{animation:hflag 2.4s ease-in-out infinite;animation-delay:calc(var(--k)*.15s);transform-box:fill-box;transform-origin:50% 0}@keyframes hflag{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.hballoon{animation:hballoon 3.6s ease-in-out infinite;animation-delay:var(--d)}@keyframes hballoon{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.hsunrise{animation:hsunrise 3.4s ease-out both}@keyframes hsunrise{from{transform:translateY(52px)}to{transform:none}}
+.hcurtL{animation:hcurtL 1.6s .3s ease-in-out both}@keyframes hcurtL{from{transform:none}to{transform:translateX(-62px)}}
+.hcurtR{animation:hcurtR 1.6s .3s ease-in-out both}@keyframes hcurtR{from{transform:none}to{transform:translateX(62px)}}
+.hsweep{animation:hsweep 3.2s ease-in-out infinite alternate}@keyframes hsweep{from{transform:rotate(-12deg)}to{transform:rotate(10deg)}}
+.hsweep2{animation:hsweep 3.8s ease-in-out infinite alternate-reverse}
+.hconf{animation:hconf var(--t) linear infinite;animation-delay:var(--d);transform-box:fill-box;transform-origin:center}@keyframes hconf{0%{transform:translate(0,-20px) rotate(0)}100%{transform:translate(var(--x),250px) rotate(var(--r))}}
+.hfloat{opacity:0;animation:hfloat 2.8s ease-out infinite;animation-delay:var(--d)}@keyframes hfloat{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(-70px)}}
+.hfly{opacity:0;animation:hfly 2.4s ease-out infinite;animation-delay:var(--d);transform-box:fill-box;transform-origin:center}@keyframes hfly{0%{opacity:0;transform:translate(0,0) scale(.3) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(var(--x),-120px) scale(1) rotate(400deg)}}
+.hring{fill:none;stroke:#ff5a4a;stroke-width:2;opacity:0;animation:hring 2s ease-out infinite;animation-delay:var(--d);transform-box:fill-box;transform-origin:center}@keyframes hring{from{opacity:.9;transform:scale(.2)}to{opacity:0;transform:scale(3.6)}}
+.hgavel{animation:hgavel 1.3s ease-in infinite;transform-origin:0 14px}@keyframes hgavel{0%,55%,100%{transform:rotate(-40deg)}70%{transform:rotate(14deg)}}
+.hstamp{opacity:0;animation:hstamp .5s 1.4s cubic-bezier(.3,1.7,.5,1) forwards;transform-box:fill-box;transform-origin:center}@keyframes hstamp{from{opacity:0;transform:scale(2.6) rotate(-18deg)}to{opacity:1;transform:scale(1) rotate(-6deg)}}
+.hburst{opacity:0;animation:hburst 2s ease-out infinite;animation-delay:var(--d);transform-box:fill-box;transform-origin:center}.hburst line{stroke-width:2.2;stroke-linecap:round}@keyframes hburst{0%{opacity:0;transform:scale(.1)}15%{opacity:1}100%{opacity:0;transform:scale(1.5)}}
+.hrainbow{animation:hcardIn 2s .4s ease-out both}
+.hgo{animation:hgo 1.4s ease-in-out infinite}@keyframes hgo{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.hverso{margin:10px auto 4px;max-width:420px;padding:10px 14px;background:#e4cfa4;color:#3a2414;border-radius:3px;font-family:Kalam,cursive;font-size:19px;line-height:1.3;box-shadow:0 6px 14px rgba(0,0,0,.4);opacity:0;animation:hversoIn .9s 1.2s cubic-bezier(.2,.8,.3,1) forwards}
+.hverso small{display:block;font-family:"Space Mono",monospace;font-size:11px;color:#7a3a2a;margin-bottom:2px}
+@keyframes hversoIn{from{opacity:0;transform:translateY(40px) rotate(-8deg) scale(.7)}to{opacity:1;transform:rotate(-1.2deg)}}
+.hletra{max-width:560px;margin:8px auto;padding:12px 16px;text-align:left;font-family:Kalam,cursive;font-size:19px;line-height:1.5;background:#e4cfa4;color:#3a2414;border-radius:4px}
+.hletra p{margin:1px 0;padding:0}.hletra p:not(.on){opacity:.5}.hlk{font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.03em}
+.hletra.cantando p.on{animation:hcantar 1.9s calc(var(--k)*1.9s + .4s) both}@keyframes hcantar{0%{color:#3a2414;transform:translateX(0)}20%{color:#b8321f;transform:translateX(4px)}100%{color:#3a2414;transform:none}}
+.hreac{display:flex;gap:10px;align-items:center;margin:8px auto 0;max-width:560px;padding:6px 12px;border-radius:14px;background:rgba(26,18,16,.6);box-shadow:inset 0 0 0 1px rgba(246,231,201,.1)}
+.hreac .hface{width:34px;height:36px;flex:0 0 34px;opacity:1;transform:none;animation:none}
+.hopp{display:flex;align-items:center;gap:10px;max-width:560px;margin:0 auto 6px;padding:4px 12px;border-radius:14px;background:rgba(26,18,16,.6);box-shadow:inset 0 0 0 1px rgba(246,231,201,.1)}.hopp svg{height:70px;width:auto;flex:0 0 auto;animation:hbreath 3s ease-in-out infinite;transform-origin:50% 100%}.hopp b{display:block;font-size:14px;color:#f2a33a}.hopp span{font-size:13px;color:var(--cream2)}
+body.hist-on .rxfloat,body.hist-on .rxwrap,body.hist-on .rxn,body.hist-on .top .topr .rxtop,body.hist-on .rxtop{display:none!important}.hreac p{margin:0;font-size:14px;color:var(--cream);line-height:1.3}.hreac .rq{font-size:10px;color:#f2a33a;letter-spacing:.06em;text-transform:uppercase}
+.hreac.g{box-shadow:inset 0 0 0 1px rgba(111,211,162,.35)}.hreac.p{box-shadow:inset 0 0 0 1px rgba(232,67,58,.35)}
+.talk-cida .hp-cida .hmouth,.talk-beto .hp-beto .hmouth,.talk-mariana .hp-mariana .hmouth,.talk-jorge .hp-jorge .hmouth,.talk-vera .hp-vera .hmouth{animation:htalk .17s ease-in-out infinite alternate}
+@media (prefers-reduced-motion:reduce){.hcena *,.hmap *,.hreac *{animation:none!important}.hverso,.hstamp,.hrainbow{opacity:1!important}.hverso{transform:rotate(-1.2deg)!important}.hrain,.hconf,.hfloat,.hfly,.hring,.hburst{opacity:0!important}.hrun{opacity:0!important}}
+
 @media (max-height:720px){.hcard .hobj{display:none}.hcard p{margin:2px 0}.hmap{height:clamp(150px,calc(100svh - 515px),380px)}}
 @media (prefers-reduced-motion:reduce){.hcena *,.hmap *,.hcard,.hcard *,.hend *{animation:none!important}.hdot.on,.hstars i.on,.hres i.on,.hcard,.hface,.hw,.hmd,.hmdot,.hmstar,.hin,.hbil,.hbox{opacity:1!important;transform:none!important}.hnote,.hdust{opacity:0!important}.hcaret{display:none}.hbox .hrec{transform:none!important}.hbox .hlid{transform:rotate(-70deg)!important}.hnode.now::before{opacity:.8}.hbil2{transform:rotate(-3deg)!important}}
 </style>
@@ -7602,7 +7653,7 @@ function spModesHtml(){return `  <div class="mono" style="color:var(--muted);mar
 function rulesDet(g){return `<details class="panel mt rgdet" open><summary>📖 Regras: ${RG.find(x=>x[0]===g)[2]}</summary><div class="rgbody">${rulesGame(g)}</div></details>`}
 function cpuModesScreen(){return `<div class="tot-head"><div class="mono" style="color:var(--muted)">contra o computador</div><h2>Que jogo queres?</h2><div class="sub">Escolhe o jogo. Lá dentro tens as regras de cada um.</div></div>
   <div class="modes spmodes">
-   <button class="modebtn sp2" onclick="L.histSel=null;L.histPre=null;L.histCena=null;L.screen='historia';render();scrollTo(0,0)"><span class="ic">📦</span><b>Modo história</b><span>A avó Lídia deixou-te uma caixa de vinis e um mistério. Monta os álbuns que faltam.</span><em class="spprog">${NIVEIS.reduce((a,v)=>a+histStars(v.id),0)}/${NIVEIS.length*3} ★</em></button>
+   <button class="modebtn sp2" onclick="L.histSel=null;L.histPre=null;L.histCena=null;L.histFim=null;L.histLetra=0;L.screen='historia';render();scrollTo(0,0)"><span class="ic">📦</span><b>Modo história</b><span>A avó Lídia deixou-te uma caixa de vinis e um mistério. Monta os álbuns que faltam.</span><em class="spprog">${NIVEIS.reduce((a,v)=>a+histStars(v.id),0)}/${NIVEIS.length*3} ★</em></button>
    <button class="modebtn" onclick="L.screen=null;setMode('cpu')"><span class="ic">🎵</span><b>Jogo do álbum</b><span>Monta o melhor álbum contra o computador. Escolhes o nível e o número de músicas.</span></button>
    <button class="modebtn sp3" onclick="rsOpen()"><span class="ic">🥁</span><b>Roda de samba</b><span>Toca os instrumentos ao ritmo do samba. Tens 3 vidas.</span>${rsRec()?`<em class="spprog">🏅 ${rsRec()}</em>`:'<em class="spprog new">novo</em>'}</button>
    <button class="modebtn sp1" onclick="vzOpen()"><span class="ic">📈</span><b>Qual tem mais visualizações?</b><span>Duas músicas: qual foi mais vista no YouTube? Tens 3 vidas.</span>${vzRec()?`<em class="spprog">🏅 ${vzRec()}</em>`:'<em class="spprog new">novo</em>'}</button>
@@ -7616,13 +7667,106 @@ function cpuModesScreen(){return `<div class="tot-head"><div class="mono" style=
 /* ======== Modo História ("A caixa da avó"): níveis, estrelas, mapa e cenas ======== */
 /* cada nível é uma linha; {nome} é trocado pelo nome do jogador */
 const NIVEIS=[
- {id:1,t:'A loja da avó',adv:'Seu Zé',lvl:'facil',per:5,cor:'#e8b52a',txt:'{nome}, a loja da Dona Lídia ainda cheira a vinil. O Seu Zé quer ver se sabes montar um álbum.',duelos:4,
-  cena:[['Seu Zé','Esta era a loja da tua avó, {nome}. Cada disco nestas prateleiras tem uma história.'],['Seu Zé','Vamos ver se tens o ouvido dela. Eu monto um álbum, tu montas outro. Ganha quem combinar melhor as faixas.']]},
- {id:2,t:'O primeiro cliente',adv:'Seu Zé',lvl:'normal',per:5,cor:'#2f7d55',txt:'Entra um cliente à procura de bossa nova. Mostra-lhe, {nome}, o melhor da caixa da avó.',duelos:4,
-  cena:[['Narrador','A porta da loja abre-se pela primeira vez em meses. Um cliente procura bossa nova.'],['Seu Zé','A Lídia nunca deixava ninguém sair de mãos vazias. Mostra-lhe o que sabes, {nome}. Desta vez não facilito.']]},
- {id:3,t:'O Tonico aparece',adv:'Tonico',lvl:'normal',per:8,cor:'#c2477a',txt:'Um colecionador rico quer comprar a caixa. {nome}, prova-lhe que estes discos têm dona.',duelos:6,
-  cena:[['Tonico','Então és tu quem ficou com a caixa da Lídia? Dou-te um bom dinheiro por ela, {nome}.'],['Seu Zé','Não lhe dês ouvidos. Ganha-lhe e ele que vá procurar discos para outro lado.'],['Tonico','Vamos ver. Oito músicas cada um. Se eu ganhar, a caixa vem comigo.']]}
+ /* elenco = quem aparece em cena (da esquerda para a direita); adv = com quem se joga; fx = animação de vitória; vil = adversário vilão
+    cena / ganha / perde: ['quem','texto'] ou ['quem','texto',['resposta A','resposta B']] seguido de [[reação A],[reação B]] */
+ {id:1,t:'A loja da avó',adv:'Seu Zé',elenco:['Seu Zé'],lvl:'facil',per:5,cor:'#e8b52a',pal:'loja',fx:'caixa',duelos:4,txt:'{nome}, a loja da Dona Lídia ainda cheira a vinil. O Seu Zé quer ver se sabes montar um álbum.',
+  cena:[['Seu Zé','Esta era a loja da tua avó, {nome}. Cada disco nestas prateleiras tem uma história.'],
+   ['Seu Zé','Antes de começarmos: achas que tens o ouvido dela?',['Claro que sim!','Nem por isso…']],
+   [['Seu Zé','Gosto da confiança! A Lídia também era assim. Vamos ver se é verdade.'],['Seu Zé','Não faz mal. Ela também dizia isso e depois ninguém lhe ganhava. Vamos a isso.']],
+   ['Seu Zé','Eu monto um álbum, tu montas outro. Ganha quem combinar melhor as faixas.']],
+  ganha:[['Seu Zé','Ora aí está! Montaste isto como ela montava, {nome}.'],['Narrador','Da capa do último disco desliza um papelinho dobrado, com a letra miúda da avó.'],['Seu Zé','É o princípio de uma canção! Os outros versos devem estar escondidos nos outros álbuns.']],
+  perde:[['Seu Zé','Não faz mal, {nome}. A Lídia perdeu muitas vezes antes de ganhar a primeira.'],['Seu Zé','Respira, ouve outra vez e tenta de novo. Eu não vou a lado nenhum.']],
+  sp:{2:['papel']},sg:{1:['papel','revela:.4']}},
+ {id:2,t:'O primeiro cliente',adv:'Dona Cida',elenco:['Seu Zé','Dona Cida'],lvl:'normal',per:5,cor:'#2f7d55',pal:'loja',fx:'cida',duelos:4,txt:'Entra a Dona Cida, vizinha da avó, à procura de bossa nova. Mostra-lhe, {nome}, o melhor da caixa.',
+  cena:[['Narrador','O sino da porta toca pela primeira vez em meses. É a Dona Cida, a vizinha do segundo andar.'],
+   ['Dona Cida','Bom dia, Zé! Soube que ficaste com a caixa da Lídia, {nome}. Venho à procura de bossa nova, daquela que ela guardava para mim.'],
+   ['Seu Zé','Mostra-lhe o que sabes, {nome}. Desta vez não facilito.',['Com muito gosto!','Ai, estou nervoso…']],
+   [['Dona Cida','Assim é que se fala! A Lídia nunca deixava ninguém sair de mãos vazias.'],['Dona Cida','Calma, calma. A tua avó também ficava nervosa e depois encantava toda a gente.']]],
+  ganha:[['Dona Cida','Que álbum lindo! Levo-o debaixo do braço e do coração.'],['Dona Cida','Sabes, {nome}? A tua avó escrevia nas capas dos discos, à noite, quando a loja já estava vazia. Procura bem.'],['Seu Zé','Escrevia nas capas… Claro! É por isso que os versos estão nos álbuns.']],
+  perde:[['Dona Cida','Ai, não foi bem o que eu procurava… Mas volta a tentar, {nome}. Eu espero, tenho a tarde toda.'],['Seu Zé','Já viste onde falhou? Tira a lição e vamos outra vez.']],
+  sp:{0:['sino','passos:.5'],1:['passos:.2']},sg:{2:['papel']}},
+ {id:3,t:'O Tonico aparece',adv:'Tonico',elenco:['Seu Zé','Tonico'],lvl:'normal',per:8,cor:'#c2477a',pal:'loja',fx:'saida',vil:1,duelos:6,txt:'Um colecionador rico quer comprar a caixa. {nome}, prova-lhe que estes discos têm dona.',
+  cena:[['Tonico','Então és tu quem ficou com a caixa da Lídia? Dou-te um bom dinheiro por ela, {nome}.',['Não está à venda.','Quanto é que dás?']],
+   [['Tonico','Todos dizem isso… até verem o preço certo. Vamos resolver isto à moda antiga.'],['Tonico','Mais do que alguma vez viste, {nome}. Mas prefiro ganhá-la no jogo, é mais divertido.']],
+   ['Seu Zé','Não lhe dês ouvidos. Ganha-lhe e ele que vá procurar discos para outro lado.'],
+   ['Tonico','Vamos ver. Oito músicas cada um. Se eu ganhar, a caixa vem comigo.']],
+  ganha:[['Tonico','Impossível! Eu conheço estes discos há quarenta anos!'],['Seu Zé','Conheces os discos, Tonico. A neta conhece a música. Não é a mesma coisa.'],['Tonico','Isto não fica assim… Há mais coisas nesta caixa do que pensas.'],['Narrador','O Tonico sai a bufar e deixa cair um cartão: «T. Valadares — Leilões». Há ali mais do que um colecionador.']],
+  perde:[['Tonico','Ha! Eu avisei. A caixa já quase tem o meu nome.'],['Seu Zé','Calma, Tonico. Ainda não assinaste nada.'],['Seu Zé','Não desanimes, {nome}. Ele só ganhou um jogo, não ganhou a caixa.']],
+  sp:{0:['passosPesados:.1','moedas:2.8'],3:['suspense']},sg:{3:['suspense']},sf:{0:['risada:.9']}},
+ {id:4,t:'A noite de chuva',adv:'Beto',elenco:['Seu Zé','Beto'],lvl:'normal',per:5,cor:'#3d4f78',pal:'chuva',fx:'arco',ag:'manha',duelos:4,txt:'Chove a potes no Rio. O Beto, o rapaz das entregas, trouxe um disco encharcado e quer um duelo de rock.',
+  cena:[['Narrador','Chove a potes sobre o Rio. Alguém bate à porta da loja, encharcado, com um embrulho debaixo do casaco.'],
+   ['Beto','Boa noite! Sou o Beto, entrego discos de bicicleta. Isto é para a Dona Lídia… ainda não sabia que ela…'],
+   ['Seu Zé','Esta é a neta dela, {nome}. Que trazes aí?'],
+   ['Beto','Um disco de rock que ela encomendou há anos. Dizia que era para «o dia certo». Faço-te um desafio: se ganhares, é teu.',['Aceito!','Primeiro seca-te…']],
+   [['Beto','É isso! Rock a sério, com trovões e tudo.'],['Beto','Ha! Tens razão, estou a pingar na tua loja. Mas o desafio mantém-se!']]],
+  ganha:[['Beto','Foi uma bela canção, {nome}. Toma, o disco é teu.'],['Narrador','Quando o embrulho se abre, a chuva pára. Lá fora, um arco-íris cobre a Lapa.'],['Beto','Posso ajudar-te a procurar o resto? Conheço a cidade toda de bicicleta.'],['Seu Zé','Já temos ajudante novo. Bem-vindo à loja, rapaz.']],
+  perde:[['Beto','Quase! O trovão distraiu-te, não foi?'],['Seu Zé','Fica aí a secar, Beto, e deixa a neta pensar. Tenta outra vez, {nome}.']],
+  sp:{0:['trovao:.6','porta:1.8'],3:['trovao:.3']},sg:{2:['sino']}},
+ {id:5,t:'No ar!',adv:'Mariana',elenco:['Seu Zé','Mariana'],lvl:'normal',per:8,cor:'#c9742a',pal:'radio',fx:'noar',duelos:6,txt:'A locutora Mariana convida-te para a rádio. Monta o álbum em direto e ouve o Rio inteiro a torcer.',
+  cena:[['Narrador','A Rádio Lapa transmite do último andar de um prédio antigo. Hoje há uma convidada especial.'],
+   ['Mariana','{nome}, que prazer! A tua avó telefonava-nos todos os anos para dedicar uma música a um amigo que se tinha mudado. Nunca disse quem.'],
+   ['Seu Zé','Um amigo? Em quarenta anos nunca me falou disso…'],
+   ['Mariana','Entramos no ar em dez segundos. Duelo em direto, oito músicas cada um. Estás preparado?',['Estou!','E se correr mal?']],
+   [['Mariana','Assim mesmo! Três, dois, um… NO AR!'],['Mariana','Os ouvintes adoram quando corre mal, a sério. Mas vai correr bem. Três, dois, um… NO AR!']]],
+  ganha:[['Mariana','A linha não pára de tocar! Os ouvintes estão a adorar o teu álbum.'],['Mariana','E olha: acabou de ligar uma senhora que diz conhecer a tua avó… do Botequim do Capitão.'],['Seu Zé','O Capitão Jorge! Há anos que não o vejo. Vamos lá.']],
+  perde:[['Mariana','Os ouvintes ficaram divididos, mas a antena aguenta tudo. Queres repetir em direto?'],['Seu Zé','Respira fundo. Na rádio, errar é só mais um som.']],
+  sp:{0:['telefone:.4'],4:['noar']},sg:{1:['telefone']}},
+ {id:6,t:'O botequim do Capitão',adv:'Capitão Jorge',elenco:['Seu Zé','Capitão Jorge'],lvl:'normal',per:8,cor:'#b5532f',pal:'bar',fx:'samba',duelos:6,txt:'No botequim do porto o samba nunca pára. O Capitão Jorge só conta o que sabe a quem lhe ganhar.',
+  cena:[['Narrador','No porto, ao fim da tarde, o botequim do Capitão Jorge cheira a feijoada e a samba.'],
+   ['Capitão Jorge','Zé! E quem é este pequeno marinheiro? A neta da Lídia? Ah, tens o mesmo olhar dela!'],
+   ['Capitão Jorge','Ela cantava aqui às sextas. E deixou-me um segredo guardado. Só o dou a quem mostrar que sabe de samba.',['Então vamos a isso!','Que segredo?']],
+   [['Capitão Jorge','Ha-ha! Sangue de sambista! Põe lá o disco a rodar.'],['Capitão Jorge','Esse é o jogo, marinheiro: segredos só se ganham. Põe lá o disco a rodar.']]],
+  ganha:[['Capitão Jorge','Palmas para a neta da Lídia! Aqui vai o segredo: a canção dela tinha dez versos, e cada um mora num álbum diferente.'],['Seu Zé','Dez versos… dez álbuns.'],['Capitão Jorge','E o último verso, a tua avó só o escreveu na noite em que o Tonico saiu da banda.'],['Seu Zé','Da banda?! O Tonico tocava com a Lídia?']],
+  perde:[['Capitão Jorge','Ha-ha, o samba não se aprende numa tarde! Bebe uma limonada e volta a tentar.'],['Seu Zé','Toca outra vez, {nome}. Eu acompanho no pandeiro.']],
+  sp:{2:['batuque']},sg:{3:['suspense']}},
+ {id:7,t:'O leilão',adv:'Tonico',elenco:['Seu Zé','Tonico'],lvl:'dificil',per:8,cor:'#6b1f2e',pal:'leilao',fx:'martelo',vil:1,duelos:6,txt:'O Tonico pôs a caixa da avó em leilão sem autorização. Só um duelo ao som do martelo o pode travar.',
+  cena:[['Narrador','Numa sala cheia de cadeiras de veludo, o leiloeiro prepara o martelo. O lote 27 é uma caixa de madeira com o nome «Lídia».'],
+   ['Seu Zé','O Tonico pôs a caixa em leilão com um papel qualquer! {nome}, tens de o travar.'],
+   ['Tonico','O leilão é legal, {nome}. Mas sou desportivo: quem ganhar um duelo fica com o lote. Oito músicas. Sem desculpas.',['Aceito o duelo.','Tu enganaste toda a gente!']],
+   [['Tonico','Uma resposta digna da Lídia. Que comece o espetáculo.'],['Tonico','Enganei? Eu protejo discos que ninguém sabe valorizar! Que comece o espetáculo.']]],
+  ganha:[['Narrador','O martelo cai três vezes. «Lote 27: retirado!»'],['Tonico','Retirado… e ainda por cima a perder diante de toda a gente.'],['Tonico','Isto ainda não acabou. Procura a diva Vera, se tiveres coragem. Ela sabe o que aconteceu.'],['Seu Zé','A Vera! A grande voz do bairro. Lembro-me de a ouvir cantar com a Lídia.']],
+  perde:[['Narrador','O leiloeiro levanta o martelo, mas o Seu Zé pede mais uma ronda.'],['Tonico','Mais uma? Está bem, adoro ver-te tentar.'],['Seu Zé','Tenta outra vez, {nome}. Ainda há tempo.']],
+  sp:{0:['passos','martelo:2.2']},sg:{0:['martelo:.1']},sf:{0:['martelo:.1']}},
+ {id:8,t:'A voz da Vera',adv:'Madame Vera',elenco:['Seu Zé','Madame Vera'],lvl:'dificil',per:8,cor:'#8a1f3a',pal:'teatro',fx:'palco',duelos:6,txt:'No velho teatro, a diva Vera cantou com a tua avó. Mostra-lhe que sabes ouvir.',
+  cena:[['Narrador','O Teatro da Lapa está fechado há anos, mas num camarim ainda arde uma luz.'],
+   ['Madame Vera','Então és a neta da Lídia. Tens os olhos dela. Eu e a tua avó cantávamos a duas vozes, neste mesmo palco.'],
+   ['Madame Vera','Só falo com quem me convencer. Quero um álbum onde cada música cante com a seguinte.',['Vou dar o meu melhor.','A canção era dela ou das duas?']],
+   [['Madame Vera','Ouvido e coração, como ela. Luzes, por favor!'],['Madame Vera','Era das duas, meu bem, e é isso que o Tonico nunca quis ouvir. Luzes, por favor!']]],
+  ganha:[['Madame Vera','Aplausos de pé, {nome}! Aquelas faixas ficaram a cantar umas com as outras.'],['Madame Vera','Escuta bem: o Tonico era o pianista da nossa banda. Saiu zangado no dia em que a Lídia lhe disse que não vendia a canção.'],['Seu Zé','Então é por isso que ele quer a caixa… não é pelo dinheiro.']],
+  perde:[['Madame Vera','Ainda faltou alma, meu bem. Mas todas as grandes vozes falharam uma nota.'],['Seu Zé','Volta ao palco, {nome}. A plateia está à tua espera.']],
+  sp:{0:['passos:.2'],3:['acorde']},sg:{1:['suspense']}},
+ {id:9,t:'A tempestade',adv:'Tonico',elenco:['Seu Zé','Tonico'],lvl:'dificil',per:10,cor:'#4a3a78',pal:'tempestade',fx:'abraco',ag:'rua',duelos:8,txt:'Uma tempestade, a loja às escuras e o Tonico à porta. Já não é uma disputa por dinheiro.',
+  cena:[['Narrador','Uma tempestade apaga as luzes do bairro. Na loja só arde o candeeiro. Alguém bate à porta.'],
+   ['Tonico','Não venho tirar-te nada, {nome}. Venho acabar o que começámos.'],
+   ['Tonico','Eu toquei piano com a tua avó durante dez anos. A canção também era minha. Nunca me deixou gravá-la.',['Eu ouço-te.','Porque devia acreditar?']],
+   [['Tonico','Ninguém me ouvia há quarenta anos… Joga comigo uma última vez. Dez músicas cada um.'],['Tonico','Acreditares ou não, é contigo. Mas dez músicas dizem mais do que palavras. Joga comigo uma última vez.']],
+   ['Seu Zé','Tonico… eu nunca soube que doía tanto. Joga, {nome}. Joga por ela.']],
+  ganha:[['Tonico','Fui eu que me afastei, não foi ela. Passei quarenta anos a comprar discos só para me sentir perto.'],['Narrador','A tempestade passa. Pela janela, o céu limpa-se e a lua aparece.'],['Seu Zé','Falta um verso, Tonico. E falta o teu piano.'],['Tonico','Está no último disco. Vamos montá-lo juntos.']],
+  perde:[['Tonico','Quase, {nome}. Desta vez ouve com o coração, não só com os ouvidos.'],['Seu Zé','Ele não está a zombar de ti. Vai, tenta outra vez.']],
+  sp:{0:['trovao:.5','porta:1.6'],2:['trovao:.2'],4:['trovao:.4']},sg:{0:['trovao:2'],1:['revela:.6']},sf:{0:['trovao:.2']}},
+ {id:10,t:'O último álbum',adv:'Seu Zé',elenco:['Dona Cida','Beto','Seu Zé','Mariana','Capitão Jorge','Madame Vera','Tonico'],lvl:'dificil',per:10,cor:'#f2a33a',pal:'festa',fx:'final',ag:'festa',duelos:8,txt:'O último álbum. O Seu Zé desafia-te com a loja cheia: toda a gente que a avó tocou veio assistir.',
+  cena:[['Narrador','A loja está cheia como nunca esteve. A Dona Cida, o Beto, a Mariana, o Capitão, a Vera e até o Tonico vieram.'],
+   ['Seu Zé','Este é o último álbum, {nome}. O décimo verso mora aqui. A Lídia dizia que só o conhecia quem tivesse aprendido a ouvir de verdade.'],
+   ['Seu Zé','Eu monto o meu, tu montas o teu. Se me ganhares, tocamos a canção toda.',['Vamos a isso!','Tenho um nó na garganta…']],
+   [['Seu Zé','Assim se fala! Dez músicas cada um. Ao toque do pandeiro!'],['Seu Zé','Ela também chorava antes de cada concerto. Dez músicas cada um. Ao toque do pandeiro!']]],
+  ganha:[['Seu Zé','Ganhaste, {nome}! A neta superou o mestre.'],['Mariana','Estamos em direto para o Rio inteiro!'],['Tonico','Toco o piano, se me deixarem.'],['Capitão Jorge','Põe o disco a rodar!'],['Narrador','Os dez versos juntam-se. Na capa do último disco, a letra da Lídia completa-se e a loja enche-se de música.'],['Seu Zé','A Lídia dizia: a música nunca se vende. Fica, e passa de mão em mão. Agora é tua, {nome}.']],
+  perde:[['Seu Zé','Foi por pouco! Mas a loja inteira acredita em ti.'],['Dona Cida','Outra vez, {nome}! Eu faço café para toda a gente.'],['Tonico','E eu toco-te uma introdução para dar sorte.']],
+  sp:{0:['sino','aplausos:.3']},sg:{0:['aplausos:.2','samba:.6'],4:['revela'],5:['brinde']},sf:{0:['aplausos:.5']}}
 ];
+const HCAP=[{n:1,t:'A loja',s:'bossa nova',ids:[1,2,3]},{n:2,t:'As ruas do Rio',s:'rock, rádio e samba',ids:[4,5,6]},{n:3,t:'A canção',s:'o segredo da avó',ids:[7,8,9,10]}];
+const capOf=id=>HCAP.find(c=>c.ids.includes(id))||HCAP[0];
+/* a canção da Lídia: um verso por nível */
+const HLETRA=['Guardei no vinil o som da minha rua,','a bossa ensinou-me a falar baixinho,','há quem queira ter o que se partilha,','o rock bateu à porta, a medo, a rir,','a rádio levou a minha voz mais longe,','o samba chamou-me à janela do porto,','nenhum martelo paga uma canção,','duas vozes fazem uma só viagem,','e o piano esperou quarenta anos por mim.','A música não se vende: passa de mão em mão.'];
+/* o que cada adversário diz durante os duelos: g = ganhaste o duelo, p = perdeste, e = empate */
+const HREAC={
+ 'Seu Zé':{g:['Boa escolha, {nome}! A Lídia aprovava.','Ora, ora… esta não esperava.','Ai, ai, o aluno está a superar o mestre!'],p:['Esta eu conheço de cor, {nome}.','Ponto para mim! Mas ainda vais dar luta.','Quarenta anos de balcão contam alguma coisa.'],e:['Empate! Estamos os dois afinados.','Hum… iguais. Cá vamos nós.','Nem para ti nem para mim.']},
+ 'Dona Cida':{g:['Que lindo, {nome}! Já estou a cantarolar.','Essa leva-me de volta a 1965!','Bem escolhido, meu bem!'],p:['Esta é das minhas favoritas, {nome}.','Ai, desculpa, ponto para mim.','A Lídia também me dava música assim.'],e:['Empate… vou fazer um chá.','Iguais! Que giro.','Nenhuma de nós cede.']},
+ 'Tonico':{g:['Impossível! Isso foi sorte.','Hum… não está mau. Para quem está a começar.','Não te habitues, {nome}.'],p:['Ha! Eu avisei.','Mais um para mim. Quase me dá pena.','É assim que se faz, {nome}.'],e:['Empate? Isso não pode ser.','Vamos ver quem ri por último.','Nem tu nem eu. Por agora.']},
+ 'Beto':{g:['Uau! Essa foi com força, {nome}!','Isso é que é rock a sério!','Esta pegou fogo!'],p:['Yeah! Ponto para a bicicleta!','Essa eu trazia debaixo do casaco.','Eheh, desculpa, {nome}.'],e:['Empate! Duas guitarras, um amplificador.','Iguais. Que loucura.','Nem um trovão os separa.']},
+ 'Mariana':{g:['Os ouvintes estão a vibrar, {nome}!','Essa vai para o topo das paradas!','Que escolha! A antena tremeu.'],p:['Esta é um êxito, {nome}. Ponto meu!','Boa, mas a minha tocou mais alto.','Os telefones não param!'],e:['Empate em direto! Os ouvintes enlouquecem.','Iguais, e a rádio a ferver.','Fica empatado, vamos a intervalo.']},
+ 'Capitão Jorge':{g:['Ha-ha! Sangue de sambista, {nome}!','Essa até o mar dançou!','Boa, marinheiro!'],p:['Samba é no pé, {nome}! Ponto meu.','Essa aprendi com a Lídia, marinheiro.','Vira a página, que o samba é comprido.'],e:['Empate! O samba é democrático.','Iguais como as ondas.','Nem tu nem eu: quem ganha é o samba.']},
+ 'Madame Vera':{g:['Que afinação, {nome}! Meu bem, que ouvido!','Isso arrepiou-me a espinha.','Aplausos, meu bem… aplausos!'],p:['Uma nota de mestre, meu bem. Ponto meu.','A diva não perde assim, {nome}.','Ainda falta alma, mas chegas lá.'],e:['Empate, e as duas cantam bem.','Vozes iguais, caminhos diferentes.','Nem a plateia sabe quem aplaudir.']}
+};
 const histNome=()=>(ME&&ME.n)||'Jogador';
 const histTxt=t=>esc(String(t).replace(/\{nome\}/g,histNome()));
 const HIST_KEY=w=>'hist-'+w;
@@ -7675,7 +7819,7 @@ const HCOR={
  'Seu Zé':{pele:'#b9784c',peleE:'#8f5634',cab:'#d6cdbf',cabE:'#a79c8c',top:'#b8862a',topE:'#87611c',cam:'#e4d2ad',camE:'#b9a47c',calca:'#5e4632',calcaE:'#3f2e20',sap:'#3a2414',sapE:'#22140a',bone:'#5a3a22',boneE:'#3a2414'},
  'Tonico':{pele:'#d49a70',peleE:'#a8704a',cab:'#22160f',cabE:'#0f0905',top:'#6b1f2e',topE:'#46121d',cam:'#1f1a1e',camE:'#0d0b0d',calca:'#2a2430',calcaE:'#16121a',sap:'#1a1410',sapE:'#0a0705',bone:null}
 };
-function hChar(n,o){o=o||{};const c=HCOR[n]||HCOR['Seu Zé'],ze=n!=='Tonico',sw='stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"';
+function hChar(n,o){o=o||{};const c=HCOR[n]||HCOR['Seu Zé'];if(c.g)return hCharG(n,c);const ze=n!=='Tonico',sw='stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"';
  const braco=(lado)=>{const x=lado<0?62:194;return `<path d="M${x} 192 Q${x+lado*16} 250 ${x+lado*10} 312" stroke="${c.peleE}" stroke-width="29" fill="none" stroke-linecap="round"/><path d="M${x} 192 Q${x+lado*16} 250 ${x+lado*10} 312" stroke="${c.pele}" stroke-width="23" fill="none" stroke-linecap="round"/>
    <ellipse cx="${x+lado*10}" cy="318" rx="15" ry="17" fill="${c.pele}" stroke="${c.peleE}" ${sw}/>${!ze&&lado>0?`<circle cx="${x+lado*10-6}" cy="322" r="4" fill="#e8b52a" stroke="#a07818" stroke-width="1.5"/>`:''}
    <path d="M${x-lado*4} 178 Q${x+lado*22} 186 ${x+lado*26} ${ze?262:250} L${x+lado*6} ${ze?268:254} Q${x} 220 ${x-lado*14} 200Z" fill="${c.top}" stroke="${c.topE}" ${sw}/>`};
@@ -7712,6 +7856,144 @@ function hChar(n,o){o=o||{};const c=HCOR[n]||HCOR['Seu Zé'],ze=n!=='Tonico',sw=
 const hPut=(n,x,y,h,cls,o)=>`<g transform="translate(${x} ${y}) scale(${(h/440).toFixed(3)}) translate(-128 -464)"><g class="${cls||''}">${hChar(n,o)}</g></g>`;
 const hFace=n=>`<svg class="hface" viewBox="44 14 168 176" aria-hidden="true"><circle cx="128" cy="104" r="86" fill="#3e2414"/><g>${hChar(n)}</g></svg>`;
 const HPERS=HCOR;
+/* personagens novas: Dona Cida, Beto, Mariana, Capitão Jorge e Madame Vera (g:1 = desenhadas por hCharG) */
+Object.assign(HCOR,{
+ 'Dona Cida':{g:1,h:'coque',v:'saia',ac:['oculos','brincos','colar'],pele:'#c98f66',peleE:'#9a6444',cab:'#d8d2c8',cabE:'#a39a8c',top:'#7a3a5c',topE:'#53223d',cam:'#e8d9c0',camE:'#b9a47c',calca:'#4a3a56',calcaE:'#2e2238',sap:'#3a2414',sapE:'#22140a',lab:'#b0485a'},
+ 'Beto':{g:1,h:'curto',mc:1,pele:'#a8704a',peleE:'#7e4f30',cab:'#1d130d',cabE:'#0b0705',top:'#2f6a6a',topE:'#1d4545',cam:'#26504f',camE:'#173434',calca:'#3a4660',calcaE:'#242c40',sap:'#d9c9a6',sapE:'#8e7f5e',bone:'#c23a32',boneE:'#7e1f1a'},
+ 'Mariana':{g:1,h:'longo',ac:['fones','brincos'],pele:'#d9a47e',peleE:'#a8754f',cab:'#3a1f18',cabE:'#1d0e0a',top:'#c9742a',topE:'#8f4c16',cam:'#e8c58a',camE:'#b08a52',calca:'#2a3a52',calcaE:'#18222f',sap:'#7a3a2a',sapE:'#4a2018',lab:'#c04a4a'},
+ 'Capitão Jorge':{g:1,h:'capitao',ac:['barba'],pele:'#8a5a3a',peleE:'#684028',cab:'#efe8dc',cabE:'#b9ae9a',top:'#1f2f4f',topE:'#111b30',cam:'#e8e0d0',camE:'#b9ae9a',calca:'#d9d0bd',calcaE:'#a89c82',sap:'#2a1a10',sapE:'#14090a',bone:'#1f2f4f',boneE:'#111b30'},
+ 'Madame Vera':{g:1,h:'afro',v:'saia',lg:1,ac:['brincos','flor','colar'],pele:'#6e4630',peleE:'#4a2c1c',cab:'#1a0f0c',cabE:'#080403',top:'#8a1f3a',topE:'#5e1226',cam:'#e8b52a',camE:'#a07818',calca:'#8a1f3a',calcaE:'#5e1226',sap:'#2a1a10',sapE:'#14090a',lab:'#c0243a'}
+});
+function hCharG(n,c){const sw='stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"',saia=c.v==='saia',ac=c.ac||[],has=k=>ac.includes(k),h=c.h,sob=c.sob||c.cab,lg=c.lg;
+ const braco=l=>{const x=l<0?62:194,fim=c.mc?240:262;return `<path d="M${x} 192 Q${x+l*16} 250 ${x+l*10} 312" stroke="${c.peleE}" stroke-width="29" fill="none" stroke-linecap="round"/><path d="M${x} 192 Q${x+l*16} 250 ${x+l*10} 312" stroke="${c.pele}" stroke-width="23" fill="none" stroke-linecap="round"/>
+   <ellipse cx="${x+l*10}" cy="318" rx="15" ry="17" fill="${c.pele}" stroke="${c.peleE}" ${sw}/><path d="M${x-l*4} 178 Q${x+l*22} 186 ${x+l*26} ${fim} L${x+l*6} ${fim+6} Q${x} 220 ${x-l*14} 200Z" fill="${c.top}" stroke="${c.topE}" ${sw}/>`};
+ const olho=x=>`<ellipse cx="${x}" cy="110" rx="13" ry="14.5" fill="#f4ebdd" stroke="${c.peleE}" stroke-width="1.5"/><circle cx="${x+1}" cy="112" r="10" fill="#4a2414"/><circle cx="${x+1}" cy="112" r="5.2" fill="#170a04"/><circle class="hhl" cx="${x+5}" cy="107" r="3.6" fill="#fbf3e6"/><circle cx="${x-3}" cy="117" r="1.6" fill="#fbf3e6" opacity=".8"/>`;
+ const fundo=h==='longo'?`<path d="M56 86 Q40 30 128 22 Q216 30 200 86 L210 240 Q192 256 174 236 L176 140 L80 140 L82 236 Q64 256 46 240Z" fill="${c.cab}" stroke="${c.cabE}" ${sw}/>`
+  :h==='afro'?[[128,48,38],[82,62,32],[174,62,32],[58,98,24],[198,98,24],[68,132,15],[188,132,15]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c.cab}" stroke="${c.cabE}" stroke-width="2.5"/>`).join('')
+  :h==='coque'?`<circle cx="128" cy="30" r="23" fill="${c.cab}" stroke="${c.cabE}" ${sw}/><path d="M110 28 Q128 18 146 28 M114 38 Q128 30 142 38" stroke="${c.cabE}" stroke-width="2" fill="none"/>`:'';
+ const pernas=saia?`<path d="M96 376 L92 446 L118 446 L120 376Z M136 376 L138 446 L164 446 L160 376Z" fill="${c.pele}" stroke="${c.peleE}" ${sw}/>`
+  :`<path d="M78 318 L74 446 L124 446 L128 350 L132 446 L182 446 L178 318Z" fill="${c.calca}" stroke="${c.calcaE}" ${sw}/><path d="M101 340 L99 440 M155 340 L157 440" stroke="${c.calcaE}" stroke-width="2" opacity=".5"/>`;
+ const sapatos=lg?'':`<path d="M70 452 Q70 432 100 434 Q126 436 126 452 Q126 462 100 462 Q72 462 70 452Z" fill="${c.sap}" stroke="${c.sapE}" ${sw}/><path d="M186 452 Q186 432 156 434 Q130 436 130 452 Q130 462 156 462 Q184 462 186 452Z" fill="${c.sap}" stroke="${c.sapE}" ${sw}/>`;
+ const saiaP=saia?(lg?`<path d="M82 296 L174 296 L208 452 Q128 468 48 452Z" fill="${c.calca}" stroke="${c.calcaE}" ${sw}/><path d="M60 436 Q128 452 196 436" stroke="${c.calcaE}" stroke-width="2.5" fill="none" opacity=".6"/><path d="M118 300 L112 450 M138 300 L144 450" stroke="${c.calcaE}" stroke-width="2" opacity=".35"/>`
+   :`<path d="M82 296 L174 296 L196 398 Q128 412 60 398Z" fill="${c.calca}" stroke="${c.calcaE}" ${sw}/><path d="M70 388 Q128 402 186 388" stroke="${c.calcaE}" stroke-width="2.5" fill="none" opacity=".6"/>`):'';
+ const tronco=`<path d="M66 190 Q74 176 106 172 L150 172 Q182 176 190 190 L${saia?184:188} ${saia?306:326} Q128 ${saia?316:336} ${saia?72:68} ${saia?306:326}Z" fill="${c.top}" stroke="${c.topE}" ${sw}/>
+   <path d="M108 174 Q128 216 148 174Z" fill="${c.cam}" stroke="${c.camE}" stroke-width="2.5" stroke-linejoin="round"/>`
+  +(h==='curto'?`<path d="M90 270 H166 L174 312 H82Z" fill="${c.topE}" opacity=".45"/><path d="M116 178 L112 236 M140 178 L144 236" stroke="${c.camE}" stroke-width="3" stroke-linecap="round"/>`:'')
+  +(h==='capitao'?`<path d="M106 174 L128 250 L150 174" fill="none" stroke="${c.camE}" stroke-width="3"/>${[236,266,296].map(y=>`<circle cx="106" cy="${y}" r="4.5" fill="#e8b52a" stroke="#a07818" stroke-width="1.2"/><circle cx="150" cy="${y}" r="4.5" fill="#e8b52a" stroke="#a07818" stroke-width="1.2"/>`).join('')}<path d="M70 200 h26 M160 200 h26" stroke="#e8b52a" stroke-width="3" opacity=".8"/>`:'')
+  +(has('colar')?Array.from({length:9},(_,i)=>`<circle cx="${96+i*8}" cy="${(184+Math.sin(i/8*Math.PI)*24).toFixed(1)}" r="4.2" fill="#f1e6d0" stroke="#bfae8c" stroke-width="1"/>`).join(''):'');
+ const cabeloF=h==='coque'?`<path d="M60 96 Q50 30 120 26 Q182 20 198 70 Q200 90 194 98 Q186 70 160 62 Q130 56 104 64 Q76 72 66 100Z" fill="${c.cab}" stroke="${c.cabE}" ${sw}/><path d="M92 44 Q124 32 168 46" stroke="${c.cabE}" stroke-width="2.5" fill="none" opacity=".6"/>`
+  :h==='longo'?`<path d="M62 100 Q56 34 128 28 Q200 34 194 100 Q178 58 128 62 Q84 58 62 100Z" fill="${c.cab}" stroke="${c.cabE}" ${sw}/>`
+  :h==='afro'?`<path d="M64 84 Q70 44 128 40 Q186 44 192 84 Q160 62 128 64 Q96 62 64 84Z" fill="${c.cab}" stroke="${c.cabE}" stroke-width="2.5"/>`
+  :h==='curto'?`<path d="M60 98 Q56 72 70 66 Q64 86 72 102Z M196 98 Q200 72 186 66 Q192 86 184 102Z" fill="${c.cab}" stroke="${c.cabE}" stroke-width="2.5" stroke-linejoin="round"/><path d="M58 72 Q60 20 128 18 Q196 20 198 72 Q164 56 128 56 Q92 56 58 72Z" fill="${c.bone}" stroke="${c.boneE}" ${sw}/><path d="M52 74 Q130 52 218 78 Q220 90 206 90 Q130 70 58 86 Q46 84 52 74Z" fill="${c.boneE}"/><circle cx="128" cy="36" r="5" fill="${c.boneE}" opacity=".6"/>`
+  :h==='capitao'?`<path d="M62 100 Q56 76 68 68 Q66 88 74 102Z M194 100 Q200 76 188 68 Q190 88 182 102Z" fill="${c.cab}" stroke="${c.cabE}" stroke-width="2.5" stroke-linejoin="round"/><path d="M58 64 Q60 16 128 14 Q196 16 198 64 Q164 52 128 52 Q92 52 58 64Z" fill="${c.bone}" stroke="${c.boneE}" ${sw}/><path d="M56 64 Q128 46 200 66 L200 76 Q128 58 56 76Z" fill="#14203a" stroke="${c.boneE}" stroke-width="2"/><path d="M70 76 Q128 86 186 76 Q184 90 128 94 Q76 92 70 76Z" fill="#141018"/><circle cx="128" cy="36" r="9" fill="#e8b52a" stroke="#a07818" stroke-width="2"/><path d="M122 36 h12 M128 30 v12" stroke="#a07818" stroke-width="2"/>`:'';
+ const ex=(has('fones')?`<path d="M62 106 Q56 20 128 18 Q200 20 194 106" stroke="#2a2220" stroke-width="9" fill="none" stroke-linecap="round"/><rect x="46" y="88" width="24" height="46" rx="11" fill="#2a2220" stroke="#120d0b" stroke-width="2"/><rect x="186" y="88" width="24" height="46" rx="11" fill="#2a2220" stroke="#120d0b" stroke-width="2"/><rect x="50" y="98" width="8" height="26" rx="4" fill="#e8433a"/><rect x="198" y="98" width="8" height="26" rx="4" fill="#e8433a"/>`:'')
+  +(has('brincos')?`<circle cx="62" cy="132" r="5.5" fill="#e8b52a" stroke="#a07818" stroke-width="1.5"/><circle cx="194" cy="132" r="5.5" fill="#e8b52a" stroke="#a07818" stroke-width="1.5"/>`:'')
+  +(has('flor')?`<g transform="translate(184 56)">${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-9" rx="6.5" ry="9" fill="#e0527a" stroke="#a82a52" stroke-width="1.2" transform="rotate(${a})"/>`).join('')}<circle r="5" fill="#ffc93c" stroke="#a07818" stroke-width="1.2"/></g>`:'');
+ const rosto=`<path d="M${h==='longo'||h==='afro'?88:88} 92 Q102 86 116 92 M140 92 Q154 86 168 92" stroke="${sob}" stroke-width="6" fill="none" stroke-linecap="round"/>`
+  +(has('oculos')?`<circle cx="104" cy="112" r="19" fill="#f4ebdd" fill-opacity=".12" stroke="#8a5a2a" stroke-width="3.5"/><circle cx="152" cy="112" r="19" fill="#f4ebdd" fill-opacity=".12" stroke="#8a5a2a" stroke-width="3.5"/><path d="M123 110 Q128 106 133 110" stroke="#8a5a2a" stroke-width="3" fill="none"/>`:'');
+ const barba=has('barba'),my=barba?157:151;
+ return `<g class="hch">
+  <ellipse cx="128" cy="462" rx="70" ry="9" fill="#000" opacity=".28"/>
+  ${fundo}${pernas}${sapatos}
+  <g class="hbl">${braco(-1)}</g>
+  ${saiaP}${tronco}
+  <g class="hbr" style="transform-origin:194px 192px">${braco(1)}</g>
+  <path d="M112 146 L112 180 Q128 188 144 180 L144 146Z" fill="${c.pele}" stroke="${c.peleE}" ${sw}/>
+  <ellipse cx="62" cy="112" rx="11" ry="15" fill="${c.pele}" stroke="${c.peleE}" ${sw}/><ellipse cx="194" cy="112" rx="11" ry="15" fill="${c.pele}" stroke="${c.peleE}" ${sw}/>
+  <ellipse cx="128" cy="100" rx="66" ry="64" fill="${c.pele}" stroke="${c.peleE}" ${sw}/>
+  <ellipse cx="92" cy="134" rx="11" ry="6" fill="#d8604a" opacity=".22"/><ellipse cx="164" cy="134" rx="11" ry="6" fill="#d8604a" opacity=".22"/>
+  ${cabeloF}${olho(104)}${olho(152)}${rosto}
+  <path d="M124 128 Q128 134 133 129" stroke="${c.peleE}" stroke-width="3" fill="none" stroke-linecap="round"/>
+  ${barba?`<path d="M70 124 Q66 170 128 182 Q190 170 186 124 Q176 152 128 154 Q80 152 70 124Z" fill="${c.cab}" stroke="${c.cabE}" stroke-width="2.5" stroke-linejoin="round"/><path d="M100 144 Q108 134 128 138 Q148 134 156 144 Q150 152 140 148 Q128 144 116 148 Q106 152 100 144Z" fill="${c.cab}" stroke="${c.cabE}" stroke-width="2.5" stroke-linejoin="round"/>`:''}
+  <g class="hmouth" style="transform-origin:128px ${my+1}px"><path d="M114 ${my-1} Q128 ${my+13} 142 ${my-1} Q128 ${my+5} 114 ${my-1}Z" fill="${c.lab||'#a8423a'}" stroke="#7a2a22" stroke-width="2"/></g>
+  ${ex}
+ </g>`}
+
+/* ======== sítios da história (400×230, chão em y=196) ======== */
+const hDefsX=`<defs><linearGradient id="hNoite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#131525"/><stop offset=".7" stop-color="#33223a"/><stop offset="1" stop-color="#4a2a34"/></linearGradient>
+ <linearGradient id="hAlva" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a52"/><stop offset=".6" stop-color="#d0644a"/><stop offset="1" stop-color="#ffc16a"/></linearGradient>
+ <linearGradient id="hCurt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a1424"/><stop offset=".5" stop-color="#8a2236"/><stop offset="1" stop-color="#5a1424"/></linearGradient></defs>`;
+const hFloor=(a,b)=>`<rect y="196" width="400" height="34" fill="${a}"/><rect y="194" width="400" height="4" fill="${b}"/>`;
+/* chuva: riscos que caem */
+const hRain=(n,seed,x0,x1,y0,y1)=>{const r=hRnd(seed);let o='';for(let i=0;i<n;i++){const x=x0+r()*(x1-x0);o+=`<line class="hrain" x1="${x.toFixed(0)}" y1="${y0}" x2="${(x-4).toFixed(0)}" y2="${y0+9}" style="--d:${(r()*1.2).toFixed(2)}s;--t:${(.55+r()*.35).toFixed(2)}s;--h:${y1-y0}px"/>`}return o};
+/* bandeirinhas de festa */
+const hBunting=(y0,yc,n)=>{let o=`<path d="M-5 ${y0} Q200 ${yc} 405 ${y0}" stroke="#1a1210" stroke-width="1.4" fill="none"/>`;const cs=['#c23a32','#e8b52a','#2f7d55','#3d4f78','#c2477a'];
+  for(let i=1;i<n;i++){const t=i/n,x=-5+410*t,y=(1-t)*(1-t)*y0+2*(1-t)*t*yc+t*t*y0;o+=`<path class="hflag" d="M${(x-8).toFixed(1)} ${y.toFixed(1)} L${(x+8).toFixed(1)} ${y.toFixed(1)} L${x.toFixed(1)} ${(y+17).toFixed(1)}Z" fill="${cs[i%5]}" style="--k:${i}"/>`}return o};
+/* fundo de cada sítio; o = {sem:sem chuva, alva:céu da manhã, abre:cortinas a abrir, limpo:tempestade acabou, noar:sinal aceso} */
+function hPal(t,s,o){o=o||{};s=s||1;let r=`<rect width="400" height="230" fill="#24170e"/>`;
+ if(t==='rua'||t==='chuva'){const cs=['#4a2a30','#2f3a52','#5a3a2a','#2e4350'],xs=[-6,98,208,310],ws=[104,106,102,100],R=hRnd(21+s);
+  r=`<rect width="400" height="230" fill="url(#${o.alva?'hAlva':'hNoite'})"/>`+(o.alva?'':`<circle cx="330" cy="40" r="14" fill="#f1e2b8" opacity=".7"/>`);
+  r+=xs.map((x,i)=>{const hh=118+Math.floor(R()*50),y=196-hh;let w='';for(let a=0;a<2;a++)for(let b=0;b<3;b++){const on=R()<.7;w+=`<rect x="${x+12+b*28}" y="${y+14+a*34}" width="16" height="22" fill="${on?'#f2a33a':'#1a1620'}" opacity="${on?(.55+R()*.4).toFixed(2):1}"/>`}
+    return `<rect x="${x}" y="${y}" width="${ws[i]}" height="${hh}" fill="${cs[i]}"/><rect x="${x}" y="${y}" width="${ws[i]}" height="6" fill="#000" opacity=".3"/>${w}<rect x="${x+ws[i]/2-9}" y="170" width="18" height="26" fill="#1a1214"/>`}).join('');
+  r+=hFloor(o.alva?'#3a2a34':'#1b1a24','#3a3a4a');
+  r+=`<g><rect x="197" y="86" width="5" height="110" fill="#1a1210"/><path d="M186 92 L193 80 L206 80 L213 92Z" fill="#7a4a24"/><circle cx="199.5" cy="94" r="5" fill="#ffd98a"/><polygon class="hcone" points="188,96 211,96 250,196 150,196" fill="url(#hLuz)"/></g>`;
+  if(!o.sem)r+=hRain(46,5+s,0,420,0,226)+`<rect class="hflash" width="400" height="230" fill="#ffe9c0"/>`}
+ else if(t==='radio'){
+  r+=`<rect width="400" height="196" fill="#2c1d17"/>`;for(let i=0;i<10;i++)for(let j=0;j<5;j++)r+=`<rect x="${6+i*40}" y="${8+j*34}" width="32" height="26" rx="3" fill="#1d130f" stroke="#3a261c"/>`;
+  r+=hFloor('#3a2616','#5e3a20');
+  r+=`<g transform="translate(150 20)"><rect width="100" height="34" rx="5" fill="#3a1010" stroke="#7a2a22" stroke-width="3"/><text x="50" y="25" text-anchor="middle" font-family="Space Mono,monospace" font-weight="700" font-size="20" fill="#ff5a4a" class="${o.noar?'hflick':'hsign'}">NO AR</text></g>
+   <rect y="140" width="400" height="56" fill="#5e3a20"/><rect y="138" width="400" height="6" fill="#7a4a24"/><rect x="20" y="146" width="150" height="28" rx="3" fill="#1d1612"/>${[0,1,2,3,4,5].map(i=>`<circle cx="${36+i*22}" cy="160" r="5" fill="#e8b52a"/><rect x="${33+i*22}" y="165" width="6" height="7" fill="#7a4a24"/>`).join('')}
+   <g transform="translate(306 138)"><rect x="-2" y="-18" width="74" height="18" rx="2" fill="#2a1c14"/><circle class="hspin" cx="30" cy="-9" r="8" fill="#1a1210" style="transform-origin:30px -9px"/><circle cx="30" cy="-9" r="2" fill="#e8433a"/></g>
+   <g transform="translate(214 142)"><line x1="0" y1="0" x2="0" y2="-62" stroke="#1a1210" stroke-width="3"/><line x1="0" y1="-62" x2="16" y2="-78" stroke="#1a1210" stroke-width="3"/><ellipse cx="20" cy="-84" rx="7" ry="10" fill="#4a4a4a" stroke="#1a1a1a" stroke-width="2" transform="rotate(30 20 -84)"/></g>`}
+ else if(t==='bar'){
+  r+=`<rect width="400" height="196" fill="#4a2a1a"/>`;for(let i=0;i<10;i++)for(let j=0;j<5;j++)r+=`<rect x="${i*40+1}" y="${j*40+1}" width="38" height="38" fill="${(i+j)%2?'#5a321e':'#4e2c1a'}"/>`;
+  r+=hFloor('#3a2212','#5e3a20')+hBunting(18,56,14);
+  r+=`<g transform="translate(26 62)"><rect width="104" height="30" rx="4" fill="#1d120c" stroke="#7a4a24" stroke-width="2"/><text x="52" y="21" text-anchor="middle" font-family="Playfair Display,serif" font-weight="900" font-size="15" fill="#ffc93c" class="hsign">BOTEQUIM</text></g>
+   <rect x="262" y="118" width="148" height="78" fill="#6e4325"/><rect x="258" y="110" width="156" height="10" rx="2" fill="#9a6638"/><rect x="266" y="72" width="130" height="4" fill="#7a4a24"/>${[0,1,2,3,4,5,6].map(i=>`<rect x="${272+i*18}" y="${52+(i%2)*3}" width="9" height="${20-(i%2)*3}" rx="2" fill="${['#2f7d55','#b8862a','#7a2a22','#3d4f78'][i%4]}"/>`).join('')}
+   <g transform="translate(206 84)"><circle r="24" fill="#c9a77a" stroke="#6e4325" stroke-width="4"/><circle r="17" fill="#e2c9a0"/>${[0,60,120,180,240,300].map(a=>`<circle cx="${(Math.cos(a*Math.PI/180)*21).toFixed(1)}" cy="${(Math.sin(a*Math.PI/180)*21).toFixed(1)}" r="2.2" fill="#b8862a"/>`).join('')}</g>`+hLamp(150,10,230)}
+ else if(t==='leilao'){
+  r+=`<rect width="400" height="196" fill="#3a1a1e"/><rect y="58" width="400" height="3" fill="#b8862a" opacity=".6"/><rect y="68" width="400" height="1.5" fill="#b8862a" opacity=".4"/>`;
+  const R=hRnd(33+s);for(let row=0;row<2;row++)for(let i=0;i<10;i++){const x=12+i*38+row*19,y=row?152:126;r+=`<rect x="${x}" y="${y}" width="28" height="${row?44:40}" rx="6" fill="#6b1f2e" stroke="#3a0e18"/>`+(R()<.55?`<circle cx="${x+14}" cy="${y-6}" r="8" fill="#1a1014"/><rect x="${x+6}" y="${y+2}" width="16" height="14" rx="5" fill="#1a1014"/>`:'')}
+  r+=hFloor('#2a1418','#5a2030')+`<g transform="translate(200 0)"><line y2="26" stroke="#b8862a" stroke-width="1.5"/><path d="M-34 30 Q0 48 34 30" stroke="#b8862a" stroke-width="3" fill="none"/>${[-30,-15,0,15,30].map(x=>`<circle cx="${x}" cy="${(30+Math.abs(x)*.1).toFixed(0)}" r="3.4" fill="#ffd98a"/>`).join('')}<polygon class="hcone" points="-26,36 26,36 100,196 -100,196" fill="url(#hLuz)"/></g>
+   <g transform="translate(300 18)"><rect width="84" height="30" rx="3" fill="#2a1014" stroke="#b8862a" stroke-width="2"/><text x="42" y="21" text-anchor="middle" font-family="Playfair Display,serif" font-weight="900" font-size="15" fill="#ffc93c">LOTE 27</text></g>
+   <g transform="translate(12 118)"><rect width="52" height="78" fill="#5e3a20"/><rect x="-4" y="-6" width="60" height="10" rx="2" fill="#7a4a24"/></g>`}
+ else if(t==='teatro'){
+  r+=`<rect width="400" height="196" fill="#1a1014"/>`+hFloor('#6e4325','#9a6638');for(let i=1;i<8;i++)r+=`<line x1="${200+(i-4)*12}" y1="198" x2="${200+(i-4)*70}" y2="230" stroke="#4a2a14" stroke-width="1" opacity=".6"/>`;
+  r+=`<polygon class="hcone hsweep" style="transform-origin:135px 0;transform-box:view-box" points="120,0 150,0 232,196 62,196" fill="url(#hLuz)"/><polygon class="hcone hsweep2" style="transform-origin:265px 0;transform-box:view-box" points="250,0 280,0 338,196 168,196" fill="url(#hLuz)"/>
+   <g transform="translate(200 196)"><line y2="-70" stroke="#1a1210" stroke-width="3"/><ellipse cy="-76" rx="6" ry="9" fill="#4a4a4a" stroke="#1a1a1a" stroke-width="2"/></g>${Array.from({length:14},(_,i)=>`<circle class="hglow" cx="${20+i*28}" cy="224" r="3.4" fill="#ffd98a" style="animation-delay:${(i%4)*.3}s"/>`).join('')}
+   <g class="hcurtL"><path d="M0 0 H96 Q72 100 88 196 H0Z" fill="url(#hCurt)"/><path d="M24 0 Q14 100 22 196 M52 0 Q44 100 52 196 M76 0 Q62 100 74 196" stroke="#3a0e18" stroke-width="2" fill="none" opacity=".6"/></g>
+   <g class="hcurtR"><path d="M400 0 H304 Q328 100 312 196 H400Z" fill="url(#hCurt)"/><path d="M376 0 Q386 100 378 196 M348 0 Q356 100 348 196 M324 0 Q338 100 326 196" stroke="#3a0e18" stroke-width="2" fill="none" opacity=".6"/></g>
+   <path d="M0 0 H400 V22 Q350 40 300 22 Q250 40 200 22 Q150 40 100 22 Q50 40 0 22Z" fill="#8a2236" stroke="#b8862a" stroke-width="2"/>`}
+ else{/* loja, tempestade, festa */
+  r+=hShelf(8,96,[70,130],11+s)+hShelf(316,396,[70,130],5+s)+hFloor('#3a2212','#5e3a20');
+  if(t==='tempestade'){r+=`<g><rect x="150" y="34" width="100" height="90" fill="${o.limpo?'#1c2a44':'#16202e'}"/>${o.limpo?`<circle cx="226" cy="58" r="11" fill="#f1e2b8"/>${[0,1,2,3,4,5].map(i=>`<circle class="hglow" cx="${160+i*15}" cy="${46+(i*37)%50}" r="1.3" fill="#f1e2b8" style="animation-delay:${i*.4}s"/>`).join('')}`:hRain(16,7,152,248,34,124)+`<rect class="hflash" x="150" y="34" width="100" height="90" fill="#ffe9c0"/>`}<rect x="198" y="34" width="4" height="90" fill="#5e3a20"/><rect x="150" y="76" width="100" height="4" fill="#5e3a20"/><rect x="146" y="30" width="108" height="98" fill="none" stroke="#5e3a20" stroke-width="6"/></g>`}
+  if(t==='festa'){r+=`<g><svg x="150" y="34" width="100" height="90" viewBox="0 0 100 90"><rect width="100" height="90" fill="url(#hAlva)"/><circle class="hsunrise" cx="50" cy="62" r="16" fill="#ffc93c"/><path d="M0 90 L0 70 Q20 54 34 70 Q60 40 78 68 Q90 58 100 72 L100 90Z" fill="#3a1f2e"/></svg><rect x="198" y="34" width="4" height="90" fill="#5e3a20"/><rect x="150" y="76" width="100" height="4" fill="#5e3a20"/><rect x="146" y="30" width="108" height="98" fill="none" stroke="#5e3a20" stroke-width="6"/></g>`+hBunting(14,46,14)+[[30,150,'#c23a32'],[372,160,'#e8b52a'],[330,148,'#2f7d55'],[70,158,'#3d4f78']].map(([x,y,c],i)=>`<g class="hballoon" style="--d:${i*.5}s"><ellipse cx="${x}" cy="${y-46}" rx="11" ry="14" fill="${c}"/><path d="M${x} ${y-32} Q${x+3} ${y-16} ${x} ${y}" stroke="#1a1210" stroke-width="1" fill="none"/></g>`).join('')}
+  r+=hLamp(200,10,230)+hDust(12,120,280,30,200,9+s)+hCrate(158,170,84);
+  if(t==='tempestade')r+=`<rect width="400" height="230" fill="#0a0e1a" opacity="${o.limpo?.12:.3}"/>`}
+ return r}
+/* confetes */
+const hConf=n=>{const R=hRnd(77),cs=['#e8433a','#ffc93c','#2f9d6a','#4d6fb8','#e0527a','#f2a33a'];let o='';for(let i=0;i<n;i++)o+=`<rect class="hconf" x="${(R()*400).toFixed(0)}" y="0" width="6" height="9" fill="${cs[i%6]}" style="--d:${(R()*3).toFixed(2)}s;--t:${(2.6+R()*2).toFixed(2)}s;--x:${(R()*60-30).toFixed(0)}px;--r:${(180+R()*400).toFixed(0)}deg"/>`;return o};
+const hFloat=(txt,xs,y,cor)=>xs.map((x,i)=>`<text class="hfloat" x="${x}" y="${y}" font-size="${16+(i%3)*3}" fill="${cor}" style="--d:${(i*.45).toFixed(2)}s" text-anchor="middle">${txt}</text>`).join('');
+const hBurst=(x,y,cor,d,r)=>`<g class="hburst" style="--d:${d}s"><g transform="translate(${x} ${y})">${Array.from({length:12},(_,i)=>{const a=i*30*Math.PI/180;return `<line x1="${(Math.cos(a)*r*.35).toFixed(1)}" y1="${(Math.sin(a)*r*.35).toFixed(1)}" x2="${(Math.cos(a)*r).toFixed(1)}" y2="${(Math.sin(a)*r).toFixed(1)}" stroke="${cor}"/>`}).join('')}</g></g>`;
+/* animação por cima do palco: vitória (g) ou derrota (p) */
+function hFx(v,fim,cx){let r='';
+ if(fim==='p')return `<rect class="hdimin" width="400" height="230" fill="#0d0912" opacity=".36"/><g class="hnuv"><g transform="translate(${cx} 44)"><ellipse cx="0" cy="0" rx="30" ry="11" fill="#4a4a5c"/><ellipse cx="18" cy="-6" rx="20" ry="10" fill="#565668"/><ellipse cx="-16" cy="-5" rx="16" ry="9" fill="#565668"/>${[-14,0,14].map((x,i)=>`<line class="hrain" x1="${x}" y1="10" x2="${x-3}" y2="18" style="--d:${i*.3}s;--t:.8s;--h:90px"/>`).join('')}</g></g>`;
+ const f=v.fx;r+=hConf(f==='final'?40:22);
+ if(f==='caixa')r+=`<g transform="translate(200 160)">${['#e8433a','#e8b52a','#2f7d55','#c2477a','#3d4f78'].map((c,i)=>`<g class="hfly" style="--x:${(i-2)*38}px;--d:${(i*.4).toFixed(1)}s"><circle r="13" fill="#1a1210" stroke="#3a2a22"/><circle r="4" fill="${c}"/></g>`).join('')}</g>`+hFloat('♪',[150,185,215,250],150,'#ffc93c');
+ else if(f==='cida')r+=hFloat('♥',[120,150,180,300],130,'#e0527a')+`<g class="hbell" style="transform-origin:356px 20px"><line x1="356" y1="20" x2="356" y2="34" stroke="#1a1210"/><path d="M349 46 Q349 34 356 34 Q363 34 363 46Z" fill="#e8b52a"/></g>`;
+ else if(f==='saida')r+=`<g class="hstamp" style="animation-delay:.2s"><rect x="132" y="22" width="136" height="30" rx="4" fill="none" stroke="#ffc93c" stroke-width="3"/><text x="200" y="44" text-anchor="middle" font-family="Playfair Display,serif" font-weight="900" font-size="19" fill="#ffc93c">CAIXA SALVA!</text></g>`;
+ else if(f==='arco')r+=`<g class="hrainbow">${['#e8433a','#f2a33a','#ffc93c','#2f9d6a','#4d6fb8','#7a4fa8'].map((c,i)=>`<path d="M${40+i*7} 196 Q200 ${-30+i*9} ${360-i*7} 196" fill="none" stroke="${c}" stroke-width="7" opacity=".55"/>`).join('')}</g>`+hFloat('♪',[90,330,60],150,'#ffc93c');
+ else if(f==='noar')r+=`<g transform="translate(234 60)">${[0,.6,1.2].map(d=>`<circle class="hring" r="14" style="--d:${d}s"/>`).join('')}</g>`+hFloat('♫',[60,330,360,40],160,'#ff8a6a');
+ else if(f==='samba')r+=hFloat('♪',[60,130,200,270,340],140,'#ffc93c')+hFloat('♫',[95,165,235,305],170,'#ff8a6a');
+ else if(f==='martelo')r+=`<g transform="translate(200 110)"><g class="hgavel"><rect x="-6" y="-48" width="12" height="62" rx="2" fill="#9a6638"/><rect x="-26" y="-62" width="52" height="22" rx="4" fill="#7a4a24" stroke="#4a2a14" stroke-width="2"/></g><rect x="-34" y="14" width="68" height="10" rx="3" fill="#5e3a20"/></g><g class="hstamp"><rect x="118" y="22" width="164" height="30" rx="4" fill="none" stroke="#e8433a" stroke-width="3"/><text x="200" y="44" text-anchor="middle" font-family="Playfair Display,serif" font-weight="900" font-size="19" fill="#e8433a">RETIRADO!</text></g>`;
+ else if(f==='palco')r+=hFloat('✦',[90,150,250,310],150,'#ffd98a')+hFloat('✦',[120,200,280],120,'#fff1c4');
+ else if(f==='abraco')r+=hFloat('♥',[170,200,230],130,'#e0527a');
+ else if(f==='final')r+=hBurst(70,60,'#ffc93c',0,34)+hBurst(330,56,'#e0527a',.7,34)+hBurst(200,36,'#6fd3a2',1.3,38)+hBurst(120,100,'#7aa6ff',1.9,26)+hBurst(290,100,'#ff8a6a',.4,26)+hFloat('♪',[100,300],150,'#ffc93c');
+ return r}
+/* a cena: fundo + personagens + efeitos. k = passo; fim = 'g' (ganhou), 'p' (perdeu) ou null (antes do jogo) */
+function hCenaSvg(v,k,fim){const W=400,nm=v.elenco,n=nm.length,hh=n>=6?106:n>=3?132:150,pal={};
+  if(fim==='g'){if(v.pal==='chuva'||v.pal==='rua'){pal.sem=1;pal.alva=1}if(v.pal==='tempestade')pal.limpo=1;if(v.pal==='teatro')pal.abre=1}
+  if(v.pal==='radio'&&fim==='g')pal.noar=1;
+  let xs=n===1?[200]:nm.map((_,i)=>n>=6?58+i*(284/(n-1)):90+i*(220/(n-1)));
+  if(fim==='g'&&v.fx==='abraco')xs=[172,236];
+  const CL={caixa:['hjump','hjump'],cida:['hjump','hjump'],saida:['hjump','hrun'],arco:['hjump','hslide'],noar:['hjump','hdance'],samba:['hdance','hdance'],martelo:['hjump','hsmug'],palco:['hjump','hdance'],abraco:['',''],final:['hdance','hdance']};
+  const chars=nm.map((q,i)=>{const sl=hSlug(q);let cls='hpc hp-'+sl,esq=i<n/2;
+    if(!fim){if(k===0)cls+=esq?' hin':' hzr hin';if(k===0&&esq&&q==='Seu Zé'&&n===1)cls+=' hwaving'}
+    else if(fim==='g')cls+=' '+((q===v.adv&&n<3)?CL[v.fx][1]:CL[v.fx][0])+(v.fx==='final'?'':'');
+    else cls+=(q===v.adv&&v.vil)?' hsmug':q==='Seu Zé'?' hdrop':'';
+    return `<g transform="translate(${xs[i].toFixed(0)} 216) scale(${(hh/440).toFixed(3)}) translate(-128 -464)"><g class="${cls}" style="animation-delay:${fim?(i*.12).toFixed(2):0}s">${hChar(q)}</g></g>`}).join('');
+  return `<svg class="hstage" viewBox="0 0 ${W} 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${hDefs}${hDefsX}${hPal(v.pal,v.id,pal)}${chars}${fim?hFx(v,fim,xs[0]):''}</svg>`}
+
 /* fundo do mapa: a loja da avó por dentro */
 function hMapDecor(){const W=400,H=360;
   return `<svg class="hdeco" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${hDefs}
@@ -7729,9 +8011,10 @@ const HCENA=[
  {q:'Narrador',t:'A avó, Dona Lídia, tinha uma loja de discos no Rio de Janeiro. Toda a gente do bairro passava lá.'},
  {q:'Narrador',t:'Quando partiu, deixou-te uma caixa cheia de vinis, {nome}.'},
  {q:'Bilhete da avó',t:'«Faltam dez álbuns. Quando os acabares, vais perceber porquê.»',bil:1},
- {q:'Seu Zé',t:'{nome}! Sou o Zé, amigo da tua avó há quarenta anos. Vou ajudar-te a montar esses álbuns.'},
+ {q:'Seu Zé',t:'{nome}! Sou o Zé, amigo da tua avó há quarenta anos. Vou ajudar-te a montar esses álbuns.',o:['Vamos a isso!','Ainda não percebo nada…']},
+ {r:[{q:'Seu Zé',t:'É essa a energia! Cada álbum que montares abre um bocadinho da história.'},{q:'Seu Zé',t:'Ninguém percebe ao início. Eu explico-te tudo à medida que avançamos.'}]},
  {q:'Narrador',t:'Mas há quem também queira essa caixa. Um colecionador rico anda a fazer perguntas pelo bairro…',rival:1},
- {q:'Seu Zé',t:'Cada nível é um álbum contra alguém. Ganha estrelas e o caminho da loja vai-se acendendo.'}
+ {q:'Seu Zé',t:'Cada nível é um álbum contra alguém, e há dez para montar. Ganha estrelas e o caminho vai-se acendendo. No fim, vais ouvir a canção da tua avó.'}
 ];
 function hStage(k){const W=400,H=230,in_=n=>k===n?'hin':'';
   if(k===0)return `<svg class="hstage" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${hDefs}${hRio(W,150)}
@@ -7749,115 +8032,199 @@ function hStage(k){const W=400,H=230,in_=n=>k===n?'hin':'';
     <rect class="hlid" x="-2" y="2" width="104" height="8" rx="2" fill="#7a4a24" style="transform-origin:0px 8px"/></g></g>`;
   const bil=`<g transform="translate(200 92)"><g class="hbil ${in_(2)}"><g class="hbil2"><rect x="-78" y="-40" width="156" height="80" rx="2" fill="#e9d8b4"/>${[0,1,2,3].map(i=>`<line x1="-66" x2="66" y1="${-18+i*16}" y2="${-18+i*16}" stroke="#c9a77a" stroke-width=".6"/>`).join('')}
     <text font-family="Kalam,cursive" font-size="12.5" fill="#3a2414" text-anchor="middle"><tspan x="0" y="-21">Faltam dez álbuns.</tspan><tspan x="0" y="-5">Quando os acabares,</tspan><tspan x="0" y="11">vais perceber porquê.</tspan></text><text x="62" y="31" text-anchor="end" font-family="Kalam,cursive" font-size="11" fill="#7a3a2a">— Lídia</text></g></g></g>`;
-  const ze=hPut('Seu Zé',k>=5?70:82,216,150,'hze hp-ze '+(k===3?'hin hwaving':''));
-  const rival=k===4?`${hPut('Tonico',330,216,150,'hzr hin hsil')}<text class="hq2" x="286" y="96" font-size="26" fill="#f2a33a">?</text>`:'';
-  const mapa=k>=5?`<g class="hmini" transform="translate(246 30)"><rect class="hmstar" x="-8" y="30" width="104" height="146" rx="4" fill="#1a1210" stroke="#7a4a24" stroke-width="3" style="animation-delay:0s"/>${[[20,130],[70,92],[26,48]].map(([x,y],i)=>`<circle class="hmd" cx="${x}" cy="${y}" r="15" fill="#1a1210" style="--k:${i}"/><circle class="hmd" cx="${x}" cy="${y}" r="5" fill="${NIVEIS[i]?NIVEIS[i].cor:'#e8433a'}" style="--k:${i}"/>`).join('')}
+  const ze=hPut('Seu Zé',k>=6?70:82,216,150,'hze hp-ze '+(k===3?'hin hwaving':''));
+  const rival=k===5?`${hPut('Tonico',330,216,150,'hzr hin hsil')}<text class="hq2" x="286" y="96" font-size="26" fill="#f2a33a">?</text>`:'';
+  const mapa=k>=6?`<g class="hmini" transform="translate(246 30)"><rect class="hmstar" x="-8" y="30" width="104" height="146" rx="4" fill="#1a1210" stroke="#7a4a24" stroke-width="3" style="animation-delay:0s"/>${[[20,130],[70,92],[26,48]].map(([x,y],i)=>`<circle class="hmd" cx="${x}" cy="${y}" r="15" fill="#1a1210" style="--k:${i}"/><circle class="hmd" cx="${x}" cy="${y}" r="5" fill="${NIVEIS[i]?NIVEIS[i].cor:'#e8433a'}" style="--k:${i}"/>`).join('')}
     ${[[30,123],[42,113],[54,103],[60,82],[50,70],[38,60]].map(([x,y],i)=>`<circle class="hmdot" cx="${x}" cy="${y}" r="2.6" fill="#f2a33a" style="--k:${i}"/>`).join('')}<text class="hmstar" x="20" y="160" text-anchor="middle" font-size="14" fill="#ffc93c">★★★</text></g>`:'';
   return `<svg class="hstage" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${hDefs}<rect width="${W}" height="${H}" fill="#24170e"/>
    ${hShelf(8,96,[70,130],11)}${hShelf(316,396,[70,130],5)}<rect y="196" width="${W}" height="34" fill="#3a2212"/><rect y="194" width="${W}" height="4" fill="#5e3a20"/>${hLamp(200,10,H)}${hDust(12,120,280,30,200,9)}
-   ${caixa.replace('transform="translate(150 150)"',`transform="translate(150 ${k===2?156:144})"`)}${k===2?bil:''}${k===3||k===5?ze:''}${rival}${mapa}</svg>`}
-/* palco da cena antes de cada nível: a loja com o Seu Zé e, se for o caso, o adversário a entrar */
-function hStageNivel(v,k){const W=400,H=230,tonico=v.adv==='Tonico';
-  return `<svg class="hstage" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${hDefs}<rect width="${W}" height="${H}" fill="#24170e"/>
-   ${hShelf(8,96,[70,130],11+v.id)}${hShelf(316,396,[70,130],5+v.id)}<rect y="196" width="${W}" height="34" fill="#3a2212"/><rect y="194" width="${W}" height="4" fill="#5e3a20"/>${hLamp(200,10,H)}${hDust(12,120,280,30,200,9+v.id)}
-   ${hCrate(158,170,84)}${hPut('Seu Zé',tonico?96:118,216,150,'hze hp-ze '+(k===0?'hin':'')+(k===0&&!tonico?' hwaving':''))}${tonico?hPut('Tonico',306,216,154,'hzr hp-tonico '+(k===0?'hin':'')):''}
-   ${v.id===2?`<g transform="translate(300 70)"><rect width="60" height="126" fill="#3e2414"/><rect x="6" y="6" width="48" height="50" fill="#f2a33a" opacity=".35"/><circle cx="50" cy="72" r="3" fill="#e8b52a"/><g class="hbell" style="transform-origin:30px -6px"><line x1="30" y1="-6" x2="30" y2="4" stroke="#1a1210"/><path d="M24 12 Q24 4 30 4 Q36 4 36 12Z" fill="#e8b52a"/></g></g>`:''}</svg>`}
+   ${caixa.replace('transform="translate(150 150)"',`transform="translate(150 ${k===2?156:144})"`)}${k===2?bil:''}${k===3||k===4||k===6?ze:''}${rival}${mapa}</svg>`}
+/* ---- quem fala e o passo da conversa (aceita escolhas: ['quem','texto',['A','B']] e a resposta [[A],[B]]) ---- */
+const HSLUG={'Seu Zé':'ze','Tonico':'tonico','Dona Cida':'cida','Beto':'beto','Mariana':'mariana','Capitão Jorge':'jorge','Madame Vera':'vera','Bilhete da avó':'bil'};
+function hSlug(q){return HSLUG[q]||'nar'}
+function hSt(list,k,ch){let s=list[k];if(Array.isArray(s)&&Array.isArray(s[0]))s=s[ch||0];else if(s&&s.r)s=s.r[ch||0];return Array.isArray(s)?{q:s[0],t:s[1],o:s[2]}:s}
+/* ---- palco do nível: antes do jogo (pre) ou depois (fim) ---- */
+const hStageFim=(v,F)=>hCenaSvg(v,F.k,F.won?'g':'p');
 /* texto a aparecer letra a letra, como se alguém o estivesse a escrever; a boca de quem fala mexe-se */
+function hTD(box,cls){if(box){box.classList.remove(cls);box.classList.add('tdone')}}
 function hTypeGo(){clearTimeout(L.hTypeT);const el=document.querySelector('.htype'),T=L.hType;if(!el||!T)return;const box=document.querySelector('.hcena'),cls='talk-'+T.who;
-  if(T.done||matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=T.t;T.done=1;box&&box.classList.remove(cls);return}
+  if(T.done||matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=T.t;T.done=1;hTD(box,cls);return}
   box&&box.classList.add(cls);
-  const step=()=>{if(!el.isConnected||L.hType!==T)return;T.i++;el.textContent=T.t.slice(0,T.i);{const c0=T.t[T.i-1];if(c0&&/\S/.test(c0)&&T.i%2)try{hsVoz(T.who,c0)}catch(e){}}if(T.i>=T.t.length){T.done=1;box&&box.classList.remove(cls);return}
+  const step=()=>{if(!el.isConnected||L.hType!==T)return;T.i++;el.textContent=T.t.slice(0,T.i);{const c0=T.t[T.i-1];if(c0&&/\S/.test(c0)&&T.i%2)try{hsVoz(T.who,c0)}catch(e){}}if(T.i>=T.t.length){T.done=1;hTD(box,cls);return}
     const ch=T.t[T.i-1];L.hTypeT=setTimeout(step,/[.!?…»]/.test(ch)?280:ch===','?150:ch===' '?24:34)};step()}
-function hTypeSkip(){const T=L.hType;if(T&&!T.done){clearTimeout(L.hTypeT);T.done=1;const el=document.querySelector('.htype');if(el)el.textContent=T.t;document.querySelector('.hcena')?.classList.remove('talk-'+T.who);return true}return false}
-function hDialog(stage,top,q,t,k,n,next,skip,lastLbl,bil,key){const ult=k===n-1,full=String(t).replace(/\{nome\}/g,histNome());
-  if(!L.hType||L.hType.key!==key)L.hType={key,t:full,who:q==='Seu Zé'?'ze':q==='Tonico'?'tonico':bil?'bil':'nar',i:0,done:0};setTimeout(()=>{try{hsCena(key)}catch(e){}hTypeGo()},0);
+function hTypeSkip(){const T=L.hType;if(T&&!T.done){clearTimeout(L.hTypeT);T.done=1;const el=document.querySelector('.htype');if(el)el.textContent=T.t;hTD(document.querySelector('.hcena'),'talk-'+T.who);return true}return false}
+/* caixa de diálogo: o = {stage,top,st:{q,t,o,bil},k,n,key,som,skip,last,next(i)} */
+function hDialog(o){const st=o.st,q=st.q,bil=st.bil||q==='Bilhete da avó',k=o.k,n=o.n,ult=k===n-1,full=String(st.t).replace(/\{nome\}/g,histNome()),slug=bil?'bil':hSlug(q);
+  if(!L.hType||L.hType.key!==o.key)L.hType={key:o.key,t:full,who:slug,i:0,done:0};setTimeout(()=>{try{hsCena(o.key,o.som)}catch(e){}hTypeGo()},0);
   const words=`<span class="hghost" aria-hidden="true">${esc(full)}</span><span class="hlive"><span class="htype">${L.hType.done?esc(full):''}</span><span class="hcaret" aria-hidden="true"></span></span>`;
-  return `<div class="hcena">${top}<div class="hstagebox">${stage}<div class="hstep mono">${k+1} / ${n}</div></div>
-   <div class="panel hdlg ${bil?'bil':''} ${q==='Seu Zé'?'hp-ze':q==='Tonico'?'hp-tonico':''}">${HPERS[q]?hFace(q):''}<div><div class="hq mono">${esc(q)}</div><p aria-label="${esc(full)}">${words}</p></div></div>
-   <div class="hbtns"><button class="btn ghost" onclick="${skip}">Saltar</button><button class="btn" onclick="if(!hTypeSkip()){${ult?skip:next}}">${ult?lastLbl:'Seguinte ▶'}</button></div></div>`}
-function histCenaHtml(){const k=L.histCena,c=HCENA[k];
-  return hDialog(hStage(k),`<div class="hhead sm"><div class="mono" style="color:var(--muted)">modo história · prólogo</div><h2>A caixa da avó</h2></div>`,c.q,c.t,k,HCENA.length,'L.histCena++;render()','histCenaFim()','Ver o mapa ▶',c.bil,'p'+k)}
-function histPreHtml(){const v=NIVEIS.find(x=>x.id===L.histPre.id),k=L.histPre.k,c=v.cena[k];
-  return hDialog(hStageNivel(v,k),`<div class="hhead sm"><div class="mono" style="color:var(--muted)">nível ${v.id} · contra ${esc(v.adv)}</div><h2>${esc(v.t)}</h2></div>`,c[0],c[1],k,v.cena.length,'L.histPre.k++;render()',`L.histPre=null;histPlay(${v.id})`,'🎵 Começar o álbum',0,'n'+v.id+'-'+k)}
+  const btns=st.o?`<div class="hopts">${st.o.map((x,i)=>`<button class="btn hopt" onclick="hsUI('escolha');${o.next(i)}">${esc(x)}</button>`).join('')}</div><div class="hbtns"><button class="btn ghost" onclick="${o.skip}">Saltar</button></div>`
+   :`<div class="hbtns"><button class="btn ghost" onclick="${o.skip}">Saltar</button><button class="btn" onclick="hsUI('clique');if(!hTypeSkip()){${ult?o.skip:o.next(0)}}">${ult?o.last:'Seguinte ▶'}</button></div>`;
+  return `<div class="hcena ${L.hType.done?'tdone':''} ${st.o?'hasopt':''}">${o.top}<div class="hstagebox">${o.stage}<div class="hstep mono">${k+1} / ${n}</div></div>
+   <div class="panel hdlg ${bil?'bil':''} hp-${slug}">${HPERS[q]?hFace(q):''}<div><div class="hq mono">${esc(q)}</div><p aria-label="${esc(full)}">${words}</p></div></div>${btns}</div>`}
+function histCenaHtml(){const k=L.histCena,st=hSt(HCENA,k,L.histCenaC);
+  return hDialog({stage:hStage(k),top:`<div class="hhead sm"><div class="mono" style="color:var(--muted)">modo história · prólogo</div><h2>A caixa da avó</h2></div>`,st,k,n:HCENA.length,key:'p'+k,som:HS_CENA['p'+k]||['loja'],skip:'histCenaFim()',last:'Ver o mapa ▶',next:i=>`L.histCenaC=${i};L.histCena++;render()`})}
+function histPreHtml(){const v=NIVEIS.find(x=>x.id===L.histPre.id),k=L.histPre.k,st=hSt(v.cena,k,L.histPre.c);
+  return hDialog({stage:hCenaSvg(v,k,null),top:`<div class="hhead sm"><div class="mono" style="color:var(--muted)">nível ${v.id} · contra ${esc(v.adv)}</div><h2>${esc(v.t)}</h2></div>`,st,k,n:v.cena.length,key:'n'+v.id+'-'+k,som:hSomL(v,'p',k),skip:`L.histPre=null;histPlay(${v.id})`,last:'🎵 Começar o álbum',next:i=>`L.histPre.c=${i};L.histPre.k++;render()`})}
+/* cena depois do nível: festa se ganhaste, consolo se perdeste */
+function histFimHtml(){const F=L.histFim,v=NIVEIS.find(x=>x.id===F.id),list=F.won?v.ganha:v.perde,n=list.length;
+  if(F.k>=n)return histFimCard(v,F);
+  return hDialog({stage:hStageFim(v,F),top:`<div class="hhead sm"><div class="mono" style="color:var(--muted)">nível ${v.id} · ${F.won?'vitória':'derrota'}</div><h2>${esc(v.t)}</h2></div>`,st:hSt(list,F.k),k:F.k,n,key:'f'+v.id+(F.won?'g':'p')+F.k+'-'+F.t,som:hSomL(v,F.won?'g':'p',F.k),skip:'L.histFim.k=99;render()',last:'Ver o resultado ▶',next:()=>'L.histFim.k++;render()'})}
+function histFimCard(v,F){const won=F.won,st=F.st,nx=NIVEIS.find(x=>x.id===v.id+1),ultimo=won&&!nx;
+  if(won)hsUma('fc'+v.id+'-'+F.t,t=>HSE.revela(t+.5));
+  if(ultimo&&!F.cant){F.cant=1;setTimeout(()=>{if(L.histFim===F)histCantar()},1800)}
+  const letra=`<div class="panel hletra ${L.histCantar?'cantando':''}">${HLETRA.map((x,i)=>`<p class="on" style="--k:${i}">${esc(x)}</p>`).join('')}</div>`;
+  const msg=won?histTxt(ultimo?'{nome}, a canção da avó está completa.':st===3?'Perfeito, {nome}! A avó ia gostar deste álbum.':st===2?'Muito bem, {nome}! Ganhaste com folga.':'Passaste, {nome}! Tenta ganhar com mais folga.'):histTxt('Quase, {nome}. Tenta outra vez.');
+  const mapa=`<button class="btn sm ghost" onclick="L.histFim=null;L.histCap=${(won&&nx?capOf(nx.id):capOf(v.id)).n};L.histSel=${won&&nx?nx.id:v.id};render();scrollTo(0,0)">🗺️ Ver o mapa</button>`;
+  return `<div class="hcena tdone"><div class="hhead sm"><div class="mono" style="color:var(--muted)">nível ${v.id} · ${won?'conseguido':'ainda não'}</div><h2>${esc(v.t)}</h2></div>
+   <div class="hstagebox hsm">${hCenaSvg(v,99,won?'g':'p')}</div>
+   <div class="panel mt spbox hend" style="text-align:center;flex-direction:column;align-items:center"><div class="hres">${[1,2,3].map(z=>`<i class="${z<=st?'on':''}" style="--k:${z-1}">★</i>`).join('')}</div><span>${msg}</span>
+    ${won?(ultimo?letra:`<div class="hverso"><small>📜 Verso ${v.id} de ${NIVEIS.length}</small>${esc(HLETRA[v.id-1])}</div>`):''}
+    <div class="actions">${won&&nx?`<button class="btn sm" onclick="L.histFim=null;L.histPre={id:${nx.id},k:0};render();scrollTo(0,0)">▶ Nível ${nx.id}: ${esc(nx.t)}</button>`:''}${won?'':`<button class="btn sm" onclick="L.histFim=null;histPlay(${v.id})">🔁 Tentar outra vez</button>`}${ultimo?`<button class="btn sm" onclick="histCantar()">▶ Ouvir a canção</button>`:''}${mapa}</div></div></div>`}
 
-/* ---- sons do modo história: enquanto se conta a história a música do site pára e ouve-se o sítio (rua, loja, vinil a tocar),
-   passos, a porta, a caixa, o papel e as vozes de quem fala (só com o som ligado) ---- */
-const HSX={on:0,g:null,amb:null,nodes:[],t:[],key:null,mus:null,bar:0};
-const hsAtivo=()=>L.screen==='historia'&&(L.histCena!=null||!!L.histPre);
-function hsCtx(){if(!SND.on)return null;const c=fsCtx();if(!c)return null;if(!HSX.g){HSX.g=c.createGain();HSX.g.gain.value=.9;HSX.g.connect(c.destination)}return c}
-function hsTone(t,type,f0,f1,dur,gain,dest,filt,q){const c=FSX.ctx,o=c.createOscillator();o.type=type;o.frequency.setValueAtTime(f0,t);if(f1)o.frequency.exponentialRampToValueAtTime(f1,t+dur);const g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(gain,t+Math.min(.012,dur/3));g.gain.exponentialRampToValueAtTime(.0001,t+dur);let n=o;if(filt){const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=filt;f.Q.value=q||2;o.connect(f);n=f}n.connect(g);g.connect(dest||HSX.g);o.start(t);o.stop(t+dur+.05)}
-function hsNoise(t,dur,type,freq,q,gain,dest){const c=FSX.ctx,s=c.createBufferSource();s.buffer=FSX.wb||(FSX.wb=fsBuf('white',1));const f=c.createBiquadFilter();f.type=type;f.frequency.value=freq;f.Q.value=q||1;const g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(gain,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f);f.connect(g);g.connect(dest||HSX.g);s.start(t,Math.random()*.5);s.stop(t+dur+.05)}
+/* ---- sons do modo história: tudo gerado no momento (sem ficheiros). Enquanto se conta a história a música do site pára e ouve-se o sítio
+   (rua, chuva, loja, rádio, botequim…), passos, a porta, trovões, aplausos, fanfarra e as vozes de quem fala (só com o som ligado).
+   Tudo passa por um compressor e por um ganho grande, para se ouvir bem mais alto do que antes ---- */
+const HSX={on:0,g:null,fx:null,amb:null,nodes:[],t:[],key:null,mus:null,bar:0};
+const hsAtivo=()=>L.screen==='historia'&&(L.histCena!=null||!!L.histPre||!!L.histFim||!!L.histCantar);
+const HZ=m=>440*Math.pow(2,(m-69)/12);
+function hsCtx(){if(!SND.on)return null;const c=fsCtx();if(!c)return null;if(!HSX.g){const g=c.createGain();g.gain.value=1;const k=c.createDynamicsCompressor();k.threshold.value=-18;k.knee.value=14;k.ratio.value=5;k.attack.value=.003;k.release.value=.22;g.connect(k);k.connect(c.destination);const f=c.createGain();f.gain.value=2.8;f.connect(g);HSX.g=g;HSX.fx=f}return c}
+function hsTone(t,type,f0,f1,dur,gain,dest,filt,q){const c=FSX.ctx,o=c.createOscillator();o.type=type;o.frequency.setValueAtTime(f0,t);if(f1)o.frequency.exponentialRampToValueAtTime(f1,t+dur);const g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(gain,t+Math.min(.012,dur/3));g.gain.exponentialRampToValueAtTime(.0001,t+dur);let n=o;if(filt){const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=filt;f.Q.value=q||2;o.connect(f);n=f}n.connect(g);g.connect(dest||HSX.fx);o.start(t);o.stop(t+dur+.05)}
+function hsNoise(t,dur,type,freq,q,gain,dest){const c=FSX.ctx,s=c.createBufferSource();s.buffer=FSX.wb||(FSX.wb=fsBuf('white',1));s.loop=true;const f=c.createBiquadFilter();f.type=type;f.frequency.value=freq;f.Q.value=q||1;const g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(gain,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f);f.connect(g);g.connect(dest||HSX.fx);s.start(t,Math.random()*.5);s.stop(t+dur+.05)}
 function hsLoop(kind,type,freq,q,gain){const c=FSX.ctx,s=c.createBufferSource();s.buffer=fsBuf(kind,3);s.loop=true;const f=c.createBiquadFilter();f.type=type;f.frequency.value=freq;f.Q.value=q||.7;const g=c.createGain();g.gain.value=gain;s.connect(f);f.connect(g);g.connect(HSX.amb);s.start();HSX.nodes.push(s);return g}
 const hsCada=(ms,fn)=>{const id=setInterval(()=>{try{if(FSX.ctx&&HSX.on)fn(FSX.ctx.currentTime+.03)}catch(e){}},ms);HSX.t.push(id)};
-/* ambientes: rua do Rio (pássaros e cidade ao longe) ou dentro da loja (sala, vinil a estalar e um disco de bossa a tocar baixinho) */
-function hsAmb(tipo){const c=hsCtx();if(!c)return;if(HSX.ambT===tipo&&HSX.on)return;hsParaAmb(true);HSX.on=1;HSX.ambT=tipo;
-  HSX.amb=c.createGain();HSX.amb.gain.value=0;HSX.amb.connect(HSX.g);HSX.amb.gain.setTargetAtTime(1,c.currentTime,.8);
+/* ambientes */
+function hsAmb(tipo){const c=hsCtx();if(!c)return;if(tipo==='manha')tipo='rua';if(HSX.ambT===tipo&&HSX.on)return;hsParaAmb(true);HSX.on=1;HSX.ambT=tipo;
+  HSX.amb=c.createGain();HSX.amb.gain.value=0;HSX.amb.connect(HSX.g);HSX.amb.gain.setTargetAtTime(2.2,c.currentTime,.8);
   if(tipo==='rua'){hsLoop('brown','bandpass',420,.6,.05);hsLoop('white','highpass',5200,.5,.0025);
     hsCada(900,t=>{if(Math.random()<.45){const f=3200+Math.random()*1600,n=2+(Math.random()*4|0);for(let k=0;k<n;k++)hsTone(t+k*.11,'sine',f*(1+Math.random()*.15),f*.82,.09,.018,HSX.amb)}});
     hsCada(4300,t=>{if(Math.random()<.3)hsNoise(t,1.6,'bandpass',300+Math.random()*200,.7,.02,HSX.amb)})}
+  else if(tipo==='chuva'){hsLoop('white','bandpass',2800,.5,.075);hsLoop('brown','lowpass',380,.7,.075);
+    hsCada(110,t=>{if(Math.random()<.35)hsNoise(t,.012,'highpass',4000,.8,.02,HSX.amb)});hsCada(6200,t=>{if(Math.random()<.5)HSE.trovao(t+Math.random()*2.5)})}
+  else if(tipo==='bar'){hsLoop('brown','bandpass',520,.5,.07);hsLoop('white','bandpass',2200,.4,.003);hsCada(1200,t=>HSE.samba(t,.4));hsCada(2900,t=>{if(Math.random()<.5)HSE.risada(t)})}
+  else if(tipo==='leilao'||tipo==='teatro'){hsLoop('brown','lowpass',240,.7,.06);hsLoop('white','bandpass',1500,.3,.004);
+    hsCada(2600,t=>{if(Math.random()<.45)hsNoise(t,.5,'bandpass',500+Math.random()*300,1,.03,HSX.amb)});if(tipo==='leilao')hsCada(5200,t=>{if(Math.random()<.4)hsTone(t,'sine',900,0,.07,.03,HSX.amb)})}
   else{hsLoop('brown','lowpass',260,.7,.06);hsLoop('white','bandpass',3800,.4,.0012);
     /* o vinil a estalar */
     hsCada(70,t=>{if(Math.random()<.22)hsNoise(t+Math.random()*.06,.006+Math.random()*.01,'highpass',2500+Math.random()*3000,.8,.012+Math.random()*.03,HSX.amb)});
     /* bossa nova baixinha no gira-discos da loja: acordes com sétima, baixo e um dedilhado */
-    const mus=c.createGain();mus.gain.value=.55;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2300;mus.connect(lp);lp.connect(HSX.amb);HSX.mus=mus;HSX.bar=0;
-    const AC=[[57,60,64,67],[50,54,57,60],[55,59,62,66],[48,52,55,59]],hz=m=>440*Math.pow(2,(m-69)/12),B=2.2;
-    const barra=t=>{const ch=AC[HSX.bar++%AC.length];hsTone(t,'triangle',hz(ch[0]-12),0,1.1,.05,mus);hsTone(t+B*.5,'triangle',hz(ch[0]-5),0,.9,.04,mus);
-      [0,.375,.75,1.25,1.5].forEach((d,k)=>{const nt=k%2?ch.slice(1):ch.slice(1,3);nt.forEach(m=>hsTone(t+d*B/2+.03,'sine',hz(m+12),0,.55,.016,mus))})};
+    const mus=c.createGain();mus.gain.value=tipo==='festa'?.9:.6;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2300;mus.connect(lp);lp.connect(HSX.amb);HSX.mus=mus;HSX.bar=0;
+    const AC=[[57,60,64,67],[50,54,57,60],[55,59,62,66],[48,52,55,59]],B=2.2;
+    const barra=t=>{const ch=AC[HSX.bar++%AC.length];hsTone(t,'triangle',HZ(ch[0]-12),0,1.1,.05,mus);hsTone(t+B*.5,'triangle',HZ(ch[0]-5),0,.9,.04,mus);
+      [0,.375,.75,1.25,1.5].forEach((d,k)=>{const nt=k%2?ch.slice(1):ch.slice(1,3);nt.forEach(m=>hsTone(t+d*B/2+.03,'sine',HZ(m+12),0,.55,.016,mus))})};
     barra(c.currentTime+.1);hsCada(B*1000,barra)}}
 function hsParaAmb(ja){HSX.t.forEach(clearInterval);HSX.t=[];const a=HSX.amb,ns=HSX.nodes.splice(0);HSX.amb=null;HSX.mus=null;HSX.ambT=null;HSX.on=0;
   try{if(a&&FSX.ctx)a.gain.setTargetAtTime(0,FSX.ctx.currentTime,ja?.05:.5)}catch(e){}setTimeout(()=>ns.forEach(n=>{try{n.stop()}catch(e){}}),ja?150:1800)}
-/* efeitos */
+/* o relâmpago acende o ecrã quando o trovão começa */
+function hsFlash(t){const ms=Math.max(0,(t-FSX.ctx.currentTime)*1000);setTimeout(()=>document.querySelectorAll('.hflash').forEach(e=>{e.classList.remove('go');void e.getBoundingClientRect();e.classList.add('go')}),ms)}
+/* efeitos (cada um recebe o instante em que começa) */
 const HSE={
-  passos(t,n,peso){for(let k=0;k<(n||6);k++){const tt=t+k*.42+Math.random()*.04,p=peso||1;hsNoise(tt,.09,'lowpass',380*p,1,.11,HSX.g);hsTone(tt,'sine',95/p,60/p,.09,.05,HSX.g);hsNoise(tt+.03,.05,'bandpass',1800,2,.02,HSX.g)}},
-  sino(t){[1568,2093,2637].forEach((f,k)=>{hsTone(t+k*.03,'sine',f,0,1.6,.05,HSX.g);hsTone(t+k*.03,'sine',f*2.76,0,.5,.012,HSX.g)});hsTone(t+.35,'sine',1568,0,1.3,.03,HSX.g)},
-  porta(t){hsNoise(t,.7,'bandpass',520,3,.05,HSX.g);hsTone(t+.05,'sawtooth',180,140,.6,.012,HSX.g,600,6);hsNoise(t+.75,.12,'lowpass',300,1,.12,HSX.g)},
-  caixa(t){hsNoise(t,.16,'lowpass',240,1,.25,HSX.g);hsTone(t,'sine',80,50,.25,.14,HSX.g);for(let k=0;k<5;k++)hsNoise(t+.35+k*.09,.07,'bandpass',1400+k*120,1.5,.04,HSX.g);hsTone(t+.8,'sawtooth',300,220,.5,.01,HSX.g,900,5)},
-  papel(t){for(let k=0;k<6;k++)hsNoise(t+k*.07+Math.random()*.03,.08,'highpass',3000+Math.random()*2500,.7,.05,HSX.g)},
-  suspense(t){[49,52,55.5].forEach(m=>hsTone(t,'sawtooth',440*Math.pow(2,(m-69)/12),0,3.2,.018,HSX.g,500,1));hsTone(t,'sine',55,52,3.4,.07,HSX.g)},
-  moedas(t){for(let k=0;k<7;k++){const f=3000+Math.random()*2500,tt=t+k*.06+Math.random()*.05;hsTone(tt,'sine',f,0,.35,.03,HSX.g);hsTone(tt,'sine',f*1.41,0,.25,.015,HSX.g)}},
-  caneta(t,d){hsNoise(t,d||.12,'bandpass',4200+Math.random()*1500,4,.012,HSX.g)}};
-/* o que se ouve em cada cena (prólogo p0…p5 e cenas antes de cada nível nV-k) */
-const HS_CENA={p0:['rua'],p1:['loja','caixa'],p2:['loja','papel'],p3:['loja','passos','porta'],p4:['loja','suspense','passosLonge'],p5:['loja'],
-  'n1-0':['loja','passos'],'n1-1':['loja'],'n2-0':['loja','sino','passos'],'n2-1':['loja'],'n3-0':['loja','passosPesados','moedas'],'n3-1':['loja'],'n3-2':['loja','suspense']};
-function hsCena(key){if(HSX.key===key)return;HSX.key=key;const c=hsCtx();if(!c)return;const l=HS_CENA[key]||['loja'],t=c.currentTime+.15;hsAmb(l[0]);
-  for(const e of l.slice(1)){if(e==='passosLonge'){HSE.passos(t+.4,5,.7);continue}if(e==='passosPesados'){HSE.passos(t+.1,6,1.35);continue}if(e==='moedas'){HSE.moedas(t+2.8);continue}if(e==='porta'){HSE.porta(t+2.6);continue}if(HSE[e])HSE[e](t)}}
+  passos(t,n,peso){for(let k=0;k<(n||6);k++){const tt=t+k*.42+Math.random()*.04,p=peso||1;hsNoise(tt,.09,'lowpass',380*p,1,.11);hsTone(tt,'sine',95/p,60/p,.09,.05);hsNoise(tt+.03,.05,'bandpass',1800,2,.02)}},
+  sino(t){[1568,2093,2637].forEach((f,k)=>{hsTone(t+k*.03,'sine',f,0,1.6,.06);hsTone(t+k*.03,'sine',f*2.76,0,.5,.014)});hsTone(t+.35,'sine',1568,0,1.3,.035)},
+  porta(t){hsNoise(t,.7,'bandpass',520,3,.06);hsTone(t+.05,'sawtooth',180,140,.6,.014,null,600,6);hsNoise(t+.75,.12,'lowpass',300,1,.14)},
+  caixa(t){hsNoise(t,.16,'lowpass',240,1,.25);hsTone(t,'sine',80,50,.25,.14);for(let k=0;k<5;k++)hsNoise(t+.35+k*.09,.07,'bandpass',1400+k*120,1.5,.045);hsTone(t+.8,'sawtooth',300,220,.5,.012,null,900,5)},
+  papel(t){for(let k=0;k<6;k++)hsNoise(t+k*.07+Math.random()*.03,.08,'highpass',3000+Math.random()*2500,.7,.06)},
+  suspense(t){[49,52,55.5].forEach(m=>hsTone(t,'sawtooth',HZ(m),0,3.2,.02,null,500,1));hsTone(t,'sine',55,52,3.4,.08)},
+  moedas(t){for(let k=0;k<7;k++){const f=3000+Math.random()*2500,tt=t+k*.06+Math.random()*.05;hsTone(tt,'sine',f,0,.35,.04);hsTone(tt,'sine',f*1.41,0,.25,.02)}},
+  caneta(t,d){hsNoise(t,d||.12,'bandpass',4200+Math.random()*1500,4,.012)},
+  entra(t){hsNoise(t,.45,'bandpass',900,.8,.12);hsNoise(t+.1,.35,'bandpass',2200,1,.06)},
+  clique(t){hsTone(t,'triangle',920,620,.07,.11);hsNoise(t,.03,'highpass',3000,.8,.05)},
+  escolha(t){hsTone(t,'sine',660,0,.12,.12);hsTone(t+.07,'sine',990,0,.2,.12)},
+  ding(t){hsTone(t,'sine',1320,0,.45,.13);hsTone(t+.08,'sine',1760,0,.55,.11);hsTone(t+.16,'sine',2640,0,.5,.05)},
+  buzz(t){hsTone(t,'sawtooth',170,110,.4,.1,null,520,1)},
+  tick(t){hsTone(t,'triangle',640,0,.1,.12);hsTone(t+.12,'triangle',640,0,.1,.12)},
+  estrela(t,n){const f=880*Math.pow(1.26,n||0);hsTone(t,'sine',f,0,.7,.14);hsTone(t,'sine',f*2,0,.5,.06);hsNoise(t,.12,'highpass',6000,.6,.04)},
+  revela(t){[72,76,79,84,88].forEach((m,i)=>hsTone(t+i*.09,'sine',HZ(m),0,1.1,.09));hsNoise(t+.4,.5,'highpass',7000,.6,.03)},
+  acorde(t){[57,60,64,69].forEach((m,i)=>hsTone(t+i*.03,'triangle',HZ(m),0,2.4,.07))},
+  vinis(t){hsTone(t,'sawtooth',900,2400,.12,.13,null,1600,2);hsTone(t+.13,'sawtooth',2400,500,.14,.13,null,1600,2);[0,.2,.4,.6].forEach((d,i)=>hsTone(t+.3+d,'sine',HZ(76+i*2),0,.5,.07))},
+  trovao(t){hsNoise(t,.3,'highpass',1500,.7,.5);hsNoise(t+.05,2.6,'lowpass',170,.8,.75);hsTone(t+.1,'sine',55,30,2.2,.5);hsNoise(t+.6,1.6,'lowpass',120,.8,.5);hsFlash(t)},
+  telefone(t){for(let r=0;r<2;r++)for(let i=0;i<14;i++)hsTone(t+r*1.3+i*.055,'square',i%2?1400:1100,0,.05,.07,null,1250,1)},
+  noar(t){[392,523,659].forEach((f,i)=>hsTone(t+i*.12,'square',f,0,.22,.07,null,1600,1));hsNoise(t,.4,'bandpass',3000,.6,.12)},
+  samba(t,v){v=v||1;[0,.6].forEach((d,i)=>hsTone(t+d,'sine',i?105:85,50,.38,.34*v));[0,.3,.45,.6,.9,1.05].forEach((d,i)=>hsNoise(t+d,.06,'bandpass',3400+i*60,3,.16*v));[.15,.75].forEach(d=>hsTone(t+d,'triangle',420,330,.1,.12*v));for(let k=0;k<8;k++)hsNoise(t+k*.15+.075,.04,'highpass',7000,.8,.06*v)},
+  batuque(t){for(let b=0;b<3;b++)HSE.samba(t+b*1.2,.9)},
+  risada(t){for(let k=0;k<5;k++)hsTone(t+k*.13,'sawtooth',240-k*8,200-k*8,.1,.05,null,900,3)},
+  martelo(t){[0,.55,1.1].forEach(d=>{hsNoise(t+d,.06,'bandpass',900,2,.6);hsTone(t+d,'sine',320,160,.09,.4)})},
+  aplausos(t,dur){dur=dur||2.6;for(let i=0;i<dur*34;i++){const x=Math.random()*dur,env=Math.sin(Math.min(1,x/dur)*Math.PI)*.8+.2;hsNoise(t+x,.05+Math.random()*.05,'bandpass',1800+Math.random()*2500,.8,.07*env)}},
+  brinde(t){hsTone(t,'sine',2800,0,.55,.1);hsTone(t+.12,'sine',3500,0,.5,.09);hsTone(t+.5,'sine',3000,0,.5,.08);hsTone(t+.62,'sine',3700,0,.45,.07)},
+  fanfarra(t){[[523,0],[659,.15],[784,.3],[1047,.45]].forEach(([f,d],i)=>{hsTone(t+d,'sawtooth',f,0,i<3?.22:1.3,.1,null,2200,1);hsTone(t+d,'square',f/2,0,i<3?.2:1.2,.05,null,1200,1)});hsNoise(t+.45,.9,'highpass',6000,.5,.05)},
+  derrota(t){[[392,0,.4],[370,.42,.4],[349,.84,.4],[330,1.26,1.1]].forEach(([f,d,du],i)=>hsTone(t+d,'sawtooth',f,i===3?f*.8:f*.97,du,.1,null,900,1.2))},
+  tambor(t){let x=0,d=.16;while(x<3.2){hsNoise(t+x,.07,'bandpass',260+Math.random()*60,2,.5);hsTone(t+x,'sine',140,90,.08,.3);x+=d;d=Math.max(.045,d*.93)}hsNoise(t+3.4,.5,'bandpass',200,1,.7);hsTone(t+3.4,'sine',90,45,.6,.5);hsNoise(t+3.4,.9,'highpass',5000,.5,.12)},
+  /* a canção da Lídia: acordes e uma melodia simples, em 8 compassos */
+  cancao(t){const B=2.2,AC=[[45,52,57,60,64],[50,57,60,65],[43,50,59,62,65],[48,55,60,64,67]],ML=[[76,0,74,72,74,0],[77,0,76,74,72,0],[74,72,71,72,74,76],[79,0,0,76,0,0]];
+    for(let b=0;b<8;b++){const tb=t+b*B;AC[b%4].forEach((m,i)=>hsTone(tb+i*.05,'triangle',HZ(m),0,2.1,i?.05:.09));ML[b%4].forEach((m,i)=>{if(m)hsTone(tb+i*B/6,'sine',HZ(m),0,.9,.14)})}
+    hsTone(t+8*B,'sine',HZ(72),0,2.4,.12);hsTone(t+8*B,'sine',HZ(76),0,2.4,.08)}};
+const HS_AMB=new Set(['rua','loja','chuva','radio','bar','leilao','teatro','festa','manha']);
+const HS_PALAMB={loja:'loja',chuva:'chuva',tempestade:'chuva',radio:'radio',bar:'bar',leilao:'leilao',teatro:'teatro',festa:'festa'};
+const HS_FXS={caixa:['vinis'],cida:['sino','revela:.6'],saida:['passosPesados','porta:1.3'],arco:['revela:.4'],noar:['noar'],samba:['samba'],martelo:['martelo:.2','aplausos:1.2'],palco:['aplausos'],abraco:['revela'],final:['brinde:.5','aplausos:.4']};
+/* lista de sons de um passo: [ambiente, efeitos…]; 'nome:2.5' = com 2,5 s de atraso. tp: p = antes, g = ganhou, f/p = perdeu */
+function hSomL(v,tp,k){const dep=tp==='p'&&L.histFim;const amb=(tp==='g'&&v.ag)||HS_PALAMB[v.pal]||'loja';let pre,base=[];
+  if(L.histFim){const g=L.histFim.won;pre=(g?v.sg:v.sf)||{};if(k===0)base=g?['fanfarra:.1',...(HS_FXS[v.fx]||[])]:['derrota:.1'];return [(g&&v.ag)||HS_PALAMB[v.pal]||'loja',...base,...(pre[k]||[])]}
+  pre=v.sp||{};if(k===0)base=['entra'];return [amb,...base,...(pre[k]||[])]}
+const HS_CENA={p0:['rua'],p1:['loja','caixa:.3'],p2:['loja','papel'],p3:['loja','passos','porta:2.6'],p4:['loja'],p5:['loja','suspense','passosLonge'],p6:['loja','revela']};
+function hsCena(key,list){if(HSX.key===key)return;HSX.key=key;const c=hsCtx();if(!c)return;const l=(list||['loja']).slice(),t=c.currentTime+.15;let amb='loja';if(l.length&&HS_AMB.has(l[0].split(':')[0]))amb=l.shift().split(':')[0];hsAmb(amb);
+  for(const e of l){const [nm,d]=e.split(':'),tt=t+(+d||0);if(nm==='passosLonge'){HSE.passos(tt+.4,5,.7);continue}if(nm==='passosPesados'){HSE.passos(tt+.1,6,1.35);continue}if(HSE[nm])HSE[nm](tt)}}
 /* vozes: um murmúrio com a altura e o timbre de cada pessoa, ao ritmo das letras */
-const HS_VOZ={ze:{f:112,v:.9},tonico:{f:150,v:1.15},nar:{f:190,v:.8},bil:null};
+const HS_VOZ={ze:{f:112,v:.9},tonico:{f:150,v:1.15},cida:{f:208,v:1.05},beto:{f:138,v:1},mariana:{f:218,v:.95},jorge:{f:92,v:.85},vera:{f:186,v:1.1},nar:{f:190,v:.8},bil:null};
 function hsVoz(who,ch){const c=hsCtx();if(!c||!HSX.on)return;const t=c.currentTime+.01;if(who==='bil'){HSE.caneta(t,.05+Math.random()*.06);return}
   const V=HS_VOZ[who]||HS_VOZ.nar,vog=/[aáàâã]/i.test(ch)?[800,1200]:/[eéê]/i.test(ch)?[500,1800]:/[ií]/i.test(ch)?[320,2300]:/[oóôõ]/i.test(ch)?[500,900]:/[uú]/i.test(ch)?[350,800]:[600,1400],
-    f=V.f*(1+(Math.random()-.5)*.18),g=who==='nar'?.05:.075;
-  hsTone(t,'sawtooth',f,f*.94,.09,g,HSX.g,vog[0],5);hsTone(t,'sawtooth',f,f*.94,.09,g*.55,HSX.g,vog[1]*V.v,7)}
+    f=V.f*(1+(Math.random()-.5)*.18),g=who==='nar'?.06:.09;
+  hsTone(t,'sawtooth',f,f*.94,.09,g,null,vog[0],5);hsTone(t,'sawtooth',f,f*.94,.09,g*.55,null,vog[1]*V.v,7)}
 function hsFim(){if(!HSX.on&&!HSX.key)return;HSX.key=null;hsParaAmb(false)}
+/* sons soltos (cliques, resultados) */
+function hsUI(n){const c=hsCtx();if(c&&HSE[n])try{HSE[n](c.currentTime+.01)}catch(e){}}
+function hsUma(key,fn){if(L.hsK===key)return;L.hsK=key;setTimeout(()=>{const c=hsCtx();if(!c)return;try{fn(c.currentTime+.05)}catch(e){}},0)}
 /* enquanto a história está no ecrã a música do site e o mar ficam calados; quando acaba voltam */
-setInterval(()=>{if(hsAtivo()){if(SND.on)try{ambSet(false);if(MUS.el&&!MUS.el.paused){musFade(0,.5);const el=MUS.el;setTimeout(()=>{try{if(hsAtivo())el.pause()}catch(e){}},550)}}catch(e){}HSX.ativa=1}
+setInterval(()=>{document.body.classList.toggle('hist-on',L.screen==='historia'||!!(typeof G!=='undefined'&&G&&G.hist));if(hsAtivo()){if(SND.on)try{ambSet(false);if(MUS.el&&!MUS.el.paused){musFade(0,.5);const el=MUS.el;setTimeout(()=>{try{if(hsAtivo())el.pause()}catch(e){}},550)}}catch(e){}HSX.ativa=1}
   else if(HSX.ativa){HSX.ativa=0;hsFim();if(SND.on)try{musicStart()}catch(e){}}},250);
-function histCenaFim(){const h=histGet();if(!h.v.intro){h.v.intro=1;histPut(h);histSave()}L.histCena=null;render();scrollTo(0,0)}
+function histCenaFim(){const h=histGet();if(!h.v.intro){h.v.intro=1;histPut(h);histSave()}L.histCena=null;L.histCenaC=0;render();scrollTo(0,0)}
+function histCantar(){const c=hsCtx();if(!c){toast('Liga o som para ouvir a canção');return}L.histCantar=1;render();HSE.cancao(c.currentTime+.4);setTimeout(()=>{L.histCantar=0;if(L.screen==='historia')render()},20500)}
+
+/* mapas dos capítulos 2 e 3 */
+const hMapDecor2=n=>`<svg class="hdeco" viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${hDefs}${hDefsX}${hPal(n===2?'rua':'teatro',n,{})}<rect width="400" height="230" fill="#1c120b" opacity=".22"/></svg>`;
+function histLetraHtml(){const tot=NIVEIS.filter(v=>histStars(v.id)>0).length;
+  return `<div class="hhead"><div class="mono" style="color:var(--muted)">a canção da Lídia</div><h2>📜 A letra</h2><div class="sub">${tot}/${NIVEIS.length} versos encontrados</div></div>
+  <div class="panel hletra ${L.histCantar?'cantando':''}">${HLETRA.map((x,i)=>{const ok=histStars(NIVEIS[i].id)>0;return `<p class="${ok?'on':''}" style="--k:${i}">${ok?esc(x):`<span class="hlk">nível ${i+1} · por descobrir</span>`}</p>`}).join('')}</div>
+  <div class="hbtns" style="max-width:560px;margin:8px auto 0"><button class="btn ghost" onclick="L.histLetra=0;render();scrollTo(0,0)">← Voltar</button>${tot===NIVEIS.length?`<button class="btn" onclick="histCantar()">▶ Ouvir a canção</button>`:'<span class="hint" style="align-self:center">Ganha cada nível para descobrir o verso.</span>'}</div>`}
 
 function histScreen(){if(L.histLoaded!==myPid()){L.histLoaded=myPid();histLoad()}
   if(L.histCena==null&&!histGet().v.intro&&!L.histIntroVista){L.histIntroVista=1;L.histCena=0}
   if(L.histCena!=null)return histCenaHtml();
+  if(L.histFim&&NIVEIS.some(x=>x.id===L.histFim.id))return histFimHtml();
   if(L.histPre&&NIVEIS.some(x=>x.id===L.histPre.id))return histPreHtml();
-  const now=histNow(),sel=NIVEIS.find(v=>v.id===(L.histSel||now))||NIVEIS[0],n=NIVEIS.length;
-  const pos=i=>({x:i%2?32:64,y:76-i*(54/Math.max(1,n-1))});
-  let dots='',k=0;for(let i=0;i<n-1;i++){const a=pos(i),b=pos(i+1),lit=histStars(NIVEIS[i].id)>0;
+  if(L.histLetra)return histLetraHtml();
+  const now=histNow(),sel0=NIVEIS.find(v=>v.id===(L.histSel||now))||NIVEIS[0],cap=HCAP.find(c=>c.n===(L.histCap||capOf(sel0.id).n))||HCAP[0],lv=cap.ids.map(id=>NIVEIS.find(v=>v.id===id)),n=lv.length;
+  const sel=cap.ids.includes(sel0.id)?sel0:(lv.find(v=>histOpen(v.id)&&!histStars(v.id))||lv[0]);
+  const pos=i=>({x:i%2?32:64,y:n<2?50:76-i*(54/Math.max(1,n-1))});
+  let dots='',k=0;for(let i=0;i<n-1;i++){const a=pos(i),b=pos(i+1),lit=histStars(lv[i].id)>0;
     for(let j=1;j<=6;j++){const t=j/7,cx=(a.x+b.x)/2,cy=(a.y+b.y)/2+4,x=(1-t)*(1-t)*a.x+2*(1-t)*t*cx+t*t*b.x,y=(1-t)*(1-t)*a.y+2*(1-t)*t*cy+t*t*b.y;dots+=`<i class="hdot ${lit?'on':''}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--k:${lit?k++:0}"></i>`}}
-  const nodes=NIVEIS.map((v,i)=>{const p=pos(i),op=histOpen(v.id),st=histStars(v.id),cur=v.id===now&&op;let q=0;
-    return `<button class="hnode ${op?'':'lock'} ${cur?'now':''} ${v.id===sel.id?'sel':''}" style="left:${p.x}%;top:${p.y}%;--hc:${v.cor}" aria-label="Nível ${v.id}${op?'':' (fechado)'}, ${st} estrelas" onclick="${op?`L.histSel=${v.id};render()`:`toast('🔒 Passa o nível anterior para abrir este')`}"><span class="hdisc"></span><span class="hn">${op?v.id:'🔒'}</span>${cur?'<span class="hnote" style="--k:0">♪</span><span class="hnote" style="--k:1">♫</span><span class="hnote" style="--k:2">♪</span>':''}<span class="hstars">${[1,2,3].map(z=>`<i class="${z<=st?'on':''}" style="--k:${z<=st?q++:0}">★</i>`).join('')}</span></button>`}).join('');
-  const st=histStars(sel.id),tot=NIVEIS.reduce((a,v)=>a+histStars(v.id),0);
-  return `<div class="hhead"><div class="mono" style="color:var(--muted)">capítulo 1 · bossa nova</div><h2>A caixa da avó</h2><div class="sub">${histTxt('{nome}, a Dona Lídia deixou-te uma caixa de vinis.')} <button class="linkbtn" onclick="L.histCena=0;render()">📜 Ver a história</button></div></div>
-  <div class="hmap">${hMapDecor()}<div class="hsign2"><span>Discos Lídia</span><b>${tot}/${n*3} ★</b></div>${dots}${nodes}</div>
+  const nodes=lv.map((v,i)=>{const p=pos(i),op=histOpen(v.id),st=histStars(v.id),cur=v.id===now&&op;let q=0;
+    return `<button class="hnode ${op?'':'lock'} ${cur?'now':''} ${v.id===sel.id?'sel':''}" style="left:${p.x}%;top:${p.y}%;--hc:${v.cor}" aria-label="Nível ${v.id}${op?'':' (fechado)'}, ${st} estrelas" onclick="${op?`hsUI('clique');L.histSel=${v.id};render()`:`toast('🔒 Passa o nível anterior para abrir este')`}"><span class="hdisc"></span><span class="hn">${op?v.id:'🔒'}</span>${cur?'<span class="hnote" style="--k:0">♪</span><span class="hnote" style="--k:1">♫</span><span class="hnote" style="--k:2">♪</span>':''}<span class="hstars">${[1,2,3].map(z=>`<i class="${z<=st?'on':''}" style="--k:${z<=st?q++:0}">★</i>`).join('')}</span></button>`}).join('');
+  const st=histStars(sel.id),tot=NIVEIS.reduce((a,v)=>a+histStars(v.id),0),versos=NIVEIS.filter(v=>histStars(v.id)>0).length;
+  const tabs=`<div class="hcaps">${HCAP.map(c=>{const op=histOpen(c.ids[0]),s=c.ids.reduce((a,id)=>a+histStars(id),0);return `<button class="${c.n===cap.n?'on':''} ${op?'':'lock'}" onclick="${op?`hsUI('clique');L.histCap=${c.n};L.histSel=null;render()`:`toast('🔒 Termina o capítulo anterior para abrir este')`}"><b>${op?c.n:'🔒'}</b><span>${esc(c.t)}</span><em>${s}/${c.ids.length*3} ★</em></button>`}).join('')}</div>`;
+  return `<div class="hhead"><div class="mono" style="color:var(--muted)">capítulo ${cap.n} · ${esc(cap.s)}</div><h2>A caixa da avó</h2><div class="sub">${histTxt('{nome}, a Dona Lídia deixou-te uma caixa de vinis.')} <button class="linkbtn" onclick="L.histCena=0;L.histCenaC=0;render()">📜 Ver a história</button> <button class="linkbtn" onclick="L.histLetra=1;render();scrollTo(0,0)">🎼 A letra (${versos}/${NIVEIS.length})</button></div></div>
+  ${tabs}<div class="hmap">${cap.n===1?hMapDecor():hMapDecor2(cap.n)}<div class="hsign2"><span>Discos Lídia</span><b>${tot}/${NIVEIS.length*3} ★</b></div>${dots}${nodes}</div>
   <div class="panel hcard">${hFace(sel.adv)}<div class="hcbody"><div class="mono">nível ${sel.id} · contra ${esc(sel.adv)} · ${({facil:'Fácil',normal:'Normal',dificil:'Difícil'})[sel.lvl]} · ${sel.per} músicas</div><h3>${esc(sel.t)}</h3><p>${histTxt(sel.txt)}</p>
    <div class="hobj">★ Ganha · ★★ com folga · ★★★ e ganha ${sel.duelos} duelos ou mais</div>${st?`<div class="hobj" style="color:#ffc93c">O teu melhor: ${'★'.repeat(st)}</div>`:''}</div>
    <div class="hbtns"><button class="btn ghost" onclick="L.screen='cpuModes';render();scrollTo(0,0)">← Voltar</button><button class="btn" onclick="L.histPre={id:${sel.id},k:0};render();scrollTo(0,0)">▶ ${st?'Jogar outra vez':'Jogar'}</button></div></div>`}
 function histPlay(id){const v=NIVEIS.find(x=>x.id===id);if(!v||!histOpen(id))return;clearTimeout(cpuTimer);MODE='cpu';lsSet({mode:'cpu'});L.err='';L.screen=null;L.status='ok';L.level=v.lvl;L.per=v.per;L.histLv=id;G=null;startGame();scrollTo(0,0)}
-/* fim de um nível: estrelas (guardam só o melhor) */
+/* durante o jogo: o adversário reage a cada duelo e há sons (só no modo história) */
+function histReac(d,j){const v=NIVEIS.find(x=>x.id===G.hist);if(!v)return '';const P=HREAC[v.adv]||HREAC['Seu Zé'],tp=j.w===-1?'e':j.w===WHO?'g':'p',ls=P[tp],i=(d*3+(parseInt(String(G.seed).replace(/\D/g,'').slice(-3))||0))%ls.length;
+  hsUma('d'+G.seed+':'+d,t=>{tp==='g'?HSE.ding(t):tp==='p'?HSE.buzz(t):HSE.tick(t)});
+  return `<div class="hreac ${tp}">${hFace(v.adv)}<div><div class="rq mono">${esc(v.adv)}</div><p>${histTxt(ls[i])}</p></div></div>`}
+function histSus(){hsUma('s'+G.seed,t=>HSE.tambor(t))}
+/* fim de um nível: estrelas (guardam só o melhor) e o botão para ver a cena */
 function histEndBox(){const v=NIVEIS.find(x=>x.id===G.hist);if(!v)return '';const sc=score(),won=winnerIdx()===WHO,n=G.per+(bonusDone()?1:0);let dw=0;for(let d=0;d<n;d++)if(judge(d).w===WHO)dw++;
   const folga=sc[WHO]-sc[1-WHO]>=G.per,st=!won?0:!folga?1:dw>=v.duelos?3:2;
-  if(L.histDone!==G.seed){L.histDone=G.seed;const h=histGet();if(st>(+h.s[v.id]||0)){h.s[v.id]=st;histPut(h);histSave()}}
-  const nx=NIVEIS.find(x=>x.id===v.id+1);
+  if(L.histDone!==G.seed){L.histDone=G.seed;L.histRes={id:v.id,won,st};const h=histGet();if(st>(+h.s[v.id]||0)){h.s[v.id]=st;histPut(h);histSave()}
+    hsUma('fim'+G.seed,t=>{if(won){HSE.fanfarra(t+.2);for(let z=0;z<st;z++)HSE.estrela(t+1+z*.3,z)}else HSE.derrota(t+.2)})}
   return `<div class="panel mt spbox hend" style="text-align:center">${hFace(v.adv)}<b>📦 Modo história · Nível ${v.id}: ${esc(v.t)}</b><div class="hres">${[1,2,3].map(z=>`<i class="${z<=st?'on':''}" style="--k:${z-1}">★</i>`).join('')}</div>
    <span>${won?histTxt(st===3?'Perfeito, {nome}! A avó ia gostar deste álbum.':st===2?'Muito bem, {nome}! Ganhaste com folga.':'Passaste, {nome}! Tenta ganhar com mais folga.'):histTxt('Quase, {nome}. Tenta outra vez.')}</span>
-   <div class="actions">${won&&nx?`<button class="btn sm" onclick="clearTimeout(cpuTimer);G=null;saveLocal();MODE=null;lsSet({mode:null});L.histPre={id:${nx.id},k:0};L.screen='historia';render();scrollTo(0,0)">▶ Nível ${nx.id}</button>`:''}<button class="btn sm ghost" onclick="clearTimeout(cpuTimer);G=null;saveLocal();MODE=null;lsSet({mode:null});L.histSel=null;L.histPre=null;L.screen='historia';render();scrollTo(0,0)">🗺️ Ver o mapa</button></div></div>`}
+   <div class="actions"><button class="btn hgo" onclick="histFimVai()">🎬 ${won?'Ver o que acontece':'Ver a cena'}</button><button class="btn sm ghost" onclick="clearTimeout(cpuTimer);G=null;saveLocal();MODE=null;lsSet({mode:null});L.histSel=null;L.histPre=null;L.histFim=null;L.histCap=${capOf(v.id).n};L.screen='historia';render();scrollTo(0,0)">🗺️ Ver o mapa</button></div></div>`}
+/* durante a escolha das músicas o adversário da história aparece em cima, a escolher também */
+function histOpp(){try{document.querySelectorAll('.hopp').forEach(e=>e.remove());if(L.screen||!G||!G.hist||MODE!=='cpu')return;if(G.orders&&G.orders[P(0)]&&G.orders[P(1)])return;
+  const v=NIVEIS.find(x=>x.id===G.hist),m=document.querySelector('main');if(!v||!m)return;const fala=picks().filter(x=>x.p===WHO).length>=G.per?'já escolheu e está a ordenar o álbum…':'está a escolher o álbum dele…';
+  const d=document.createElement('div');d.className='hopp';d.innerHTML=`<svg viewBox="52 14 152 456" aria-hidden="true"><g>${hChar(v.adv)}</g></svg><div><b>${esc(v.adv)}</b><span>${fala}</span></div>`;m.insertBefore(d,m.firstChild)}catch(e){}}
+{const _r=render;render=function(){const r=_r.apply(this,arguments);histOpp();return r}}
+function histFimVai(){const R=L.histRes;if(!R)return;clearTimeout(cpuTimer);G=null;saveLocal();MODE=null;lsSet({mode:null});L.histFim={id:R.id,k:0,won:R.won,st:R.st,t:Date.now()};L.histSel=null;L.histPre=null;L.histCena=null;L.histLetra=0;L.histCap=capOf(R.id).n;L.screen='historia';HSX.key=null;render();scrollTo(0,0)}
 /* uma aba por jogo */
 const AMG=[['album','🎵','Álbum'],['gar','🎨','Desenha'],['dj','🎧','DJ'],['bk','💰','Banca'],['qm','👂','Que música?'],['cv','🔎','Caça ao vinil'],['vz','📈','Visualizações'],['rs','🥁','Roda de samba']];
 function amgVai(k){L.amg=k;render()}
@@ -8045,7 +8412,7 @@ function bonusScreen(){
   const [a,b]=bonusOffer(WHO);
   return head+timerBar(dl,PICK_MS,'tens')+`<div class="pair mt">${card(a)}<div class="ou">ou</div>${card(b)}</div>${L.err?`<div class="err">${esc(L.err)}</div>`:''}`;
 }
-function suspense(){return `<div class="suspense"><div class="mono" style="color:var(--muted)">resultado final</div><h2>E o melhor álbum é…</h2>
+function suspense(){if(G&&G.hist)histSus();return `<div class="suspense"><div class="mono" style="color:var(--muted)">resultado final</div><h2>E o melhor álbum é…</h2>
   <div class="sus-covers"><div class="sc0">${albumCover(0)}<div class="cap c0">${esc(nm(0))}</div></div><div class="sus-x">🥁</div><div class="sc1">${albumCover(1)}<div class="cap c1">${esc(nm(1))}</div></div></div><div class="stagedock">${stageBar('a revelar em')}</div></div>`}
 function bars(e){return `<div class="bars">${CRIT.map(([k,n])=>`<div class="bar"><span>${n}</span><i><b style="width:${e[k]*10}%"></b></i><em>${e[k]}</em></div>`).join('')}</div>`}
 function miniScore(sc){return `<div class="mscore"><span class="c0">${ico(0)}${esc(nm(0))}</span><b data-count="${sc[0]}">${fmt(sc[0])}</b><i>duelos</i><b data-count="${sc[1]}">${fmt(sc[1])}</b><span class="c1">${ico(1)}${esc(nm(1))}</span></div>`}
@@ -8057,7 +8424,7 @@ function duelScreen(d){
   const isBonus=d>=G.per,run=isBonus?duelPts():partial(d);
   return `<div class="meta mono"><span>${duelLabel(d)}</span><span>a minha nota</span></div><div class="progress"><div style="width:${Math.min(1,(d+1)/G.per)*100}%"></div></div>
   <div class="tot-head duelh"><h2>${verdict}</h2></div>
-  <div class="verdict vline"><p>${esc(explain(j))}</p></div>
+  <div class="verdict vline"><p>${esc(explain(j))}</p></div>${G.hist?histReac(d,j):''}
   <div class="pair reveal">${card(0)}<div class="ou">vs</div>${card(1)}</div>
   <div class="stagedock">${miniScore(run)}${stageBar(d+1>=G.per?(isBonus?'vencedor em':'combinações em'):'próximo duelo em')}</div>`;
 }
@@ -8594,7 +8961,7 @@ function gstCfg(w){const st=(profGet(w)||{}).st||{};let o=null;try{o=st.bx2?JSON
       hs:pk(GST_OK[ch].hs),top:pk(GST_OK[ch].top),shirt:pk(roupa),leg:pk(GST_OK[ch].leg),pants:pk(['#2b3a55','#3a2a20','#1e1e1e','#4b5d3a','#eddccc','#24476b','#7a6a58']),sapt:pk(GST_OK[ch].sapt),shoe:pk(['#e6dace','#1c1c1e','#7a4a2c','#c0392b']),acc:r()<.55?[pk(GST_OK[ch].ac)]:[],cara:[]}}
   const ch=o.ch==='c'?'c':'m',c=bxNorm(ch,JSON.stringify(o));for(const k2 of ['skin','hair','shirt','pants','shoe'])if(!c[k2]&&o[k2])c[k2]=bxHex(o[k2]);c.relogio=c.acc.includes('watch');return cc[k]={ch,c}}
 /* peças que o sorteio pode usar (as que já estão desenhadas para os corpos novos) */
-function gstOk(){return {m:{hs:[5,10,3,1,13],top:['polo',''],leg:['calcas'],sapt:['sapatilhas'],ac:['watch','glasses','sun','necklace','pulseira']},c:{hs:[6,12,3,0],top:['polo','tshirt',''],leg:['calcas'],sapt:['sapatilhas'],ac:['earr','argolas','necklace','pearls','glasses','pulseira','watch']}}}
+function gstOk(){return {m:{hs:[5,18,19,10,3,1,13],top:['polo',''],leg:['calcas'],sapt:['sapatilhas'],ac:['watch','glasses','sun','necklace','pulseira']},c:{hs:[6,15,12,20,3,0],top:['polo','tshirt',''],leg:['calcas'],sapt:['sapatilhas'],ac:['earr','argolas','necklace','pearls','glasses','pulseira','watch']}}}
 function gstMini(w,cara){let g;try{g=gstCfg(w)}catch(e){if(!gstMini.t)gstMini.t=setTimeout(()=>{gstMini.t=0;try{render()}catch(x){}},0);return ''}const u=bxUrl(g.ch,'f',g.c);return `<svg xmlns="http://www.w3.org/2000/svg" class="psvg m2mini" viewBox="${cara?'66 18 124 124':'40 14 176 456'}" aria-label="${esc((PLAYERS[w]||{}).n||'boneco')}">${u?`<image href="${u}" width="256" height="480"/>`:''}</svg>`}
 function bnSvg(w,mood,cls){if(w==='p0')return m2Mini(cls==='cara');if(w==='p1')return c2Mini(cls==='cara');if(w&&w!=='cpu'&&PLAYERS[w])return gstMini(w,cls==='cara');const svg=personSvg(lookDe(w),mood);return cls==='cara'?svg.replace('viewBox="0 0 60 124"','viewBox="5 9 50 50"'):svg}
 function bnPede(w){if(!w||w===myPid()||w==='cpu'||Date.now()-(BN_T[w]||0)<60000)return;BN_T[w]=Date.now();
@@ -9132,13 +9499,13 @@ const BX_BASE={m:{pele:[218,143,88],cab:[58,31,15],polo:[76,46,29],calcas:[237,2
   c:{pele:[209,137,91],cab:[63,36,21],polo:[129,124,88],tshirt:[64,111,115],calcas:[233,217,201],sapatos:[226,214,200]}};
 /* catálogo: nomes e identificadores do boneco antigo (para as peças com cadeado e as escolhas guardadas continuarem a bater certo) */
 const BX_CAT={
-  m:{hs:[[5,'Caracóis'],[10,'Rapado'],[3,'Afro'],[1,'Comprido'],[13,'Ondulado']],
+  m:{hs:[[5,'Caracóis'],[18,'Topete'],[19,'Franja curta'],[10,'Rapado'],[3,'Afro'],[1,'Comprido'],[13,'Ondulado']],
      top:[['polo','Polo'],['','Camisola'],['cava','Cavas'],['vasco','✠ Vasco da Gama']],
      leg:[['calcas','Direitas'],['calcoes','Calções'],['bermuda','Bermudas']],
      sapt:[['sapatilhas','Sapatilhas'],['botas','Botas'],['chinelos','Chinelos']],
      cara:[['stache','Bigode'],['beard','Barba'],['blush','Bochechas']],
      ac:[['watch','⌚ Relógio'],['pulseira','📿 Pulseiras'],['glasses','👓 Óculos'],['sun','🕶️ Óculos de sol'],['necklace','📿 Fio'],['gorro','🧶 Gorro'],['boina','🎨 Boina'],['hat','👒 Chapéu de palha'],['phones','🎧 Auscultadores']]},
-  c:{hs:[[6,'Caracóis longos'],[12,'Chanel'],[3,'Afro'],[0,'Curto']],
+  c:{hs:[[6,'Caracóis longos'],[15,'Rabo alto'],[12,'Chanel com franja'],[20,'Dois coques'],[3,'Afro'],[0,'Curto']],
      top:[['polo','Polo'],['tshirt','T-shirt'],['','Camisola'],['cava','Alças'],['vasco','✠ Vasco da Gama']],
      leg:[['calcas','Direitas'],['calcoes','Calções'],['bermuda','Bermudas']],
      sapt:[['sapatilhas','Sapatilhas'],['botas','Botas'],['chinelos','Chinelos']],
@@ -9150,6 +9517,8 @@ const BX_ACDEF={watch:'#3a2418',pulseira:'#d6aa50',glasses:'#3a3836',sun:'#1c1c1
 const BX_JOIA=['watch','pulseira','necklace','pearls','earr','argolas','glasses','sun'];
 /* de que desenho vem cada penteado (para a cor média) */
 const BX_CABSRC={5:'m',10:'m',3:'m',0:'m',1:'c',13:'c',12:'c',6:'c'};
+/* cor média dos penteados desenhados à parte (a pintura parte desta cor) */
+const BX_CABB={m18:[87,52,33],m19:[74,45,31],m10:[93,65,46],c15:[83,51,34],c12:[81,49,33],c20:[79,48,31]};
 /* paletas: por família, cada cor com nome; dentro de cada família vão das mais claras para as mais escuras */
 const BX_PELE=[['Tons de pele',[['#f6dcc6','Porcelana'],['#f1cfae','Marfim'],['#e8b48f','Areia'],['#d9a27a','Mel'],['#da8f58','Caramelo'],['#c98e62','Canela'],['#a8714a','Avelã'],['#7a4a2c','Castanho'],['#5a3520','Cacau'],['#3d2416','Ébano']]]];
 const BX_CAB=[['Pretos e castanhos',[['#1c1410','Preto'],['#3a1e0f','Castanho-escuro'],['#6b3f1f','Castanho'],['#a8692e','Castanho-claro']]],
@@ -9230,7 +9599,7 @@ async function wkSet(ch,v,c){if(!c||c.hs===undefined)c=bxCfg(ch);
   /* cabelo e o que se põe na cabeça */
   const dh=ch==='m'?5:6;
   if(c.hs===dh){if(ch==='m'){o.hairB=null;o.hair=await T(`m2/${v}-cabelo`,c.hair,B.cab)}else{o.hairB=await T(`c2/${v}-cabtras`,c.hair,B.cab);o.hair=await T(`c2/${v}-cabfrente`,c.hair,B.cab)}}
-  else{const hb=BX_BASE[BX_CABSRC[c.hs]].cab;o.hairB=await T(`p/${P}-cab${c.hs}-t`,c.hair,hb);o.hair=await T(`p/${P}-cab${c.hs}-f`,c.hair,hb)}
+  else{const hb=BX_CABB[ch+c.hs]||BX_BASE[BX_CABSRC[c.hs]].cab;o.hairB=await T(`p/${P}-cab${c.hs}-t`,c.hair,hb);o.hair=await T(`p/${P}-cab${c.hs}-f`,c.hair,hb)}
   const hl=[o.hair];for(const a of ['earr','argolas','phones','tiara','gorro','boina','hat'])if(acc.includes(a))hl.push(await T(`p/${P}-${a}-c`,AC[a]||BX_ACDEF[a],CIN),await T(`p/${P}-${a}-x`));
   if(hl.length>1)o.hair=bxJunta(...hl);
   /* pivô da anca: o meio das calças à altura da anca */
@@ -10208,7 +10577,7 @@ setInterval(bnFlut,600);
 </script>
 <script>/* aviso de versão nova: compara com o index.html publicado e oferece atualizar */
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;try{if(L.djm)djmPoll();if(L.bkm)bkmPoll();if(L.gar)garPoll();if(AR.on)arPoll();if(FAG.on)faPoll()}catch(e){}});
-const BUILD='1796800000';
+const BUILD='1796900000';
 (function(){let shown=0;async function chk(){if(shown||document.hidden)return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text(),m=t.match(/const BUILD='(\d+)'/);
  if(m&&m[1]!==BUILD){shown=1;const d=document.createElement('button');d.className='newver';d.textContent='✨ Há uma versão nova do jogo · tocar para atualizar';d.onclick=()=>location.reload();document.body.appendChild(d)}}catch(e){}}
  setTimeout(chk,4000);setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
