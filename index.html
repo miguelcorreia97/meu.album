@@ -7533,7 +7533,7 @@ function resetGame(){
   const hdr=()=>{const x=document.getElementById('hdr');if(x)x.outerHTML=header()};
   clearTimeout(L.newT);
   if(!L.confirmNew){L.confirmNew=true;hdr();L.newT=setTimeout(()=>{L.confirmNew=false;hdr()},3000);return}
-  L.confirmNew=false;if(MODE==='cpu'){G=null;saveLocal();L.round=null;render();return}W({...emptyRoom(CODE,G.joined),players:G.players||{},round:(G.round||0)+1,names:G.names||{}},true);
+  L.confirmNew=false;if(MODE==='cpu'&&G&&G.hist){histPlay(G.hist);return}if(MODE==='cpu'){G=null;saveLocal();L.round=null;render();return}W({...emptyRoom(CODE,G.joined),players:G.players||{},round:(G.round||0)+1,names:G.names||{}},true);
 }
 function pickPatch(p,i){const np=[...picks(),{p,i}],now=Date.now(),o={picks:np,ts:now};if(np.length>=G.per*2)o.orderTs=now;return o}
 function flyToShelf(i,p){try{const src=document.querySelector(`.pair .sleeve[data-i="${i}"] .cover`);const dst=document.querySelector(`.shelfbox[data-p="${p}"] .slot`);if(!src||!dst)return;
@@ -7563,12 +7563,12 @@ async function copyRes(w){
 function dots(n){return '●'.repeat(n)+'○'.repeat(5-n)}
 function chips(s){const e=ev(s.i);return `<div class="tags"><span class="tg-g" title="Estilo musical">${GEN[e.gen]}</span><span class="tg-e" title="Energia: 1 = muito calma, 5 = muito dançante"><small>energia</small>${'<i class=on></i>'.repeat(e.en)}${'<i></i>'.repeat(5-e.en)}<small>${e.en}/5</small></span>${e.tags.map(t=>`<span class="tg-t" title="Tema da letra">${TAGN[t]}</span>`).join('')}</div>`}
 function legend(){return `<div class="legend"><span><b class="lg-g">estilo</b> género musical</span><span><b class="lg-e">energia 1–5</b> 1 = calma, 5 = para dançar</span><span><b class="lg-t">tema</b> do que fala a letra</span></div>`}
-function pedidoBox(){const pd=pedido();return `<div class="pedido"><span class="mono">pedido da noite</span><b>${pd.n}</b><span>${pd.d} (máx. +2)</span></div>`}
+function pedidoBox(){const pd=pedido();return `<div class="pedido"><span class="mono">${G&&G.hist?'tema do nível':'pedido da noite'}</span><b>${pd.n}</b><span>${pd.d} (máx. +2)</span></div>`}
 function header(){
   const inRoom=MODE==='online'&&CODE&&G;
   return `<div class="top" id="hdr"><div class="logo">Meu Álbum<small>${WHO!=null&&ME?'tu és '+esc(ME.e+' '+ME.n):'jogo de música brasileira'}${MODE==='cpu'?' · vs computador':''}</small></div>
   <div class="topr">${(G&&G.seed&&MODE)?`<button class="linkbtn rxtop" onclick="rxToggle()" aria-label="stickers">${RX.mute?'🔕':'😊'}<span class="lt"> stickers</span></button>`:''}${sndBtn()}${inRoom?`<span><span class="dot ${L.peerOnline?'on':''}"></span>${nm(1-WHO)}</span><span class="codepill">${esc(CODE)}</span>`:''}
-  ${(inRoom||MODE==='cpu')&&G?.seed?`<button class="linkbtn ${L.confirmNew?'warn':''}" onclick="resetGame()" aria-label="Nova partida">${L.confirmNew?'Apagar?':'↻<span class="lt"> Nova partida</span>'}</button>`:''}
+  ${(inRoom||MODE==='cpu')&&G?.seed?`<button class="linkbtn ${L.confirmNew?'warn':''}" onclick="resetGame()" aria-label="${G.hist?'Recomeçar nível':'Nova partida'}">${L.confirmNew?(G.hist?'Recomeçar?':'Apagar?'):(G.hist?'↻<span class="lt"> Recomeçar nível</span>':'↻<span class="lt"> Nova partida</span>')}</button>`:''}
   ${inRoom?`<button class="linkbtn ${L.confirmLeave?'warn':''}" onclick="leaveRoom()">${L.confirmLeave?'Sair?':'✕<span class="lt"> Sair da sala</span>'}</button>`:''}
   ${WHO!=null&&L.screen!=='ranking'?`<button class="linkbtn" onclick="openRanking()">🏆<span class="lt"> top 5</span></button>`:''}
   ${(MODE||L.screen)?`<button class="linkbtn home ${L.confirmHome?'warn':''}" onclick="goHome()" aria-label="menu principal">${L.confirmHome?'Sair?':'🏠<span class="lt"> menu</span>'}</button>`:''}
@@ -10601,7 +10601,7 @@ setInterval(bnFlut,600);
 </script>
 <script>/* aviso de versão nova: compara com o index.html publicado e oferece atualizar */
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;try{if(L.djm)djmPoll();if(L.bkm)bkmPoll();if(L.gar)garPoll();if(AR.on)arPoll();if(FAG.on)faPoll()}catch(e){}});
-const BUILD='1797000000';
+const BUILD='1797100000';
 (function(){let shown=0;async function chk(){if(shown||document.hidden)return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text(),m=t.match(/const BUILD='(\d+)'/);
  if(m&&m[1]!==BUILD){shown=1;const d=document.createElement('button');d.className='newver';d.textContent='✨ Há uma versão nova do jogo · tocar para atualizar';d.onclick=()=>location.reload();document.body.appendChild(d)}}catch(e){}}
  setTimeout(chk,4000);setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
